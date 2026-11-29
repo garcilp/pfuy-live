@@ -2750,6 +2750,7 @@ button .pr-badge--compact {
 .ranking-controls-grid .game-filter, .ranking-controls-grid .search { width: 100%; min-width: 0; height: 44px; min-height: 44px; box-sizing: border-box; }
 .rank-dates { position: relative; }
 .rank-dates summary { display: flex; align-items: center; list-style: none; }
+.rank-dates summary.game-filter.glass::before { background: color-mix(in srgb, var(--bg) 98%, transparent); }
 .rank-dates summary::-webkit-details-marker { display: none; }
 .rank-dates summary::before { content: none; }
 .rank-date-caption { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -2777,8 +2778,10 @@ button .pr-badge--compact {
 }
 .rank-date-menu .preset-btn { grid-column: span 2; min-height: 32px; padding: 4px; line-height: 1.15; }
 .rank-date-menu [data-preset="all"] { grid-column: span 4; }
-.rank-date-menu :is([data-preset="6m"], [data-preset="year"]) { grid-column: span 6; }
+.rank-date-menu :is([data-preset="2026.1"], [data-preset="2026.2"]) { grid-column: span 6; }
 .rank-date-menu [aria-pressed="true"] { border-color: var(--accent); background-color: color-mix(in srgb, var(--accent) 18%, var(--bg)); color: var(--text); }
+.rank-date-menu.panel.glass { background: color-mix(in srgb, var(--bg) 98%, transparent); }
+.rank-date-menu.panel.glass::before { background: color-mix(in srgb, var(--bg) 98%, transparent); }
 .rank-date-field { position: relative; display: grid; align-items: center; }
 .rank-date-field input {
   width: 100%;

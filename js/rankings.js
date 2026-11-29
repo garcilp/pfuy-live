@@ -114,6 +114,7 @@ function getSystemNames() {
     overview: isEs ? 'Resumen' : 'Overview',
     overall: tr('impact.overall'),
     glicko2: 'Glicko-2',
+    braacket: 'Trueskill (Braacket)',
     sof: isEs ? tr('rankings.subtab.sof') : 'Strength of Field',
     quality_wins: isEs ? tr('rankings.subtab.qualityWins') : 'Quality Wins',
     loss_quality: isEs ? 'Consistencia' : 'Consistency',
@@ -139,6 +140,7 @@ function renderSystemTabsNav() {
       <button class="ranking-tab ${activeSubsection === 'sof' ? 'active' : ''}" data-system="sof">${names.sof}</button>
       <button class="ranking-tab ${activeSubsection === 'quality_wins' ? 'active' : ''}" data-system="quality_wins">${names.quality_wins}</button>
       <button class="ranking-tab ${activeSubsection === 'loss_quality' ? 'active' : ''}" data-system="loss_quality">${names.loss_quality}</button>
+      <button class="ranking-tab ${activeSubsection === 'braacket' ? 'active' : ''}" data-system="braacket">${names.braacket}</button>
       ${eventHistory ? `<button class="ranking-tab ${activeSubsection === 'overall' ? 'active' : ''}" data-system="overall">${names.overall}</button>` : ''}
     </nav>
   `;
@@ -319,31 +321,21 @@ async function init() {
   $$('.preset-btn').forEach(btn => {
     btn.addEventListener('click', () => {
       const preset = btn.dataset.preset;
-      const todayDate = new Date();
-      const toDateInputValue = date => {
-        const year = date.getFullYear();
-        const month = String(date.getMonth() + 1).padStart(2, '0');
-        const day = String(date.getDate()).padStart(2, '0');
-        return `${year}-${month}-${day}`;
-      };
-      const today = toDateInputValue(todayDate);
       if (preset === 'all') {
         modeFilter.value = 'historical';
         startDateInput.value = '';
         endDateInput.value = '';
       } else {
         modeFilter.value = 'period_performance';
-        if (/^20\d{2}$/.test(preset)) {
+        if (preset === '2026.1') {
+          startDateInput.value = '2026-01-01';
+          endDateInput.value = '2026-06-30';
+        } else if (preset === '2026.2') {
+          startDateInput.value = '2026-07-01';
+          endDateInput.value = '2026-12-31';
+        } else if (/^20\d{2}$/.test(preset)) {
           startDateInput.value = `${preset}-01-01`;
           endDateInput.value = `${preset}-12-31`;
-        } else if (preset === '6m') {
-          const d = new Date(todayDate);
-          d.setMonth(d.getMonth() - 6);
-          startDateInput.value = toDateInputValue(d);
-          endDateInput.value = today;
-        } else if (preset === 'year') {
-          startDateInput.value = `${todayDate.getFullYear()}-01-01`;
-          endDateInput.value = today;
         }
       }
       markDatePreset(preset);
@@ -776,6 +768,7 @@ async function loadData() {
 
     if (system === 'comparison' || system === 'overview') {
       const systems = ['glicko2', 'sof', 'quality_wins', 'loss_quality'];
+      systems.push('braacket');
       const newCompData = {};
       for (const sys of systems) {
         const data = await fetchSystemData(game, sys, mode, start, end, signal);
@@ -826,6 +819,7 @@ async function loadData() {
 
 // In-memory cache for loaded game JSON datasets and calculated ranking snapshots
 const staticGameDataCache = new Map();
+let braacketSettingsCache = null;
 const calculatedRankingsCache = new Map();
 let amateurBracketConfigPromise = null;
 
@@ -889,6 +883,14 @@ async function getGameData(game, signal) {
   return json;
 }
 
+async function getBraacketSettings(signal) {
+  if (braacketSettingsCache) return braacketSettingsCache;
+  const response = await fetch('data/rankings/braacket-settings.json', { signal, cache: 'no-store' });
+  if (!response.ok) throw new Error('Could not load Braacket ranking settings.');
+  braacketSettingsCache = await response.json();
+  return braacketSettingsCache;
+}
+
 async function fetchSystemData(game, system, mode, start, end, signal) {
   const cacheKey = `${eventHistory?.slug || ''}/${game}_${system}_${mode}_${start || ''}_${end || ''}`;
   if (calculatedRankingsCache.has(cacheKey)) {
@@ -907,7 +909,7 @@ async function fetchSystemData(game, system, mode, start, end, signal) {
     calculatedRankingsCache.set(cacheKey, board);
     return board;
   }
-  if (mode === 'historical' && !eventHistory) {
+  if (mode === 'historical' && !eventHistory && system !== 'braacket') {
     const staticURL = `data/rankings/${encodeURIComponent(game)}-${encodeURIComponent(system)}-historical.json`;
     try {
       const res = await fetch(staticURL, { signal });
@@ -925,7 +927,8 @@ async function fetchSystemData(game, system, mode, start, end, signal) {
   try {
     const gameData = await getGameData(game, signal);
     if (window.ClientRankingEngine) {
-      const engine = new window.ClientRankingEngine(gameData);
+      const settings = system === 'braacket' ? await getBraacketSettings(signal) : {};
+      const engine = new window.ClientRankingEngine(gameData, settings);
       const computed = engine.calculate(system, mode, start || null, end || null, null);
       calculatedRankingsCache.set(cacheKey, computed);
       return computed;
@@ -1811,6 +1814,7 @@ function getSystemDescription(systemKey) {
   const key = {
     overall: 'impact.weights',
     glicko2: 'rankings.type.glicko2',
+    braacket: 'rankings.type.braacket',
     sof: 'rankings.type.sof',
     quality_wins: 'rankings.type.qualityWins',
     loss_quality: 'rankings.type.consistency'
@@ -1828,6 +1832,8 @@ function formatAlgorithmParams(params) {
 function formatMetrics(p, systemKey) {
   if (systemKey === 'glicko2') {
     return `r:${p.rating} RD:${p.rd} vol:${p.volatility}`;
+  } else if (systemKey === 'braacket') {
+    return `μ:${p.rating} σ:${p.sigma} · kC:${p.ratingScore}`;
   } else if (systemKey === 'sof') {
     return `Avg Field:${p.avgFieldStrength}`;
   } else if (systemKey === 'quality_wins') {
@@ -1861,6 +1867,7 @@ function renderComparison() {
 
   const playersMap = new Map();
   const systems = ['glicko2', 'sof', 'quality_wins', 'loss_quality'];
+  systems.push('braacket');
 
   systems.forEach(sys => {
     const sysData = comparisonData[sys];
@@ -2111,6 +2118,7 @@ function getAllTimeFactorSummary(playerRank) {
 
   const systemDescriptions = {
     glicko2: 'A strong overall rating anchors this all-time position.',
+    braacket: 'Binary TrueSkill set results and the configured monthly rebalance support this position; its scale was calibrated against Smash Ultimate.',
     overview: 'A strong overall rating anchors this all-time position.',
     comparison: 'A strong overall rating anchors this all-time position.',
     quality_wins: 'Wins over highly rated opponents are a defining strength.',
@@ -2645,12 +2653,14 @@ function renderDiagnosticHeader() {
   const decidedSentence = generateDecidedSentence(tag, rank, diagState.allSets, diagState.allEvents);
   const systemExplanation = ({
     glicko2: 'Ranks players by their overall skill, based on match results and opponent strength, with rating reliability also taken into account.',
+    braacket: 'Applies binary TrueSkill updates to each set, then rebalances accumulated points at month end using the per-game strength calibrated against Smash Ultimate.',
     sof: 'Ranks players by the quality of the competition they face. Deeper runs in larger tournaments with stronger competitors earn more credit.',
     quality_wins: 'Ranks players by the strength of the opponents they defeat. Beating stronger players earns more credit, and the score becomes more reliable with more wins.',
     loss_quality: 'Ranks players by how reliably they perform against their opponents. Wins add credit, while losses are softened based on the opponent’s strength.'
   })[diagState.system] || '';
   const systemExplanationEs = ({
     glicko2: 'Ordena a los jugadores según su nivel general, a partir de los resultados y la fuerza de sus rivales, y también considera la confiabilidad de la puntuación.',
+    braacket: 'Aplica TrueSkill binario a cada set y luego reequilibra los puntos acumulados al cierre de cada mes con la fuerza configurada por juego, calibrada con Smash Ultimate.',
     sof: 'Ordena a los jugadores según el nivel de la competencia que enfrentan. Avanzar en torneos grandes contra rivales fuertes suma más puntos.',
     quality_wins: 'Ordena a los jugadores según el nivel de los rivales que vencen. Ganarles a jugadores más fuertes suma más puntos, y más victorias hacen que la puntuación sea más confiable.',
     loss_quality: 'Ordena a los jugadores según la regularidad de su rendimiento frente a sus rivales. Las victorias suman puntos y las derrotas pesan menos según la fuerza del rival.'

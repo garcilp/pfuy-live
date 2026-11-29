@@ -175,25 +175,30 @@ async function renderRankingImpact() {
   const climbers = players.filter(p => p.delta > 0 && p.after != null && p.after <= 150).sort((a,b) => b.delta - a.delta || a.after - b.after || a.tag.localeCompare(b.tag));
   const climb = climbers[0];
   const seeded = attendees.filter(p => p.attendance[0] > 0 && p.attendance[1] > 0);
-  const performance = p => p.attendance[0] - p.attendance[1];
-  seeded.sort((a,b) => performance(b) - performance(a));
-  const seedPlace = p => {
-    const [seed, place] = p.attendance;
-    if (!place) return '';
-    return seed ? impactText('impact.seedPlace', { seed, place: impactPlace(place) }) : impactPlace(place);
+  const placementTier = place => {
+    if (place <= 4) return { place, index: place - 1 };
+    const level = Math.floor(Math.log2(place - 1));
+    const bracket = 2 ** level;
+    const upperHalf = place > bracket + bracket / 2;
+    return { place: upperHalf ? bracket + bracket / 2 + 1 : bracket + 1, index: 2 * level + (upperHalf ? 1 : 0) };
   };
+  const performance = p => placementTier(p.attendance[0]).index - placementTier(p.attendance[1]).index;
+  seeded.sort((a,b) => performance(b) - performance(a));
+  const expectedSeedPlace = p => impactText('impact.overExpected', {
+    seed: p.attendance[0], expected: impactPlace(placementTier(p.attendance[0]).place), place: impactPlace(p.attendance[1])
+  });
   const stat = (title, value, desc) => `<article class="impact-stat surface-panel"><span class="eyebrow mono">${esc(impactText(title))}</span><strong>${esc(value)}</strong><small>${esc(desc)}</small></article>`;
   const thresholdText = p => [arrivals.includes(p) && impactText('impact.entered'), cross.includes(p) && impactText(p.after && p.after <= 10 ? 'impact.enterTop' : 'impact.leaveTop')].filter(Boolean).join(' · ');
   const gameTabs = games.map(g => [g, currentEvent.games.find(x => x.slug === g)?.name || g]);
   const metricTabs = Object.entries(impactMetricKeys).map(([k,v]) => [k,impactText(v)]);
   host.innerHTML = `<div class="event-section-head impact-section-head"><div><p class="eyebrow mono">${esc(impactText('impact.label'))}</p><h2>${esc(impactText('impact.title'))}</h2><p class="muted">${esc(impactText('rankings.move.baseline',{event:block.baseline.name,date:fmt(block.baseline.date)}))}</p></div><a class="quiet-button impact-full-link" href="${esc(impactURL())}">${esc(impactText('impact.full'))} →</a></div>
-    ${gameTabs.length > 1 ? impactTabs('game',gameTabs,game,impactText('rankings.filter.game'),true) : `<p class="impact-game-label">${esc(gameTabs[0]?.[1] || game)}</p>`}
+    ${gameTabs.length > 1 ? impactTabs('game',gameTabs,game,impactText('rankings.filter.game'),true) : ''}
     <div role="tabpanel" id="impact-game-panel" aria-labelledby="impact-game-${esc(game)}">
     ${impactTabs('metric',metricTabs,metric,impactText('impact.metric'))}
     <div role="tabpanel" id="impact-metric-panel" aria-labelledby="impact-metric-${esc(metric)}">
     <div class="impact-stats">
     ${climb ? stat('impact.climb','▲ '+climb.delta+' '+climb.tag,'#'+climb.before+' → #'+climb.after+(climb.attendance?.[1] ? ' '+impactText('impact.placing',{place:impactPlace(climb.attendance[1])}) : '')) : ''}
-    ${seeded.length ? stat('impact.over',performance(seeded[0]) > 0 ? impactText(performance(seeded[0]) === 1 ? 'impact.oneSeed' : 'impact.seeds', { n: performance(seeded[0]) })+' · '+seeded[0].tag : '–', performance(seeded[0]) > 0 ? seedPlace(seeded[0]) : impactText('impact.none')) : ''}
+    ${seeded.length ? stat('impact.over',performance(seeded[0]) > 0 ? '▲ '+performance(seeded[0])+' · '+seeded[0].tag : '–', performance(seeded[0]) > 0 ? expectedSeedPlace(seeded[0]) : impactText('impact.none')) : ''}
     ${stat('impact.new',arrivals.length,arrivals.map(p=>p.tag).join(', '))}</div>
     <div class="impact-columns">
     ${impactColumn('Played',impactText('impact.played'),impactText('impact.playedSub'),played,p=>({ played: true, detail: p.attendance[0] ? impactText('impact.seedPlace',{seed:p.attendance[0],place:impactPlace(p.attendance[1])}) : impactPlace(p.attendance[1]) }))}

@@ -1,14 +1,56 @@
 /**
  * rankings-engine.js
- * Client-side rankings calculation engine matching scripts/rankings_calculator.py (v2.4.0)
- * Allows computing Glicko-2, SoF, Quality Wins, Consistency, and Power Rankings
+ * Client-side rankings calculation engine matching scripts/rankings_calculator.py (v2.7.0)
+ * Allows computing Glicko-2, Braacket TrueSkill, SoF, Quality Wins, Consistency, and Power Rankings
  * purely from static JSON files (data/rankings/data/<game>.json).
  */
 
 (function (global) {
   'use strict';
 
-  const ALGORITHM_VERSION = '2.4.0';
+  const ALGORITHM_VERSION = '2.7.0';
+  const BRAACKET_START_YEAR = 2019;
+  const BRAACKET_START_MONTH = 1;
+  const BRAACKET_STRENGTH = 20.0;
+  const BRAACKET_POINT_SCALE = 200.0;
+  const TRUESKILL_MU = 25.0;
+  const TRUESKILL_SIGMA = 25.0 / 3.0;
+  const TRUESKILL_BETA = 25.0 / 6.0;
+  const TRUESKILL_TAU = 25.0 / 300.0;
+  const TRUESKILL_DRAW_PROBABILITY = 0.1;
+  const TRUESKILL_DRAW_MARGIN_Z = 0.12566134685507413; // NormalDist.inv_cdf((1 + 0.1) / 2)
+
+  function parseIsoDate(value) {
+    if (typeof value !== 'string' || !/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+    const [year, month, day] = value.split('-').map(Number);
+    return new Date(Date.UTC(year, month - 1, day));
+  }
+
+  function isoDate(date) {
+    return date.toISOString().slice(0, 10);
+  }
+
+  function monthEndDate(year, month) {
+    return new Date(Date.UTC(year, month, 0));
+  }
+
+  function braacketMonthIndex(date) {
+    return (date.getUTCFullYear() - BRAACKET_START_YEAR) * 12 + date.getUTCMonth() + 1 - BRAACKET_START_MONTH;
+  }
+
+  function getMontevideoToday() {
+    const parts = new Intl.DateTimeFormat('en-CA', {
+      timeZone: 'America/Montevideo', year: 'numeric', month: '2-digit', day: '2-digit'
+    }).formatToParts(new Date());
+    const values = Object.fromEntries(parts.map(part => [part.type, part.value]));
+    return parseIsoDate(`${values.year}-${values.month}-${values.day}`);
+  }
+
+  function braacketRebalanceFactor(monthIndex, horizonMonths, strength = BRAACKET_STRENGTH) {
+    const horizon = Math.max(1, Number(horizonMonths) || 1);
+    const factor = 1 - (Number(strength) / 100) * (1 - Number(monthIndex) / horizon);
+    return Math.min(1, Math.max(0, factor));
+  }
 
   function eventHasTakenPlace(item, nowTimestamp = Math.floor(Date.now() / 1000)) {
     const eventDate = item && item.date;
@@ -207,6 +249,67 @@
     }
   }
 
+  class TrueSkill1v1Calculator {
+    constructor(mu = TRUESKILL_MU, sigma = TRUESKILL_SIGMA, beta = TRUESKILL_BETA, tau = TRUESKILL_TAU) {
+      this.mu = mu;
+      this.sigma = sigma;
+      this.beta = beta;
+      this.tau = tau;
+    }
+
+    initialRating() {
+      return { mu: this.mu, sigma: this.sigma };
+    }
+
+    conservativeScore(rating) {
+      return rating.mu - 3 * rating.sigma;
+    }
+
+    vW(value) {
+      let v;
+      if (value < -8) {
+        const tail = -value;
+        v = tail + 1 / tail - 2 / (tail ** 3);
+      } else {
+        const cdf = 0.5 * (1 + erf(value / Math.SQRT2));
+        v = Math.exp(-0.5 * value * value) / Math.sqrt(2 * Math.PI) / Math.max(cdf, 1e-300);
+      }
+      const w = v * (v + value);
+      return [v, Math.min(1, Math.max(0, w))];
+    }
+
+    updateMatch(winner, loser) {
+      const winnerSigma = Math.sqrt(winner.sigma ** 2 + this.tau ** 2);
+      const loserSigma = Math.sqrt(loser.sigma ** 2 + this.tau ** 2);
+      const c = Math.sqrt(2 * this.beta ** 2 + winnerSigma ** 2 + loserSigma ** 2);
+      // Match the Python TrueSkill package default: draw_probability=0.1.
+      // Decisive wins still use the draw margin in the truncation calculation.
+      const drawMargin = TRUESKILL_DRAW_MARGIN_Z * Math.SQRT2 * this.beta;
+      const [v, w] = this.vW((winner.mu - loser.mu - drawMargin) / c);
+      const winnerVar = winnerSigma ** 2;
+      const loserVar = loserSigma ** 2;
+      return [
+        {
+          mu: winner.mu + winnerVar / c * v,
+          sigma: Math.sqrt(Math.max(1e-12, winnerVar * (1 - winnerVar / (c ** 2) * w)))
+        },
+        {
+          mu: loser.mu - loserVar / c * v,
+          sigma: Math.sqrt(Math.max(1e-12, loserVar * (1 - loserVar / (c ** 2) * w)))
+        }
+      ];
+    }
+  }
+
+  // Standard normal error function (Abramowitz-Stegun approximation).
+  function erf(value) {
+    const sign = value < 0 ? -1 : 1;
+    const x = Math.abs(value);
+    const t = 1 / (1 + 0.3275911 * x);
+    const polynomial = (((((1.061405429 * t - 1.453152027) * t) + 1.421413741) * t - 0.284496736) * t + 0.254829592) * t;
+    return sign * (1 - polynomial * Math.exp(-x * x));
+  }
+
   function textId(val) {
     if (val === null || val === undefined) return '';
     return String(val).trim();
@@ -323,8 +426,9 @@
   }
 
   class ClientRankingEngine {
-    constructor(gameData) {
+    constructor(gameData, braacketSettings = {}) {
       this.gameData = gameData || { sets: [], placements: [], latestTags: {}, metadata: {} };
+      this.braacketSettings = braacketSettings && typeof braacketSettings === 'object' ? braacketSettings : {};
       this.sets = (this.gameData.sets || []).filter(item => eventHasTakenPlace(item));
       this.placements = (this.gameData.placements || []).filter(item => eventHasTakenPlace(item));
       this.latestTags = this.gameData.latestTags || {};
@@ -665,6 +769,310 @@
         };
       }
 
+      return result;
+    }
+
+    calculateBraacket(prePeriodSets, periodSets, mode = 'historical', startDate = null, endDate = null, targetPlayerId = null) {
+      if (!periodSets) {
+        periodSets = prePeriodSets;
+        prePeriodSets = [];
+      }
+      const calc = new TrueSkill1v1Calculator();
+      const configuredStrength = Number(this.braacketSettings.perGame?.[this.gameSlug] ?? this.braacketSettings.defaultStrength ?? BRAACKET_STRENGTH);
+      const rebalanceStrength = Number.isFinite(configuredStrength) && configuredStrength >= 0 && configuredStrength <= 100
+        ? configuredStrength : BRAACKET_STRENGTH;
+      const ratings = new Map();
+      const stats = new Map();
+      const baselineScores = new Map();
+      const matchHistory = new Map();
+      const rebalanceHistory = [];
+      const today = getMontevideoToday();
+      const horizonMonths = Math.max(1, braacketMonthIndex(today));
+      let replayEnd = today;
+      const parsedEnd = parseIsoDate(endDate);
+      if (parsedEnd && parsedEnd < replayEnd) replayEnd = parsedEnd;
+
+      let cursorYear = BRAACKET_START_YEAR;
+      let cursorMonth = BRAACKET_START_MONTH;
+      const nextMonthEnd = () => monthEndDate(cursorYear, cursorMonth);
+      const advanceMonth = () => {
+        cursorMonth += 1;
+        if (cursorMonth > 12) {
+          cursorYear += 1;
+          cursorMonth = 1;
+        }
+      };
+
+      const scoreForRating = rating => BRAACKET_POINT_SCALE * calc.conservativeScore(rating);
+
+      const getRating = (pid) => {
+        if (!ratings.has(pid)) {
+          ratings.set(pid, calc.initialRating());
+          stats.set(pid, { wins: 0, losses: 0, matches: 0, events: new Set() });
+        }
+        return ratings.get(pid);
+      };
+
+      const applyMonthlyRebalancesBefore = (cutoff, inclusive = false) => {
+        while (true) {
+          const monthEnd = nextMonthEnd();
+          if (monthEnd > replayEnd || (inclusive ? monthEnd > cutoff : monthEnd >= cutoff)) break;
+          const monthIndex = (cursorYear - BRAACKET_START_YEAR) * 12 + cursorMonth - BRAACKET_START_MONTH;
+          const factor = braacketRebalanceFactor(monthIndex, horizonMonths, rebalanceStrength);
+          for (const [pid, rating] of ratings.entries()) {
+            const oldScore = scoreForRating(rating);
+            const rebalancedRating = {
+              mu: TRUESKILL_MU + factor * (rating.mu - TRUESKILL_MU),
+              sigma: TRUESKILL_SIGMA + factor * (rating.sigma - TRUESKILL_SIGMA)
+            };
+            ratings.set(pid, rebalancedRating);
+            const newScore = scoreForRating(rebalancedRating);
+            if (pid === targetPlayerId) {
+              rebalanceHistory.push({
+                date: isoDate(monthEnd),
+                monthIndex,
+                factor: pyRound(factor, 8),
+                preScore: pyRound(oldScore, 2),
+                postScore: pyRound(newScore, 2),
+                change: pyRound(newScore - oldScore, 2)
+              });
+            }
+          }
+          advanceMonth();
+        }
+      };
+
+      const { eventDates, tourneyDates } = buildTournamentDateMaps(prePeriodSets.concat(periodSets), []);
+      const orderedDateGroups = (sets) => {
+        const valid = [];
+        sets.forEach((item, index) => {
+          const date = getTournamentDate(item, eventDates, tourneyDates);
+          const parsedDate = parseIsoDate(date);
+          if (!parsedDate || parsedDate > replayEnd) return;
+          const roundMatch = String(item.roundText || '').match(/\d+/);
+          valid.push({
+            item,
+            date,
+            timestamp: Number(item.timestamp) || 0,
+            phase: String(item.phaseName || ''),
+            round: roundMatch ? Number(roundMatch[0]) : 0,
+            setId: String(item.setId || ''),
+            index
+          });
+        });
+        valid.sort((a, b) => a.date.localeCompare(b.date) || a.timestamp - b.timestamp ||
+          a.phase.localeCompare(b.phase) || a.round - b.round || a.setId.localeCompare(b.setId) || a.index - b.index);
+        const groups = new Map();
+        valid.forEach(row => {
+          if (!groups.has(row.date)) groups.set(row.date, []);
+          groups.get(row.date).push(row.item);
+        });
+        return groups;
+      };
+
+      const processSets = (sets, isPeriod) => {
+        for (const [date, daySets] of orderedDateGroups(sets).entries()) {
+          const eventDate = parseIsoDate(date);
+          applyMonthlyRebalancesBefore(eventDate, false);
+          for (const item of daySets) {
+            const winnerId = textId(item.winnerId);
+            const loserId = textId(item.loserId);
+            if (!winnerId || !loserId || winnerId === loserId) continue;
+
+            const winnerBefore = { ...getRating(winnerId) };
+            const loserBefore = { ...getRating(loserId) };
+            const winnerPreScore = calc.conservativeScore(winnerBefore);
+            const loserPreScore = calc.conservativeScore(loserBefore);
+            const [winnerAfter, loserAfter] = calc.updateMatch(winnerBefore, loserBefore);
+            ratings.set(winnerId, winnerAfter);
+            ratings.set(loserId, loserAfter);
+
+            const winnerScoreBefore = scoreForRating(winnerBefore);
+            const loserScoreBefore = scoreForRating(loserBefore);
+            const winnerScoreAfter = scoreForRating(winnerAfter);
+            const loserScoreAfter = scoreForRating(loserAfter);
+            const winnerDelta = winnerScoreAfter - winnerScoreBefore;
+            const loserDelta = loserScoreAfter - loserScoreBefore;
+
+            const eventId = textId(item.eventId) || '';
+            if (isPeriod) {
+              const winStats = stats.get(winnerId);
+              const lossStats = stats.get(loserId);
+              winStats.wins += 1;
+              winStats.matches += 1;
+              winStats.events.add(eventId);
+              lossStats.losses += 1;
+              lossStats.matches += 1;
+              lossStats.events.add(eventId);
+            }
+
+            const traces = [
+              [winnerId, true, winnerBefore, winnerAfter, loserId, loserPreScore, winnerScoreBefore, winnerScoreAfter, winnerDelta],
+              [loserId, false, loserBefore, loserAfter, winnerId, winnerPreScore, loserScoreBefore, loserScoreAfter, loserDelta]
+            ];
+            traces.forEach(([pid, isWin, preRating, postRating, opponentId, opponentPre, scoreBefore, scoreAfter, delta]) => {
+              if (targetPlayerId === null || pid === targetPlayerId) {
+                if (!matchHistory.has(pid)) matchHistory.set(pid, []);
+                matchHistory.get(pid).push({
+                  setId: item.setId,
+                  event: `${item.tournamentName || ''} · ${item.eventName || ''}`.trim().replace(/^·|·$/g, '').trim(),
+                  eventKey: item.eventKey,
+                  tournamentSlug: item.tournamentSlug,
+                  date,
+                  phase: item.phaseName,
+                  round: item.roundText,
+                  opponentId,
+                  opponentTag: this.latestTags[opponentId] || `Player ${opponentId}`,
+                  outcome: isWin ? 'win' : 'loss',
+                  preRating: pyRound(preRating.mu, 3),
+                  postRating: pyRound(postRating.mu, 3),
+                  preSigma: pyRound(preRating.sigma, 4),
+                  postSigma: pyRound(postRating.sigma, 4),
+                  preScore: pyRound(scoreBefore, 1),
+                  postScore: pyRound(scoreAfter, 1),
+                  ratingDeltaPoints: pyRound(delta, 1),
+                  change: pyRound(scoreAfter - scoreBefore, 1)
+                });
+              }
+            });
+          }
+
+          if (isoDate(nextMonthEnd()) === date) applyMonthlyRebalancesBefore(eventDate, true);
+        }
+      };
+
+      if (mode === 'period_performance') {
+        processSets(prePeriodSets, false);
+        const parsedStart = parseIsoDate(startDate);
+        if (parsedStart) applyMonthlyRebalancesBefore(parsedStart, false);
+        ratings.forEach((rating, pid) => baselineScores.set(pid, scoreForRating(rating)));
+        processSets(periodSets, true);
+      } else {
+        processSets(periodSets, true);
+        if (mode === 'period_only') ratings.forEach((rating, pid) => baselineScores.set(pid, 0));
+      }
+      applyMonthlyRebalancesBefore(replayEnd, true);
+
+      const rankings = [];
+      ratings.forEach((rating, pid) => {
+        const stat = stats.get(pid);
+        if (stat.matches === 0 && mode !== 'historical') return;
+        const score = scoreForRating(rating);
+        const roundedScore = pyRound(score, 0);
+        const baseline = pyRound(baselineScores.get(pid) || 0, 0);
+        const change = mode === 'period_only' ? 0 : roundedScore - baseline;
+        const conservative = calc.conservativeScore(rating);
+        rankings.push({
+          playerId: pid,
+          playerTag: this.latestTags[pid] || `Player ${pid}`,
+          score: roundedScore,
+          rating: pyRound(rating.mu, 3),
+          sigma: pyRound(rating.sigma, 4),
+          conservativeRating: pyRound(conservative, 3),
+          ratingScore: pyRound(conservative * BRAACKET_POINT_SCALE, 1),
+          baselineScore: baseline,
+          change,
+          matches: stat.matches,
+          wins: stat.wins,
+          losses: stat.losses,
+          winRate: pyRound(100 * stat.wins / Math.max(1, stat.matches), 1),
+          events: stat.events.size
+        });
+      });
+      rankings.sort((a, b) => b.score - a.score);
+      rankings.forEach((item, index) => { item.rank = index + 1; });
+
+      const parameters = {
+        initialMu: TRUESKILL_MU,
+        initialSigma: pyRound(TRUESKILL_SIGMA, 6),
+        beta: pyRound(TRUESKILL_BETA, 6),
+        tau: pyRound(TRUESKILL_TAU, 6),
+        drawProbability: TRUESKILL_DRAW_PROBABILITY,
+        conservativeFormula: 'mu - 3 * sigma',
+        scoreScaleK: BRAACKET_POINT_SCALE,
+        rebalanceStrength,
+        rebalanceStart: '2019-01',
+        rebalanceHorizonMonths: horizonMonths,
+        rebalanceFormula: 'factor = min(1, 1 - strength/100 * (1 - monthIndex/horizonMonths)); monthIndex is zero-based from January 2019'
+      };
+      const result = {
+        gameSlug: this.gameSlug,
+        system: 'braacket',
+        mode,
+        startDate,
+        endDate,
+        totalPlayers: rankings.length,
+        totalResultsConsidered: periodSets.length,
+        rankings,
+        algorithm: {
+          version: ALGORITHM_VERSION,
+          name: 'Trueskill (Braacket)',
+        description: `Binary TrueSkill updates per set using the package default draw probability (0.1); displayed score is k * (mu - 3*sigma), with both rating values rebalanced toward their priors each month using this game's configured strength-${rebalanceStrength} schedule.`,
+          limitations: "The monthly factor and score scale were fit to Marroll's Smash Ultimate chart. Match ordering and event inclusion can differ from Braacket; other games remain an extrapolation.",
+          parameters
+        }
+      };
+
+      if (targetPlayerId !== null && targetPlayerId !== undefined) {
+        const pRank = rankings.find(item => item.playerId === targetPlayerId) || null;
+        const rating = ratings.get(targetPlayerId) || calc.initialRating();
+        const stat = stats.get(targetPlayerId) || { wins: 0, losses: 0, matches: 0, events: new Set() };
+        const finalScore = pRank ? pRank.score : null;
+        const baseline = pRank ? pRank.baselineScore : pyRound(baselineScores.get(targetPlayerId) || 0, 0);
+        const change = pRank ? pRank.change : (finalScore === null ? null : finalScore - baseline);
+        const conservative = calc.conservativeScore(rating);
+        const breakdown = {
+          rating: pyRound(rating.mu, 3),
+          sigma: pyRound(rating.sigma, 4),
+          conservativeRating: pyRound(conservative, 3),
+          ratingScore: pyRound(conservative * BRAACKET_POINT_SCALE, 1),
+          score: finalScore,
+          baselineScore: baseline,
+          change,
+          matches: stat.matches,
+          wins: stat.wins,
+          losses: stat.losses,
+          rebalanceMonths: rebalanceHistory.length
+        };
+        const history = matchHistory.get(targetPlayerId) || [];
+        result.diagnostic = {
+          context: {
+            playerId: targetPlayerId,
+            canonicalPlayerId: targetPlayerId,
+            playerTag: this.latestTags[targetPlayerId] || `Player ${targetPlayerId}`,
+            gameSlug: this.gameSlug,
+            system: 'braacket',
+            mode,
+            startDate,
+            endDate,
+            finalScore,
+            rank: pRank ? pRank.rank : null,
+            totalResultsConsidered: periodSets.length,
+            totalResultsIncluded: stat.matches
+          },
+          playerId: targetPlayerId,
+          playerTag: this.latestTags[targetPlayerId] || `Player ${targetPlayerId}`,
+          playerRank: pRank ? pRank.rank : null,
+          finalScore,
+          totalMatches: stat.matches,
+          wins: stat.wins,
+          losses: stat.losses,
+          algorithmParameters: parameters,
+          breakdown,
+          evidence: { tournaments: [], matches: history, rebalances: rebalanceHistory },
+          history,
+          events: rebalanceHistory,
+          summary: {
+            system: 'braacket',
+            mode,
+            startDate,
+            endDate,
+            formula: 'Displayed score = k * (mu - 3*sigma); at month end, mu and sigma are each pulled toward their TrueSkill priors by the configured per-game factor.',
+            parameters,
+            breakdown
+          }
+        };
+      }
       return result;
     }
 
@@ -1599,6 +2007,8 @@
       switch (system) {
         case 'glicko2':
           return this.calculateGlicko2(prePeriodSets, periodSets, mode, startDate, endDate, targetPlayerId);
+        case 'braacket':
+          return this.calculateBraacket(prePeriodSets, periodSets, mode, startDate, endDate, targetPlayerId);
         case 'sof':
           return this.calculateSof(prePeriodSets, periodSets, periodPlacements, mode, startDate, endDate, targetPlayerId);
         case 'quality_wins':

@@ -147,7 +147,6 @@
 .impact-metric-tabs button { min-width:82px; }
 .impact-game-tabs { margin-top:0; }
 .impact-game-tabs button { min-width:100px; min-height:48px; font-size:14px; }
-.impact-game-label { margin:4px 0 8px; color:var(--muted); font:500 12px 'JetBrains Mono',monospace; }
 .impact-stats,.impact-columns { display:grid; gap:16px; margin-top:16px; }
 .impact-stats { grid-template-columns:repeat(3,minmax(0,1fr)); }
 .impact-columns { grid-template-columns:repeat(3,minmax(0,1fr)); align-items:stretch; }
