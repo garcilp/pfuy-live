@@ -495,13 +495,18 @@
         },
         {
           "opponent": "ZAPO",
-          "sets": 15,
+          "sets": 16,
           "wins": 7
         },
         {
           "opponent": "Belipe",
           "sets": 14,
           "wins": 5
+        },
+        {
+          "opponent": "Mitsu",
+          "sets": 14,
+          "wins": 2
         },
         {
           "opponent": "Hora",
@@ -512,11 +517,6 @@
           "opponent": "Rockletz",
           "sets": 13,
           "wins": 4
-        },
-        {
-          "opponent": "Mitsu",
-          "sets": 13,
-          "wins": 2
         },
         {
           "opponent": "ENEMA",
@@ -549,6 +549,11 @@
           "wins": 5
         },
         {
+          "opponent": "Zoro",
+          "sets": 8,
+          "wins": 3
+        },
+        {
           "opponent": "Alberti",
           "sets": 8,
           "wins": 7
@@ -562,11 +567,6 @@
           "opponent": "Gerix",
           "sets": 7,
           "wins": 7
-        },
-        {
-          "opponent": "Zoro",
-          "sets": 7,
-          "wins": 2
         },
         {
           "opponent": "Freakazoiid",
@@ -649,6 +649,11 @@
           "wins": 2
         },
         {
+          "opponent": "RoLo",
+          "sets": 4,
+          "wins": 4
+        },
+        {
           "opponent": "#Washu",
           "sets": 4,
           "wins": 4
@@ -690,11 +695,6 @@
         },
         {
           "opponent": "elcusquerman",
-          "sets": 3,
-          "wins": 3
-        },
-        {
-          "opponent": "RoLo",
           "sets": 3,
           "wins": 3
         },
@@ -765,6 +765,11 @@
         },
         {
           "opponent": "Fanca",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "Snoobie-doo",
           "sets": 2,
           "wins": 2
         },
@@ -899,7 +904,7 @@
           "wins": 1
         },
         {
-          "opponent": "Snoobie-doo",
+          "opponent": "El Hombre Playa",
           "sets": 1,
           "wins": 1
         },
@@ -1160,8 +1165,8 @@
         }
       ],
       "events": 68,
-      "wins": 281,
-      "losses": 166,
+      "wins": 285,
+      "losses": 168,
       "upsets": 51,
       "bestPlace": 2,
       "bestEvent": "Montevideo Melee Monthly 2019 #11 · Ultimate Singles",
@@ -1170,11 +1175,11 @@
       "characters": [
         {
           "name": "Zelda",
-          "usage": 71.7
+          "usage": 72.2
         },
         {
           "name": "Pyra & Mythra",
-          "usage": 26.0
+          "usage": 25.5
         },
         {
           "name": "Dark Samus",
@@ -1182,7 +1187,7 @@
         },
         {
           "name": "Other",
-          "usage": 1.6
+          "usage": 1.5
         }
       ],
       "notableWins": [
@@ -1242,40 +1247,234 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 12,
-          "place": null,
+          "place": 9,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545171_2_3",
+              "setId": "110647285",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Quarter-Final",
-              "opponent": "Unknown",
-              "opponentPlayerId": null,
-              "score": "",
-              "outcome": "unknown",
+              "opponent": "Snoobie-doo",
+              "opponentPlayerId": "5332338",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 12,
-              "opponentSeed": null,
+              "opponentSeed": 21,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889859,
               "phaseOrder": 1,
               "roundOrder": 2,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Zelda",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Zelda",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650328",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "RoLo",
+              "opponentPlayerId": "4145805",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 12,
+              "opponentSeed": 23,
+              "isUpset": false,
+              "startedAt": 1795892261,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Zelda",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Zelda",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650339",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "ZAPO",
+              "opponentPlayerId": "1260018",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 12,
+              "opponentSeed": 8,
+              "isUpset": false,
+              "startedAt": 1795894058,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Zelda",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Zelda",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650393",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "El Hombre Playa",
+              "opponentPlayerId": "3333889",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 12,
+              "opponentSeed": 26,
+              "isUpset": false,
+              "startedAt": 1795895426,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Zelda",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Zelda",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650400",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 3",
+              "opponent": "Zoro",
+              "opponentPlayerId": "1448875",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 12,
+              "opponentSeed": 17,
+              "isUpset": false,
+              "startedAt": 1795897977,
+              "phaseOrder": 2,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Zelda",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Zelda",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Zelda",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650404",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 4",
+              "opponent": "Mitsu",
+              "opponentPlayerId": "557903",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 12,
+              "opponentSeed": 7,
+              "isUpset": false,
+              "startedAt": 1795897986,
+              "phaseOrder": 2,
+              "roundOrder": -6,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Zelda",
+                  "opponentCharacter": "Ken",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Zelda",
+                  "opponentCharacter": "Ken",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Zelda",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Zelda": 14
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 12,
-              "place": null,
+              "place": 9,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Zelda": 14
+              }
             }
           ]
         },

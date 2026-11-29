@@ -915,6 +915,11 @@
           "wins": 3
         },
         {
+          "opponent": "Lucho",
+          "sets": 12,
+          "wins": 9
+        },
+        {
           "opponent": "Pato",
           "sets": 12,
           "wins": 9
@@ -923,11 +928,6 @@
           "opponent": "Trim",
           "sets": 12,
           "wins": 7
-        },
-        {
-          "opponent": "Lucho",
-          "sets": 11,
-          "wins": 8
         },
         {
           "opponent": "Pos3idóN",
@@ -945,6 +945,11 @@
           "wins": 7
         },
         {
+          "opponent": "Salieri",
+          "sets": 9,
+          "wins": 8
+        },
+        {
           "opponent": "Psycho",
           "sets": 9,
           "wins": 7
@@ -960,11 +965,6 @@
           "wins": 4
         },
         {
-          "opponent": "Salieri",
-          "sets": 8,
-          "wins": 7
-        },
-        {
           "opponent": "Aminas",
           "sets": 8,
           "wins": 7
@@ -975,14 +975,14 @@
           "wins": 5
         },
         {
+          "opponent": "Darkflame",
+          "sets": 7,
+          "wins": 3
+        },
+        {
           "opponent": "Zoro",
           "sets": 6,
           "wins": 5
-        },
-        {
-          "opponent": "Darkflame",
-          "sets": 6,
-          "wins": 3
         },
         {
           "opponent": "BITS",
@@ -1050,6 +1050,11 @@
           "wins": 4
         },
         {
+          "opponent": "Catwo",
+          "sets": 4,
+          "wins": 1
+        },
+        {
           "opponent": "BLAZAM",
           "sets": 4,
           "wins": 2
@@ -1078,11 +1083,6 @@
           "opponent": "Tintokill",
           "sets": 3,
           "wins": 3
-        },
-        {
-          "opponent": "Catwo",
-          "sets": 3,
-          "wins": 1
         },
         {
           "opponent": "RoLo",
@@ -1156,6 +1156,11 @@
         },
         {
           "opponent": "Cryos",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "#Washu",
           "sets": 2,
           "wins": 2
         },
@@ -1300,11 +1305,6 @@
           "wins": 1
         },
         {
-          "opponent": "#Washu",
-          "sets": 1,
-          "wins": 1
-        },
-        {
           "opponent": "BANANACHO",
           "sets": 1,
           "wins": 1
@@ -1316,6 +1316,11 @@
         },
         {
           "opponent": "RenzoUTE",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Robótico25",
           "sets": 1,
           "wins": 1
         },
@@ -1566,8 +1571,8 @@
         }
       ],
       "events": 64,
-      "wins": 302,
-      "losses": 153,
+      "wins": 306,
+      "losses": 155,
       "upsets": 61,
       "bestPlace": 1,
       "bestEvent": "Mashito GO! #3 · Smash Ultimate singles",
@@ -1576,19 +1581,19 @@
       "characters": [
         {
           "name": "Diddy Kong",
-          "usage": 65.6
+          "usage": 65.9
         },
         {
           "name": "Greninja",
-          "usage": 18.0
+          "usage": 17.8
         },
         {
           "name": "Pit",
-          "usage": 6.8
+          "usage": 6.7
         },
         {
           "name": "Other",
-          "usage": 9.7
+          "usage": 9.6
         }
       ],
       "notableWins": [
@@ -1648,40 +1653,250 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 5,
-          "place": null,
+          "place": 9,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545171_2_2",
+              "setId": "110647284",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Quarter-Final",
-              "opponent": "Unknown",
-              "opponentPlayerId": null,
-              "score": "",
-              "outcome": "unknown",
+              "opponent": "#Washu",
+              "opponentPlayerId": "4837961",
+              "score": "3–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 5,
-              "opponentSeed": null,
+              "opponentSeed": 28,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795890756,
               "phaseOrder": 1,
               "roundOrder": 2,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Rosalina",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Rosalina",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Greninja",
+                  "opponentCharacter": "Rosalina",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650333",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Robótico25",
+              "opponentPlayerId": "5546270",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 5,
+              "opponentSeed": 22,
+              "isUpset": false,
+              "startedAt": 1795893911,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Bowser Jr.",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650341",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "Darkflame",
+              "opponentPlayerId": "1446472",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 5,
+              "opponentSeed": 9,
+              "isUpset": false,
+              "startedAt": 1795894052,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Terry",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650391",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Lucho",
+              "opponentPlayerId": "2390380",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 5,
+              "opponentSeed": 13,
+              "isUpset": false,
+              "startedAt": 1795895371,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650399",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 3",
+              "opponent": "Salieri",
+              "opponentPlayerId": "1670804",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 5,
+              "opponentSeed": 20,
+              "isUpset": false,
+              "startedAt": 1795896906,
+              "phaseOrder": 2,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Palutena",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Palutena",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650403",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 4",
+              "opponent": "Catwo",
+              "opponentPlayerId": "3326405",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 5,
+              "opponentSeed": 6,
+              "isUpset": false,
+              "startedAt": 1795897941,
+              "phaseOrder": 2,
+              "roundOrder": -6,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Bowser Jr.": 1,
+            "Diddy Kong": 14,
+            "Greninja": 1
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 5,
-              "place": null,
+              "place": 9,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Bowser Jr.": 1,
+                "Diddy Kong": 14,
+                "Greninja": 1
+              }
             }
           ]
         },

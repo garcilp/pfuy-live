@@ -45,7 +45,7 @@
         {
           "opponent": "Krav",
           "sets": 2,
-          "wins": 0
+          "wins": 1
         },
         {
           "opponent": "Jamón con dulce de leche",
@@ -146,32 +146,52 @@
           "opponent": "Azrad",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Darkflame",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "NachoDevi_25",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Elpi Rata",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "J",
+          "sets": 1,
+          "wins": 0
         }
       ],
       "events": 7,
-      "wins": 8,
-      "losses": 23,
-      "upsets": 0,
+      "wins": 10,
+      "losses": 26,
+      "upsets": 2,
       "bestPlace": 17,
       "bestEvent": "2 times",
-      "avgPlace": 27.7,
+      "avgPlace": 27.3,
       "avgSeed": 34,
       "characters": [
         {
           "name": "Terry",
-          "usage": 49.3
+          "usage": 42.4
         },
         {
           "name": "Incineroar",
-          "usage": 12.3
+          "usage": 24.7
         },
         {
           "name": "Fox",
-          "usage": 9.6
+          "usage": 8.2
         },
         {
           "name": "Other",
-          "usage": 28.8
+          "usage": 24.7
         }
       ],
       "notableWins": [],
@@ -182,40 +202,201 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 41,
-          "place": null,
+          "place": 25,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526813_1_7",
+              "setId": "110647423",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "Krav",
               "opponentPlayerId": "3101855",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 41,
               "opponentSeed": 24,
-              "isUpset": false,
-              "startedAt": null,
+              "isUpset": true,
+              "startedAt": 1795888122,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Ken",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Ken",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647427",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "Darkflame",
+              "opponentPlayerId": "1446472",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 41,
+              "opponentSeed": 9,
+              "isUpset": false,
+              "startedAt": 1795890815,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Kazuya",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Kazuya",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647453",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "NachoDevi_25",
+              "opponentPlayerId": "2876329",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 41,
+              "opponentSeed": 33,
+              "isUpset": true,
+              "startedAt": 1795890848,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Ridley",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Shulk",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650320",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "J",
+              "opponentPlayerId": "3483673",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 24,
+              "opponentSeed": 11,
+              "isUpset": false,
+              "startedAt": 1795892166,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Dr. Mario",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650384",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Elpi Rata",
+              "opponentPlayerId": "1018178",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 24,
+              "opponentSeed": 29,
+              "isUpset": false,
+              "startedAt": 1795895116,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Hero",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Hero",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Hero",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Incineroar": 12
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 41,
-              "place": null,
+              "place": 25,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Incineroar": 12
+              }
             }
           ]
         },

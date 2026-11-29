@@ -25,7 +25,7 @@
       "headToHead": [
         {
           "opponent": "Trim",
-          "sets": 7,
+          "sets": 8,
           "wins": 5
         },
         {
@@ -69,6 +69,11 @@
           "wins": 2
         },
         {
+          "opponent": "Vodokex",
+          "sets": 4,
+          "wins": 4
+        },
+        {
           "opponent": "Lazerth",
           "sets": 4,
           "wins": 1
@@ -99,9 +104,9 @@
           "wins": 1
         },
         {
-          "opponent": "Vodokex",
+          "opponent": "Freakazoiid",
           "sets": 3,
-          "wins": 3
+          "wins": 1
         },
         {
           "opponent": "ZAPO",
@@ -152,11 +157,6 @@
           "opponent": "J",
           "sets": 2,
           "wins": 0
-        },
-        {
-          "opponent": "Freakazoiid",
-          "sets": 2,
-          "wins": 1
         },
         {
           "opponent": "TowasPato",
@@ -284,9 +284,19 @@
           "wins": 1
         },
         {
-          "opponent": "YATTA",
+          "opponent": "FaaQ",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Snoobie-doo",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "YATTA",
+          "sets": 1,
+          "wins": 1
         },
         {
           "opponent": "Codigoseptimo",
@@ -520,9 +530,9 @@
         }
       ],
       "events": 27,
-      "wins": 111,
-      "losses": 69,
-      "upsets": 23,
+      "wins": 114,
+      "losses": 72,
+      "upsets": 24,
       "bestPlace": 3,
       "bestEvent": "Mashito GO! #3 · Smash Ultimate singles",
       "avgPlace": 14.5,
@@ -530,19 +540,19 @@
       "characters": [
         {
           "name": "Fox",
-          "usage": 56.5
+          "usage": 59.1
         },
         {
           "name": "Mewtwo",
-          "usage": 38.4
+          "usage": 36.0
         },
         {
           "name": "Roy",
-          "usage": 2.6
+          "usage": 2.4
         },
         {
           "name": "Other",
-          "usage": 2.6
+          "usage": 2.4
         }
       ],
       "notableWins": [
@@ -602,40 +612,240 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 17,
-          "place": null,
+          "place": 13,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526813_1_3",
+              "setId": "110647419",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "YATTA",
               "opponentPlayerId": "3927015",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 17,
               "opponentSeed": 48,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889716,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Fox",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Fox",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647425",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "Freakazoiid",
+              "opponentPlayerId": "3008029",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 17,
+              "opponentSeed": 16,
+              "isUpset": false,
+              "startedAt": 1795890914,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Fox",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Fox",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650327",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Vodokex",
+              "opponentPlayerId": "2684562",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 17,
+              "opponentSeed": 14,
+              "isUpset": true,
+              "startedAt": 1795893738,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Fox",
+                  "opponentCharacter": "Piranha Plant",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Fox",
+                  "opponentCharacter": "Meta Knight",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650338",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "FaaQ",
+              "opponentPlayerId": "3403070",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 17,
+              "opponentSeed": 2,
+              "isUpset": false,
+              "startedAt": 1795895317,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Fox",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Fox",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Fox",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650394",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Snoobie-doo",
+              "opponentPlayerId": "5332338",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 17,
+              "opponentSeed": 21,
+              "isUpset": false,
+              "startedAt": 1795895395,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Fox",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Fox",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Fox",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650400",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 3",
+              "opponent": "Trim",
+              "opponentPlayerId": "599412",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 17,
+              "opponentSeed": 12,
+              "isUpset": false,
+              "startedAt": 1795897977,
+              "phaseOrder": 2,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Fox",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Fox",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Fox",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Fox": 15
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 17,
-              "place": null,
+              "place": 13,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Fox": 15
+              }
             }
           ]
         },

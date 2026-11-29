@@ -36,6 +36,11 @@
           "wins": 1
         },
         {
+          "opponent": "ZAPO",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "merume",
           "sets": 2,
           "wins": 0
@@ -71,12 +76,17 @@
           "wins": 0
         },
         {
-          "opponent": "FvckFalcon",
-          "sets": 1,
+          "opponent": "Casipeta",
+          "sets": 2,
           "wins": 0
         },
         {
-          "opponent": "ZAPO",
+          "opponent": "Lazerth",
+          "sets": 2,
+          "wins": 0
+        },
+        {
+          "opponent": "FvckFalcon",
           "sets": 1,
           "wins": 0
         },
@@ -161,19 +171,9 @@
           "wins": 0
         },
         {
-          "opponent": "Casipeta",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "Alfa",
           "sets": 1,
           "wins": 1
-        },
-        {
-          "opponent": "Lazerth",
-          "sets": 1,
-          "wins": 0
         },
         {
           "opponent": "Milanga LN",
@@ -251,35 +251,35 @@
           "wins": 1
         },
         {
-          "opponent": "Psycho",
+          "opponent": "YATTA",
           "sets": 1,
-          "wins": 0
+          "wins": 1
         }
       ],
       "events": 12,
-      "wins": 19,
-      "losses": 40,
+      "wins": 20,
+      "losses": 43,
       "upsets": 3,
       "bestPlace": 17,
       "bestEvent": "Mashito? GO · Smash Ultimate singles",
-      "avgPlace": 26.5,
+      "avgPlace": 26.3,
       "avgSeed": 35,
       "characters": [
         {
           "name": "Joker",
-          "usage": 64.6
+          "usage": 60.0
         },
         {
           "name": "Peach",
-          "usage": 33.1
+          "usage": 37.9
         },
         {
           "name": "Simon Belmont",
-          "usage": 0.8
+          "usage": 0.7
         },
         {
           "name": "Other",
-          "usage": 1.5
+          "usage": 1.4
         }
       ],
       "notableWins": [],
@@ -290,40 +290,168 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 40,
-          "place": null,
+          "place": 25,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526813_1_5",
+              "setId": "110647426",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
-              "round": "Winners Round 1",
-              "opponent": "Psycho",
-              "opponentPlayerId": "1683067",
-              "score": "",
-              "outcome": "unknown",
+              "round": "Winners Quarter-Final",
+              "opponent": "ZAPO",
+              "opponentPlayerId": "1260018",
+              "score": "1–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 40,
-              "opponentSeed": 25,
+              "opponentSeed": 8,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889879,
               "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Peach",
+                  "opponentCharacter": "Meta Knight",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Peach",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Peach",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647454",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "YATTA",
+              "opponentPlayerId": "3927015",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 40,
+              "opponentSeed": 48,
+              "isUpset": false,
+              "startedAt": 1795890990,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Peach",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Peach",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Peach",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650331",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Lazerth",
+              "opponentPlayerId": "1010061",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 25,
+              "opponentSeed": 15,
+              "isUpset": false,
+              "startedAt": 1795892969,
+              "phaseOrder": 2,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Peach",
+                  "opponentCharacter": "Villager",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Peach",
+                  "opponentCharacter": "Villager",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650389",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Casipeta",
+              "opponentPlayerId": "1244662",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 25,
+              "opponentSeed": 3,
+              "isUpset": false,
+              "startedAt": 1795894033,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Peach",
+                  "opponentCharacter": "Lucas",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Peach",
+                  "opponentCharacter": "R.O.B.",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Peach": 10
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 40,
-              "place": null,
+              "place": 25,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Peach": 10
+              }
             }
           ]
         },

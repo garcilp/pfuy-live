@@ -325,14 +325,19 @@
       "name": "Ultimate",
       "headToHead": [
         {
+          "opponent": "elcusquerman",
+          "sets": 5,
+          "wins": 1
+        },
+        {
+          "opponent": "RoLo",
+          "sets": 5,
+          "wins": 2
+        },
+        {
           "opponent": "Tintokill",
           "sets": 4,
           "wins": 4
-        },
-        {
-          "opponent": "elcusquerman",
-          "sets": 4,
-          "wins": 0
         },
         {
           "opponent": "BITS",
@@ -341,11 +346,6 @@
         },
         {
           "opponent": "Joserus",
-          "sets": 4,
-          "wins": 2
-        },
-        {
-          "opponent": "RoLo",
           "sets": 4,
           "wins": 2
         },
@@ -438,6 +438,11 @@
           "opponent": "Sigma",
           "sets": 2,
           "wins": 1
+        },
+        {
+          "opponent": "ZAPO",
+          "sets": 2,
+          "wins": 0
         },
         {
           "opponent": "Darkflame",
@@ -615,11 +620,6 @@
           "wins": 0
         },
         {
-          "opponent": "ZAPO",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "#Washu",
           "sets": 1,
           "wins": 1
@@ -650,9 +650,14 @@
           "wins": 0
         },
         {
-          "opponent": "Robótico25",
+          "opponent": "Casipeta",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Robótico25",
+          "sets": 1,
+          "wins": 1
         },
         {
           "opponent": "OmegaX",
@@ -666,9 +671,9 @@
         }
       ],
       "events": 19,
-      "wins": 42,
-      "losses": 66,
-      "upsets": 3,
+      "wins": 44,
+      "losses": 69,
+      "upsets": 4,
       "bestPlace": 17,
       "bestEvent": "7 times",
       "avgPlace": 24.6,
@@ -676,19 +681,19 @@
       "characters": [
         {
           "name": "Samus",
-          "usage": 25.7
+          "usage": 24.5
         },
         {
           "name": "Diddy Kong",
-          "usage": 15.6
+          "usage": 18.9
         },
         {
           "name": "Dark Samus",
-          "usage": 13.1
+          "usage": 12.4
         },
         {
           "name": "Other",
-          "usage": 45.6
+          "usage": 44.2
         }
       ],
       "notableWins": [],
@@ -699,40 +704,205 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 30,
-          "place": null,
+          "place": 25,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545170_1_1",
+              "setId": "110647503",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "Robótico25",
               "opponentPlayerId": "5546270",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–1",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 30,
               "opponentSeed": 35,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888396,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647510",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "Casipeta",
+              "opponentPlayerId": "1244662",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 30,
+              "opponentSeed": 3,
+              "isUpset": false,
+              "startedAt": 1795890671,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Lucas",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Joker",
+                  "opponentCharacter": "Lucas",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647542",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 1",
+              "opponent": "elcusquerman",
+              "opponentPlayerId": "3124833",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 30,
+              "opponentSeed": 22,
+              "isUpset": true,
+              "startedAt": 1795891005,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650329",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "ZAPO",
+              "opponentPlayerId": "1260018",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 30,
+              "opponentSeed": 8,
+              "isUpset": false,
+              "startedAt": 1795893134,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650388",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "RoLo",
+              "opponentPlayerId": "4145805",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 30,
+              "opponentSeed": 23,
+              "isUpset": false,
+              "startedAt": 1795895416,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Diddy Kong",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Diddy Kong": 10,
+            "Donkey Kong": 1,
+            "Joker": 1
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 30,
-              "place": null,
+              "place": 25,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Diddy Kong": 10,
+                "Donkey Kong": 1,
+                "Joker": 1
+              }
             }
           ]
         },

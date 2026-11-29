@@ -68,6 +68,11 @@
           "wins": 0
         },
         {
+          "opponent": "BugSmasher",
+          "sets": 1,
+          "wins": 0
+        },
+        {
           "opponent": "Pos3idóN",
           "sets": 1,
           "wins": 0
@@ -105,7 +110,7 @@
       ],
       "events": 6,
       "wins": 1,
-      "losses": 18,
+      "losses": 20,
       "upsets": 1,
       "bestPlace": 25,
       "bestEvent": "Mashito GO! #4 · Smash Ultimate singles",
@@ -113,20 +118,20 @@
       "avgSeed": 40,
       "characters": [
         {
+          "name": "Greninja",
+          "usage": 14.3
+        },
+        {
           "name": "Min Min",
-          "usage": 15.8
+          "usage": 14.3
         },
         {
           "name": "Dark Samus",
-          "usage": 15.8
-        },
-        {
-          "name": "Greninja",
-          "usage": 13.2
+          "usage": 14.3
         },
         {
           "name": "Other",
-          "usage": 55.3
+          "usage": 57.1
         }
       ],
       "notableWins": [],
@@ -137,40 +142,96 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 42,
-          "place": null,
+          "place": 33,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526814_1_7",
+              "setId": "110647627",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "RoLo",
               "opponentPlayerId": "4145805",
-              "score": "",
-              "outcome": "unknown",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 42,
               "opponentSeed": 23,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888344,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Greninja",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Wolf",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647660",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "BugSmasher",
+              "opponentPlayerId": "328352",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 42,
+              "opponentSeed": 31,
+              "isUpset": false,
+              "startedAt": 1795890903,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Sonic",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Mario",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Greninja": 1,
+            "Mario": 1,
+            "Sonic": 1,
+            "Wolf": 1
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 42,
-              "place": null,
+              "place": 33,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Greninja": 1,
+                "Mario": 1,
+                "Sonic": 1,
+                "Wolf": 1
+              }
             }
           ]
         },

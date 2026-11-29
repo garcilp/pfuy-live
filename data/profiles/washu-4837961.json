@@ -83,12 +83,22 @@
         {
           "opponent": "TowasPato",
           "sets": 2,
-          "wins": 1
+          "wins": 2
         },
         {
           "opponent": "JoaquinYn",
           "sets": 2,
           "wins": 2
+        },
+        {
+          "opponent": "ENEMA",
+          "sets": 2,
+          "wins": 0
+        },
+        {
+          "opponent": "Vodokex",
+          "sets": 2,
+          "wins": 0
         },
         {
           "opponent": "Rockletz",
@@ -236,11 +246,6 @@
           "wins": 1
         },
         {
-          "opponent": "ENEMA",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "Locu09",
           "sets": 1,
           "wins": 1
@@ -256,11 +261,6 @@
           "wins": 0
         },
         {
-          "opponent": "Vodokex",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "BANANACHO",
           "sets": 1,
           "wins": 1
@@ -269,32 +269,42 @@
           "opponent": "Cryos",
           "sets": 1,
           "wins": 1
+        },
+        {
+          "opponent": "Yona",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "FaaQ",
+          "sets": 1,
+          "wins": 0
         }
       ],
       "events": 14,
-      "wins": 31,
-      "losses": 40,
+      "wins": 33,
+      "losses": 43,
       "upsets": 6,
       "bestPlace": 9,
       "bestEvent": "Mashito? GO · Smash Ultimate singles",
-      "avgPlace": 18.2,
+      "avgPlace": 18.7,
       "avgSeed": 24,
       "characters": [
         {
           "name": "Bowser",
-          "usage": 46.5
+          "usage": 43.1
         },
         {
           "name": "Rosalina",
-          "usage": 37.4
+          "usage": 41.9
         },
         {
           "name": "Bowser Jr.",
-          "usage": 13.5
+          "usage": 12.6
         },
         {
           "name": "Other",
-          "usage": 2.6
+          "usage": 2.4
         }
       ],
       "notableWins": [
@@ -318,40 +328,201 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 28,
-          "place": null,
+          "place": 25,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545171_1_5",
+              "setId": "110647279",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "TowasPato",
               "opponentPlayerId": "3332659",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–1",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 28,
               "opponentSeed": 37,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888445,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647284",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "ENEMA",
+              "opponentPlayerId": "1244528",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 28,
+              "opponentSeed": 5,
+              "isUpset": false,
+              "startedAt": 1795890756,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Greninja",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647312",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 1",
+              "opponent": "Yona",
+              "opponentPlayerId": "4116059",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 28,
+              "opponentSeed": 45,
+              "isUpset": false,
+              "startedAt": 1795890772,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650326",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "FaaQ",
+              "opponentPlayerId": "3403070",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 28,
+              "opponentSeed": 2,
+              "isUpset": false,
+              "startedAt": 1795893062,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Mario",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Mario",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650387",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Vodokex",
+              "opponentPlayerId": "2684562",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 28,
+              "opponentSeed": 14,
+              "isUpset": false,
+              "startedAt": 1795894006,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Meta Knight",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Rosalina",
+                  "opponentCharacter": "Meta Knight",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Rosalina": 12
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 28,
-              "place": null,
+              "place": 25,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Rosalina": 12
+              }
             }
           ]
         },

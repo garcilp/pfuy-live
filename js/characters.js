@@ -50,9 +50,24 @@ const safe=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'
 function tournamentLabel(highlight) {
  return [highlight.event, highlight.date].filter(Boolean).map(safe).join(' · ');
 }
+// The first four places are unique. After that each pair of tiers doubles in width.
+function placementTier(seed){
+ if(!Number.isSafeInteger(seed)||seed<1)return null;
+ let place=1,tier=0,width=1;
+ while(seed>=place+width){
+  place+=width;
+  tier++;
+  if(tier>=4&&tier%2===0)width*=2;
+ }
+ return {place,tier};
+}
+function notableSeedGap(own,other){
+ const expected=placementTier(own),result=placementTier(other);
+ return expected&&result&&expected.tier-result.tier>=2;
+}
 function winStory(win, tag) {
  const player = safe(tag), opponent = safe(win.opponent);
- const upset = win.own > win.seed && win.seed > 0;
+ const upset = notableSeedGap(win.own,win.seed);
  const subject = upset ? tr(`As seed #${win.own}, ${player}`, `Como seed #${win.own}, ${player}`) : player;
  const rival = upset ? tr(`#${win.seed} seed ${opponent}`, `${opponent}, seed #${win.seed},`) : opponent;
  const scores = win.scores.map(score => safe(score).replace('-', '–'));
@@ -130,7 +145,7 @@ function highlightList(player, id, character, columns = 6) {
    return tr(`Placed #${win.place}${field} playing mostly ${safe(character)}`, `Puesto #${win.place}${field} usando principalmente a ${safe(character)}`) + seed + ' · ' + tournamentLabel(win);
   }
   const opponent = safe(win.opponent);
-  const upset = win.complete && win.seed > 0 && win.own > win.seed;
+  const upset = win.complete && notableSeedGap(win.own,win.seed);
   let action;
   if (upset) {
    action = tr(`Upset ${opponent} (seed ${win.own} vs ${win.seed})`, `Venció a ${opponent} (seed ${win.own} vs ${win.seed})`);
@@ -469,17 +484,17 @@ function spotlightFactCopy(id,{name='',tag='',value=0,game=''}={},lang='en'){
  const gameUnit=es?(Number(value)===1?'juego':'juegos'):(Number(value)===1?'game':'games');
  const playedUnit=es?(Number(value)===1?'partida':'partidas'):(Number(value)===1?'game':'games');
  switch(id){
-  case 'character-games':return es?{long:`${name} aparece en ${n} ${gameUnit}.`,short:`En ${n} ${gameUnit}.`}:{long:`${name} appears in ${n} ${gameUnit}.`,short:`In ${n} ${gameUnit}.`};
+  case 'character-games':return es?{long:`${name} aparece en ${n} ${gameUnit}.`,short:`${name} aparece en ${n} ${gameUnit}.`}:{long:`${name} appears in ${n} ${gameUnit}.`,short:`${name} appears in ${n} ${gameUnit}.`};
   case 'character-players':{
    const playerUnit=es?(Number(value)===1?'jugador':'jugadores'):(Number(value)===1?'player':'players');
-   return es?{long:`${n} ${playerUnit} ${Number(value)===1?'ha usado a':'han usado a'} ${name}.`,short:`${n} ${playerUnit}.`}:{long:`${n} ${playerUnit} ${Number(value)===1?'has':'have'} played ${name}.`,short:`${n} ${playerUnit}.`};
+   return es?{long:`${n} ${playerUnit} ${Number(value)===1?'ha usado a':'han usado a'} ${name}.`,short:`${name} · ${n} ${playerUnit}.`}:{long:`${n} ${playerUnit} ${Number(value)===1?'has':'have'} played ${name}.`,short:`${name} · ${n} ${playerUnit}.`};
   }
-  case 'character-total-games':return es?{long:`${n} ${playedUnit} ${Number(value)===1?'jugada':'jugadas'} con ${name}.`,short:`${n} ${playedUnit}.`}:{long:`${n} ${playedUnit} played with ${name}.`,short:`${n} ${playedUnit} played.`};
-  case 'character-rank':return es?{long:`Personaje #${n} más jugado${game?` en ${game}`:''}.`,short:`#${n} más jugado.`}:{long:`#${n} most played${game?` in ${game}`:' character'}.`,short:`#${n} most played.`};
-  case 'combined-top-player-games':return es?{long:`Mejores jugadores: ${n} ${playedUnit}.`,short:`${n} ${playedUnit}.`}:{long:`Top players: ${n} ${playedUnit} combined.`,short:`${n} ${playedUnit} combined.`};
-  case 'same-player-top-multiple-games':return es?{long:`${tag} leads ${name} in ${n} ${gameUnit}.`,short:`${tag} leads in ${n} ${gameUnit}.`}:{long:`${tag} leads ${name} in ${n} ${gameUnit}.`,short:`${tag} leads in ${n} ${gameUnit}.`};
-  case 'different-top-players':return es?{long:'Un #1 distinto en cada juego.',short:'#1 distinto por juego.'}:{long:'A different #1 in every game.',short:'Different #1 per game.'};
-  case 'single-game-top-player-games':return es?{long:`${tag} tiene ${n} ${playedUnit} con ${name}.`,short:`${tag}: ${n} ${playedUnit}.`}:{long:`${tag} has ${n} ${gameUnit} with ${name}.`,short:`${tag}: ${n} ${gameUnit}.`};
+  case 'character-total-games':return es?{long:`${n} ${playedUnit} ${Number(value)===1?'jugada':'jugadas'} con ${name}.`,short:`${name} · ${n} ${playedUnit}.`}:{long:`${n} ${playedUnit} played with ${name}.`,short:`${name} · ${n} ${playedUnit} played.`};
+  case 'character-rank':return es?{long:`${name} ocupa el puesto #${n} por partidas jugadas${game?` en ${game}`:''}.`,short:`${name}: #${n} por partidas jugadas.`}:{long:`${name} ranks #${n} by games played${game?` in ${game}`:''}.`,short:`${name} ranks #${n} by games played.`};
+  case 'combined-top-player-games':return es?{long:`Los mejores jugadores de ${name} suman ${n} ${playedUnit}.`,short:`${name} · ${n} ${playedUnit}.`}:{long:`Top ${name} players have ${n} ${playedUnit} combined.`,short:`Top ${name} players: ${n} ${playedUnit} combined.`};
+  case 'same-player-top-multiple-games':return es?{long:`${tag} lidera con ${name} en ${n} ${gameUnit}.`,short:`${tag} lidera con ${name} en ${n} ${gameUnit}.`}:{long:`${tag} leads ${name} in ${n} ${gameUnit}.`,short:`${tag} leads ${name} in ${n} ${gameUnit}.`};
+  case 'different-top-players':return es?{long:`Un jugador distinto lidera con ${name} en cada juego.`,short:`${name} tiene un #1 distinto por juego.`}:{long:`A different player leads with ${name} in every game.`,short:`${name} has a different #1 per game.`};
+  case 'single-game-top-player-games':return es?{long:`${tag} tiene ${n} ${playedUnit} con ${name}.`,short:`${tag} · ${name} · ${n} ${playedUnit}.`}:{long:`${tag} has ${n} ${gameUnit} with ${name}.`,short:`${tag} · ${name} · ${n} ${gameUnit}.`};
   default:return {long:'',short:''};
  }
 }
@@ -488,7 +503,7 @@ function createSpotlightFact(id,value,values={}){
  return {id,value,en,es,text:tr(en.long,es.long)};
 }
 function chooseSpotlightFact(facts,characterKey,date=montevideoDate(),lang=window.i18n?.getLang()){
- const language=lang==='es'?'es':'en',limit=language==='es'?70:60;
+ const language=lang==='es'?'es':'en',limit=language==='es'?185:165;
  let best=-1;
  const choices=new Set();
  for(const fact of facts){
@@ -503,64 +518,166 @@ function chooseSpotlightFact(facts,characterKey,date=montevideoDate(),lang=windo
  return choices.size?[...choices][stableHash(date+characterKey)%choices.size]:'';
 }
 
-function playerSpotlightFacts(player,multipleGames){
- const facts=[],tag=player.tag,game=names[player.game]||player.game;
- const prefix=multipleGames&&game?`${game} · `:'';
- function add(id,priority,en,es,shortEn=en,shortEs=es){
-  facts.push({id,priority,en:{long:prefix+en,short:prefix+shortEn},es:{long:prefix+es,short:prefix+shortEs}});
+const spotlightDateFormats = ['en-US','es-UY'].map(locale =>
+ new Intl.DateTimeFormat(locale,{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}));
+
+const spotlightGamesThisLoad=new Map();
+function spotlightFactForLoad(facts,characterKey,date=montevideoDate(),lang=window.i18n?.getLang()){
+ const byGame=new Map();
+ for(const fact of facts){
+  if(!fact.game)continue;
+  if(!byGame.has(fact.game))byGame.set(fact.game,[]);
+  byGame.get(fact.game).push(fact);
+ }
+ const daily=new Map();
+ for(const [game,candidates] of byGame){
+  const line=chooseSpotlightFact(candidates,characterKey+'/'+game,date,lang);
+  if(line)daily.set(game,line);
+ }
+ if(!daily.size)return chooseSpotlightFact(facts,characterKey,date,lang);
+ if(daily.size===1)return daily.values().next().value;
+ const key=date+'/'+characterKey;
+ let game=spotlightGamesThisLoad.get(key);
+ if(!daily.has(game)){
+  // Keep rerenders stable; avoid repeating the last reload's game in this tab.
+  const storageKey='character-spotlight/'+characterKey;
+  let previous;
+  try{previous=window.sessionStorage?.getItem(storageKey);}catch{}
+  const pool=[...daily.keys()].filter(candidate=>previous!==date+'/'+candidate);
+  game=pool[Math.floor(Math.random()*pool.length)];
+  spotlightGamesThisLoad.set(key,game);
+  try{window.sessionStorage?.setItem(storageKey,date+'/'+game);}catch{}
+ }
+ return daily.get(game);
+}
+
+// Join title records by profile so shared tags cannot mix two players' wins.
+const titlesByProfile=new Map();
+for(const [game,roster] of Object.entries(characterBoards)){
+ for(const [key,board] of Object.entries(roster)){
+  for(const player of board.players){
+   const title=player.highlights?.find(h=>h.kind==='appearances'&&h.titles);
+   const firstDate=title?.firstTitleDate||title?.date;
+   if(!player.profile||!firstDate)continue;
+   if(!titlesByProfile.has(player.profile))titlesByProfile.set(player.profile,[]);
+   titlesByProfile.get(player.profile).push({game,key,name:board.name,firstDate});
+  }
+ }
+}
+const titleLists={en:new Intl.ListFormat('en'),es:new Intl.ListFormat('es')};
+
+function playerSpotlightFacts(player,character,characterKey){
+ const facts=[],tag=player.tag;
+ function add(id,priority,date,en,es,shortEn=en,shortEs=es){
+  const day=formatDate(date);
+  const forms=(index,long,short)=>{
+   const prefix=day==='—'?'':spotlightDateFormats[index].format(new Date(day+'T00:00:00Z'))+' · ';
+   return {long:prefix+long,short:prefix+short};
+  };
+  facts.push({id,priority,game:player.game,en:forms(0,en,shortEn),es:forms(1,es,shortEs)});
  }
  for(const h of player.highlights||[]){
-  const opp=h.opponent,event=h.event;
+  const {opponent:opp,event,date}=h;
   if(h.kind==='story'&&opp){
    const scores=h.scores||[],score=scores[0]||'';
    const reverse=scores[h.reverseSweeps?.[0]];
    const losses=h.prior?.[0]===0?h.prior[1]:0;
+   const upset=notableSeedGap(h.own,h.seed);
+   const beat=upset?'upsets':'beats';
+   if(upset&&scores.length>=2){
+    const count=scores.length===2?'twice':`${scores.length} times`;
+    const veces=scores.length===2?'dos veces':`${scores.length} veces`;
+    const en=`${tag} upsets ${opp} ${count} with ${character}`;
+    const es=`${tag} da la sorpresa ${veces} ante ${opp} con ${character}`;
+    const streakEn=losses>=2?`, ending a ${losses}-set losing streak against them`:'';
+    const streakEs=losses>=2?` y corta una racha de ${losses} derrotas ante ese rival`:'';
+    const shortEn=en+' at one event'+streakEn+'.',shortEs=es+' en un torneo'+streakEs+'.';
+    add('repeat-wins',3,date,event?`${en} at ${event}${streakEn}.`:shortEn,
+     event?`${es} en ${event}${streakEs}.`:shortEs,shortEn,shortEs);
+    continue;
+   }
+   if(losses>=2){
+    // The opening set ends the streak, even if they meet again at this event.
+    const reversal=h.reverseSweeps?.includes(0);
+    const result=score?' '+score:'';
+    const action=reversal?'reverse sweeps':beat;
+    const seeds=upset?` (seed #${h.own})`:'',opponentSeed=upset?` (#${h.seed})`:'';
+    const en=`${tag}${seeds} ${action} ${opp}${opponentSeed}${result} with ${character}, ending a ${losses}-set losing streak against them.`;
+    const es=`${tag}${seeds} ${reversal?'remonta ante':upset?'da la sorpresa ante':'vence a'} ${opp}${opponentSeed}${result} con ${character} y corta una racha de ${losses} derrotas ante ese rival.`;
+    add(reversal?'comeback':'breakthrough',3,date,en,es,
+     `After ${losses} losses to ${opp}, ${tag} ${action} them${result} with ${character}.`,
+     `Tras ${losses} derrotas ante ${opp}, ${tag} gana${result} con ${character}.`);
+    continue;
+   }
    if(reverse){
-    const en=`${tag} reverse swept ${opp} ${reverse}.`,es=`${tag} remontó ante ${opp} y ganó ${reverse}.`;
-    add('comeback',3,losses>=2?`After ${losses} losses to ${opp}, ${tag} won ${reverse} on a reverse sweep.`:en,losses>=2?`Con historial 0–${losses} ante ${opp}, ${tag} remontó y ganó ${reverse}.`:es,en,es);
-   }else if(losses>=2){
-    add('breakthrough',3,`${tag} beat ${opp} after losing their first ${losses} sets.`,`${tag} venció a ${opp} tras perder sus primeros ${losses} sets.`);
+    const en=`${tag} reverse sweeps ${opp} ${reverse} with ${character}.`;
+    const es=`${tag} remonta ante ${opp} y gana ${reverse} con ${character}.`;
+    add('comeback',3,date,en,es);
    }
    if(scores.length>=2){
-    const en=`${tag} beat ${opp} ${scores.length} times at one event`,es=`${tag} venció a ${opp} ${scores.length} veces en un torneo`;
-    const eventLabel=event?.replace(/^Ultimate Smashdown (?=#\d+$)/,'Smashdown ');
-    add('repeat-wins',3,eventLabel?`${tag} beat ${opp} at ${eventLabel}, ${scores.join(' and ')}.`:en+'.',
-     eventLabel?`${tag} venció a ${opp} en ${eventLabel}, ${scores.join(' y ')}.`:es+'.',en+'.',es+'.');
+    const en=`${tag} ${beat} ${opp} ${scores.length===2?'twice':scores.length+' times'} with ${character}`,es=`${tag} vence a ${opp} ${scores.length===2?'dos veces':scores.length+' veces'} con ${character}`;
+    add('repeat-wins',3,date,event?`${en} at ${event} (${scores.join(', ')}).`:en+'.',
+     event?`${es} en ${event} (${scores.join(', ')}).`:es+'.',en+' at one event.',es+' en un torneo.');
    }
-   if(h.own>h.seed&&h.seed>0){
+   if(upset){
     const result=score?' '+score:'';
-    add('upset',3,`${tag} (seed #${h.own}) beat ${opp} (#${h.seed})${result}.`,`${tag} (seed #${h.own}) venció a ${opp} (#${h.seed})${result}.`);
+    const en=`${tag} (seed #${h.own}) upsets ${opp} (#${h.seed})${result} with ${character}`;
+    const es=`${tag} (seed #${h.own}) da la sorpresa con ${character} al vencer a ${opp} (#${h.seed})${result}`;
+    add('upset',3,date,en+(h.title?' to win the title':h.cut?` to reach top ${h.cut}`:'')+'.',
+     es+(h.title?' para ganar el título':h.cut?` para entrar al top ${h.cut}`:'')+'.',en+'.',es+'.');
    }
-   if(h.title)add('title-set',3,`${tag} beat ${opp} to win the title.`,`${tag} venció a ${opp} para ganar el torneo.`);
-   if(score)add('set-win',2,`${tag} beat ${opp} ${score}.`,`${tag} venció a ${opp} ${score}.`);
+   if(h.title)add('title-set',3,date,`${tag} ${beat} ${opp} with ${character} to win the title.`,`${tag} vence a ${opp} con ${character} para ganar el torneo.`);
   }
-  if(h.kind==='best'&&h.majority&&h.place>0&&h.startSeed>h.place){
-   const en=`Seeded #${h.startSeed}, ${tag} finished #${h.place}`,es=`Con seed #${h.startSeed}, ${tag} terminó #${h.place}`;
-   add('beat-seed',3,event?`${en} at ${event}.`:en+'.',event?`${es} en ${event}.`:es+'.',en+'.',es+'.');
+  if(h.kind==='best'&&h.majority&&notableSeedGap(h.startSeed,h.place)){
+   const projected=placementTier(h.startSeed).place;
+   const en=`Projected #${projected}, ${tag} ${h.place===2?'reaches the final':h.place===3?'takes bronze':'finishes #'+h.place} playing mostly ${character}`;
+   const es=`Con proyección de #${projected}, ${tag} ${h.place===2?'llega a la final':h.place===3?'se lleva el bronce':'termina #'+h.place} usando principalmente a ${character}`;
+   add('beat-seed',3,date,event?`${en} at ${event}.`:en+'.',event?`${es} en ${event}.`:es+'.',en+'.',es+'.');
   }
-  if(h.kind==='win'&&opp&&h.wins>0){
-   const en=`${tag} took ${h.wins===1?'a game':h.wins+' games'} off ${opp}`,es=`${tag} le ganó ${h.wins===1?'una partida':h.wins+' partidas'} a ${opp}`;
-   if(h.opponentPlace===1)add('game-vs-champion',3,en+', the eventual champion.',es+', quien ganó el torneo.');
-   add('game-win',2,en+'.',es+'.');
+  if(h.kind==='win'&&opp&&h.wins>0&&h.opponentPlace===1){
+   add('game-vs-champion',3,date,`${tag} takes ${h.wins===1?'a game':h.wins+' games'} off ${opp}, the eventual champion, with ${character}.`,
+    `${tag} usa a ${character} para ganarle ${h.wins===1?'una partida':h.wins+' partidas'} a ${opp}, que luego gana el torneo.`);
   }
   const amateur=h.kind==='amateurTitles';
   const titles=amateur?h.count:h.kind==='appearances'?h.titles:0;
   if(titles>0){
-   const en=amateur?'amateur bracket':'tournament',es=amateur?(titles===1?'cuadro amateur':'cuadros amateur'):(titles===1?'torneo':'torneos');
-   const shortEn=`${tag} won ${titles} ${en}${titles===1?'':'s'}.`;
-   const shortEs=`${tag} ganó ${titles} ${es}.`;
-   add(amateur?'amateur-title':'title',3,titles===1&&event?(amateur?`${tag} won the amateur bracket at ${event}.`:`${tag} won ${event}.`):shortEn,
-    titles===1&&event?(amateur?`${tag} ganó el cuadro amateur en ${event}.`:`${tag} ganó ${event}.`):shortEs,shortEn,shortEs);
+   const latest=h.latestTitle||h;
+   const labelEn=amateur?'amateur title':'title',labelEs=amateur?'título amateur':'título';
+   const milestone=titles>1?` #${titles}`:'';
+   const en=`${tag} wins ${milestone?'':amateur?'an ':'a '}${labelEn}${milestone} playing mostly ${character}`;
+   const es=`${tag} gana ${milestone?'su':'un'} ${labelEs}${milestone} usando principalmente a ${character}`;
+   const fullEn=latest.event?en+' at '+latest.event:en;
+   const fullEs=latest.event?es+' en '+latest.event:es;
+   const id=amateur?'amateur-title':'title';
+   const titleDate=latest.date;
+   const history=amateur?[]:(titlesByProfile.get(player.profile)||[]).filter(t=>t.firstDate<=titleDate);
+   const games=history.filter(t=>t.key===characterKey&&t.game!==player.game).map(t=>names[t.game]);
+   const others=history.filter(t=>t.key!==characterKey);
+   const sameGame=others.filter(t=>t.game===player.game);
+   const picks=[...new Set((sameGame.length?sameGame:others).map(t=>sameGame.length?t.name:`${t.name} (${names[t.game]})`))].slice(0,3);
+   function titleFact(detailEn='',detailEs=''){
+    add(id,titleDate?3:0,titleDate,fullEn+'.'+detailEn,fullEs+'.'+detailEs,en+'.'+detailEn,es+'.'+detailEs);
+   }
+   if(games.length){
+    const allGames=[names[player.game],...games];
+    titleFact(` That gives ${tag} ${character} titles in ${titleLists.en.format(allGames)}.`,
+     ` Con ${character} ya suma títulos en ${titleLists.es.format(allGames)}.`);
+   }
+   if(picks.length)titleFact(` ${tag} also holds titles with ${titleLists.en.format(picks)}.`,` También suma títulos con ${titleLists.es.format(picks)}.`);
+   if(!games.length&&!picks.length)titleFact();
   }
-  if(event)add('event-pick',1,`${tag} picked this character at ${event}.`,`${tag} usó este personaje en ${event}.`,`${tag} competed at ${event}.`,`${tag} compitió en ${event}.`);
+  if(h.pickEvent){
+   const pick=h.pickEvent;
+   const otherPicks=new Set(pick.others);
+   const others=[...new Set([...(player.others||[]).filter(name=>otherPicks.has(name)),...otherPicks])].slice(0,2);
+   const en=`${tag} plays ${character} at ${pick.event}`,es=`${tag} juega con ${character} en ${pick.event}`;
+   add('event-pick',others.length?1.5:1,pick.date,en+(others.length?' alongside '+others.join(' and '):'')+'.',
+    es+(others.length?', donde también usa a '+others.join(' y '):'')+'.',en+'.',es+'.');
+  }else if(event&&date){
+   add('event-pick',1,date,`${tag} plays ${character} at ${event}.`,`${tag} juega con ${character} en ${event}.`);
+  }
  }
- if(player.others?.length){
-  const others=player.others.slice(0,2);
-  add('other-picks',1,`${tag} also plays ${others.join(' and ')}.`,`${tag} también juega con ${others.join(' y ')}.`,
-   `${tag} also plays ${others[0]}.`,`${tag} también usa a ${others[0]}.`);
- }
- const year=player.date?.match(/^\d{4}/)?.[0];
- if(year)add('recorded-pick',0,`${tag} played this character in ${year}.`,`${tag} jugó con este personaje en ${year}.`);
+ if(formatDate(player.date)!=='—')add('recorded-pick',0.5,player.date,`${tag} plays ${character}.`,`${tag} juega con ${character}.`);
  return facts;
 }
 function spotlightFact(character,topPlayers,items,activeGame=''){
@@ -570,7 +687,7 @@ function spotlightFact(character,topPlayers,items,activeGame=''){
  const characterTotal=characterGamesTotal(characterEntries);
  const playerCount=characterPlayerCount(characterEntries);
  const ranked=rankCharactersByGames(items),rank=ranked.findIndex(x=>x.key===character.key)+1;
- const facts=characterEntries.flatMap(player=>playerSpotlightFacts(player,character.games.length>1));
+ const facts=characterEntries.flatMap(player=>playerSpotlightFacts(player,player.character||character.name||character.key,character.key));
  const actualGames=[...new Set(characterEntries.map(player=>player.game))];
  const topRowsValid=topPlayers.length===character.games.length&&new Set(topPlayers.map(row=>row.game)).size===topPlayers.length&&topPlayers.every(row=>{
   const gameEntries=characterEntries.filter(player=>player.game===row.game);
@@ -594,6 +711,7 @@ function spotlightFact(character,topPlayers,items,activeGame=''){
 window.CharactersLeaderboard.spotlightFacts=spotlightFact;
 window.CharactersLeaderboard.spotlightFactCopy=spotlightFactCopy;
 window.CharactersLeaderboard.chooseSpotlightFact=chooseSpotlightFact;
+window.CharactersLeaderboard.spotlightFactForLoad=spotlightFactForLoad;
 function spotlightFor(items){
  const pool=items.filter(x=>x.players.length).sort((a,b)=>a.key.localeCompare(b.key));if(!pool.length)return null;
  const day=montevideoDayIndex(),cycle=Math.floor(day/pool.length),position=((day%pool.length)+pool.length)%pool.length;
@@ -618,7 +736,7 @@ function desktopBrowse(scope,keys){
  const top=rankCharactersByGames(items).slice(0,5);
   const mostPlayers=[...items].sort((a,b)=>b.count-a.count||collator.compare(a.name,b.name)).slice(0,6);
   const winrate=[...items].map(x=>{const records=x.players.filter(p=>p.gameRecord);const n=records.reduce((a,p)=>a+Number(p.gameRecord[1]),0),w=records.reduce((a,p)=>a+Number(p.gameRecord[0]),0);return {...x,rate:n?100*w/n:0,n}}).filter(x=>x.n>=50&&x.count>=3).sort((a,b)=>b.rate-a.rate||collator.compare(a.name,b.name)).slice(0,6);
- const spotlight=spotlightFor(items),spotlightTopPlayers=spotlight?topPlayersPerGame(spotlight.key,spotlight.games):[],spotFacts=spotlightFact(spotlight,spotlightTopPlayers,items,scope==='all'?'':names[scope]||scope),spotFact=spotlight?chooseSpotlightFact(spotFacts,spotlight.key):'';
+ const spotlight=spotlightFor(items),spotlightTopPlayers=spotlight?topPlayersPerGame(spotlight.key,spotlight.games):[],spotFacts=spotlightFact(spotlight,spotlightTopPlayers,items,scope==='all'?'':names[scope]||scope),spotFact=spotlight?spotlightFactForLoad(spotFacts,spotlight.key):'';
  const spotlightRenderCandidates=spotlight?spotlight.games.map(g=>boards[g][spotlight.key]?.art).filter(Boolean):[];
  const spotlightPlayerLink=row=>{const tag=String(row.player.tag||''),profile=row.player.profile||profileByTag.get(tag.trim().toLocaleLowerCase())||tag;return `<a class="browse-top-player-link" href="player.html?player=${encodeURIComponent(profile)}" title="${safe(tag)}" aria-label="${safe(tr(`View ${tag}'s player page`,`Ver la página del jugador ${tag}`))}">${safe(tag)}</a>`;};
  const spotlightLeadersMarkup=spotlightTopPlayers.length>1
@@ -635,7 +753,7 @@ function desktopBrowse(scope,keys){
  return `<div class="characters-browse"><header class="browse-hero"><div><small>${safe(gameLabel)} · ${tr('All time','Histórico')}</small><h1>${tr('Characters','Personajes')}</h1></div><div class="browse-stats"><span>${plural(totalPlayers,'player','players','jugador','jugadores')}</span><span>${plural(items.length,'character','characters','personaje','personajes')}</span><span>${plural(rankedGames,'game','games','juego','juegos')}</span><span>${plural(gamesPlayed,'game played','games played','partida jugada','partidas jugadas')}</span></div></header>
  <div class="browse-filters"><div class="browse-game-pills" role="group" aria-label="${tr('Filter by game','Filtrar por juego')}">${[['all',tr('All games','Todos los juegos')],...gameOptions.map(g=>[g,names[g]])].map(([g,label])=>`<button type="button" data-browse-game="${g}" class="browse-pill${scope===g?' is-active':''}" aria-pressed="${scope===g}">${label}</button>`).join('')}</div><input id="browse-search" type="search" value="${safe(query)}" placeholder="${tr('Search a character…','Buscar un personaje…')}" aria-label="${tr('Search a character','Buscar un personaje')}"></div>
  ${!items.length?`<section class="browse-panel glass browse-no-data">${tr('No character data available for this game.','No hay datos de personajes para este juego.')}</section>`:`<section class="browse-section"><div class="browse-section-head"><h2>${tr('Most played','Más jugados')}</h2><small>${tr('Top 5 · by games played','Top 5 · por partidas jugadas')}</small></div><div class="browse-top-grid">${top.map(card).join('')}</div></section>
- <div class="browse-angles">${metric(tr('Highest win rate','Mayor porcentaje de victorias'),tr('min. 50 games · 3+ players','mín. 50 partidas · 3+ jugadores'),winrate,x=>`${x.rate.toFixed(0)}%`)}${metric(tr('Most players','Más jugadores'),tr('Distinct players','Jugadores distintos'),mostPlayers,x=>number(x.count))}<section class="browse-panel glass browse-spotlight">${spotlight?`<div class="browse-spotlight-art">${spotlightRenderCandidates.length?`<img class="browse-watermark browse-spotlight-render" src="${spotlightRenderCandidates[0]}" data-render-candidates="${safe(JSON.stringify(spotlightRenderCandidates))}" alt=""><span class="browse-watermark browse-initial browse-spotlight-initial" hidden>${safe(spotlight.name.slice(0,1))}</span>`:`<span class="browse-watermark browse-initial browse-spotlight-initial">${safe(spotlight.name.slice(0,1))}</span>`}</div><div class="browse-spotlight-copy"><section class="browse-spotlight-panel browse-spotlight-panel-a"><small>${tr('Character spotlight','Personaje destacado')}</small><h3 class="browse-spotlight-name${spotlight.name.length>12?' is-long':''}"><a class="browse-spotlight-name-link" href="#${spotlight.key}/all" aria-label="${safe(tr(`${spotlight.name} leaderboard`,`Clasificación de ${spotlight.name}`))}">${safe(spotlight.name)}</a></h3>${spotlightLeadersMarkup}</section>${spotFact?`<section class="browse-spotlight-panel browse-spotlight-panel-b"><div class="browse-fun-fact"><span>${tr('Fun fact','Dato curioso')}</span><p>${safe(spotFact)}</p></div></section>`:''}</div>`:''}</section></div>
+ <div class="browse-angles">${metric(tr('Highest win rate','Mayor porcentaje de victorias'),tr('min. 50 games · 3+ players','mín. 50 partidas · 3+ jugadores'),winrate,x=>`${x.rate.toFixed(0)}%`)}${metric(tr('Most players','Más jugadores'),tr('Distinct players','Jugadores distintos'),mostPlayers,x=>number(x.count))}<section class="browse-panel glass browse-spotlight">${spotlight?`<div class="browse-spotlight-art">${spotlightRenderCandidates.length?`<img class="browse-watermark browse-spotlight-render" src="${spotlightRenderCandidates[0]}" data-render-candidates="${safe(JSON.stringify(spotlightRenderCandidates))}" alt=""><span class="browse-watermark browse-initial browse-spotlight-initial" hidden>${safe(spotlight.name.slice(0,1))}</span>`:`<span class="browse-watermark browse-initial browse-spotlight-initial">${safe(spotlight.name.slice(0,1))}</span>`}</div><div class="browse-spotlight-copy"><section class="browse-spotlight-panel browse-spotlight-panel-a"><small>${tr('Character spotlight','Personaje destacado')}</small><h3 class="browse-spotlight-name${spotlight.name.length>12?' is-long':''}"><a class="browse-spotlight-name-link" href="#${spotlight.key}/all" aria-label="${safe(tr(`${spotlight.name} leaderboard`,`Clasificación de ${spotlight.name}`))}">${safe(spotlight.name)}</a></h3>${spotlightLeadersMarkup}</section>${spotFact?`<section class="browse-spotlight-panel browse-spotlight-panel-b"><div class="browse-fun-fact"><span>${tr('On record','En el historial')}</span><p>${safe(spotFact)}</p></div></section>`:''}</div>`:''}</section></div>
  <section class="browse-section"><div class="browse-section-head"><h2>${tr('All characters','Todos los personajes')}</h2><div class="browse-sorts" role="group" aria-label="${tr('Sort characters','Ordenar personajes')}">${[['played',tr('Most played','Más jugados')],['players',tr('Most players','Más jugadores')],['az','A–Z']].map(([key,label])=>`<button type="button" class="browse-pill${sort===key?' is-active':''}" data-browse-sort="${key}" aria-pressed="${sort===key}">${label}</button>`).join('')}</div></div><div class="browse-roster-grid">${visible.map(x=>{const metric=sort==='played'?plural(x.total,'game','games','partida','partidas'):plural(x.count,'player','players','jugador','jugadores');const icon=scope==='all'?desktopBrowseIcons[x.key]:x.stock;return `<button type="button" class="browse-tile glass" data-character="${x.key}" aria-label="${safe(x.name)}, ${metric}">${icon?`<img src="${icon}" alt="">`:`<span class="browse-tile-initial">${safe(x.name.slice(0,2))}</span>`}<strong>${safe(x.name)}</strong><small>${metric}</small></button>`}).join('')}${!query.trim()&&filtered.length>window.characterBrowseLimit&&!window.characterBrowseExpanded?`<button type="button" class="browse-tile browse-show-all glass" data-show-all>${tr('Show all','Mostrar todos')} ${number(filtered.length)} →</button>`:''}</div></section>`}</div>`;
 }
 function render(){

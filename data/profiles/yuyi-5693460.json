@@ -21,6 +21,11 @@
       "name": "Ultimate",
       "headToHead": [
         {
+          "opponent": "YATTA",
+          "sets": 1,
+          "wins": 0
+        },
+        {
           "opponent": "Freakazoiid",
           "sets": 1,
           "wins": 0
@@ -28,13 +33,18 @@
       ],
       "events": 1,
       "wins": 0,
-      "losses": 0,
+      "losses": 2,
       "upsets": 0,
-      "bestPlace": null,
-      "bestEvent": "No placement recorded",
-      "avgPlace": null,
+      "bestPlace": 49,
+      "bestEvent": "Mashito? GO! #9 · Smash Ultimate singles",
+      "avgPlace": 49.0,
       "avgSeed": 49,
-      "characters": [],
+      "characters": [
+        {
+          "name": "Ness",
+          "usage": 100.0
+        }
+      ],
       "notableWins": [],
       "results": [
         {
@@ -43,40 +53,90 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 49,
-          "place": null,
+          "place": 49,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526813_1_2",
+              "setId": "110647418",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "Freakazoiid",
               "opponentPlayerId": "3008029",
-              "score": "",
-              "outcome": "unknown",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 49,
               "opponentSeed": 16,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889674,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ness",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ness",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647450",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 1",
+              "opponent": "YATTA",
+              "opponentPlayerId": "3927015",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 49,
+              "opponentSeed": 48,
+              "isUpset": false,
+              "startedAt": 1795889874,
+              "phaseOrder": 1,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ness",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ness",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Ness": 4
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 49,
-              "place": null,
+              "place": 49,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Ness": 4
+              }
             }
           ]
         }

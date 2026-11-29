@@ -2192,7 +2192,7 @@
       "headToHead": [
         {
           "opponent": "ENEMA",
-          "sets": 11,
+          "sets": 12,
           "wins": 3
         },
         {
@@ -2231,6 +2231,16 @@
           "wins": 0
         },
         {
+          "opponent": "Salieri",
+          "sets": 6,
+          "wins": 3
+        },
+        {
+          "opponent": "Azrad",
+          "sets": 6,
+          "wins": 4
+        },
+        {
           "opponent": "BITS",
           "sets": 6,
           "wins": 5
@@ -2239,16 +2249,6 @@
           "opponent": "Freakazoiid",
           "sets": 6,
           "wins": 1
-        },
-        {
-          "opponent": "Salieri",
-          "sets": 5,
-          "wins": 2
-        },
-        {
-          "opponent": "Azrad",
-          "sets": 5,
-          "wins": 4
         },
         {
           "opponent": "Mint",
@@ -2421,6 +2421,11 @@
           "wins": 0
         },
         {
+          "opponent": "SFAN",
+          "sets": 2,
+          "wins": 2
+        },
+        {
           "opponent": "Maxeer",
           "sets": 2,
           "wins": 2
@@ -2521,11 +2526,6 @@
           "wins": 1
         },
         {
-          "opponent": "SFAN",
-          "sets": 1,
-          "wins": 1
-        },
-        {
           "opponent": "Nahubomba",
           "sets": 1,
           "wins": 1
@@ -2568,7 +2568,7 @@
         {
           "opponent": "Yona",
           "sets": 1,
-          "wins": 0
+          "wins": 1
         },
         {
           "opponent": "Sol!d",
@@ -2677,9 +2677,9 @@
         }
       ],
       "events": 43,
-      "wins": 124,
-      "losses": 135,
-      "upsets": 22,
+      "wins": 127,
+      "losses": 137,
+      "upsets": 23,
       "bestPlace": 7,
       "bestEvent": "2 times",
       "avgPlace": 18.8,
@@ -2687,19 +2687,19 @@
       "characters": [
         {
           "name": "Chrom",
-          "usage": 85.2
+          "usage": 85.5
         },
         {
           "name": "Jigglypuff",
-          "usage": 9.2
+          "usage": 9.0
         },
         {
           "name": "Wolf",
-          "usage": 3.1
+          "usage": 3.0
         },
         {
           "name": "Other",
-          "usage": 2.6
+          "usage": 2.5
         }
       ],
       "notableWins": [
@@ -2759,40 +2759,201 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 20,
-          "place": null,
+          "place": 17,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545171_1_3",
+              "setId": "110647277",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "Yona",
               "opponentPlayerId": "4116059",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 20,
               "opponentSeed": 45,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888449,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Chrom",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Chrom",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647283",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "Salieri",
+              "opponentPlayerId": "1670804",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 20,
+              "opponentSeed": 13,
+              "isUpset": true,
+              "startedAt": 1795890286,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Chrom",
+                  "opponentCharacter": "Palutena",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Chrom",
+                  "opponentCharacter": "Robin",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Chrom",
+                  "opponentCharacter": "Robin",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650319",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Azrad",
+              "opponentPlayerId": "2915041",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 13,
+              "opponentSeed": 18,
+              "isUpset": false,
+              "startedAt": 1795892174,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Chrom",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Chrom",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650383",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "SFAN",
+              "opponentPlayerId": "1385949",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 13,
+              "opponentSeed": 27,
+              "isUpset": false,
+              "startedAt": 1795894011,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Chrom",
+                  "opponentCharacter": "Lucas",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Chrom",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Chrom",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650391",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "ENEMA",
+              "opponentPlayerId": "1244528",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 13,
+              "opponentSeed": 5,
+              "isUpset": false,
+              "startedAt": 1795895371,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Chrom",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Chrom",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Chrom": 12
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 20,
-              "place": null,
+              "place": 17,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Chrom": 12
+              }
             }
           ]
         },

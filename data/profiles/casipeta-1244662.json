@@ -2479,6 +2479,11 @@
           "wins": 4
         },
         {
+          "opponent": "Salieri",
+          "sets": 7,
+          "wins": 6
+        },
+        {
           "opponent": "Fronk",
           "sets": 7,
           "wins": 6
@@ -2494,9 +2499,9 @@
           "wins": 6
         },
         {
-          "opponent": "Salieri",
+          "opponent": "J",
           "sets": 6,
-          "wins": 6
+          "wins": 4
         },
         {
           "opponent": "Aminas",
@@ -2512,11 +2517,6 @@
           "opponent": "Fanca",
           "sets": 5,
           "wins": 5
-        },
-        {
-          "opponent": "J",
-          "sets": 5,
-          "wins": 4
         },
         {
           "opponent": "Vodokex",
@@ -2625,6 +2625,11 @@
         },
         {
           "opponent": "Krav",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "Jamón con dulce de leche",
           "sets": 2,
           "wins": 2
         },
@@ -2764,11 +2769,6 @@
           "wins": 1
         },
         {
-          "opponent": "Jamón con dulce de leche",
-          "sets": 1,
-          "wins": 1
-        },
-        {
           "opponent": "Joserus",
           "sets": 1,
           "wins": 1
@@ -2810,6 +2810,11 @@
         },
         {
           "opponent": "Pepas",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "merume",
           "sets": 1,
           "wins": 1
         },
@@ -3015,12 +3020,12 @@
         }
       ],
       "events": 58,
-      "wins": 316,
-      "losses": 124,
+      "wins": 318,
+      "losses": 126,
       "upsets": 31,
       "bestPlace": 1,
       "bestEvent": "4 times",
-      "avgPlace": 6.1,
+      "avgPlace": 6.3,
       "avgSeed": 6,
       "characters": [
         {
@@ -3029,7 +3034,7 @@
         },
         {
           "name": "R.O.B.",
-          "usage": 24.7
+          "usage": 24.9
         },
         {
           "name": "Dr. Mario",
@@ -3037,7 +3042,7 @@
         },
         {
           "name": "Other",
-          "usage": 12.4
+          "usage": 12.3
         }
       ],
       "notableWins": [
@@ -3097,40 +3102,164 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 3,
-          "place": null,
+          "place": 17,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545170_2_0",
+              "setId": "110647510",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Quarter-Final",
-              "opponent": "Unknown",
-              "opponentPlayerId": null,
-              "score": "",
-              "outcome": "unknown",
+              "opponent": "merume",
+              "opponentPlayerId": "3644687",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 3,
-              "opponentSeed": null,
+              "opponentSeed": 30,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795890671,
               "phaseOrder": 1,
               "roundOrder": 2,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Lucas",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Lucas",
+                  "opponentCharacter": "Joker",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650330",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Salieri",
+              "opponentPlayerId": "1670804",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 3,
+              "opponentSeed": 20,
+              "isUpset": false,
+              "startedAt": 1795892623,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Lucas",
+                  "opponentCharacter": "Palutena",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Lucas",
+                  "opponentCharacter": "Palutena",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650389",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Jamón con dulce de leche",
+              "opponentPlayerId": "3945021",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 3,
+              "opponentSeed": 25,
+              "isUpset": false,
+              "startedAt": 1795894033,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Lucas",
+                  "opponentCharacter": "Peach",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "R.O.B.",
+                  "opponentCharacter": "Peach",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650397",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "J",
+              "opponentPlayerId": "3483673",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 3,
+              "opponentSeed": 11,
+              "isUpset": false,
+              "startedAt": 1795895388,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "R.O.B.",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "R.O.B.",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "R.O.B.",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Lucas": 5,
+            "R.O.B.": 4
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 3,
-              "place": null,
+              "place": 17,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Lucas": 5,
+                "R.O.B.": 4
+              }
             }
           ]
         },

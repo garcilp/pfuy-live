@@ -81,6 +81,11 @@
           "wins": 0
         },
         {
+          "opponent": "JoaquinYn",
+          "sets": 1,
+          "wins": 0
+        },
+        {
           "opponent": "IamPro104",
           "sets": 1,
           "wins": 1
@@ -213,28 +218,28 @@
       ],
       "events": 7,
       "wins": 17,
-      "losses": 31,
+      "losses": 33,
       "upsets": 2,
       "bestPlace": 25,
       "bestEvent": "4 times",
-      "avgPlace": 29.0,
+      "avgPlace": 29.6,
       "avgSeed": 34,
       "characters": [
         {
           "name": "Pokemon Trainer",
-          "usage": 50.5
+          "usage": 48.5
         },
         {
           "name": "Shulk",
-          "usage": 41.2
+          "usage": 40.6
         },
         {
           "name": "R.O.B.",
-          "usage": 7.2
+          "usage": 7.9
         },
         {
           "name": "Other",
-          "usage": 1.0
+          "usage": 3.0
         }
       ],
       "notableWins": [],
@@ -245,40 +250,94 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 33,
-          "place": null,
+          "place": 33,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526813_1_1",
+              "setId": "110647417",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "warwick",
               "opponentPlayerId": "4727436",
-              "score": "",
-              "outcome": "unknown",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 33,
               "opponentSeed": 32,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888149,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ridley",
+                  "opponentCharacter": "Steve",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "R.O.B.",
+                  "opponentCharacter": "Steve",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647453",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "JoaquinYn",
+              "opponentPlayerId": "5241086",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 33,
+              "opponentSeed": 41,
+              "isUpset": false,
+              "startedAt": 1795890848,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ridley",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Shulk",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "R.O.B.": 1,
+            "Ridley": 2,
+            "Shulk": 1
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 33,
-              "place": null,
+              "place": 33,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "R.O.B.": 1,
+                "Ridley": 2,
+                "Shulk": 1
+              }
             }
           ]
         },

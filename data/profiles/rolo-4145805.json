@@ -21,6 +21,21 @@
       "name": "Ultimate",
       "headToHead": [
         {
+          "opponent": "merume",
+          "sets": 5,
+          "wins": 3
+        },
+        {
+          "opponent": "Freakazoiid",
+          "sets": 5,
+          "wins": 0
+        },
+        {
+          "opponent": "Trim",
+          "sets": 4,
+          "wins": 0
+        },
+        {
           "opponent": "Yona",
           "sets": 4,
           "wins": 4
@@ -29,11 +44,6 @@
           "opponent": "Salieri",
           "sets": 4,
           "wins": 0
-        },
-        {
-          "opponent": "merume",
-          "sets": 4,
-          "wins": 2
         },
         {
           "opponent": "Pato",
@@ -46,19 +56,9 @@
           "wins": 1
         },
         {
-          "opponent": "Freakazoiid",
-          "sets": 4,
-          "wins": 0
-        },
-        {
           "opponent": "BITS",
           "sets": 3,
           "wins": 1
-        },
-        {
-          "opponent": "Trim",
-          "sets": 3,
-          "wins": 0
         },
         {
           "opponent": "elcusquerman",
@@ -153,7 +153,7 @@
         {
           "opponent": "Agualdemar",
           "sets": 2,
-          "wins": 1
+          "wins": 2
         },
         {
           "opponent": "Krav",
@@ -164,6 +164,11 @@
           "opponent": "Casipeta",
           "sets": 2,
           "wins": 0
+        },
+        {
+          "opponent": "nicolazer",
+          "sets": 2,
+          "wins": 2
         },
         {
           "opponent": "Basija",
@@ -326,35 +331,35 @@
           "wins": 0
         },
         {
-          "opponent": "nicolazer",
+          "opponent": "J",
           "sets": 1,
-          "wins": 1
+          "wins": 0
         }
       ],
       "events": 23,
-      "wins": 42,
-      "losses": 68,
+      "wins": 45,
+      "losses": 71,
       "upsets": 7,
       "bestPlace": 13,
       "bestEvent": "3 times",
-      "avgPlace": 21.6,
+      "avgPlace": 21.4,
       "avgSeed": 27,
       "characters": [
         {
           "name": "Cloud",
-          "usage": 79.3
+          "usage": 80.2
         },
         {
           "name": "Roy",
-          "usage": 8.7
+          "usage": 8.3
         },
         {
           "name": "Ganondorf",
-          "usage": 4.1
+          "usage": 4.0
         },
         {
           "name": "Other",
-          "usage": 7.9
+          "usage": 7.5
         }
       ],
       "notableWins": [
@@ -378,40 +383,222 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 23,
-          "place": null,
+          "place": 17,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526814_1_7",
+              "setId": "110647627",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "Agualdemar",
               "opponentPlayerId": "3322534",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 23,
               "opponentSeed": 42,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888344,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Cloud",
+                  "opponentCharacter": "Greninja",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Cloud",
+                  "opponentCharacter": "Wolf",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647631",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "J",
+              "opponentPlayerId": "3483673",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 23,
+              "opponentSeed": 10,
+              "isUpset": false,
+              "startedAt": 1795889672,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Cloud",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Cloud",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647657",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "nicolazer",
+              "opponentPlayerId": "4447090",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 23,
+              "opponentSeed": 34,
+              "isUpset": false,
+              "startedAt": 1795890887,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Cloud",
+                  "opponentCharacter": "Roy",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Cloud",
+                  "opponentCharacter": "Roy",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650328",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Trim",
+              "opponentPlayerId": "599412",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 23,
+              "opponentSeed": 12,
+              "isUpset": false,
+              "startedAt": 1795892261,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Cloud",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Cloud",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650388",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "merume",
+              "opponentPlayerId": "3644687",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 23,
+              "opponentSeed": 30,
+              "isUpset": false,
+              "startedAt": 1795895416,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Cloud",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Cloud",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650396",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Freakazoiid",
+              "opponentPlayerId": "3008029",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 23,
+              "opponentSeed": 16,
+              "isUpset": false,
+              "startedAt": 1795895730,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Cloud",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Cloud",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Cloud": 12
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 23,
-              "place": null,
+              "place": 17,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Cloud": 12
+              }
             }
           ]
         },

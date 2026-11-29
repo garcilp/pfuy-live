@@ -6290,6 +6290,11 @@
           "wins": 1
         },
         {
+          "opponent": "Belipe",
+          "sets": 9,
+          "wins": 2
+        },
+        {
           "opponent": "Casipeta",
           "sets": 9,
           "wins": 2
@@ -6298,11 +6303,6 @@
           "opponent": "Salieri",
           "sets": 9,
           "wins": 6
-        },
-        {
-          "opponent": "Belipe",
-          "sets": 8,
-          "wins": 2
         },
         {
           "opponent": "Trim",
@@ -6325,19 +6325,24 @@
           "wins": 2
         },
         {
+          "opponent": "FaaQ",
+          "sets": 6,
+          "wins": 0
+        },
+        {
           "opponent": "Aminas",
           "sets": 5,
           "wins": 3
         },
         {
-          "opponent": "FaaQ",
-          "sets": 5,
-          "wins": 0
-        },
-        {
           "opponent": "Sigma",
           "sets": 5,
           "wins": 3
+        },
+        {
+          "opponent": "Krav",
+          "sets": 5,
+          "wins": 5
         },
         {
           "opponent": "UDru",
@@ -6375,9 +6380,9 @@
           "wins": 0
         },
         {
-          "opponent": "Krav",
+          "opponent": "ENEMA",
           "sets": 4,
-          "wins": 4
+          "wins": 3
         },
         {
           "opponent": "warwick",
@@ -6433,11 +6438,6 @@
           "opponent": "elcusquerman",
           "sets": 3,
           "wins": 3
-        },
-        {
-          "opponent": "ENEMA",
-          "sets": 3,
-          "wins": 2
         },
         {
           "opponent": "Cryos",
@@ -6640,6 +6640,16 @@
           "wins": 1
         },
         {
+          "opponent": "SFAN",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Snoobie-doo",
+          "sets": 1,
+          "wins": 1
+        },
+        {
           "opponent": "dabyall",
           "sets": 1,
           "wins": 0
@@ -6676,21 +6686,21 @@
         }
       ],
       "events": 39,
-      "wins": 124,
-      "losses": 109,
-      "upsets": 24,
+      "wins": 128,
+      "losses": 111,
+      "upsets": 25,
       "bestPlace": 2,
       "bestEvent": "Mashito? GO! #8 · Smash Ultimate singles",
-      "avgPlace": 15.6,
+      "avgPlace": 15.4,
       "avgSeed": 19,
       "characters": [
         {
           "name": "Donkey Kong",
-          "usage": 69.8
+          "usage": 70.4
         },
         {
           "name": "Ganondorf",
-          "usage": 18.1
+          "usage": 17.7
         },
         {
           "name": "Cloud",
@@ -6698,7 +6708,7 @@
         },
         {
           "name": "Other",
-          "usage": 7.7
+          "usage": 7.6
         }
       ],
       "notableWins": [
@@ -6758,40 +6768,214 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 6,
-          "place": null,
+          "place": 7,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545170_2_2",
+              "setId": "110647512",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Quarter-Final",
-              "opponent": "Unknown",
-              "opponentPlayerId": null,
-              "score": "",
-              "outcome": "unknown",
+              "opponent": "SFAN",
+              "opponentPlayerId": "1385949",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 6,
-              "opponentSeed": null,
+              "opponentSeed": 27,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889777,
               "phaseOrder": 1,
               "roundOrder": 2,
               "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650325",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Snoobie-doo",
+              "opponentPlayerId": "5332338",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 6,
+              "opponentSeed": 21,
+              "isUpset": false,
+              "startedAt": 1795892687,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
               "games": []
+            },
+            {
+              "setId": "110650337",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "Krav",
+              "opponentPlayerId": "3101855",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 6,
+              "opponentSeed": 32,
+              "isUpset": false,
+              "startedAt": 1795893300,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": []
+            },
+            {
+              "setId": "110650343",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "Belipe",
+              "opponentPlayerId": "1398327",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 6,
+              "opponentSeed": 4,
+              "isUpset": false,
+              "startedAt": 1795897010,
+              "phaseOrder": 2,
+              "roundOrder": 3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Falco",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Falco",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Falco",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650403",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 4",
+              "opponent": "ENEMA",
+              "opponentPlayerId": "1244528",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 6,
+              "opponentSeed": 5,
+              "isUpset": true,
+              "startedAt": 1795897941,
+              "phaseOrder": 2,
+              "roundOrder": -6,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110660914",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Top 8",
+              "round": "Losers Round 1",
+              "opponent": "FaaQ",
+              "opponentPlayerId": "3403070",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 6,
+              "opponentSeed": 7,
+              "isUpset": false,
+              "startedAt": 1795901583,
+              "phaseOrder": 3,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Donkey Kong": 11
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 6,
-              "place": null,
+              "place": 7,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Donkey Kong": 11
+              }
             }
           ]
         },

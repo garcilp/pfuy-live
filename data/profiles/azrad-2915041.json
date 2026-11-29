@@ -3825,6 +3825,11 @@
           "wins": 1
         },
         {
+          "opponent": "Lucho",
+          "sets": 6,
+          "wins": 2
+        },
+        {
           "opponent": "Freakazoiid",
           "sets": 5,
           "wins": 3
@@ -3833,11 +3838,6 @@
           "opponent": "Belipe",
           "sets": 5,
           "wins": 0
-        },
-        {
-          "opponent": "Lucho",
-          "sets": 5,
-          "wins": 1
         },
         {
           "opponent": "Catwo",
@@ -3870,6 +3870,11 @@
           "wins": 2
         },
         {
+          "opponent": "Lazerth",
+          "sets": 3,
+          "wins": 0
+        },
+        {
           "opponent": "elcusquerman",
           "sets": 3,
           "wins": 2
@@ -3883,6 +3888,21 @@
           "opponent": "Hora",
           "sets": 3,
           "wins": 0
+        },
+        {
+          "opponent": "RIGONARDO",
+          "sets": 2,
+          "wins": 0
+        },
+        {
+          "opponent": "BugSmasher",
+          "sets": 2,
+          "wins": 1
+        },
+        {
+          "opponent": "J",
+          "sets": 2,
+          "wins": 1
         },
         {
           "opponent": "Vodokex",
@@ -4005,11 +4025,6 @@
           "wins": 0
         },
         {
-          "opponent": "Lazerth",
-          "sets": 2,
-          "wins": 0
-        },
-        {
           "opponent": "OmegaX",
           "sets": 2,
           "wins": 0
@@ -4022,7 +4037,7 @@
         {
           "opponent": "s0uler",
           "sets": 1,
-          "wins": 0
+          "wins": 1
         },
         {
           "opponent": "Galletas con Membrillo",
@@ -4105,11 +4120,6 @@
           "wins": 1
         },
         {
-          "opponent": "RIGONARDO",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "DD",
           "sets": 1,
           "wins": 1
@@ -4123,11 +4133,6 @@
           "opponent": "BenjiGG",
           "sets": 1,
           "wins": 0
-        },
-        {
-          "opponent": "J",
-          "sets": 1,
-          "wins": 1
         },
         {
           "opponent": "Trim",
@@ -4235,11 +4240,6 @@
           "wins": 0
         },
         {
-          "opponent": "BugSmasher",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "ElChev@",
           "sets": 1,
           "wins": 0
@@ -4271,29 +4271,29 @@
         }
       ],
       "events": 27,
-      "wins": 59,
-      "losses": 99,
-      "upsets": 12,
+      "wins": 62,
+      "losses": 102,
+      "upsets": 13,
       "bestPlace": 5,
       "bestEvent": "Mashito? GO! #7 · Ultimate Singles",
-      "avgPlace": 25.7,
+      "avgPlace": 25.2,
       "avgSeed": 30,
       "characters": [
         {
           "name": "Mii Brawler",
-          "usage": 41.0
+          "usage": 43.2
         },
         {
           "name": "Wolf",
-          "usage": 34.4
+          "usage": 33.1
         },
         {
           "name": "Terry",
-          "usage": 17.7
+          "usage": 17.0
         },
         {
           "name": "Other",
-          "usage": 6.9
+          "usage": 6.6
         }
       ],
       "notableWins": [],
@@ -4304,40 +4304,222 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 18,
-          "place": null,
+          "place": 13,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526814_1_3",
+              "setId": "110647623",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "s0uler",
               "opponentPlayerId": "5275264",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 18,
               "opponentSeed": 47,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888331,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Pit",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647629",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "Lazerth",
+              "opponentPlayerId": "1010061",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 18,
+              "opponentSeed": 15,
+              "isUpset": false,
+              "startedAt": 1795890110,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Villager",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Villager",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650319",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Lucho",
+              "opponentPlayerId": "2390380",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 18,
+              "opponentSeed": 13,
+              "isUpset": true,
+              "startedAt": 1795892174,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650334",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "RIGONARDO",
+              "opponentPlayerId": "1244573",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 18,
+              "opponentSeed": 1,
+              "isUpset": false,
+              "startedAt": 1795894588,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Pokemon Trainer",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Pokemon Trainer",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650398",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "BugSmasher",
+              "opponentPlayerId": "328352",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 18,
+              "opponentSeed": 31,
+              "isUpset": false,
+              "startedAt": 1795895588,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650402",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 3",
+              "opponent": "J",
+              "opponentPlayerId": "3483673",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 18,
+              "opponentSeed": 11,
+              "isUpset": false,
+              "startedAt": 1795896405,
+              "phaseOrder": 2,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Mii Brawler",
+                  "opponentCharacter": "Little Mac",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Mii Brawler": 12
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 18,
-              "place": null,
+              "place": 13,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Mii Brawler": 12
+              }
             }
           ]
         },

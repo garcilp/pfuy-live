@@ -33,8 +33,8 @@
         },
         {
           "opponent": "Gerix",
-          "sets": 3,
-          "wins": 3
+          "sets": 4,
+          "wins": 4
         },
         {
           "opponent": "Tintokill",
@@ -58,6 +58,11 @@
         },
         {
           "opponent": "J",
+          "sets": 2,
+          "wins": 0
+        },
+        {
+          "opponent": "Mitsu",
           "sets": 2,
           "wins": 0
         },
@@ -107,6 +112,11 @@
           "wins": 0
         },
         {
+          "opponent": "Freakazoiid",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "Belipe",
           "sets": 2,
           "wins": 0
@@ -143,11 +153,6 @@
         },
         {
           "opponent": "Link",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Mitsu",
           "sets": 1,
           "wins": 0
         },
@@ -282,9 +287,14 @@
           "wins": 1
         },
         {
-          "opponent": "Cryos",
+          "opponent": "Trim",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "s0uler",
+          "sets": 1,
+          "wins": 1
         },
         {
           "opponent": "FvckFalcon",
@@ -293,11 +303,6 @@
         },
         {
           "opponent": "Azrad",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Freakazoiid",
           "sets": 1,
           "wins": 0
         },
@@ -358,29 +363,29 @@
         }
       ],
       "events": 17,
-      "wins": 33,
-      "losses": 61,
-      "upsets": 2,
+      "wins": 35,
+      "losses": 64,
+      "upsets": 3,
       "bestPlace": 17,
-      "bestEvent": "Ultimate Smashdown #22 · Ultimate Singles",
-      "avgPlace": 27.0,
+      "bestEvent": "2 times",
+      "avgPlace": 26.4,
       "avgSeed": 33,
       "characters": [
         {
           "name": "Link",
-          "usage": 81.4
+          "usage": 81.3
         },
         {
           "name": "Zero Suit Samus",
-          "usage": 14.2
+          "usage": 14.5
         },
         {
           "name": "Zelda",
-          "usage": 2.0
+          "usage": 1.9
         },
         {
           "name": "Other",
-          "usage": 2.5
+          "usage": 2.3
         }
       ],
       "notableWins": [],
@@ -391,40 +396,191 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 39,
-          "place": null,
+          "place": 17,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526814_1_5",
+              "setId": "110647630",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
-              "round": "Winners Round 1",
-              "opponent": "Cryos",
-              "opponentPlayerId": "4837625",
-              "score": "",
-              "outcome": "unknown",
+              "round": "Winners Quarter-Final",
+              "opponent": "Mitsu",
+              "opponentPlayerId": "557903",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 39,
-              "opponentSeed": 26,
+              "opponentSeed": 7,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795890896,
               "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Link",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Zero Suit Samus",
+                  "opponentCharacter": "Ken",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647658",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "s0uler",
+              "opponentPlayerId": "5275264",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 39,
+              "opponentSeed": 47,
+              "isUpset": false,
+              "startedAt": 1795891636,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Link",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Link",
+                  "opponentCharacter": "Pit",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650323",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Freakazoiid",
+              "opponentPlayerId": "3008029",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 26,
+              "opponentSeed": 16,
+              "isUpset": false,
+              "startedAt": 1795892207,
+              "phaseOrder": 2,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Link",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Zero Suit Samus",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650385",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Gerix",
+              "opponentPlayerId": "1033952",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 26,
+              "opponentSeed": 19,
+              "isUpset": true,
+              "startedAt": 1795894025,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Link",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Link",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650393",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Trim",
+              "opponentPlayerId": "599412",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 26,
+              "opponentSeed": 12,
+              "isUpset": false,
+              "startedAt": 1795895426,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Link",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Link",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Link": 8,
+            "Zero Suit Samus": 2
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 39,
-              "place": null,
+              "place": 17,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Link": 8,
+                "Zero Suit Samus": 2
+              }
             }
           ]
         },

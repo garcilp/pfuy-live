@@ -682,6 +682,11 @@
           "wins": 3
         },
         {
+          "opponent": "ENEMA",
+          "sets": 9,
+          "wins": 1
+        },
+        {
           "opponent": "Freakazoiid",
           "sets": 9,
           "wins": 9
@@ -692,14 +697,14 @@
           "wins": 3
         },
         {
-          "opponent": "ENEMA",
-          "sets": 8,
-          "wins": 1
-        },
-        {
           "opponent": "ZAPO",
           "sets": 7,
           "wins": 0
+        },
+        {
+          "opponent": "Casipeta",
+          "sets": 7,
+          "wins": 1
         },
         {
           "opponent": "Azrad",
@@ -712,9 +717,19 @@
           "wins": 5
         },
         {
+          "opponent": "TowasPato",
+          "sets": 6,
+          "wins": 6
+        },
+        {
           "opponent": "Belipe",
           "sets": 6,
           "wins": 0
+        },
+        {
+          "opponent": "Lucho",
+          "sets": 6,
+          "wins": 3
         },
         {
           "opponent": "Ketcha",
@@ -725,21 +740,6 @@
           "opponent": "RIGONARDO",
           "sets": 6,
           "wins": 0
-        },
-        {
-          "opponent": "Casipeta",
-          "sets": 6,
-          "wins": 0
-        },
-        {
-          "opponent": "TowasPato",
-          "sets": 5,
-          "wins": 5
-        },
-        {
-          "opponent": "Lucho",
-          "sets": 5,
-          "wins": 3
         },
         {
           "opponent": "Hora",
@@ -852,9 +852,19 @@
           "wins": 3
         },
         {
+          "opponent": "Lazerth",
+          "sets": 3,
+          "wins": 0
+        },
+        {
           "opponent": "Pulga",
           "sets": 2,
           "wins": 0
+        },
+        {
+          "opponent": "Elpi Rata",
+          "sets": 2,
+          "wins": 2
         },
         {
           "opponent": "Gerix",
@@ -912,11 +922,6 @@
           "wins": 2
         },
         {
-          "opponent": "Lazerth",
-          "sets": 2,
-          "wins": 0
-        },
-        {
           "opponent": "ElChev@",
           "sets": 2,
           "wins": 2
@@ -945,11 +950,6 @@
           "opponent": "RandomX",
           "sets": 2,
           "wins": 0
-        },
-        {
-          "opponent": "Elpi Rata",
-          "sets": 1,
-          "wins": 1
         },
         {
           "opponent": "Misheon",
@@ -1133,32 +1133,44 @@
         }
       ],
       "events": 42,
-      "wins": 132,
-      "losses": 117,
-      "upsets": 23,
+      "wins": 135,
+      "losses": 120,
+      "upsets": 24,
       "bestPlace": 5,
       "bestEvent": "Mashito GO! #5 · Smash Ultimate singles",
-      "avgPlace": 16.0,
+      "avgPlace": 15.9,
       "avgSeed": 17,
       "characters": [
         {
           "name": "Palutena",
-          "usage": 76.8
+          "usage": 77.0
         },
         {
           "name": "Robin",
-          "usage": 9.1
+          "usage": 9.3
         },
         {
           "name": "Byleth",
-          "usage": 4.6
+          "usage": 4.5
         },
         {
           "name": "Other",
-          "usage": 9.5
+          "usage": 9.3
         }
       ],
       "notableWins": [
+        {
+          "opponent": "Casipeta",
+          "seed": 3,
+          "ownSeed": 20,
+          "upsetFactor": 6.666666666666667,
+          "score": "2–0",
+          "phase": "Bracket",
+          "round": "Winners Round 1",
+          "event": "Mashito? GO! #9 · Smash Ultimate singles",
+          "date": "2026-11-28",
+          "count": 1
+        },
         {
           "opponent": "Fronk",
           "seed": 9,
@@ -1179,40 +1191,230 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 13,
-          "place": null,
+          "place": 13,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545171_2_1",
+              "setId": "110647283",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Quarter-Final",
-              "opponent": "Unknown",
-              "opponentPlayerId": null,
-              "score": "",
-              "outcome": "unknown",
+              "opponent": "Lucho",
+              "opponentPlayerId": "2390380",
+              "score": "1–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 13,
-              "opponentSeed": null,
+              "opponentSeed": 20,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795890286,
               "phaseOrder": 1,
               "roundOrder": 2,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Palutena",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Robin",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Robin",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647313",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 1",
+              "opponent": "TowasPato",
+              "opponentPlayerId": "3332659",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 13,
+              "opponentSeed": 37,
+              "isUpset": false,
+              "startedAt": 1795890877,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Palutena",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Palutena",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650330",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Casipeta",
+              "opponentPlayerId": "1244662",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 20,
+              "opponentSeed": 3,
+              "isUpset": true,
+              "startedAt": 1795892623,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Palutena",
+                  "opponentCharacter": "Lucas",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Palutena",
+                  "opponentCharacter": "Lucas",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650340",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "Lazerth",
+              "opponentPlayerId": "1010061",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 20,
+              "opponentSeed": 15,
+              "isUpset": false,
+              "startedAt": 1795895378,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Palutena",
+                  "opponentCharacter": "Villager",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Palutena",
+                  "opponentCharacter": "Villager",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650392",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Elpi Rata",
+              "opponentPlayerId": "1018178",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 20,
+              "opponentSeed": 29,
+              "isUpset": false,
+              "startedAt": 1795896326,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Palutena",
+                  "opponentCharacter": "Hero",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Palutena",
+                  "opponentCharacter": "Hero",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650399",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 3",
+              "opponent": "ENEMA",
+              "opponentPlayerId": "1244528",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 20,
+              "opponentSeed": 5,
+              "isUpset": false,
+              "startedAt": 1795896906,
+              "phaseOrder": 2,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Palutena",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Palutena",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Palutena": 11,
+            "Robin": 2
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 13,
-              "place": null,
+              "place": 13,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Palutena": 11,
+                "Robin": 2
+              }
             }
           ]
         },

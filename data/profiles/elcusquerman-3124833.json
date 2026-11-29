@@ -194,17 +194,17 @@
           "wins": 5
         },
         {
+          "opponent": "merume",
+          "sets": 5,
+          "wins": 4
+        },
+        {
           "opponent": "Sigma",
           "sets": 5,
           "wins": 1
         },
         {
           "opponent": "Gerix",
-          "sets": 4,
-          "wins": 4
-        },
-        {
-          "opponent": "merume",
           "sets": 4,
           "wins": 4
         },
@@ -666,11 +666,11 @@
       ],
       "events": 38,
       "wins": 89,
-      "losses": 128,
+      "losses": 130,
       "upsets": 7,
       "bestPlace": 9,
       "bestEvent": "Ultimate Smashdown #33 · Ultimate Singles",
-      "avgPlace": 25.1,
+      "avgPlace": 25.3,
       "avgSeed": 28,
       "characters": [
         {
@@ -690,40 +690,102 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 22,
-          "place": null,
+          "place": 33,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545170_1_7",
+              "setId": "110647509",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "Misheon",
               "opponentPlayerId": "3118601",
-              "score": "",
-              "outcome": "unknown",
+              "score": "1–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 22,
               "opponentSeed": 43,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888415,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Zelda",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Zelda",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Zelda",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647542",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 1",
+              "opponent": "merume",
+              "opponentPlayerId": "3644687",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 22,
+              "opponentSeed": 30,
+              "isUpset": false,
+              "startedAt": 1795891005,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Zelda",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Zelda",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Zelda",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Zelda": 6
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 22,
-              "place": null,
+              "place": 33,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Zelda": 6
+              }
             }
           ]
         },

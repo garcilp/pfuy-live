@@ -1236,7 +1236,7 @@
       "headToHead": [
         {
           "opponent": "Mitsu",
-          "sets": 25,
+          "sets": 26,
           "wins": 4
         },
         {
@@ -1256,7 +1256,7 @@
         },
         {
           "opponent": "ZAPO",
-          "sets": 13,
+          "sets": 14,
           "wins": 6
         },
         {
@@ -1295,6 +1295,11 @@
           "wins": 6
         },
         {
+          "opponent": "Darkflame",
+          "sets": 7,
+          "wins": 5
+        },
+        {
           "opponent": "Marroll",
           "sets": 7,
           "wins": 0
@@ -1308,11 +1313,6 @@
           "opponent": "Aminas",
           "sets": 6,
           "wins": 6
-        },
-        {
-          "opponent": "Darkflame",
-          "sets": 6,
-          "wins": 4
         },
         {
           "opponent": "Gerix",
@@ -1415,6 +1415,16 @@
           "wins": 2
         },
         {
+          "opponent": "Salieri",
+          "sets": 3,
+          "wins": 3
+        },
+        {
+          "opponent": "Azrad",
+          "sets": 3,
+          "wins": 3
+        },
+        {
           "opponent": "Cerdo",
           "sets": 3,
           "wins": 2
@@ -1460,17 +1470,17 @@
           "wins": 2
         },
         {
+          "opponent": "Jamón con dulce de leche",
+          "sets": 2,
+          "wins": 2
+        },
+        {
           "opponent": "Sigma",
           "sets": 2,
           "wins": 2
         },
         {
           "opponent": "Thithi",
-          "sets": 2,
-          "wins": 2
-        },
-        {
-          "opponent": "Salieri",
           "sets": 2,
           "wins": 2
         },
@@ -1506,11 +1516,6 @@
         },
         {
           "opponent": "Frog-CT",
-          "sets": 2,
-          "wins": 2
-        },
-        {
-          "opponent": "Azrad",
           "sets": 2,
           "wins": 2
         },
@@ -1555,11 +1560,6 @@
           "wins": 1
         },
         {
-          "opponent": "Jamón con dulce de leche",
-          "sets": 1,
-          "wins": 1
-        },
-        {
           "opponent": "Gaby",
           "sets": 1,
           "wins": 1
@@ -1578,11 +1578,6 @@
           "opponent": "SFAN",
           "sets": 1,
           "wins": 1
-        },
-        {
-          "opponent": "DJGA",
-          "sets": 1,
-          "wins": 0
         },
         {
           "opponent": "Pencil",
@@ -1806,25 +1801,25 @@
         }
       ],
       "events": 46,
-      "wins": 260,
-      "losses": 95,
-      "upsets": 28,
+      "wins": 264,
+      "losses": 97,
+      "upsets": 29,
       "bestPlace": 1,
       "bestEvent": "Montevideo Melee Monthly 2019 #6 · Ultimate Singles",
-      "avgPlace": 6.5,
+      "avgPlace": 6.4,
       "avgSeed": 8,
       "characters": [
         {
           "name": "Villager",
-          "usage": 88.3
+          "usage": 88.6
         },
         {
           "name": "Mega Man",
-          "usage": 9.0
+          "usage": 8.8
         },
         {
           "name": "Jigglypuff",
-          "usage": 1.2
+          "usage": 1.1
         },
         {
           "name": "Other",
@@ -1888,40 +1883,246 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 15,
-          "place": null,
+          "place": 5,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526814_1_2",
+              "setId": "110647629",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
-              "round": "Winners Round 1",
-              "opponent": "DJGA",
-              "opponentPlayerId": "5693558",
-              "score": "",
-              "outcome": "unknown",
+              "round": "Winners Quarter-Final",
+              "opponent": "Azrad",
+              "opponentPlayerId": "2915041",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 15,
-              "opponentSeed": 50,
+              "opponentSeed": 18,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795890110,
               "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Villager",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Villager",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650331",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Jamón con dulce de leche",
+              "opponentPlayerId": "3945021",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 15,
+              "opponentSeed": 25,
+              "isUpset": false,
+              "startedAt": 1795892969,
+              "phaseOrder": 2,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Villager",
+                  "opponentCharacter": "Peach",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Villager",
+                  "opponentCharacter": "Peach",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650340",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "Salieri",
+              "opponentPlayerId": "1670804",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 15,
+              "opponentSeed": 20,
+              "isUpset": false,
+              "startedAt": 1795895378,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Villager",
+                  "opponentCharacter": "Palutena",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Villager",
+                  "opponentCharacter": "Palutena",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650345",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "Darkflame",
+              "opponentPlayerId": "1446472",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 15,
+              "opponentSeed": 9,
+              "isUpset": true,
+              "startedAt": 1795896877,
+              "phaseOrder": 2,
+              "roundOrder": 3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Villager",
+                  "opponentCharacter": "Kazuya",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Villager",
+                  "opponentCharacter": "Kazuya",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110660901",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Top 8",
+              "round": "Winners Semi-Final",
+              "opponent": "ZAPO",
+              "opponentPlayerId": "1260018",
+              "score": "2–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 3,
+              "opponentSeed": 2,
+              "isUpset": false,
+              "startedAt": 1795901621,
+              "phaseOrder": 3,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Villager",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Villager",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Villager",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Villager",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 5,
+                  "character": "Villager",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110660915",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Top 8",
+              "round": "Losers Quarter-Final",
+              "opponent": "Mitsu",
+              "opponentPlayerId": "557903",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 3,
+              "opponentSeed": 8,
+              "isUpset": false,
+              "startedAt": 1795902687,
+              "phaseOrder": 3,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Villager",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Villager",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Villager",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Villager": 16
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 15,
-              "place": null,
+              "place": 5,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Villager": 16
+              }
             }
           ]
         },

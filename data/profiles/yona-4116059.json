@@ -1316,6 +1316,11 @@
           "wins": 1
         },
         {
+          "opponent": "#Washu",
+          "sets": 1,
+          "wins": 0
+        },
+        {
           "opponent": "Lucho",
           "sets": 1,
           "wins": 0
@@ -1323,28 +1328,28 @@
       ],
       "events": 10,
       "wins": 4,
-      "losses": 29,
+      "losses": 31,
       "upsets": 0,
       "bestPlace": 23,
       "bestEvent": "Ultimate Smashdown #24 · Categoria B",
-      "avgPlace": 34.6,
+      "avgPlace": 34.4,
       "avgSeed": 39,
       "characters": [
         {
           "name": "Piranha Plant",
-          "usage": 28.8
+          "usage": 27.1
         },
         {
           "name": "Mii Brawler",
-          "usage": 24.2
+          "usage": 22.9
         },
         {
           "name": "Pikachu",
-          "usage": 19.7
+          "usage": 22.9
         },
         {
           "name": "Other",
-          "usage": 27.3
+          "usage": 27.1
         }
       ],
       "notableWins": [],
@@ -1355,40 +1360,92 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 45,
-          "place": null,
+          "place": 33,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545171_1_3",
+              "setId": "110647277",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "Lucho",
               "opponentPlayerId": "2390380",
-              "score": "",
-              "outcome": "unknown",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 45,
               "opponentSeed": 20,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888449,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647312",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 1",
+              "opponent": "#Washu",
+              "opponentPlayerId": "4837961",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 45,
+              "opponentSeed": 28,
+              "isUpset": false,
+              "startedAt": 1795890772,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Rosalina",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Rosalina",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Incineroar": 1,
+            "Pikachu": 3
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 45,
-              "place": null,
+              "place": 33,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Incineroar": 1,
+                "Pikachu": 3
+              }
             }
           ]
         },

@@ -1256,7 +1256,7 @@
         },
         {
           "opponent": "ZAPO",
-          "sets": 28,
+          "sets": 29,
           "wins": 20
         },
         {
@@ -1275,14 +1275,14 @@
           "wins": 15
         },
         {
+          "opponent": "Mitsu",
+          "sets": 17,
+          "wins": 2
+        },
+        {
           "opponent": "Trim",
           "sets": 16,
           "wins": 11
-        },
-        {
-          "opponent": "Mitsu",
-          "sets": 16,
-          "wins": 1
         },
         {
           "opponent": "Marroll",
@@ -1291,8 +1291,8 @@
         },
         {
           "opponent": "Belipe",
-          "sets": 13,
-          "wins": 7
+          "sets": 14,
+          "wins": 8
         },
         {
           "opponent": "Catwo",
@@ -1308,6 +1308,11 @@
           "opponent": "Aminas",
           "sets": 11,
           "wins": 11
+        },
+        {
+          "opponent": "FaaQ",
+          "sets": 10,
+          "wins": 6
         },
         {
           "opponent": "Pritah",
@@ -1333,11 +1338,6 @@
           "opponent": "Lucho",
           "sets": 9,
           "wins": 8
-        },
-        {
-          "opponent": "FaaQ",
-          "sets": 9,
-          "wins": 6
         },
         {
           "opponent": "Pos3idóN",
@@ -1445,6 +1445,11 @@
           "wins": 3
         },
         {
+          "opponent": "SFAN",
+          "sets": 3,
+          "wins": 3
+        },
+        {
           "opponent": "Iguana",
           "sets": 3,
           "wins": 1
@@ -1510,6 +1515,11 @@
           "wins": 2
         },
         {
+          "opponent": "Azrad",
+          "sets": 2,
+          "wins": 2
+        },
+        {
           "opponent": "kalarse",
           "sets": 2,
           "wins": 2
@@ -1531,6 +1541,11 @@
         },
         {
           "opponent": "#Washu",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "warwick",
           "sets": 2,
           "wins": 2
         },
@@ -1563,11 +1578,6 @@
           "opponent": "Player 1",
           "sets": 2,
           "wins": 1
-        },
-        {
-          "opponent": "SFAN",
-          "sets": 2,
-          "wins": 2
         },
         {
           "opponent": "Garox",
@@ -1621,11 +1631,6 @@
         },
         {
           "opponent": "josiulus",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Azrad",
           "sets": 1,
           "wins": 1
         },
@@ -1696,11 +1701,6 @@
         },
         {
           "opponent": "RoLo",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "warwick",
           "sets": 1,
           "wins": 1
         },
@@ -1936,12 +1936,12 @@
         }
       ],
       "events": 67,
-      "wins": 394,
-      "losses": 144,
+      "wins": 399,
+      "losses": 146,
       "upsets": 42,
       "bestPlace": 2,
       "bestEvent": "10 times",
-      "avgPlace": 5.5,
+      "avgPlace": 5.4,
       "avgSeed": 4,
       "characters": [
         {
@@ -1950,15 +1950,15 @@
         },
         {
           "name": "Ganondorf",
-          "usage": 19.7
+          "usage": 19.3
         },
         {
           "name": "Joker",
-          "usage": 5.7
+          "usage": 5.6
         },
         {
           "name": "Other",
-          "usage": 17.9
+          "usage": 18.4
         }
       ],
       "notableWins": [
@@ -2018,40 +2018,289 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 1,
-          "place": null,
+          "place": 3,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526813_2_0",
+              "setId": "110647424",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Quarter-Final",
-              "opponent": "Unknown",
-              "opponentPlayerId": null,
-              "score": "",
-              "outcome": "unknown",
+              "opponent": "warwick",
+              "opponentPlayerId": "4727436",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 1,
-              "opponentSeed": null,
+              "opponentSeed": 32,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889711,
               "phaseOrder": 1,
               "roundOrder": 2,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Cloud",
+                  "opponentCharacter": "Steve",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Cloud",
+                  "opponentCharacter": "Steve",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650318",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "SFAN",
+              "opponentPlayerId": "1385949",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 1,
+              "opponentSeed": 27,
+              "isUpset": false,
+              "startedAt": 1795892643,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pyra & Mythra",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Pyra & Mythra",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650334",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "Azrad",
+              "opponentPlayerId": "2915041",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 1,
+              "opponentSeed": 18,
+              "isUpset": false,
+              "startedAt": 1795894588,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650342",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "Mitsu",
+              "opponentPlayerId": "557903",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 1,
+              "opponentSeed": 7,
+              "isUpset": false,
+              "startedAt": 1795897878,
+              "phaseOrder": 2,
+              "roundOrder": 3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110660900",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Top 8",
+              "round": "Winners Semi-Final",
+              "opponent": "Belipe",
+              "opponentPlayerId": "1398327",
+              "score": "3–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 1,
+              "opponentSeed": 4,
+              "isUpset": false,
+              "startedAt": 1795901565,
+              "phaseOrder": 3,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Toon Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Toon Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Falco",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110660902",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Top 8",
+              "round": "Winners Final",
+              "opponent": "ZAPO",
+              "opponentPlayerId": "1260018",
+              "score": "2–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 1,
+              "opponentSeed": 2,
+              "isUpset": false,
+              "startedAt": 1795903145,
+              "phaseOrder": 3,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Cloud",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Cloud",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "win"
+                },
+                {
+                  "game": 5,
+                  "character": "Cloud",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110660918",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Top 8",
+              "round": "Losers Final",
+              "opponent": "FaaQ",
+              "opponentPlayerId": "3403070",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 1,
+              "opponentSeed": 7,
+              "isUpset": false,
+              "startedAt": 1795906345,
+              "phaseOrder": 3,
+              "roundOrder": -6,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Cloud",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Pyra & Mythra",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Cloud": 6,
+            "Pokemon Trainer": 10,
+            "Pyra & Mythra": 3
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 1,
-              "place": null,
+              "place": 3,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Cloud": 6,
+                "Pokemon Trainer": 10,
+                "Pyra & Mythra": 3
+              }
             }
           ]
         },

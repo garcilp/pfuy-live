@@ -1437,7 +1437,7 @@
         {
           "opponent": "Gerix",
           "sets": 4,
-          "wins": 3
+          "wins": 4
         },
         {
           "opponent": "Alberti",
@@ -1470,8 +1470,18 @@
           "wins": 0
         },
         {
+          "opponent": "RIGONARDO",
+          "sets": 3,
+          "wins": 0
+        },
+        {
           "opponent": "Rockletz",
           "sets": 3,
+          "wins": 0
+        },
+        {
+          "opponent": "Lucho",
+          "sets": 2,
           "wins": 0
         },
         {
@@ -1496,11 +1506,6 @@
         },
         {
           "opponent": "UDru",
-          "sets": 2,
-          "wins": 0
-        },
-        {
-          "opponent": "RIGONARDO",
           "sets": 2,
           "wins": 0
         },
@@ -1551,11 +1556,6 @@
         },
         {
           "opponent": "Maxeer",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Lucho",
           "sets": 1,
           "wins": 0
         },
@@ -1681,6 +1681,11 @@
         },
         {
           "opponent": "Snoobie-doo",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Catwo",
           "sets": 1,
           "wins": 0
         },
@@ -1876,8 +1881,8 @@
         }
       ],
       "events": 23,
-      "wins": 59,
-      "losses": 81,
+      "wins": 60,
+      "losses": 84,
       "upsets": 7,
       "bestPlace": 17,
       "bestEvent": "5 times",
@@ -1886,19 +1891,19 @@
       "characters": [
         {
           "name": "Sonic",
-          "usage": 49.7
+          "usage": 51.1
         },
         {
           "name": "Ridley",
-          "usage": 21.3
+          "usage": 20.8
         },
         {
           "name": "Little Mac",
-          "usage": 4.1
+          "usage": 3.9
         },
         {
           "name": "Other",
-          "usage": 24.9
+          "usage": 24.2
         }
       ],
       "notableWins": [],
@@ -1909,40 +1914,166 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 27,
-          "place": null,
+          "place": 25,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545170_1_5",
+              "setId": "110647507",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "Gerix",
               "opponentPlayerId": "1033952",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 27,
               "opponentSeed": 38,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888406,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Sonic",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Ridley",
+                  "opponentCharacter": "Piranha Plant",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647512",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "Catwo",
+              "opponentPlayerId": "3326405",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 27,
+              "opponentSeed": 6,
+              "isUpset": false,
+              "startedAt": 1795889777,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Sonic",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Sonic",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650318",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "RIGONARDO",
+              "opponentPlayerId": "1244573",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 27,
+              "opponentSeed": 1,
+              "isUpset": false,
+              "startedAt": 1795892643,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Sonic",
+                  "opponentCharacter": "Pyra & Mythra",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Sonic",
+                  "opponentCharacter": "Pyra & Mythra",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650383",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Lucho",
+              "opponentPlayerId": "2390380",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 27,
+              "opponentSeed": 13,
+              "isUpset": false,
+              "startedAt": 1795894011,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Lucas",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Sonic",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Sonic",
+                  "opponentCharacter": "Chrom",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Lucas": 1,
+            "Ridley": 1,
+            "Sonic": 7
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 27,
-              "place": null,
+              "place": 25,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Lucas": 1,
+                "Ridley": 1,
+                "Sonic": 7
+              }
             }
           ]
         },

@@ -4477,6 +4477,16 @@
           "wins": 3
         },
         {
+          "opponent": "FaaQ",
+          "sets": 3,
+          "wins": 1
+        },
+        {
+          "opponent": "Darkflame",
+          "sets": 3,
+          "wins": 1
+        },
+        {
           "opponent": "Freakazoiid",
           "sets": 3,
           "wins": 1
@@ -4502,19 +4512,9 @@
           "wins": 2
         },
         {
-          "opponent": "FaaQ",
-          "sets": 2,
-          "wins": 1
-        },
-        {
           "opponent": "Catwo",
           "sets": 2,
           "wins": 2
-        },
-        {
-          "opponent": "Darkflame",
-          "sets": 2,
-          "wins": 1
         },
         {
           "opponent": "Salieri",
@@ -4528,6 +4528,11 @@
         },
         {
           "opponent": "UDru",
+          "sets": 2,
+          "wins": 1
+        },
+        {
+          "opponent": "Azrad",
           "sets": 2,
           "wins": 1
         },
@@ -4637,9 +4642,19 @@
           "wins": 1
         },
         {
+          "opponent": "Agualdemar",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Robótico25",
+          "sets": 1,
+          "wins": 1
+        },
+        {
           "opponent": "nicolazer",
           "sets": 1,
-          "wins": 0
+          "wins": 1
         },
         {
           "opponent": "Cerdo",
@@ -4792,11 +4807,6 @@
           "wins": 1
         },
         {
-          "opponent": "Azrad",
-          "sets": 1,
-          "wins": 1
-        },
-        {
           "opponent": "Vikinga",
           "sets": 1,
           "wins": 1
@@ -4848,29 +4858,29 @@
         }
       ],
       "events": 37,
-      "wins": 155,
-      "losses": 100,
-      "upsets": 34,
+      "wins": 158,
+      "losses": 103,
+      "upsets": 35,
       "bestPlace": 5,
       "bestEvent": "3 times",
-      "avgPlace": 12.8,
+      "avgPlace": 12.9,
       "avgSeed": 15,
       "characters": [
         {
           "name": "King K. Rool",
-          "usage": 49.1
+          "usage": 49.9
         },
         {
           "name": "Donkey Kong",
-          "usage": 39.2
+          "usage": 38.0
         },
         {
           "name": "Sonic",
-          "usage": 7.6
+          "usage": 8.2
         },
         {
           "name": "Other",
-          "usage": 4.1
+          "usage": 3.9
         }
       ],
       "notableWins": [
@@ -4930,40 +4940,232 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 31,
-          "place": null,
+          "place": 17,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526814_1_1",
+              "setId": "110647621",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "nicolazer",
               "opponentPlayerId": "4447090",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 31,
               "opponentSeed": 34,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889545,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Roy",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "Roy",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110647628",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Winners Quarter-Final",
+              "opponent": "FaaQ",
+              "opponentPlayerId": "3403070",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 31,
+              "opponentSeed": 2,
+              "isUpset": false,
+              "startedAt": 1795890377,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "Greninja",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Sonic",
+                  "opponentCharacter": "Greninja",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647660",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "Agualdemar",
+              "opponentPlayerId": "3322534",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 31,
+              "opponentSeed": 42,
+              "isUpset": false,
+              "startedAt": 1795890903,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "Mario",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650332",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Darkflame",
+              "opponentPlayerId": "1446472",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 31,
+              "opponentSeed": 9,
+              "isUpset": false,
+              "startedAt": 1795893793,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "Kazuya",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Sonic",
+                  "opponentCharacter": "Kazuya",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650390",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Robótico25",
+              "opponentPlayerId": "5546270",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 31,
+              "opponentSeed": 22,
+              "isUpset": true,
+              "startedAt": 1795894043,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650398",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Azrad",
+              "opponentPlayerId": "2915041",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 31,
+              "opponentSeed": 18,
+              "isUpset": false,
+              "startedAt": 1795895588,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "King K. Rool",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Sonic",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Donkey Kong": 1,
+            "King K. Rool": 9,
+            "Sonic": 3
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 31,
-              "place": null,
+              "place": 17,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Donkey Kong": 1,
+                "King K. Rool": 9,
+                "Sonic": 3
+              }
             }
           ]
         },

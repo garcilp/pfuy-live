@@ -21,14 +21,14 @@
       "name": "Ultimate",
       "headToHead": [
         {
+          "opponent": "FaaQ",
+          "sets": 8,
+          "wins": 1
+        },
+        {
           "opponent": "Rockletz",
           "sets": 7,
           "wins": 0
-        },
-        {
-          "opponent": "FaaQ",
-          "sets": 7,
-          "wins": 1
         },
         {
           "opponent": "RIGONARDO",
@@ -46,14 +46,14 @@
           "wins": 3
         },
         {
+          "opponent": "Casipeta",
+          "sets": 6,
+          "wins": 2
+        },
+        {
           "opponent": "ENEMA",
           "sets": 5,
           "wins": 4
-        },
-        {
-          "opponent": "Casipeta",
-          "sets": 5,
-          "wins": 1
         },
         {
           "opponent": "Catwo",
@@ -111,6 +111,11 @@
           "wins": 1
         },
         {
+          "opponent": "Mitsu",
+          "sets": 3,
+          "wins": 0
+        },
+        {
           "opponent": "Elpi Rata",
           "sets": 2,
           "wins": 0
@@ -146,11 +151,6 @@
           "wins": 1
         },
         {
-          "opponent": "Mitsu",
-          "sets": 2,
-          "wins": 0
-        },
-        {
           "opponent": "Psycho",
           "sets": 2,
           "wins": 1
@@ -179,6 +179,11 @@
           "opponent": "Alberti",
           "sets": 2,
           "wins": 2
+        },
+        {
+          "opponent": "Azrad",
+          "sets": 2,
+          "wins": 1
         },
         {
           "opponent": "Link",
@@ -311,14 +316,19 @@
           "wins": 1
         },
         {
-          "opponent": "RokeKo",
+          "opponent": "RoLo",
           "sets": 1,
           "wins": 1
         },
         {
-          "opponent": "Azrad",
+          "opponent": "JoaquinYn",
           "sets": 1,
-          "wins": 0
+          "wins": 1
+        },
+        {
+          "opponent": "RokeKo",
+          "sets": 1,
+          "wins": 1
         },
         {
           "opponent": "Sypha",
@@ -327,17 +337,17 @@
         }
       ],
       "events": 21,
-      "wins": 82,
-      "losses": 57,
-      "upsets": 21,
+      "wins": 86,
+      "losses": 59,
+      "upsets": 22,
       "bestPlace": 2,
       "bestEvent": "Ultimate Smashdown #28 · Ultimate Singles",
-      "avgPlace": 12.7,
+      "avgPlace": 12.5,
       "avgSeed": 18,
       "characters": [
         {
           "name": "Little Mac",
-          "usage": 95.1
+          "usage": 95.0
         },
         {
           "name": "King Dedede",
@@ -349,10 +359,22 @@
         },
         {
           "name": "Other",
-          "usage": 2.7
+          "usage": 2.9
         }
       ],
       "notableWins": [
+        {
+          "opponent": "Casipeta",
+          "seed": 3,
+          "ownSeed": 11,
+          "upsetFactor": 3.6666666666666665,
+          "score": "2–1",
+          "phase": "Bracket",
+          "round": "Losers Round 2",
+          "event": "Mashito? GO! #9 · Smash Ultimate singles",
+          "date": "2026-11-28",
+          "count": 1
+        },
         {
           "opponent": "Zoro",
           "seed": 3,
@@ -388,18 +410,6 @@
           "event": "Ultimate Smashdown #28 · Ultimate Singles",
           "date": "2025-04-12",
           "count": 1
-        },
-        {
-          "opponent": "Pulga",
-          "seed": 7,
-          "ownSeed": 17,
-          "upsetFactor": 2.4285714285714284,
-          "score": "2–1",
-          "phase": "Bracket A",
-          "round": "Winners Round 2",
-          "event": "Ultimate Smashdown #22 · Ultimate Singles",
-          "date": "2024-05-18",
-          "count": 1
         }
       ],
       "results": [
@@ -409,40 +419,242 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 10,
-          "place": null,
+          "place": 9,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526814_2_3",
+              "setId": "110647631",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Quarter-Final",
-              "opponent": "Unknown",
-              "opponentPlayerId": null,
-              "score": "",
-              "outcome": "unknown",
+              "opponent": "RoLo",
+              "opponentPlayerId": "4145805",
+              "score": "2–0",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 10,
-              "opponentSeed": null,
+              "opponentSeed": 23,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889672,
               "phaseOrder": 1,
               "roundOrder": 2,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650320",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "JoaquinYn",
+              "opponentPlayerId": "5241086",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 11,
+              "opponentSeed": 24,
+              "isUpset": false,
+              "startedAt": 1795892166,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Dr. Mario",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650335",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "Mitsu",
+              "opponentPlayerId": "557903",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 11,
+              "opponentSeed": 7,
+              "isUpset": false,
+              "startedAt": 1795895312,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Sephiroth",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650397",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Casipeta",
+              "opponentPlayerId": "1244662",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 11,
+              "opponentSeed": 3,
+              "isUpset": true,
+              "startedAt": 1795895388,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Little Mac",
+                  "opponentCharacter": "R.O.B.",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Little Mac",
+                  "opponentCharacter": "R.O.B.",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Little Mac",
+                  "opponentCharacter": "R.O.B.",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650402",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 3",
+              "opponent": "Azrad",
+              "opponentPlayerId": "2915041",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 11,
+              "opponentSeed": 18,
+              "isUpset": false,
+              "startedAt": 1795896405,
+              "phaseOrder": 2,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Mii Brawler",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650406",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 4",
+              "opponent": "FaaQ",
+              "opponentPlayerId": "3403070",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 11,
+              "opponentSeed": 2,
+              "isUpset": false,
+              "startedAt": 1795897992,
+              "phaseOrder": 2,
+              "roundOrder": -6,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Terry",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Little Mac",
+                  "opponentCharacter": "Terry",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Dr. Mario": 1,
+            "Little Mac": 14
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 10,
-              "place": null,
+              "place": 9,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Dr. Mario": 1,
+                "Little Mac": 14
+              }
             }
           ]
         },

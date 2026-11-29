@@ -27,6 +27,11 @@
           "wins": 7
         },
         {
+          "opponent": "Catwo",
+          "sets": 5,
+          "wins": 0
+        },
+        {
           "opponent": "BenjiGG",
           "sets": 4,
           "wins": 0
@@ -37,9 +42,19 @@
           "wins": 0
         },
         {
-          "opponent": "Catwo",
+          "opponent": "Freakazoiid",
           "sets": 4,
           "wins": 0
+        },
+        {
+          "opponent": "warwick",
+          "sets": 4,
+          "wins": 3
+        },
+        {
+          "opponent": "Vodokex",
+          "sets": 4,
+          "wins": 2
         },
         {
           "opponent": "J",
@@ -53,21 +68,6 @@
         },
         {
           "opponent": "Psycho",
-          "sets": 3,
-          "wins": 1
-        },
-        {
-          "opponent": "Freakazoiid",
-          "sets": 3,
-          "wins": 0
-        },
-        {
-          "opponent": "warwick",
-          "sets": 3,
-          "wins": 2
-        },
-        {
-          "opponent": "Vodokex",
           "sets": 3,
           "wins": 1
         },
@@ -88,6 +88,11 @@
         },
         {
           "opponent": "Ituab",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "Misheon",
           "sets": 2,
           "wins": 2
         },
@@ -188,11 +193,6 @@
         },
         {
           "opponent": "Rey Rata",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Misheon",
           "sets": 1,
           "wins": 1
         },
@@ -363,12 +363,12 @@
         }
       ],
       "events": 21,
-      "wins": 53,
-      "losses": 60,
-      "upsets": 6,
+      "wins": 56,
+      "losses": 63,
+      "upsets": 8,
       "bestPlace": 13,
-      "bestEvent": "4 times",
-      "avgPlace": 23.0,
+      "bestEvent": "5 times",
+      "avgPlace": 22.5,
       "avgSeed": 29,
       "characters": [
         {
@@ -380,7 +380,32 @@
           "usage": 0.4
         }
       ],
-      "notableWins": [],
+      "notableWins": [
+        {
+          "opponent": "Misheon",
+          "seed": 10,
+          "ownSeed": 32,
+          "upsetFactor": 3.2,
+          "score": "2–0",
+          "phase": "Bracket",
+          "round": "Winners Round 1",
+          "event": "Mashito? GO! #9 · Smash Ultimate singles",
+          "date": "2026-11-28",
+          "count": 1
+        },
+        {
+          "opponent": "Vodokex",
+          "seed": 14,
+          "ownSeed": 32,
+          "upsetFactor": 2.2857142857142856,
+          "score": "2–1",
+          "phase": "Bracket",
+          "round": "Losers Round 2",
+          "event": "Mashito? GO! #9 · Smash Ultimate singles",
+          "date": "2026-11-28",
+          "count": 1
+        }
+      ],
       "results": [
         {
           "event": "Mashito? GO! #9 · Smash Ultimate singles",
@@ -388,40 +413,176 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 24,
-          "place": null,
+          "place": 13,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526813_1_7",
+              "setId": "110647423",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "JoaquinYn",
               "opponentPlayerId": "5241086",
-              "score": "",
-              "outcome": "unknown",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 24,
               "opponentSeed": 41,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888122,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ken",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ken",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647456",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "warwick",
+              "opponentPlayerId": "4727436",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 24,
+              "opponentSeed": 32,
+              "isUpset": false,
+              "startedAt": 1795889723,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
               "games": []
+            },
+            {
+              "setId": "110650324",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Misheon",
+              "opponentPlayerId": "3118601",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 32,
+              "opponentSeed": 10,
+              "isUpset": true,
+              "startedAt": 1795892268,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": []
+            },
+            {
+              "setId": "110650337",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 2",
+              "opponent": "Catwo",
+              "opponentPlayerId": "3326405",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 32,
+              "opponentSeed": 6,
+              "isUpset": false,
+              "startedAt": 1795893300,
+              "phaseOrder": 2,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": []
+            },
+            {
+              "setId": "110650395",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Vodokex",
+              "opponentPlayerId": "2684562",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 32,
+              "opponentSeed": 14,
+              "isUpset": true,
+              "startedAt": 1795895581,
+              "phaseOrder": 2,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": []
+            },
+            {
+              "setId": "110650401",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 3",
+              "opponent": "Freakazoiid",
+              "opponentPlayerId": "3008029",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 32,
+              "opponentSeed": 16,
+              "isUpset": false,
+              "startedAt": 1795896853,
+              "phaseOrder": 2,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ken",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ken",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Ken",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Ken": 5
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 24,
-              "place": null,
+              "place": 13,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Ken": 5
+              }
             }
           ]
         },

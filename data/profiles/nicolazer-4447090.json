@@ -46,6 +46,11 @@
           "wins": 1
         },
         {
+          "opponent": "RoLo",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "Gaby",
           "sets": 1,
           "wins": 0
@@ -101,11 +106,6 @@
           "wins": 0
         },
         {
-          "opponent": "RoLo",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "RenzoUTE",
           "sets": 1,
           "wins": 1
@@ -128,20 +128,20 @@
       ],
       "events": 5,
       "wins": 11,
-      "losses": 14,
+      "losses": 16,
       "upsets": 1,
       "bestPlace": 13,
       "bestEvent": "Mashito? GO! #7 · Ultimate Singles",
-      "avgPlace": 22.0,
+      "avgPlace": 24.2,
       "avgSeed": 27,
       "characters": [
         {
           "name": "Chrom",
-          "usage": 69.4
+          "usage": 65.2
         },
         {
           "name": "Roy",
-          "usage": 30.6
+          "usage": 34.8
         }
       ],
       "notableWins": [],
@@ -152,40 +152,90 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 34,
-          "place": null,
+          "place": 33,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3526814_1_1",
+              "setId": "110647621",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "BugSmasher",
               "opponentPlayerId": "328352",
-              "score": "",
-              "outcome": "unknown",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 34,
               "opponentSeed": 31,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795889545,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Roy",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Roy",
+                  "opponentCharacter": "King K. Rool",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110647657",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Pools",
+              "round": "Losers Round 2",
+              "opponent": "RoLo",
+              "opponentPlayerId": "4145805",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 34,
+              "opponentSeed": 23,
+              "isUpset": false,
+              "startedAt": 1795890887,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Roy",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Roy",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Roy": 4
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 34,
-              "place": null,
+              "place": 33,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Roy": 4
+              }
             }
           ]
         },

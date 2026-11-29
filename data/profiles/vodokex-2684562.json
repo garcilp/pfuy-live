@@ -3127,6 +3127,16 @@
           "wins": 0
         },
         {
+          "opponent": "Zoro",
+          "sets": 4,
+          "wins": 0
+        },
+        {
+          "opponent": "Krav",
+          "sets": 4,
+          "wins": 2
+        },
+        {
           "opponent": "Matemole",
           "sets": 4,
           "wins": 2
@@ -3159,11 +3169,6 @@
         {
           "opponent": "Hora",
           "sets": 4,
-          "wins": 2
-        },
-        {
-          "opponent": "Krav",
-          "sets": 3,
           "wins": 2
         },
         {
@@ -3212,11 +3217,6 @@
           "wins": 0
         },
         {
-          "opponent": "Zoro",
-          "sets": 3,
-          "wins": 0
-        },
-        {
           "opponent": "Poseidón",
           "sets": 3,
           "wins": 2
@@ -3235,6 +3235,11 @@
           "opponent": "Sypha",
           "sets": 3,
           "wins": 0
+        },
+        {
+          "opponent": "#Washu",
+          "sets": 2,
+          "wins": 2
         },
         {
           "opponent": "Ituab",
@@ -3337,17 +3342,7 @@
           "wins": 2
         },
         {
-          "opponent": "Unknown",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "nicolazer",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "#Washu",
           "sets": 1,
           "wins": 1
         },
@@ -3548,8 +3543,8 @@
         }
       ],
       "events": 49,
-      "wins": 159,
-      "losses": 142,
+      "wins": 160,
+      "losses": 144,
       "upsets": 35,
       "bestPlace": 5,
       "bestEvent": "2 times",
@@ -3558,7 +3553,7 @@
       "characters": [
         {
           "name": "Meta Knight",
-          "usage": 57.2
+          "usage": 57.3
         },
         {
           "name": "Piranha Plant",
@@ -3566,11 +3561,11 @@
         },
         {
           "name": "Kazuya",
-          "usage": 14.5
+          "usage": 14.4
         },
         {
           "name": "Other",
-          "usage": 13.5
+          "usage": 13.4
         }
       ],
       "notableWins": [
@@ -3630,40 +3625,112 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 14,
-          "place": null,
+          "place": 17,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545170_2_1",
+              "setId": "110650327",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "phase": "Pools",
-              "round": "Winners Quarter-Final",
-              "opponent": "Unknown",
-              "opponentPlayerId": null,
-              "score": "",
-              "outcome": "unknown",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Zoro",
+              "opponentPlayerId": "1448875",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 14,
-              "opponentSeed": null,
+              "opponentSeed": 17,
               "isUpset": false,
-              "startedAt": null,
-              "phaseOrder": 1,
-              "roundOrder": 2,
+              "startedAt": 1795893738,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Piranha Plant",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Meta Knight",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650387",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "#Washu",
+              "opponentPlayerId": "4837961",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": 14,
+              "opponentSeed": 28,
+              "isUpset": false,
+              "startedAt": 1795894006,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Meta Knight",
+                  "opponentCharacter": "Rosalina",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Meta Knight",
+                  "opponentCharacter": "Rosalina",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650395",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Krav",
+              "opponentPlayerId": "3101855",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 14,
+              "opponentSeed": 32,
+              "isUpset": false,
+              "startedAt": 1795895581,
+              "phaseOrder": 2,
+              "roundOrder": -4,
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Meta Knight": 3,
+            "Piranha Plant": 1
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 14,
-              "place": null,
+              "place": 17,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Meta Knight": 3,
+                "Piranha Plant": 1
+              }
             }
           ]
         },

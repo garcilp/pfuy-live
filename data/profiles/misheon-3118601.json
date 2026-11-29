@@ -158,7 +158,7 @@
         {
           "opponent": "elcusquerman",
           "sets": 9,
-          "wins": 1
+          "wins": 2
         },
         {
           "opponent": "Gerix",
@@ -236,6 +236,11 @@
           "wins": 0
         },
         {
+          "opponent": "Krav",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "Jamón con dulce de leche",
           "sets": 2,
           "wins": 1
@@ -276,6 +281,11 @@
           "wins": 2
         },
         {
+          "opponent": "Snoobie-doo",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "Caliker",
           "sets": 2,
           "wins": 0
@@ -287,11 +297,6 @@
         },
         {
           "opponent": "Mint",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Krav",
           "sets": 1,
           "wins": 0
         },
@@ -436,11 +441,6 @@
           "wins": 1
         },
         {
-          "opponent": "Snoobie-doo",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "Nexx",
           "sets": 1,
           "wins": 0
@@ -552,21 +552,21 @@
         }
       ],
       "events": 30,
-      "wins": 23,
-      "losses": 117,
-      "upsets": 1,
+      "wins": 24,
+      "losses": 119,
+      "upsets": 2,
       "bestPlace": 17,
       "bestEvent": "Ultimate Smashdown #33 · Ultimate Singles",
-      "avgPlace": 33.2,
+      "avgPlace": 32.9,
       "avgSeed": 36,
       "characters": [
         {
           "name": "Yoshi",
-          "usage": 93.7
+          "usage": 93.8
         },
         {
           "name": "Ness",
-          "usage": 5.6
+          "usage": 5.5
         },
         {
           "name": "Lucina",
@@ -581,40 +581,116 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 43,
-          "place": null,
+          "place": 25,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545170_1_7",
+              "setId": "110647509",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "elcusquerman",
               "opponentPlayerId": "3124833",
-              "score": "",
-              "outcome": "unknown",
+              "score": "2–1",
+              "outcome": "win",
               "opponentExcluded": false,
               "ownSeed": 43,
               "opponentSeed": 22,
-              "isUpset": false,
-              "startedAt": null,
+              "isUpset": true,
+              "startedAt": 1795888415,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110650324",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Krav",
+              "opponentPlayerId": "3101855",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 10,
+              "opponentSeed": 32,
+              "isUpset": false,
+              "startedAt": 1795892268,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
               "games": []
+            },
+            {
+              "setId": "110650386",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Snoobie-doo",
+              "opponentPlayerId": "5332338",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 10,
+              "opponentSeed": 21,
+              "isUpset": false,
+              "startedAt": 1795893686,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Cloud",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Yoshi": 5
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 43,
-              "place": null,
+              "place": 25,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Yoshi": 5
+              }
             }
           ]
         },

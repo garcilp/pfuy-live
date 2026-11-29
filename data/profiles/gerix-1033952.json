@@ -2497,6 +2497,11 @@
           "wins": 0
         },
         {
+          "opponent": "El Hombre Playa",
+          "sets": 4,
+          "wins": 0
+        },
+        {
           "opponent": "tatu8052",
           "sets": 4,
           "wins": 4
@@ -2587,11 +2592,6 @@
           "wins": 0
         },
         {
-          "opponent": "El Hombre Playa",
-          "sets": 3,
-          "wins": 0
-        },
-        {
           "opponent": "Mint",
           "sets": 3,
           "wins": 0
@@ -2619,6 +2619,11 @@
         {
           "opponent": "UDru",
           "sets": 3,
+          "wins": 0
+        },
+        {
+          "opponent": "Belipe",
+          "sets": 2,
           "wins": 0
         },
         {
@@ -2952,11 +2957,6 @@
           "wins": 0
         },
         {
-          "opponent": "Belipe",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "MAXTER",
           "sets": 1,
           "wins": 0
@@ -3104,11 +3104,11 @@
       ],
       "events": 54,
       "wins": 31,
-      "losses": 243,
+      "losses": 246,
       "upsets": 6,
       "bestPlace": 17,
       "bestEvent": "3 times",
-      "avgPlace": 33.0,
+      "avgPlace": 32.8,
       "avgSeed": 36,
       "characters": [
         {
@@ -3117,15 +3117,15 @@
         },
         {
           "name": "Piranha Plant",
-          "usage": 14.3
+          "usage": 14.5
         },
         {
           "name": "Corrin",
-          "usage": 11.6
+          "usage": 11.5
         },
         {
           "name": "Other",
-          "usage": 6.9
+          "usage": 6.8
         }
       ],
       "notableWins": [],
@@ -3136,40 +3136,125 @@
           "displaySeparately": false,
           "date": "2026-11-28",
           "seed": 38,
-          "place": null,
+          "place": 25,
           "entrants": 50,
           "sets": [
             {
-              "setId": "preview_3545170_1_5",
+              "setId": "110647507",
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "phase": "Pools",
               "round": "Winners Round 1",
               "opponent": "SFAN",
               "opponentPlayerId": "1385949",
-              "score": "",
-              "outcome": "unknown",
+              "score": "0–2",
+              "outcome": "loss",
               "opponentExcluded": false,
               "ownSeed": 38,
               "opponentSeed": 27,
               "isUpset": false,
-              "startedAt": null,
+              "startedAt": 1795888406,
               "phaseOrder": 1,
               "roundOrder": 1,
               "bracketType": "DOUBLE_ELIMINATION",
-              "games": []
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Piranha Plant",
+                  "opponentCharacter": "Ridley",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650322",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Belipe",
+              "opponentPlayerId": "1398327",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 19,
+              "opponentSeed": 4,
+              "isUpset": false,
+              "startedAt": 1795893572,
+              "phaseOrder": 2,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Falco",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Piranha Plant",
+                  "opponentCharacter": "Falco",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110650385",
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "El Hombre Playa",
+              "opponentPlayerId": "3333889",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 19,
+              "opponentSeed": 26,
+              "isUpset": false,
+              "startedAt": 1795894025,
+              "phaseOrder": 2,
+              "roundOrder": -3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Link",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Link",
+                  "outcome": "loss"
+                }
+              ]
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Incineroar": 4,
+            "Piranha Plant": 2
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
               "event": "Mashito? GO! #9 · Smash Ultimate singles",
               "date": "2026-11-28",
               "seed": 38,
-              "place": null,
+              "place": 25,
               "entrants": 50,
-              "characterCounts": {}
+              "characterCounts": {
+                "Incineroar": 4,
+                "Piranha Plant": 2
+              }
             }
           ]
         },
