@@ -91,14 +91,14 @@
           "wins": 1
         }
       ],
-      "events": 4,
+      "events": 3,
       "wins": 4,
       "losses": 12,
       "upsets": 0,
-      "bestPlace": 15,
-      "bestEvent": "Mashito? GO! #9 · Categoria B",
-      "avgPlace": 26.5,
-      "avgSeed": 31,
+      "bestPlace": 25,
+      "bestEvent": "Mashito? GO! #7 · Ultimate Singles",
+      "avgPlace": 30.3,
+      "avgSeed": 40,
       "characters": [
         {
           "name": "Byleth",
@@ -224,39 +224,12 @@
                   "outcome": "loss"
                 }
               ]
-            }
-          ],
-          "characterCounts": {
-            "Byleth": 7
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 48,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "Byleth": 7
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 6,
-          "place": 15,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652984",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Quarter-Final",
               "opponent": "nicolazer",
               "opponentPlayerId": "4447090",
@@ -289,7 +262,7 @@
               "setId": "110653010",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Round 1",
               "opponent": "Agualdemar",
               "opponentPlayerId": "3322534",
@@ -322,7 +295,7 @@
               "setId": "110653014",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Round 2",
               "opponent": "yuyi",
               "opponentPlayerId": "5693460",
@@ -355,7 +328,7 @@
               "setId": "110653016",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Quarter-Final",
               "opponent": "NachoDevi_25",
               "opponentPlayerId": "2876329",
@@ -386,15 +359,26 @@
             }
           ],
           "characterCounts": {
-            "Byleth": 8
+            "Byleth": 15
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 48,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "Byleth": 7
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 6,
-              "place": 15,
+              "place": 55,
               "entrants": 10,
               "characterCounts": {
                 "Byleth": 8

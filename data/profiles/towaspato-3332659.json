@@ -707,14 +707,14 @@
           "wins": 0
         }
       ],
-      "events": 31,
+      "events": 30,
       "wins": 46,
       "losses": 112,
       "upsets": 1,
-      "bestPlace": 15,
-      "bestEvent": "Mashito? GO! #9 · Categoria B",
-      "avgPlace": 31.3,
-      "avgSeed": 35,
+      "bestPlace": 17,
+      "bestEvent": "4 times",
+      "avgPlace": 31.8,
+      "avgSeed": 36,
       "characters": [
         {
           "name": "Incineroar",
@@ -815,41 +815,12 @@
                   "outcome": "loss"
                 }
               ]
-            }
-          ],
-          "characterCounts": {
-            "Mii Brawler": 3,
-            "Mr. Game & Watch": 2
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 37,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "Mii Brawler": 3,
-                "Mr. Game & Watch": 2
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 4,
-          "place": 15,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652982",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Quarter-Final",
               "opponent": "NachoDevi_25",
               "opponentPlayerId": "2876329",
@@ -882,7 +853,7 @@
               "setId": "110653012",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Round 1",
               "opponent": "s0uler",
               "opponentPlayerId": "5275264",
@@ -921,7 +892,7 @@
               "setId": "110653015",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Round 2",
               "opponent": "Yona",
               "opponentPlayerId": "4116059",
@@ -954,7 +925,7 @@
               "setId": "110653017",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Quarter-Final",
               "opponent": "nicolazer",
               "opponentPlayerId": "4447090",
@@ -985,16 +956,29 @@
             }
           ],
           "characterCounts": {
-            "Incineroar": 8,
-            "Mr. Game & Watch": 1
+            "Mii Brawler": 3,
+            "Mr. Game & Watch": 3,
+            "Incineroar": 8
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 37,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "Mii Brawler": 3,
+                "Mr. Game & Watch": 2
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 4,
-              "place": 15,
+              "place": 55,
               "entrants": 10,
               "characterCounts": {
                 "Incineroar": 8,

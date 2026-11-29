@@ -231,14 +231,14 @@
           "wins": 1
         }
       ],
-      "events": 8,
+      "events": 7,
       "wins": 19,
       "losses": 35,
       "upsets": 2,
-      "bestPlace": 14,
-      "bestEvent": "Mashito? GO! #9 · Categoria B",
-      "avgPlace": 27.6,
-      "avgSeed": 30,
+      "bestPlace": 25,
+      "bestEvent": "4 times",
+      "avgPlace": 29.6,
+      "avgSeed": 34,
       "characters": [
         {
           "name": "Pokemon Trainer",
@@ -333,43 +333,12 @@
                   "outcome": "loss"
                 }
               ]
-            }
-          ],
-          "characterCounts": {
-            "R.O.B.": 1,
-            "Ridley": 2,
-            "Shulk": 1
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 33,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "R.O.B.": 1,
-                "Ridley": 2,
-                "Shulk": 1
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 5,
-          "place": 14,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652982",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Quarter-Final",
               "opponent": "TowasPato",
               "opponentPlayerId": "3332659",
@@ -402,7 +371,7 @@
               "setId": "110652985",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Semi-Final",
               "opponent": "elcusquerman",
               "opponentPlayerId": "3124833",
@@ -435,7 +404,7 @@
               "setId": "110653016",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Quarter-Final",
               "opponent": "YATTA",
               "opponentPlayerId": "3927015",
@@ -468,7 +437,7 @@
               "setId": "110653018",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Semi-Final",
               "opponent": "nicolazer",
               "opponentPlayerId": "4447090",
@@ -499,18 +468,31 @@
             }
           ],
           "characterCounts": {
-            "Pokemon Trainer": 2,
-            "R.O.B.": 2,
-            "Ridley": 3,
-            "Shulk": 1
+            "R.O.B.": 3,
+            "Ridley": 5,
+            "Shulk": 2,
+            "Pokemon Trainer": 2
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 33,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "R.O.B.": 1,
+                "Ridley": 2,
+                "Shulk": 1
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 5,
-              "place": 14,
+              "place": 54,
               "entrants": 10,
               "characterCounts": {
                 "Pokemon Trainer": 2,

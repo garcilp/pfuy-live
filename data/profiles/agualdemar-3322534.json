@@ -118,14 +118,14 @@
           "wins": 0
         }
       ],
-      "events": 7,
+      "events": 6,
       "wins": 1,
       "losses": 22,
       "upsets": 1,
-      "bestPlace": 19,
-      "bestEvent": "Mashito? GO! #9 · Categoria B",
-      "avgPlace": 31.0,
-      "avgSeed": 35,
+      "bestPlace": 25,
+      "bestEvent": "Mashito GO! #4 · Smash Ultimate singles",
+      "avgPlace": 33.0,
+      "avgSeed": 40,
       "characters": [
         {
           "name": "Min Min",
@@ -220,45 +220,12 @@
                   "outcome": "loss"
                 }
               ]
-            }
-          ],
-          "characterCounts": {
-            "Greninja": 1,
-            "Mario": 1,
-            "Sonic": 1,
-            "Wolf": 1
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 42,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "Greninja": 1,
-                "Mario": 1,
-                "Sonic": 1,
-                "Wolf": 1
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 8,
-          "place": 19,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652974",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Round 1",
               "opponent": "Yona",
               "opponentPlayerId": "4116059",
@@ -291,7 +258,7 @@
               "setId": "110653010",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Round 1",
               "opponent": "YATTA",
               "opponentPlayerId": "3927015",
@@ -322,17 +289,34 @@
             }
           ],
           "characterCounts": {
+            "Greninja": 1,
+            "Mario": 1,
+            "Sonic": 3,
+            "Wolf": 1,
             "Meta Knight": 1,
-            "Min Min": 1,
-            "Sonic": 2
+            "Min Min": 1
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 42,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "Greninja": 1,
+                "Mario": 1,
+                "Sonic": 1,
+                "Wolf": 1
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 8,
-              "place": 19,
+              "place": 59,
               "entrants": 10,
               "characterCounts": {
                 "Meta Knight": 1,

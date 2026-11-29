@@ -674,14 +674,14 @@
           "wins": 1
         }
       ],
-      "events": 39,
+      "events": 38,
       "wins": 94,
       "losses": 131,
       "upsets": 7,
       "bestPlace": 9,
       "bestEvent": "Ultimate Smashdown #33 · Ultimate Singles",
-      "avgPlace": 24.9,
-      "avgSeed": 27,
+      "avgPlace": 25.3,
+      "avgSeed": 28,
       "characters": [
         {
           "name": "Zelda",
@@ -780,39 +780,12 @@
                   "outcome": "loss"
                 }
               ]
-            }
-          ],
-          "characterCounts": {
-            "Zelda": 6
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 22,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "Zelda": 6
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 1,
-          "place": 11,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652981",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Quarter-Final",
               "opponent": "Yona",
               "opponentPlayerId": "4116059",
@@ -845,7 +818,7 @@
               "setId": "110652985",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Semi-Final",
               "opponent": "NachoDevi_25",
               "opponentPlayerId": "2876329",
@@ -878,7 +851,7 @@
               "setId": "110652987",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Final",
               "opponent": "warwick",
               "opponentPlayerId": "4727436",
@@ -911,7 +884,7 @@
               "setId": "110653019",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Final",
               "opponent": "nicolazer",
               "opponentPlayerId": "4447090",
@@ -950,7 +923,7 @@
               "setId": "110652988",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Grand Final",
               "opponent": "warwick",
               "opponentPlayerId": "4727436",
@@ -983,7 +956,7 @@
               "setId": "110652989",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Grand Final Reset",
               "opponent": "warwick",
               "opponentPlayerId": "4727436",
@@ -1014,15 +987,26 @@
             }
           ],
           "characterCounts": {
-            "Zelda": 13
+            "Zelda": 19
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 22,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "Zelda": 6
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 1,
-              "place": 11,
+              "place": 51,
               "entrants": 10,
               "characterCounts": {
                 "Zelda": 13

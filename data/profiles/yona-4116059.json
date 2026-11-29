@@ -1331,14 +1331,14 @@
           "wins": 1
         }
       ],
-      "events": 11,
+      "events": 10,
       "wins": 5,
       "losses": 33,
       "upsets": 0,
-      "bestPlace": 17,
-      "bestEvent": "Mashito? GO! #9 · Categoria B",
-      "avgPlace": 32.8,
-      "avgSeed": 36,
+      "bestPlace": 23,
+      "bestEvent": "Ultimate Smashdown #24 · Categoria B",
+      "avgPlace": 34.4,
+      "avgSeed": 39,
       "characters": [
         {
           "name": "Pikachu",
@@ -1433,41 +1433,12 @@
                   "outcome": "loss"
                 }
               ]
-            }
-          ],
-          "characterCounts": {
-            "Incineroar": 1,
-            "Pikachu": 3
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 45,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "Incineroar": 1,
-                "Pikachu": 3
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 9,
-          "place": 17,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652974",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Round 1",
               "opponent": "Agualdemar",
               "opponentPlayerId": "3322534",
@@ -1500,7 +1471,7 @@
               "setId": "110652981",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Quarter-Final",
               "opponent": "elcusquerman",
               "opponentPlayerId": "3124833",
@@ -1533,7 +1504,7 @@
               "setId": "110653015",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Round 2",
               "opponent": "TowasPato",
               "opponentPlayerId": "3332659",
@@ -1564,15 +1535,28 @@
             }
           ],
           "characterCounts": {
-            "Pikachu": 6
+            "Incineroar": 1,
+            "Pikachu": 9
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 45,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "Incineroar": 1,
+                "Pikachu": 3
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 9,
-              "place": 17,
+              "place": 57,
               "entrants": 10,
               "characterCounts": {
                 "Pikachu": 6

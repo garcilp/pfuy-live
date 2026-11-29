@@ -1,6 +1,6 @@
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
-const fmt = dateStr => dateStr ? new Date(`${dateStr}T00:00:00`).toLocaleDateString(undefined, { year: 'numeric', month: 'long', day: 'numeric' }) : '';
+const fmt = dateStr => dateStr ? new Date(`${dateStr}T00:00:00`).toLocaleDateString(lang() ? 'es-UY' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
 const ord = n => { const x = Number(n); return x + ((x % 100 >= 11 && x % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[x % 10] || 'th')); };
 const slug = new URLSearchParams(location.search).get('tournament');
 const selectedEventKey = new URLSearchParams(location.search).get('event');
@@ -11,6 +11,80 @@ let activeGame = 'all';
 let searchTerm = '';
 let activeVodId = '';
 let playAllMode = false;
+let activeEventTab = 'results';
+let eventTabPopstateHandler;
+
+function setEventTab(tab, { focus = false, updateUrl = true } = {}) {
+  const tabs = [...document.querySelectorAll('#event-tabs [role="tab"]')];
+  const selected = tabs.find(item => item.dataset.tab === tab) || tabs.find(item => item.dataset.tab === 'results');
+  if (!selected) return;
+  activeEventTab = selected.dataset.tab;
+  tabs.forEach(item => {
+    const active = item === selected;
+    item.setAttribute('aria-selected', String(active));
+    item.tabIndex = active ? 0 : -1;
+    const panel = document.getElementById(item.getAttribute('aria-controls'));
+    if (panel) panel.hidden = !active;
+  });
+  if (updateUrl) {
+    const url = new URL(location.href);
+    url.searchParams.set('tab', activeEventTab);
+    history.replaceState(history.state, '', url);
+  }
+  if (activeEventTab === 'ranking-impact') ensureRankingImpactLoaded();
+  if (focus) selected.focus();
+}
+
+function bindEventTabs() {
+  const tablist = document.getElementById('event-tabs');
+  if (!tablist) return;
+  tablist.addEventListener('click', event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (tab) setEventTab(tab.dataset.tab);
+  });
+  tablist.addEventListener('keydown', event => {
+    const tab = event.target.closest('[role="tab"]');
+    if (!tab || !['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(event.key)) return;
+    const tabs = [...tablist.querySelectorAll('[role="tab"]')];
+    let index = tabs.indexOf(tab);
+    if (event.key === 'Home') index = 0;
+    else if (event.key === 'End') index = tabs.length - 1;
+    else index = (index + (event.key === 'ArrowRight' ? 1 : -1) + tabs.length) % tabs.length;
+    event.preventDefault();
+    setEventTab(tabs[index].dataset.tab, { focus: true });
+  });
+  if (eventTabPopstateHandler) window.removeEventListener('popstate', eventTabPopstateHandler);
+  eventTabPopstateHandler = () => setEventTab(new URLSearchParams(location.search).get('tab') || 'results');
+  window.addEventListener('popstate', eventTabPopstateHandler);
+}
+
+function selectEventTabFromLocation() {
+  const queryTab = new URLSearchParams(location.search).get('tab');
+  const hash = location.hash.toLowerCase();
+  const vodAnchor = /^(#vods|#event-vods|#event-vods-panel|#event-vod-list|#event-vod-player|#tournament-vods|#vod-.*)$/.test(hash);
+  setEventTab(vodAnchor ? 'vods' : queryTab || 'results');
+}
+
+function buildEventTabButtons(vodCount) {
+  const tablist = document.getElementById('event-tabs');
+  if (!tablist) return;
+  const labels = window.i18n;
+  const entries = [['results', labels.t('event.tab.results'), 'event-results-panel']];
+  if (vodCount) entries.push(['vods', labels.t('event.tab.vods'), 'event-vods-panel']);
+  tablist.innerHTML = entries.map(([key, name, panel], index) => `<button type="button" role="tab" id="event-tab-${key}" data-tab="${key}" aria-controls="${panel}" aria-selected="${index === 0}" tabindex="${index === 0 ? 0 : -1}">${esc(name)}${key === 'vods' ? `<span class="event-tab-count">${vodCount}</span>` : ''}</button>`).join('');
+}
+
+function addImpactTab() {
+  const tablist = document.getElementById('event-tabs');
+  if (!tablist || tablist.querySelector('[data-tab="ranking-impact"]')) return;
+  const tab = document.createElement('button');
+  tab.type = 'button'; tab.id = 'event-tab-ranking-impact'; tab.dataset.tab = 'ranking-impact';
+  tab.setAttribute('role', 'tab'); tab.setAttribute('aria-controls', 'event-impact');
+  tab.setAttribute('aria-selected', 'false'); tab.tabIndex = -1;
+  tab.textContent = window.i18n.t('event.tab.impact');
+  const vod = tablist.querySelector('[data-tab="vods"]');
+  tablist.insertBefore(tab, vod || null);
+}
 
 async function loadPlayerDirectory() {
   try {
@@ -48,6 +122,7 @@ async function loadEvent() {
       };
     }
     renderEvent(currentEvent);
+    initializeRankingImpact(detailSlug);
   } catch (error) {
     main.innerHTML = `<div class="panel glass empty-state"><h2>Event unavailable</h2><p class="muted">${esc(error.message)}</p><p style="margin-top:12px"><a href="events.html" class="action-button">Return to Event Directory</a></p></div>`;
   }
@@ -250,8 +325,13 @@ function renderEvent(event) {
   main.classList.toggle('event-compact-podium', (event.subEvents || []).length >= 3);
   main.innerHTML = `
     <section class="panel glass event-header-panel"><div class="event-header-top">${logo}<div class="event-header-info">${event.date ? `<p class="eyebrow mono">${esc(fmt(event.date))}</p>` : ''}<h1>${esc(event.tournament)}</h1><div class="event-games">${gamePills}</div></div><div class="event-header-actions">${event.startggUrl ? `<a class="action-button" href="${esc(event.startggUrl)}" target="_blank" rel="noopener noreferrer">${externalEventLabel(event.startggUrl)} ↗</a>` : ''}</div></div></section>
-    <section class="event-section"><div class="event-section-head"><div><p class="eyebrow mono">${lang() ? 'RESULTADOS' : 'RESULTS'}</p><h2>${lang() ? 'Posiciones finales' : 'Final standings'}</h2></div></div><div class="brackets-grid">${brackets || '<div class="panel glass empty-state"><p class="muted">No bracket standings available for this tournament.</p></div>'}</div></section>
-    ${vods.length ? `<section class="event-section event-vods-section"><div class="event-section-head"><div><p class="eyebrow mono">${lang() ? 'PARTIDAS GRABADAS' : 'RECORDED SETS'}</p><h2>${lang() ? 'VODs del torneo' : 'Tournament VODs'}</h2></div></div><div class="event-vod-controls"><label class="search glass"><span aria-hidden="true">⌕</span><input id="event-vod-search" type="search" placeholder="${lang() ? 'Buscar jugador' : 'Search players'}" aria-label="${lang() ? 'Buscar partidas' : 'Search matches'}"></label><label class="event-vod-game-label"><span class="sr-only">${lang() ? 'Filtrar por juego' : 'Filter by game'}</span><select id="event-vod-game" class="game-filter">${filterOptions}</select></label><button type="button" class="quiet-button event-play-all" id="event-play-all">${lang() ? 'Reproducir todo' : 'Play all'}</button></div><div id="event-vod-now-playing" class="event-vod-now-playing mono" aria-live="polite"></div><div id="event-vod-player" class="event-vod-player"></div><div id="event-vod-playing-match" class="event-vod-playing-match" aria-live="polite"></div><div id="event-vod-list" class="event-vod-list"></div></section>` : ''}`;
+    <div id="event-tabs" class="event-tabs" role="tablist" aria-label="${esc(window.i18n.t('event.tabsAria'))}"></div>
+    <section id="event-results-panel" class="event-section" role="tabpanel" aria-labelledby="event-tab-results"><div class="event-section-head"><div><p class="eyebrow mono">${lang() ? 'RESULTADOS' : 'RESULTS'}</p><h2>${lang() ? 'Posiciones finales' : 'Final standings'}</h2></div></div><div class="brackets-grid">${brackets || '<div class="panel glass empty-state"><p class="muted">No bracket standings available for this tournament.</p></div>'}</div></section>
+    <section id="event-impact" class="event-section" role="tabpanel" hidden></section>
+    ${vods.length ? `<section id="event-vods-panel" class="event-section event-vods-section" role="tabpanel" aria-labelledby="event-tab-vods" hidden><div class="event-section-head"><div><p class="eyebrow mono">${lang() ? 'PARTIDAS GRABADAS' : 'RECORDED SETS'}</p><h2>${lang() ? 'VODs del torneo' : 'Tournament VODs'}</h2></div></div><div class="event-vod-controls"><label class="search glass"><span aria-hidden="true">⌕</span><input id="event-vod-search" type="search" placeholder="${lang() ? 'Buscar jugador' : 'Search players'}" aria-label="${lang() ? 'Buscar partidas' : 'Search matches'}"></label><label class="event-vod-game-label"><span class="sr-only">${lang() ? 'Filtrar por juego' : 'Filter by game'}</span><select id="event-vod-game" class="game-filter">${filterOptions}</select></label><button type="button" class="quiet-button event-play-all" id="event-play-all">${lang() ? 'Reproducir todo' : 'Play all'}</button></div><div id="event-vod-now-playing" class="event-vod-now-playing mono" aria-live="polite"></div><div id="event-vod-player" class="event-vod-player"></div><div id="event-vod-playing-match" class="event-vod-playing-match" aria-live="polite"></div><div id="event-vod-list" class="event-vod-list"></div></section>` : ''}`;
+  buildEventTabButtons(vods.length);
+  bindEventTabs();
+  renderRankingImpact();
   renderVods();
   $('#event-vod-search')?.addEventListener('input', e => { searchTerm = e.target.value; renderVods(); });
   $('#event-vod-game')?.addEventListener('change', e => { activeGame = e.target.value; renderVods(); });
@@ -261,6 +341,6 @@ function renderEvent(event) {
   $('#event-vod-list')?.addEventListener('keydown', e => { const card = e.target.closest('.event-vod-card'); if (card && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); activateVod(card); } });
 }
 
-window.i18n?.onChange?.(() => { if (currentEvent) renderEvent(currentEvent); });
+window.i18n?.onChange?.(() => { if (currentEvent) { renderEvent(currentEvent); initializeRankingImpact(impactState.slug || slug); } });
 window.addEventListener('resize', fitVodPlayerTags);
 loadEvent();

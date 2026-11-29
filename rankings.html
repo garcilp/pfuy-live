@@ -50,7 +50,6 @@
 <main class="directory page-single">
   <section class="directory-head">
     <div>
-      <nav id="ranking-breadcrumbs" class="ranking-breadcrumbs mono muted" aria-label="Breadcrumb"></nav>
       <div class="eyebrow mono" data-i18n="rankings.competitiveStandings">COMPETITIVE STANDINGS</div>
       <h1 data-i18n="rankings.title">Rankings</h1>
       <p class="muted" data-i18n="rankings.standingsDesc">Glicko-2, Strength of Field, Quality Wins &amp; Consistency metrics.</p>
@@ -58,7 +57,7 @@
   </section>
 
   <!-- Top-Level Navigation Tabs -->
-  <nav id="section-tabs" class="ranking-section-tabs" aria-label="Ranking Destinations">
+  <nav id="section-tabs" class="ranking-section-tabs" aria-label="Ranking destinations" data-i18n-aria="rankings.destinations">
     <button class="ranking-section-tab active" data-section="historical" data-i18n="rankings.tab.historical">Rankings Archive</button>
     <button class="ranking-section-tab" data-section="power_rankings" data-i18n="rankings.tab.powerRankings">PR Creator</button>
     <button class="ranking-section-tab" data-section="systems" data-i18n="rankings.tab.systems">Ranked Systems</button>
@@ -68,48 +67,48 @@
   <section class="panel glass ranking-controls-panel">
     <div class="ranking-controls-grid">
       <label class="ranking-control-group">
-        <span class="control-label mono" data-i18n="rankings.filter.game">GAME</span>
-        <select id="game-filter" class="game-filter glass" aria-label="Select Game"></select>
+        <select id="game-filter" class="game-filter glass" data-i18n-aria="rankings.filter.game"></select>
       </label>
 
       <label class="ranking-control-group">
-        <span class="control-label mono" data-i18n="rankings.filter.mode">CALCULATION MODE</span>
-        <select id="mode-filter" class="game-filter glass" aria-label="Calculation Mode">
+        <select id="mode-filter" class="game-filter glass" data-i18n-aria="rankings.filter.mode">
           <option value="historical" selected data-i18n="rankings.filter.modeHistorical">Historical (All time)</option>
           <option value="period_only" data-i18n="rankings.filter.modePeriodOnly">Period-only (neutral start in period)</option>
           <option value="period_performance" data-i18n="rankings.filter.modePeriodPerformance">Period performance (start from pre-period rating)</option>
         </select>
       </label>
 
-      <label class="ranking-control-group">
-        <span class="control-label mono" data-i18n="rankings.filter.start">START DATE</span>
-        <input id="start-date-input" type="date" class="date-input glass" aria-label="Start Date">
+      <details class="rank-dates">
+        <summary class="game-filter glass"><span class="rank-date-caption"><span data-i18n="rankings.dates">Dates</span> · <span id="rank-date-range"></span></span></summary>
+        <div class="rank-date-menu panel glass">
+          <label class="ranking-control-group">
+            <span class="control-label mono" data-i18n="rankings.filter.start">START DATE</span>
+            <span class="rank-date-field"><input id="start-date-input" type="date" class="date-input" data-i18n-aria="rankings.filter.start"><span aria-hidden="true" data-i18n="rankings.dateFormat">mm/dd/yyyy</span></span>
+          </label>
+
+          <label class="ranking-control-group">
+            <span class="control-label mono" data-i18n="rankings.filter.end">END DATE</span>
+            <span class="rank-date-field"><input id="end-date-input" type="date" class="date-input" data-i18n-aria="rankings.filter.end"><span aria-hidden="true" data-i18n="rankings.dateFormat">mm/dd/yyyy</span></span>
+          </label>
+
+          <div class="ranking-presets-row" role="group" data-i18n-aria="rankings.presets">
+            <button class="preset-btn quiet-button" data-preset="all" data-i18n="rankings.preset.all">All time</button>
+            <button class="preset-btn quiet-button" data-preset="2023" data-i18n="rankings.preset.2023">2023</button>
+            <button class="preset-btn quiet-button" data-preset="2024" data-i18n="rankings.preset.2024">2024</button>
+            <button class="preset-btn quiet-button" data-preset="2025" data-i18n="rankings.preset.2025">2025</button>
+            <button class="preset-btn quiet-button" data-preset="2026" data-i18n="rankings.preset.2026">2026</button>
+            <button class="preset-btn quiet-button" data-preset="6m" data-i18n="rankings.preset.6m">Last 6 months</button>
+            <button class="preset-btn quiet-button" data-preset="year" data-i18n="rankings.preset.currentYear">Current year</button>
+          </div>
+        </div>
+      </details>
+      <label class="ranking-control-group search-group">
+        <div class="search glass">
+          <span aria-hidden="true">⌕</span>
+          <input id="player-search" type="search" placeholder="Filter by player tag…" data-i18n-placeholder="rankings.filter.search" autocomplete="off" data-i18n-aria="rankings.filter.search">
+        </div>
       </label>
 
-      <label class="ranking-control-group">
-        <span class="control-label mono" data-i18n="rankings.filter.end">END DATE</span>
-        <input id="end-date-input" type="date" class="date-input glass" aria-label="End Date">
-      </label>
-
-    </div>
-
-    <label class="ranking-control-group search-group">
-      <span class="control-label mono" data-i18n="players.title">SEARCH PLAYER</span>
-      <div class="search glass">
-        <span aria-hidden="true">⌕</span>
-        <input id="player-search" type="search" placeholder="Search tag or player" data-i18n-placeholder="rankings.filter.search" autocomplete="off" aria-label="Search players">
-      </div>
-    </label>
-
-    <div class="ranking-presets-row">
-      <span class="mono muted" data-i18n="rankings.presets">Presets:</span>
-      <button class="preset-btn quiet-button" data-preset="all" data-i18n="rankings.preset.all">All time</button>
-      <button class="preset-btn quiet-button" data-preset="2023" data-i18n="rankings.preset.2023">2023</button>
-      <button class="preset-btn quiet-button" data-preset="2024" data-i18n="rankings.preset.2024">2024</button>
-      <button class="preset-btn quiet-button" data-preset="2025" data-i18n="rankings.preset.2025">2025</button>
-      <button class="preset-btn quiet-button" data-preset="2026" data-i18n="rankings.preset.2026">2026</button>
-      <button class="preset-btn quiet-button" data-preset="6m" data-i18n="rankings.preset.6m">Last 6 months</button>
-      <button class="preset-btn quiet-button" data-preset="year" data-i18n="rankings.preset.currentYear">Current year</button>
     </div>
   </section>
 
@@ -139,6 +138,7 @@
 <footer class="foot mono muted" data-i18n="badge.rankings">Platfighters.uy · Rankings Engine</footer>
 <script src="js/rankings-engine.js"></script>
 <script src="js/pr-badges.js"></script>
+<script src="js/weighted-leaderboard.js"></script>
 <script src="js/rankings.js"></script>
 <script src="js/theme.js"></script>
   <script src="js/mobile-nav.js"></script>

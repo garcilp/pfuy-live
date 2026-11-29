@@ -106,14 +106,14 @@
           "wins": 0
         }
       ],
-      "events": 5,
+      "events": 4,
       "wins": 3,
       "losses": 16,
       "upsets": 0,
-      "bestPlace": 19,
-      "bestEvent": "Mashito? GO! #9 · Categoria B",
-      "avgPlace": 30.2,
-      "avgSeed": 34,
+      "bestPlace": 33,
+      "bestEvent": "4 times",
+      "avgPlace": 33.0,
+      "avgSeed": 41,
       "characters": [
         {
           "name": "Kirby",
@@ -208,41 +208,12 @@
                   "outcome": "loss"
                 }
               ]
-            }
-          ],
-          "characterCounts": {
-            "Kirby": 2,
-            "Pit": 2
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 47,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "Kirby": 2,
-                "Pit": 2
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 7,
-          "place": 19,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652978",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Round 1",
               "opponent": "yuyi",
               "opponentPlayerId": "5693460",
@@ -281,7 +252,7 @@
               "setId": "110653012",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Round 1",
               "opponent": "TowasPato",
               "opponentPlayerId": "3332659",
@@ -318,16 +289,29 @@
             }
           ],
           "characterCounts": {
-            "Incineroar": 2,
-            "Kirby": 4
+            "Kirby": 6,
+            "Pit": 2,
+            "Incineroar": 2
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 47,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "Kirby": 2,
+                "Pit": 2
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 7,
-              "place": 19,
+              "place": 59,
               "entrants": 10,
               "characterCounts": {
                 "Incineroar": 2,

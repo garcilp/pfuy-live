@@ -273,14 +273,14 @@
           "wins": 1
         }
       ],
-      "events": 15,
+      "events": 14,
       "wins": 34,
       "losses": 43,
       "upsets": 2,
-      "bestPlace": 12,
-      "bestEvent": "Mashito? GO! #9 · Categoria B",
-      "avgPlace": 23.6,
-      "avgSeed": 25,
+      "bestPlace": 17,
+      "bestEvent": "4 times",
+      "avgPlace": 24.4,
+      "avgSeed": 27,
       "characters": [
         {
           "name": "Pac-Man",
@@ -395,39 +395,12 @@
               "roundOrder": -4,
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
-            }
-          ],
-          "characterCounts": {
-            "Steve": 4
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 32,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "Steve": 4
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 2,
-          "place": 12,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652983",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Quarter-Final",
               "opponent": "yuyi",
               "opponentPlayerId": "5693460",
@@ -460,7 +433,7 @@
               "setId": "110652986",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Semi-Final",
               "opponent": "nicolazer",
               "opponentPlayerId": "4447090",
@@ -493,7 +466,7 @@
               "setId": "110652987",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Final",
               "opponent": "elcusquerman",
               "opponentPlayerId": "3124833",
@@ -526,7 +499,7 @@
               "setId": "110652988",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Grand Final",
               "opponent": "elcusquerman",
               "opponentPlayerId": "3124833",
@@ -559,7 +532,7 @@
               "setId": "110652989",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Grand Final Reset",
               "opponent": "elcusquerman",
               "opponentPlayerId": "3124833",
@@ -590,15 +563,26 @@
             }
           ],
           "characterCounts": {
-            "Steve": 10
+            "Steve": 14
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 32,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "Steve": 4
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 2,
-              "place": 12,
+              "place": 52,
               "entrants": 10,
               "characterCounts": {
                 "Steve": 10

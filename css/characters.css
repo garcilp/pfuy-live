@@ -91,6 +91,7 @@
  .characters-page .leaderboard-card .ratings .compact-games{display:block;color:var(--muted);font:10px 'JetBrains Mono',monospace;font-weight:400}
  .characters-page .leaderboard-card .ratings .character-highlights{margin-top:-9px;padding:0 16px 14px;border:1px solid var(--accent);border-top:0;border-radius:0 0 18px 18px}
 }
+
 .characters-page summary {cursor:pointer;color:var(--sky)}
 .characters-page dl {display:grid;grid-template-columns:auto auto;gap:4px 10px;font-size:13px}
 .characters-page dd {margin:0}
@@ -334,3 +335,18 @@
  .characters-page .mobile-player-details .highlight-panel{display:grid;gap:12px}
  .characters-page .mobile-player-card:has(.mobile-player-head[aria-expanded="true"]){border-color:var(--accent)}
 }
+
+/* Shared pill treatment for roster and character game navigation. */
+.characters-page .character-game-tabs a,
+.characters-page .mobile-game-chips .mobile-chip {
+  box-sizing:border-box; min-height:44px; padding:0 14px; border:1px solid var(--ui-control-border);
+  border-radius:12px; background:var(--ui-control-fill); color:var(--text); font-weight:600;
+}
+.characters-page .character-game-tabs a[aria-current="page"],
+.characters-page .mobile-game-chips .mobile-chip.is-active {
+  border-color:var(--accent); background:color-mix(in srgb,var(--accent) 20%,transparent); color:var(--accent);
+}
+.characters-page .panel.glass {
+  border:1px solid var(--ui-panel-border); border-radius:22px; background:var(--ui-panel-fill); box-shadow:none;
+}
+.characters-page .panel.glass::before { background:var(--ui-panel-fill); backdrop-filter:none; -webkit-backdrop-filter:none; }

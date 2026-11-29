@@ -151,14 +151,14 @@
           "wins": 1
         }
       ],
-      "events": 6,
+      "events": 5,
       "wins": 14,
       "losses": 18,
       "upsets": 1,
       "bestPlace": 13,
-      "bestEvent": "2 times",
-      "avgPlace": 22.3,
-      "avgSeed": 23,
+      "bestEvent": "Mashito? GO! #7 · Ultimate Singles",
+      "avgPlace": 24.2,
+      "avgSeed": 27,
       "characters": [
         {
           "name": "Chrom",
@@ -245,39 +245,12 @@
                   "outcome": "loss"
                 }
               ]
-            }
-          ],
-          "characterCounts": {
-            "Roy": 4
-          },
-          "sourceEvents": [
-            {
-              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
-              "event": "Mashito? GO! #9 · Smash Ultimate singles",
-              "date": "2026-11-28",
-              "seed": 34,
-              "place": 33,
-              "entrants": 50,
-              "characterCounts": {
-                "Roy": 4
-              }
-            }
-          ]
-        },
-        {
-          "event": "Mashito? GO! #9 · Categoria B",
-          "eventKey": "tournament/mashito-go-9/event/categoria-b",
-          "displaySeparately": false,
-          "date": "2026-11-28",
-          "seed": 3,
-          "place": 13,
-          "entrants": 10,
-          "sets": [
+            },
             {
               "setId": "110652984",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Quarter-Final",
               "opponent": "YATTA",
               "opponentPlayerId": "3927015",
@@ -310,7 +283,7 @@
               "setId": "110652986",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Winners Semi-Final",
               "opponent": "warwick",
               "opponentPlayerId": "4727436",
@@ -343,7 +316,7 @@
               "setId": "110653017",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Quarter-Final",
               "opponent": "TowasPato",
               "opponentPlayerId": "3332659",
@@ -376,7 +349,7 @@
               "setId": "110653018",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Semi-Final",
               "opponent": "NachoDevi_25",
               "opponentPlayerId": "2876329",
@@ -409,7 +382,7 @@
               "setId": "110653019",
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
-              "phase": "Bracket",
+              "phase": "Categoria B",
               "round": "Losers Final",
               "opponent": "elcusquerman",
               "opponentPlayerId": "3124833",
@@ -446,15 +419,26 @@
             }
           ],
           "characterCounts": {
-            "Roy": 11
+            "Roy": 15
           },
           "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/smash-ultimate-singles",
+              "event": "Mashito? GO! #9 · Smash Ultimate singles",
+              "date": "2026-11-28",
+              "seed": 34,
+              "place": 33,
+              "entrants": 50,
+              "characterCounts": {
+                "Roy": 4
+              }
+            },
             {
               "eventKey": "tournament/mashito-go-9/event/categoria-b",
               "event": "Mashito? GO! #9 · Categoria B",
               "date": "2026-11-28",
               "seed": 3,
-              "place": 13,
+              "place": 53,
               "entrants": 10,
               "characterCounts": {
                 "Roy": 11

@@ -21,6 +21,7 @@ const batchSize = 25;
 let currentRequestId = 0;
 let activeFetchController = null;
 let scrollObserver = null;
+let eventHistory = null;
 
 // URL State Sync
 function getStateFromURL() {
@@ -37,9 +38,10 @@ function getStateFromURL() {
     system = 'historical';
   } else if (section === 'systems' || section === 'ranked-systems') {
     section = 'systems';
-    if (!system) system = 'overview';
+    if (!system || system === 'comparison') system = 'overview';
   } else if (system && !section) {
     section = 'systems';
+    if (system === 'comparison') system = 'overview';
   } else if (!section) {
     section = 'historical';
     system = 'historical';
@@ -59,6 +61,15 @@ function getStateFromURL() {
 
 function updateURLState(state) {
   const params = new URLSearchParams();
+  if (eventHistory && state.section === 'systems' && state.game === eventHistory.game && state.mode === 'historical') {
+    params.set('event', eventHistory.slug);
+  } else if (eventHistory) {
+    eventHistory = null;
+    if (activeSubsection === 'overall') {
+      activeSubsection = state.system = 'glicko2';
+      updateRankingsNav();
+    }
+  }
   if (state.section && state.section !== 'historical') params.set('section', state.section);
   if (state.section === 'historical') {
     const hash = window.location.hash || '';
@@ -90,7 +101,8 @@ const diagnosticModal = $('#diagnostic-modal');
 const modalCloseBtn = $('#modal-close-btn');
 const modalPlayerInfo = $('#modal-player-info');
 const modalBody = $('#modal-body');
-const breadcrumbNav = $('#ranking-breadcrumbs');
+let overviewSort = { column: 'glicko2', ascending: true };
+let stockIcons;
 
 let activeSection = 'historical';
 let activeSubsection = 'historical';
@@ -100,6 +112,7 @@ function getSystemNames() {
   const isEs = (window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
   return {
     overview: isEs ? 'Resumen' : 'Overview',
+    overall: tr('impact.overall'),
     glicko2: 'Glicko-2',
     sof: isEs ? tr('rankings.subtab.sof') : 'Strength of Field',
     quality_wins: isEs ? tr('rankings.subtab.qualityWins') : 'Quality Wins',
@@ -120,12 +133,13 @@ function renderSystemTabsNav() {
   if (activeSection !== 'systems') return '';
   const names = getSystemNames();
   return `
-    <nav id="system-tabs" class="ranking-subsection-tabs" aria-label="Ranking Systems Subsections">
+    <nav id="system-tabs" class="ranking-subsection-tabs" aria-label="${esc(tr('rankings.tab.systems'))}">
       <button class="ranking-tab ${activeSubsection === 'overview' ? 'active' : ''}" data-system="overview">${names.overview}</button>
       <button class="ranking-tab ${activeSubsection === 'glicko2' ? 'active' : ''}" data-system="glicko2">${names.glicko2}</button>
       <button class="ranking-tab ${activeSubsection === 'sof' ? 'active' : ''}" data-system="sof">${names.sof}</button>
       <button class="ranking-tab ${activeSubsection === 'quality_wins' ? 'active' : ''}" data-system="quality_wins">${names.quality_wins}</button>
       <button class="ranking-tab ${activeSubsection === 'loss_quality' ? 'active' : ''}" data-system="loss_quality">${names.loss_quality}</button>
+      ${eventHistory ? `<button class="ranking-tab ${activeSubsection === 'overall' ? 'active' : ''}" data-system="overall">${names.overall}</button>` : ''}
     </nav>
   `;
 }
@@ -139,7 +153,8 @@ function bindSystemTabsEvents() {
   });
 }
 
-function updateBreadcrumbsAndNav() {
+function updateRankingsNav() {
+  document.body.classList.toggle('ranked-systems', activeSection === 'systems');
   // Update section tabs highlight
   $$('.ranking-section-tab').forEach(btn => {
     btn.classList.toggle('active', btn.dataset.section === activeSection);
@@ -150,41 +165,23 @@ function updateBreadcrumbsAndNav() {
     btn.classList.toggle('active', btn.dataset.system === activeSubsection);
   });
 
-  // Render breadcrumbs
-  if (breadcrumbNav) {
-    const isEs = (window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
-    if (activeSection === 'power_rankings') {
-      const prTitle = (window.i18n && window.i18n.t) ? window.i18n.t('rankings.tab.powerRankings') : (isEs ? 'Creador de PR' : 'PR Creator');
-      breadcrumbNav.innerHTML = `
-        <a href="rankings.html" onclick="event.preventDefault(); window.navigateToSection('historical');">Rankings</a>
-        <span class="sep">/</span>
-        <span class="current">${esc(prTitle)}</span>
-      `;
-    } else if (activeSection === 'historical') {
-      const histTitle = (window.i18n && window.i18n.t) ? window.i18n.t('rankings.tab.historical') : (isEs ? 'Archivo de Rankings' : 'Rankings Archive');
-      breadcrumbNav.innerHTML = `
-        <a href="rankings.html" onclick="event.preventDefault(); window.navigateToSection('historical');">Rankings</a>
-        <span class="sep">/</span>
-        <span class="current">${esc(histTitle)}</span>
-      `;
-    } else {
-      const sysTitle = (window.i18n && window.i18n.t) ? window.i18n.t('rankings.tab.systems') : (isEs ? 'Sistemas de Ranking' : 'Ranked Systems');
-      const names = getSystemNames();
-      const subName = names[activeSubsection] || activeSubsection;
-      breadcrumbNav.innerHTML = `
-        <a href="rankings.html" onclick="event.preventDefault(); window.navigateToSection('historical');">Rankings</a>
-        <span class="sep">/</span>
-        <a href="rankings.html?section=systems&system=overview" onclick="event.preventDefault(); window.navigateToSection('systems', 'overview');">${esc(sysTitle)}</a>
-        <span class="sep">/</span>
-        <span class="current">${esc(subName)}</span>
-      `;
-    }
+  syncDateSummary();
+  const heading = $('.directory-head h1');
+  const subtitle = $('.directory-head p');
+  heading.dataset.i18n = activeSection === 'systems' ? 'rankings.tab.systems' : 'rankings.title';
+  subtitle.dataset.i18n = activeSection === 'systems' ? 'rankings.instructions' : 'rankings.standingsDesc';
+  if (activeSection === 'systems' && activeSubsection !== 'overview') {
+    delete heading.dataset.i18n;
+    heading.textContent = tr('rankings.metricTitle', {system: getSystemNames()[activeSubsection]});
+  } else {
+    heading.textContent = tr(heading.dataset.i18n);
   }
+  subtitle.textContent = tr(subtitle.dataset.i18n);
 }
 
 if (window.i18n && window.i18n.onChange) {
   window.i18n.onChange(() => {
-    updateBreadcrumbsAndNav();
+    updateRankingsNav();
     if (activeSection === 'historical') {
       renderHistoricalRankings();
     } else {
@@ -201,7 +198,7 @@ function updateRankingStatusForLanguage() {
   if (system === 'custom') {
     rankingStatus.textContent = tr('rankings.status.pr', { game });
   } else if (system === 'overview' || system === 'comparison') {
-    rankingStatus.textContent = tr('rankings.status.overview', { game });
+    rankingStatus.textContent = '';
   } else if (currentData?.rankings) {
     rankingStatus.textContent = tr('rankings.status.playerCount', {
       n: currentData.totalPlayers,
@@ -223,7 +220,7 @@ window.navigateToSection = function(section, subsection = null) {
   } else {
     activeSubsection = subsection || (activeSubsection === 'custom' || activeSubsection === 'historical' ? 'overview' : activeSubsection);
   }
-  updateBreadcrumbsAndNav();
+  updateRankingsNav();
   visibleCount = batchSize;
   const state = getCurrentFilterState();
   updateURLState(state);
@@ -232,11 +229,17 @@ window.navigateToSection = function(section, subsection = null) {
 
 // Initialize
 async function init() {
+  const query = new URLSearchParams(location.search);
+  const embedded = query.has('embed') && query.has('player') && window.parent !== window;
+  const nav = document.querySelector('.topbar');
+  new ResizeObserver(() => {
+    document.body.style.setProperty('--rank-nav-height', nav.offsetHeight + 'px');
+  }).observe(nav);
   const state = getStateFromURL();
   activeSection = state.section;
   activeSubsection = state.system;
 
-  if (window.PRBadges) {
+  if (!embedded && window.PRBadges) {
     window.PRBadges.loadAllRankings().catch(e => console.warn(e));
   }
 
@@ -268,7 +271,27 @@ async function init() {
   playerSearch.value = state.search;
 
   syncDateInputsDisabledState();
-  updateBreadcrumbsAndNav();
+  updateRankingsNav();
+
+  const dates = $('.rank-dates');
+  const positionDateMenu = () => {
+    if (!dates.open) return;
+    const menu = dates.querySelector('.rank-date-menu');
+    const available = document.documentElement.clientWidth - dates.getBoundingClientRect().left - 12;
+    menu.style.left = Math.min(0, available - menu.offsetWidth) + 'px';
+  };
+  dates.addEventListener('toggle', positionDateMenu);
+  window.addEventListener('resize', positionDateMenu);
+  markDatePreset(modeFilter.value === 'historical' ? 'all' : null);
+  document.addEventListener('click', event => {
+    if (!dates.contains(event.target)) dates.open = false;
+  });
+  dates.addEventListener('keydown', event => {
+    if (event.key === 'Escape') {
+      dates.open = false;
+      dates.querySelector('summary').focus();
+    }
+  });
 
   // Add event listeners
   gameFilter.addEventListener('change', onFilterChange);
@@ -323,6 +346,9 @@ async function init() {
           endDateInput.value = today;
         }
       }
+      markDatePreset(preset);
+      dates.open = false;
+      dates.querySelector('summary').focus({ preventScroll: true });
       onFilterChange();
     });
   });
@@ -375,6 +401,29 @@ async function init() {
     }
   });
 
+  const eventSlug = query.get('event');
+  if (eventSlug && state.section === 'systems' && state.mode === 'historical') {
+    try {
+      const response = await fetch('data/ranking-impact/' + encodeURIComponent(eventSlug) + '.json');
+      if (!response.ok) throw new Error();
+      const impact = (await response.json())[state.game];
+      if (!impact?.through?.length) throw new Error();
+      eventHistory = { slug: eventSlug, game: state.game, impact };
+    } catch {
+      rankingStatus.textContent = tr('impact.unavailable');
+      return;
+    }
+  }
+  if (embedded && eventHistory) {
+    document.documentElement.classList.add('embedded-diagnostic');
+    diagnosticModal.addEventListener('close', () => parent.postMessage('pfuy-diagnostic-closed', location.origin));
+    if (state.system === 'overall') {
+      currentData = await fetchSystemData(state.game, 'overall', 'historical', '', '');
+    }
+    openDiagnosticModal(state.player);
+    parent.postMessage('pfuy-diagnostic-open', location.origin);
+    return;
+  }
   await loadData();
 
   if (state.player) {
@@ -388,8 +437,23 @@ function getActiveSystem() {
   return activeSubsection || 'overview';
 }
 
+function markDatePreset(preset) {
+  $$('.preset-btn').forEach(btn => btn.setAttribute('aria-pressed', String(btn.dataset.preset === preset)));
+}
+
+function syncDateSummary() {
+  const locale = window.i18n?.getLang() === 'es' ? 'es-UY' : 'en-US';
+  const values = [startDateInput, endDateInput].map(input => {
+    input.parentElement.classList.toggle('is-empty', !input.value);
+    return input.value ? new Date(input.value + 'T12:00:00').toLocaleDateString(locale) : '…';
+  });
+  $('#rank-date-range').textContent = modeFilter.value === 'historical' || values.every(v => v === '…')
+    ? tr('rankings.preset.all') : values.join(' – ');
+}
+
 function syncDateInputsDisabledState() {
   const isHistorical = modeFilter.value === 'historical';
+  syncDateSummary();
   startDateInput.disabled = isHistorical;
   endDateInput.disabled = isHistorical;
 }
@@ -408,6 +472,9 @@ function getCurrentFilterState() {
 }
 
 async function onFilterChange(event) {
+  if (event && [startDateInput, endDateInput, modeFilter].includes(event.target)) {
+    markDatePreset(modeFilter.value === 'historical' ? 'all' : null);
+  }
   if (event && event.target === gameFilter) {
     selectedInspectorPlayerId = null;
   }
@@ -597,6 +664,15 @@ async function renderHistoricalRankings() {
 }
 
 async function loadData() {
+  const filters = getCurrentFilterState();
+  const scope = activeSection === 'systems' ? JSON.stringify([filters.game, filters.mode, filters.start, filters.end]) : '';
+  movementView = null;
+  if (scope !== movementScope) {
+    movementWorker?.terminate();
+    movementWorker = null;
+    movementPending.clear();
+    movementScope = scope;
+  }
   if (activeSection === 'historical') {
     if (activeFetchController) {
       activeFetchController.abort();
@@ -619,6 +695,20 @@ async function loadData() {
   activeFetchController = new AbortController();
   const signal = activeFetchController.signal;
 
+  if (activeSection === 'systems' && !stockIcons) {
+    stockIcons = new Map();
+    fetch('data/profiles/index.json').then(response => response.ok ? response.json() : []).then(players => {
+      for (const player of players) {
+        for (const game of player.games || []) {
+          if (game.mostPlayedCharacterIcon) stockIcons.set(game.slug + '/' + player.playerId, game.mostPlayedCharacterIcon);
+        }
+      }
+      rankingsContent.querySelectorAll('[data-stock]').forEach(avatar => {
+        avatar.innerHTML = stockImage(avatar.dataset.stock);
+      });
+    }).catch(() => {});
+  }
+
   const requestId = ++currentRequestId;
   const game = gameFilter.value;
   const system = getActiveSystem();
@@ -633,7 +723,8 @@ async function loadData() {
       ? 'Selecciona una fecha de inicio, fecha de fin o rango de fechas para el modo Solo período.'
       : 'Please select a start date, an end date, or a date range for Period-only mode.';
     rankingStatus.textContent = msg;
-    rankingsContent.innerHTML = `<div class="panel glass empty-state"><h2>${isEs ? 'Rango de Fechas Requerido' : 'Date Range Required'}</h2><p class="muted">${msg}</p></div>`;
+    rankingsContent.innerHTML = renderSystemTabsNav() + `<div class="panel glass empty-state"><h2>${isEs ? 'Rango de Fechas Requerido' : 'Date Range Required'}</h2><p class="muted">${msg}</p></div>`;
+    bindSystemTabsEvents();
     return;
   }
 
@@ -642,7 +733,8 @@ async function loadData() {
       ? 'Selecciona una fecha de inicio para el modo Desempeño en período.'
       : 'Period performance mode requires a start date to establish pre-period ratings.';
     rankingStatus.textContent = msg;
-    rankingsContent.innerHTML = `<div class="panel glass empty-state"><h2>${isEs ? 'Fecha de Inicio Requerida' : 'Start Date Required'}</h2><p class="muted">${msg}</p></div>`;
+    rankingsContent.innerHTML = renderSystemTabsNav() + `<div class="panel glass empty-state"><h2>${isEs ? 'Fecha de Inicio Requerida' : 'Start Date Required'}</h2><p class="muted">${msg}</p></div>`;
+    bindSystemTabsEvents();
     return;
   }
 
@@ -651,7 +743,8 @@ async function loadData() {
       ? 'Rango de fechas inválido: La fecha de inicio debe ser anterior o igual a la de fin.'
       : 'Invalid date range: Start date must be before or on end date.';
     rankingStatus.textContent = msg;
-    rankingsContent.innerHTML = `<div class="panel glass empty-state"><h2>${isEs ? 'Rango de Fechas Inválido' : 'Invalid Date Range'}</h2><p class="muted">${msg}</p></div>`;
+    rankingsContent.innerHTML = renderSystemTabsNav() + `<div class="panel glass empty-state"><h2>${isEs ? 'Rango de Fechas Inválido' : 'Invalid Date Range'}</h2><p class="muted">${msg}</p></div>`;
+    bindSystemTabsEvents();
     return;
   }
 
@@ -696,7 +789,7 @@ async function loadData() {
       }
       if (requestId !== currentRequestId || signal.aborted) return;
       comparisonData = newCompData;
-      rankingStatus.textContent = tr('rankings.status.overview', { game: getGameName(game) });
+      rankingStatus.textContent = '';
       render();
       return;
     }
@@ -734,29 +827,87 @@ async function loadData() {
 // In-memory cache for loaded game JSON datasets and calculated ranking snapshots
 const staticGameDataCache = new Map();
 const calculatedRankingsCache = new Map();
+let amateurBracketConfigPromise = null;
+
+function normalizeDiagnosticEventKey(value) {
+  return String(value || '').trim().replace(/^https?:\/\/(www\.)?start\.gg\//i, '')
+    .replace(/^\/+|\/+$/g, '').toLowerCase();
+}
+
+async function getAmateurBracketConfig() {
+  if (!amateurBracketConfigPromise) {
+    amateurBracketConfigPromise = Promise.all([
+      fetch('data/profiles/amateur_brackets.json').then(response => response.ok ? response.json() : {}),
+      fetch('data/profiles/event_groups.json').then(response => response.ok ? response.json() : {})
+    ]).then(([amateur, groups]) => ({
+      events: new Set((amateur.events || []).map(normalizeDiagnosticEventKey)),
+      phases: new Set((amateur.phases || []).map(value => {
+        const [eventKey, ...phaseParts] = String(value).split('#');
+        return `${normalizeDiagnosticEventKey(eventKey)}#${phaseParts.join('#').trim().toLowerCase()}`;
+      })),
+      nonAmateurPhases: new Set((amateur.nonAmateurPhases || []).map(value => {
+        const [eventKey, ...phaseParts] = String(value).split('#');
+        return `${normalizeDiagnosticEventKey(eventKey)}#${phaseParts.join('#').trim().toLowerCase()}`;
+      })),
+      groups: Object.fromEntries(Object.entries(groups).map(([key, value]) => [normalizeDiagnosticEventKey(key), value]))
+    })).catch(() => ({ events: new Set(), phases: new Set(), nonAmateurPhases: new Set(), groups: {} }));
+  }
+  return amateurBracketConfigPromise;
+}
+
+function isDiagnosticAmateurPlacement(placement, config) {
+  const key = normalizeDiagnosticEventKey(placement.eventKey || placement.tournamentSlug);
+  const name = String(placement.eventName || '').trim().toLowerCase();
+  const phase = String(placement.phaseName || placement.phase || '').trim().toLowerCase();
+  if (config.nonAmateurPhases.has(`${key}#${phase}`)) return false;
+  if (config.phases.has(`${key}#${phase}`)) return true;
+  if (config.events.has(key)) return true;
+  const linked = config.groups[key];
+  if (linked && linked.is_amateur === true) return true;
+  if (linked && linked.is_amateur === false) return false;
+  const slugName = key.split('/').pop().replace(/-/g, ' ');
+  const amateurName = /\b(?:bracket\s*b|categoria\s*b|amateur|singles\s*b|categoria\s*bits|falsa\s*b)\b/i;
+  return amateurName.test(phase) || amateurName.test(name) || amateurName.test(slugName);
+}
 
 async function getGameData(game, signal) {
-  if (staticGameDataCache.has(game)) {
-    return staticGameDataCache.get(game);
-  }
+  const history = eventHistory?.game === game ? eventHistory : null;
+  const key = history ? game + '/' + history.slug : game;
+  if (staticGameDataCache.has(key)) return staticGameDataCache.get(key);
   const url = `data/rankings/data/${encodeURIComponent(game)}.json`;
   const res = await fetch(url, { signal });
   if (!res.ok) {
     throw new Error(`Failed to load ranking data for ${game}`);
   }
   const json = await res.json();
-  staticGameDataCache.set(game, json);
+  if (history) {
+    const included = new Set(history.impact.through);
+    json.sets = json.sets.filter(r => included.has(r.eventId));
+    json.placements = json.placements.filter(r => included.has(r.eventId));
+  }
+  staticGameDataCache.set(key, json);
   return json;
 }
 
 async function fetchSystemData(game, system, mode, start, end, signal) {
-  const cacheKey = `${game}_${system}_${mode}_${start || ''}_${end || ''}`;
+  const cacheKey = `${eventHistory?.slug || ''}/${game}_${system}_${mode}_${start || ''}_${end || ''}`;
   if (calculatedRankingsCache.has(cacheKey)) {
     return calculatedRankingsCache.get(cacheKey);
   }
 
   // 1. If mode is historical (no date filter applied), load pre-calculated snapshot directly for fast load
-  if (mode === 'historical') {
+  if (system === 'overall' && eventHistory) {
+    const components = {};
+    for (const key of Object.keys(HISTORY_WEIGHTS)) {
+      components[key] = await fetchSystemData(game, key, mode, start, end, signal);
+      if (components[key]?.error) return components[key];
+    }
+    const rankings = weightedLeaderboard(components).players;
+    const board = { gameSlug: game, system, mode, rankings, totalPlayers: rankings.length };
+    calculatedRankingsCache.set(cacheKey, board);
+    return board;
+  }
+  if (mode === 'historical' && !eventHistory) {
     const staticURL = `data/rankings/${encodeURIComponent(game)}-${encodeURIComponent(system)}-historical.json`;
     try {
       const res = await fetch(staticURL, { signal });
@@ -810,19 +961,7 @@ function getPRComponentName(sysKey) {
   return nameKey ? tr(nameKey) : (PR_COMPONENTS[sysKey]?.name || sysKey);
 }
 
-const DEFAULT_PR_WEIGHTS = {
-  glicko2: 60.0,
-  quality_wins: 15.0,
-  sof: 15.0,
-  loss_quality: 10.0
-};
-
-const DEFAULT_PR_ACTIVE = {
-  glicko2: true,
-  quality_wins: true,
-  sof: true,
-  loss_quality: true
-};
+const DEFAULT_PR_WEIGHTS = HISTORY_WEIGHTS;
 
 let prWeights = loadSavedPRWeights();
 let prActiveComponents = loadSavedPRActive();
@@ -986,90 +1125,7 @@ function getDisplayPRWeights(weights = prWeights, activeComponents = prActiveCom
 }
 
 function computePRLeaderboard() {
-  if (!comparisonData || !Object.keys(comparisonData).length) {
-    return { players: [], minMax: {} };
-  }
-
-  const sysKeys = Object.keys(PR_COMPONENTS);
-  const playersMap = new Map();
-
-  sysKeys.forEach(sys => {
-    const sysData = comparisonData[sys];
-    if (sysData && sysData.rankings) {
-      sysData.rankings.forEach(p => {
-        if (!playersMap.has(p.playerId)) {
-          playersMap.set(p.playerId, {
-            playerId: p.playerId,
-            playerTag: p.playerTag,
-            rawScores: {},
-            matches: 0,
-            events: 0
-          });
-        }
-        const pObj = playersMap.get(p.playerId);
-        pObj.rawScores[sys] = p.score;
-        pObj.matches = Math.max(pObj.matches, p.matches || 0);
-        pObj.events = Math.max(pObj.events, p.events || 0);
-        if (p.baselineScore !== undefined && p.baselineScore !== null) pObj.baselineScore = p.baselineScore;
-        if (p.change !== undefined && p.change !== null) pObj.change = p.change;
-      });
-    }
-  });
-
-  const allPlayers = Array.from(playersMap.values());
-  if (!allPlayers.length) return { players: [], minMax: {} };
-
-  const minMax = {};
-  sysKeys.forEach(sys => {
-    const scores = allPlayers.map(p => p.rawScores[sys] !== undefined ? p.rawScores[sys] : 0);
-    const minVal = Math.min(...scores);
-    const maxVal = Math.max(...scores);
-    minMax[sys] = { min: minVal, max: maxVal };
-  });
-
-  const displayWeights = getDisplayPRWeights();
-
-  const computedPlayers = allPlayers.map(p => {
-    const normalized = {};
-    const contributions = {};
-    let totalScore = 0;
-
-    sysKeys.forEach(sys => {
-      const raw = p.rawScores[sys] !== undefined ? p.rawScores[sys] : 0;
-      const { min, max } = minMax[sys];
-      let norm = 0;
-      if (max > min) {
-        norm = ((raw - min) / (max - min)) * 100.0;
-      } else {
-        norm = 100.0;
-      }
-      normalized[sys] = norm;
-
-      const w = prActiveComponents[sys] ? (prWeights[sys] || 0) : 0;
-      const contrib = (norm * w) / 100.0;
-      contributions[sys] = contrib;
-      totalScore += contrib;
-    });
-
-    return {
-      playerId: p.playerId,
-      playerTag: p.playerTag,
-      score: Math.round(totalScore * 10) / 10,
-      exactTotalScore: totalScore,
-      rawScores: p.rawScores,
-      normalizedScores: normalized,
-      weightedContributions: contributions,
-      matches: p.matches,
-      events: p.events,
-      baselineScore: p.baselineScore,
-      change: p.change
-    };
-  });
-
-  computedPlayers.sort((a, b) => b.exactTotalScore - a.exactTotalScore);
-  computedPlayers.forEach((p, idx) => { p.rank = idx + 1; });
-
-  return { players: computedPlayers, minMax };
+  return weightedLeaderboard(comparisonData, prWeights, prActiveComponents);
 }
 
 let prDraftWeights = null;
@@ -1537,12 +1593,182 @@ function setupInfiniteScroll(totalCount) {
   scrollObserver.observe(sentinel);
 }
 
+function header(label, column, tip, overview = false) {
+  const sorted = overview ? overviewSort.column === column : sortCol === column;
+  let ascending = sortAsc;
+  if (overview) {
+    // Metric rows use rank order, so rank #1 first means descending scores.
+    ascending = column === 'playerTag' ? overviewSort.ascending : !overviewSort.ascending;
+  }
+  return `<th scope="col" ${sorted ? 'aria-sort="' + (ascending ? 'ascending' : 'descending') + '"' : ''}>
+    <button type="button" data-column="${column}" title="${esc(tip)}">${esc(label)} <span aria-hidden="true">${sorted ? (ascending ? '▲' : '▼') : '↕'}</span></button></th>`;
+}
+
+function rankPill(rank) {
+  if (!rank) return esc(tr('rankings.unranked'));
+  const tier = rank <= 3 ? 'medal-' + rank : rank <= 10 ? 'top-ten' : rank <= 25 ? 'top-quarter' : '';
+  return `<b class="rank-pill ${tier}">#${esc(rank)}</b>`;
+}
+
+// Cache by the actual leaderboard object, independent of player search or display sorting.
+const movementCache = new WeakMap();
+const movementPending = new Map();
+let movementWorker = null;
+let movementScope = '';
+let movementView = null;
+
+function movementSlot(system, kind) {
+  return `<small class="rank-movement" data-metric="${system}" data-kind="${kind}"></small>`;
+}
+
+function paintMovement(system, result) {
+  if (!result || !movementView?.boards[system]) return;
+  const { table, overview } = movementView;
+  const locale = window.i18n.getLang() === 'es' ? 'es-UY' : 'en-US';
+  const date = new Date(result.baseline.date + 'T12:00:00').toLocaleDateString(locale);
+  const baseline = tr('rankings.move.baseline', { event: result.baseline.name, date });
+  for (const column of overview ? [system] : ['rank', 'score']) {
+    const button = table.querySelector(`[data-column="${column}"]`);
+    button.dataset.description ??= button.title;
+    button.title = button.dataset.description + ' · ' + baseline;
+    button.setAttribute('aria-description', button.title);
+  }
+  const numbers = new Intl.NumberFormat(locale, { maximumFractionDigits: 1 });
+  for (const slot of table.querySelectorAll(`[data-metric="${system}"]`)) {
+    const diff = result.changes.get(slot.closest('tr').dataset.player);
+    if (!diff) continue;
+    const kind = slot.dataset.kind;
+    const value = diff[kind];
+    let label, symbol;
+    if (diff.isNew) {
+      label = tr('rankings.move.newLabel');
+      symbol = tr('rankings.move.new');
+    } else if (!value) {
+      label = tr('rankings.move.flat');
+      symbol = '–';
+    } else {
+      const n = numbers.format(Math.abs(value));
+      const up = value > 0;
+      label = tr('rankings.move.' + kind + (up ? 'Up' : 'Down'), { n });
+      symbol = (kind === 'rank' ? (up ? '▲' : '▼') : (up ? '+' : '−')) + n;
+    }
+    slot.dataset.direction = diff.isNew ? 'new' : value > 0 ? 'up' : value < 0 ? 'down' : 'flat';
+    slot.title = label;
+    slot.innerHTML = `<span aria-hidden="true">${esc(symbol)}</span><span class="sr-only">${esc(label)}</span>`;
+  }
+}
+
+function showMovement(table, overview) {
+  const filters = getCurrentFilterState();
+  const boards = overview ? comparisonData : { [getActiveSystem()]: currentData };
+  movementView = { table, boards, overview };
+  for (const [system, board] of Object.entries(boards)) {
+    if (!board?.rankings?.length || board.system !== system || board.gameSlug !== filters.game || board.mode !== filters.mode ||
+        (board.startDate || '') !== filters.start || (board.endDate || '') !== filters.end) continue;
+    if (movementCache.has(board)) {
+      paintMovement(system, movementCache.get(board));
+      continue;
+    }
+    if (eventHistory) {
+      const rows = eventHistory.impact.metrics[system];
+      if (!rows) continue;
+      const changes = new Map(board.rankings.filter(p => p.rank > 0).map(p => [String(p.playerId), { rank: 0, score: 0 }]));
+      for (const [id, before, oldScore, after, score] of rows) {
+        if (after > 0) changes.set(id, before > 0 ? { rank: before - after, score: Math.round((score - oldScore) * 10) / 10 } : { isNew: true });
+      }
+      const result = { baseline: eventHistory.impact.baseline, changes };
+      movementCache.set(board, result);
+      paintMovement(system, result);
+      continue;
+    }
+    if (movementPending.has(system) || !window.Worker) continue;
+    try {
+      const first = !movementWorker;
+      if (first) {
+        const worker = new Worker('js/rankings-movement-worker.js');
+        movementWorker = worker;
+        worker.onmessage = ({ data }) => {
+          if (movementWorker !== worker) return;
+          const source = movementPending.get(data.system);
+          movementPending.delete(data.system);
+          if (!data.failed) movementCache.set(source, data.result);
+          if (movementView?.boards[data.system] === source) paintMovement(data.system, data.result);
+        };
+        worker.onerror = () => {
+          if (movementWorker !== worker) return;
+          worker.terminate();
+          movementWorker = null;
+          movementPending.clear();
+        };
+      }
+      movementPending.set(system, board);
+      movementWorker.postMessage({
+        ...filters, system, gameData: first ? staticGameDataCache.get(filters.game) : undefined,
+        expected: board.rankings.map(p => [p.playerId, p.rank, p.score])
+      });
+    } catch {
+      movementPending.delete(system);
+    }
+  }
+}
+
+function stockImage(key) {
+  const url = stockIcons?.get(key);
+  return url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+}
+
+function playerCell(p) {
+  const key = gameFilter.value + '/' + p.playerId;
+  return `<span class="rank-player"><span class="rank-avatar">${esc(Array.from(p.playerTag)[0] || '?')}<span data-stock="${esc(key)}">${stockImage(key)}</span></span>
+    <b>${esc(p.playerTag)}</b>${p.isProvisional ? ' <small>' + tr('rankings.provisional') + '</small>' : ''}</span>`;
+}
+
+function diagnosticRow(p, cells, rank = p.rank) {
+  const highlight = rank > 0 && rank <= 12 ? ' class="rank-top-twelve"' : '';
+  return `<tr${highlight} data-player="${esc(p.playerId)}">${cells.map(content => '<td>' + content + '</td>').join('')}
+    <td><button class="rank-open" type="button" aria-label="${esc(tr('rankings.diagnose', {tag: p.playerTag}))}"><span aria-hidden="true">›</span></button></td></tr>`;
+}
+
+function showRankingTable(headers, rows, total, overview) {
+  rankingsContent.innerHTML = renderSystemTabsNav() + `
+    <div class="rank-table-panel panel glass ${overview ? 'overview-grid' : 'metric-grid'}">
+      <table class="system-table"><thead><tr>${headers.join('')}<th scope="col"><span class="sr-only">${esc(tr('rankings.diagnosticColumn'))}</span></th></tr></thead><tbody>${rows.join('')}</tbody></table>
+      <div id="scroll-sentinel" class="infinite-scroll-sentinel mono muted">${total
+        ? tr(rows.length < total ? 'rankings.overview.showing' : 'rankings.overview.showingAll', {count: rows.length, total})
+        : tr('rankings.overview.empty')}</div>
+    </div>`;
+  rankingsContent.querySelector('.system-table').addEventListener('click', event => {
+    const column = event.target.closest('[data-column]')?.dataset.column;
+    if (column) {
+      if (overview) {
+        overviewSort = {column, ascending: column !== overviewSort.column || !overviewSort.ascending};
+        visibleCount = batchSize;
+        render();
+      } else {
+        window.changeSort(column);
+      }
+      rankingsContent.querySelector('[data-column="' + column + '"]').focus({preventScroll: true});
+      return;
+    }
+    const row = event.target.closest('tr[data-player]');
+    if (row) {
+      row.querySelector('button').focus({preventScroll: true});
+      window.openDiagnosticModal(row.dataset.player);
+    }
+  });
+  bindSystemTabsEvents();
+  setupInfiniteScroll(total);
+  showMovement(rankingsContent.querySelector('.system-table'), overview);
+}
+
+
 // Individual System View
 function renderIndividualSystem(systemKey) {
   cleanupObserver();
 
   if (!currentData || !currentData.rankings) {
-    rankingsContent.innerHTML = '<div class="panel glass empty-state"><h2>No ranking results</h2><p class="muted">No matches found for this game and date range.</p></div>';
+    rankingsContent.innerHTML = renderSystemTabsNav() + `<div class="panel glass empty-state"><h2>${tr('rankings.noResults')}</h2></div>`;
+    bindSystemTabsEvents();
     return;
   }
 
@@ -1564,65 +1790,26 @@ function renderIndividualSystem(systemKey) {
   const totalFiltered = list.length;
   const visibleList = list.slice(0, visibleCount);
 
-  const sysInfo = currentData.algorithm || {};
-  const isPeriodPerf = modeFilter.value === 'period_performance';
-  const isEs = (window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
-  const indGridCols = isPeriodPerf ? '55px minmax(160px,1.8fr) 95px 85px minmax(130px, 1.2fr) 90px;' : '';
-
-  let html = `
-    <div class="panel glass system-banner">
-      <h2>${esc(isEs ? getSystemNames()[systemKey] || sysInfo.name || systemKey : sysInfo.name || systemKey)} Rankings</h2>
-      <p class="muted">${esc(getSystemDescription(systemKey))}</p>
-    </div>
-
-    ${renderSystemTabsNav()}
-
-    <div class="panel glass ranking-table-panel">
-      <div class="table">
-        <div class="tr head ranking-row" style="${indGridCols ? `grid-template-columns: ${indGridCols}` : ''}">
-          <span class="sortable" onclick="changeSort('rank')">${isEs ? 'PUESTO' : 'RANK'} ${sortCol === 'rank' ? (sortAsc ? '▲' : '▼') : ''}</span>
-          <span class="sortable" onclick="changeSort('playerTag')">${isEs ? 'JUGADOR' : 'PLAYER'} ${sortCol === 'playerTag' ? (sortAsc ? '▲' : '▼') : ''}</span>
-          <span class="sortable" onclick="changeSort('score')">${isEs ? 'PUNTAJE' : 'SCORE'} ${sortCol === 'score' ? (sortAsc ? '▲' : '▼') : ''}</span>
-          <span class="sortable" onclick="changeSort('winRate')">${isEs ? '% VICTORIAS' : 'WIN %'} ${sortCol === 'winRate' ? (sortAsc ? '▲' : '▼') : ''}</span>
-          <span>${isEs ? 'PARTIDAS / EVENTOS' : 'MATCHES / EVENTS'}</span>
-          <span>${isEs ? 'ACCIONES' : 'ACTIONS'}</span>
-        </div>
-        ${visibleList.length ? visibleList.map(p => `
-          <div class="tr ranking-row" style="${indGridCols ? `grid-template-columns: ${indGridCols}` : ''}">
-            <span class="rank-col font-bold ${p.rank && p.rank <= 3 ? 'p' + p.rank : ''}">${p.rank ? '#' + p.rank : 'Unranked'}</span>
-            <div class="player-col">
-              <a href="index.html?player=${encodeURIComponent(p.playerId)}" class="player-card-link">
-                <span class="player-avatar mini"><img src="assets/players/${esc(p.playerId)}.png" alt="" onerror="this.remove()"></span>
-                <b>${esc(p.playerTag)}</b>
-                ${p.isProvisional ? `<span class="badge warning mono" style="font-size:0.75rem; padding:0.1rem 0.4rem; margin-left:0.4rem;" title="Provisional ranking (< 3 eligible wins)">Provisional</span>` : ''}
-                ${p.isUnranked ? `<span class="badge muted mono" style="font-size:0.75rem; padding:0.1rem 0.4rem; margin-left:0.4rem;" title="No eligible wins recorded">Unranked</span>` : ''}
-              </a>
-            </div>
-            <span class="score-col mono font-bold">${p.isUnranked ? '-' : p.score}</span>
-            <span class="winrate-col mono">${p.winRate !== undefined ? p.winRate + '%' : '-'}</span>
-            <span class="matches-col mono">${p.matches !== undefined ? `${p.matches}${p.events !== undefined ? ` (${p.events} event${p.events === 1 ? '' : 's'})` : ''}` : '-'}</span>
-            <div class="actions-col">
-              <button class="quiet-button diagnostic-btn" onclick="openDiagnosticModal('${esc(p.playerId)}')">${isEs ? 'Diagnóstico' : 'Diagnostic'}</button>
-            </div>
-          </div>
-        `).join('') : `<div class="empty-state"><p class="muted">${isEs ? 'Ningún jugador coincide con el filtro.' : 'No players match the search filter.'}</p></div>`}
-      </div>
-
-      ${totalFiltered > 0 ? `
-        <div id="scroll-sentinel" class="infinite-scroll-sentinel mono muted">
-          ${visibleCount < totalFiltered ? `Showing ${visibleList.length} of ${totalFiltered} players (scroll down to load more…)` : `Showing all ${totalFiltered} players`}
-        </div>
-      ` : ''}
-    </div>
-  `;
-
-  rankingsContent.innerHTML = html;
-  bindSystemTabsEvents();
-  setupInfiniteScroll(totalFiltered);
+  const headers = [
+    header(tr('rankings.rankLabel'), 'rank', tr('rankings.rankTip')),
+    header(tr('rankings.overview.player'), 'playerTag', tr('rankings.playerTip')),
+    header(tr('rankings.scoreLabel'), 'score', getSystemDescription(systemKey)),
+    header(tr('rankings.winLabel'), 'winRate', tr('rankings.winTip')),
+    header(tr('rankings.matchesLabel'), 'matches', tr('rankings.matchesTip'))
+  ];
+  const rows = visibleList.map(p => diagnosticRow(p, [
+    rankPill(p.rank) + movementSlot(systemKey, 'rank'), playerCell(p),
+    esc(p.isUnranked ? '–' : p.score) + movementSlot(systemKey, 'score'),
+    p.winRate === undefined ? '–' : esc(p.winRate) + '%',
+    p.matches === undefined ? '–' : esc(p.matches) + (p.events === undefined ? '' :
+      ' (' + esc(p.events) + ' ' + tr(p.events === 1 ? 'rankings.eventOne' : 'rankings.eventMany') + ')')
+  ]));
+  showRankingTable(headers, rows, totalFiltered, false);
 }
 
 function getSystemDescription(systemKey) {
   const key = {
+    overall: 'impact.weights',
     glicko2: 'rankings.type.glicko2',
     sof: 'rankings.type.sof',
     quality_wins: 'rankings.type.qualityWins',
@@ -1667,7 +1854,8 @@ function renderComparison() {
   cleanupObserver();
 
   if (!comparisonData || !Object.keys(comparisonData).length) {
-    rankingsContent.innerHTML = '<div class="panel glass empty-state"><h2>No comparison data</h2></div>';
+    rankingsContent.innerHTML = renderSystemTabsNav() + `<div class="panel glass empty-state"><h2>${tr('rankings.noResults')}</h2></div>`;
+    bindSystemTabsEvents();
     return;
   }
 
@@ -1681,7 +1869,7 @@ function renderComparison() {
         if (!playersMap.has(p.playerId)) {
           playersMap.set(p.playerId, { playerId: p.playerId, playerTag: p.playerTag });
         }
-        playersMap.get(p.playerId)[sys] = { rank: p.rank, score: p.score, change: p.change };
+        playersMap.get(p.playerId)[sys] = { rank: p.rank, score: p.score };
       });
     }
   });
@@ -1690,62 +1878,22 @@ function renderComparison() {
   const query = playerSearch.value.trim().toLowerCase();
   list = list.filter(p => p.playerTag.toLowerCase().includes(query));
 
+  const {column, ascending} = overviewSort;
   list.sort((a, b) => {
-    const rA = a.glicko2 ? a.glicko2.rank : 999;
-    const rB = b.glicko2 ? b.glicko2.rank : 999;
-    return rA - rB;
+    if (column === 'playerTag') return (ascending ? 1 : -1) * a.playerTag.localeCompare(b.playerTag);
+    const rankA = a[column] ? a[column].rank : 999;
+    const rankB = b[column] ? b[column].rank : 999;
+    return ascending ? rankA - rankB : rankB - rankA;
   });
 
-  const totalFiltered = list.length;
-  const visibleList = list.slice(0, visibleCount);
-
-  let html = `
-    <div class="panel glass system-banner">
-      <h2>${tr('rankings.overview.title')}</h2>
-      <p class="muted">${tr('rankings.overview.desc')}</p>
-    </div>
-
-    ${renderSystemTabsNav()}
-
-    <div class="panel glass ranking-table-panel">
-      <div class="table">
-        <div class="tr head comparison-head">
-          <span>${tr('rankings.overview.player')}</span>
-          <span>GLICKO-2</span>
-          <span>${getPRComponentName('sof')}</span>
-          <span>${getPRComponentName('quality_wins')}</span>
-          <span>${getPRComponentName('loss_quality')}</span>
-          <span>${tr('rankings.overview.actions')}</span>
-        </div>
-        ${visibleList.length ? visibleList.map(p => `
-          <div class="tr ranking-row comparison-row">
-            <div class="player-col">
-              <a href="index.html?player=${encodeURIComponent(p.playerId)}" class="player-card-link">
-                <b>${esc(p.playerTag)}</b>
-              </a>
-            </div>
-            <span class="mono">${p.glicko2 ? (p.glicko2.rank ? `<b class="${p.glicko2.rank <= 3 ? 'p' + p.glicko2.rank : ''}">#${p.glicko2.rank}</b> (${p.glicko2.score})` : `- (${p.glicko2.score})`) : '-'}</span>
-            <span class="mono">${p.sof ? (p.sof.rank ? `<b class="${p.sof.rank <= 3 ? 'p' + p.sof.rank : ''}">#${p.sof.rank}</b> (${p.sof.score})` : `- (${p.sof.score})`) : '-'}</span>
-            <span class="mono">${p.quality_wins ? (p.quality_wins.rank ? `<b class="${p.quality_wins.rank <= 3 ? 'p' + p.quality_wins.rank : ''}">#${p.quality_wins.rank}</b> (${p.quality_wins.score})` : `- (${p.quality_wins.score})`) : '-'}</span>
-            <span class="mono">${p.loss_quality ? (p.loss_quality.rank ? `<b class="${p.loss_quality.rank <= 3 ? 'p' + p.loss_quality.rank : ''}">#${p.loss_quality.rank}</b> (${p.loss_quality.score})` : `- (${p.loss_quality.score})`) : '-'}</span>
-            <div>
-              <button class="quiet-button diagnostic-btn" onclick="openDiagnosticModal('${esc(p.playerId)}')">${(window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es') ? 'Diagnóstico' : 'Diagnostic'}</button>
-            </div>
-          </div>
-        `).join('') : `<div class="empty-state"><p class="muted">${tr('rankings.overview.empty')}</p></div>`}
-      </div>
-
-      ${totalFiltered > 0 ? `
-        <div id="scroll-sentinel" class="infinite-scroll-sentinel mono muted">
-          ${visibleCount < totalFiltered ? tr('rankings.overview.showing', { count: visibleList.length, total: totalFiltered }) : tr('rankings.overview.showingAll', { total: totalFiltered })}
-        </div>
-      ` : ''}
-    </div>
-  `;
-
-  rankingsContent.innerHTML = html;
-  bindSystemTabsEvents();
-  setupInfiniteScroll(totalFiltered);
+  const headers = [header(tr('rankings.overview.player'), 'playerTag', tr('rankings.playerTip'), true),
+    ...systems.map(key => header(getSystemNames()[key], key, getSystemDescription(key), true))];
+  const highlightMetric = column === 'playerTag' ? 'glicko2' : column;
+  const rows = list.slice(0, visibleCount).map(p => diagnosticRow(p, [
+    playerCell(p), ...systems.map(key => p[key]
+      ? rankPill(p[key].rank) + ' <span class="muted">' + esc(p[key].score) + '</span>' + movementSlot(key, 'rank') : '–')
+  ], p[highlightMetric]?.rank));
+  showRankingTable(headers, rows, list.length, true);
 }
 
 // Diagnostic State & Logic
@@ -2227,7 +2375,9 @@ window.openDiagnosticModal = async function(playerId) {
   const game = gameFilter.value;
   diagState.game = game;
   diagState.gameName = getGameName(game);
-  diagState.system = getActiveSystem();
+  const fixedOverall = getActiveSystem() === 'overall';
+  const weights = fixedOverall ? HISTORY_WEIGHTS : prWeights;
+  diagState.system = fixedOverall ? 'custom' : getActiveSystem();
   diagState.mode = modeFilter.value;
   diagState.startDate = diagState.mode === 'historical' ? '' : startDateInput.value;
   diagState.endDate = diagState.mode === 'historical' ? '' : endDateInput.value;
@@ -2276,7 +2426,7 @@ window.openDiagnosticModal = async function(playerId) {
 
     const calcSystem = (diagState.system === 'overview' || diagState.system === 'comparison') ? 'glicko2' : diagState.system;
     const engine = new window.ClientRankingEngine(gameData);
-    const result = engine.calculate(calcSystem, diagState.mode, diagState.startDate || null, diagState.endDate || null, diagState.playerId, prWeights);
+    const result = engine.calculate(calcSystem, diagState.mode, diagState.startDate || null, diagState.endDate || null, diagState.playerId, weights);
 
     // Also calculate Glicko2 if calcSystem is custom and has empty history
     let glickoRes = null;
@@ -2287,7 +2437,9 @@ window.openDiagnosticModal = async function(playerId) {
     }
 
     diagState.diagData = result;
-    diagState.allRankings = result.rankings || [];
+    diagState.allRankings = fixedOverall
+      ? currentData.rankings.map(row => ({ ...row, weights }))
+      : result.rankings || [];
 
     const pRankObj = diagState.allRankings.find(r => String(r.playerId) === String(diagState.playerId));
     diagState.playerTag = pRankObj ? pRankObj.playerTag : (result.diagnostic?.playerTag || `Player ${diagState.playerId}`);
@@ -2376,7 +2528,7 @@ window.openDiagnosticModal = async function(playerId) {
     // Measure each set's importance against the selected ranking by recalculating
     // with that set removed, including downstream effects on later events.
     if (diagState.allSets.length > 0 && diagState.finalScore !== null) {
-      const scoreWithAllSets = Number(pRankObj?.scoreExact ?? diagState.finalScore);
+      const scoreWithAllSets = Number(pRankObj?.scoreExact ?? pRankObj?.exactTotalScore ?? diagState.finalScore);
       const fixedNormalizationRanges = calcSystem === 'custom' ? result.normalizationRanges : null;
       const counterfactualScores = await calculateDiagnosticCounterfactualScores({
         gameData,
@@ -2386,7 +2538,7 @@ window.openDiagnosticModal = async function(playerId) {
         startDate: diagState.startDate || null,
         endDate: diagState.endDate || null,
         playerId: diagState.playerId,
-        weights: prWeights,
+        weights,
         fixedNormalizationRanges
       });
       for (const set of diagState.allSets) {
@@ -2402,7 +2554,10 @@ window.openDiagnosticModal = async function(playerId) {
     }
 
     // Extract events summary from placements or sets
-    const rawPlacements = (gameData.placements || []).filter(p => String(p.playerId) === String(diagState.playerId));
+    const amateurConfig = await getAmateurBracketConfig();
+    const rawPlacements = (gameData.placements || []).filter(p =>
+      String(p.playerId) === String(diagState.playerId) && !isDiagnosticAmateurPlacement(p, amateurConfig)
+    );
     let filteredPlacements = rawPlacements;
     if (diagState.mode !== 'historical') {
       filteredPlacements = rawPlacements.filter(p => {
