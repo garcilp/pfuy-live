@@ -26,6 +26,11 @@
           "wins": 0
         },
         {
+          "opponent": "TowasPato",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "Gaby",
           "sets": 1,
           "wins": 0
@@ -76,11 +81,6 @@
           "wins": 0
         },
         {
-          "opponent": "TowasPato",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "Dono",
           "sets": 1,
           "wins": 0
@@ -99,32 +99,37 @@
           "opponent": "Azrad",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "yuyi",
+          "sets": 1,
+          "wins": 0
         }
       ],
-      "events": 4,
+      "events": 5,
       "wins": 3,
-      "losses": 14,
+      "losses": 16,
       "upsets": 0,
-      "bestPlace": 33,
-      "bestEvent": "4 times",
-      "avgPlace": 33.0,
-      "avgSeed": 41,
+      "bestPlace": 19,
+      "bestEvent": "Mashito? GO! #9 · Categoria B",
+      "avgPlace": 30.2,
+      "avgSeed": 34,
       "characters": [
         {
           "name": "Kirby",
-          "usage": 88.9
+          "usage": 85.7
         },
         {
           "name": "Pit",
-          "usage": 5.6
+          "usage": 4.8
         },
         {
-          "name": "King Dedede",
-          "usage": 2.8
+          "name": "Incineroar",
+          "usage": 4.8
         },
         {
           "name": "Other",
-          "usage": 2.8
+          "usage": 4.8
         }
       ],
       "notableWins": [],
@@ -220,6 +225,113 @@
               "characterCounts": {
                 "Kirby": 2,
                 "Pit": 2
+              }
+            }
+          ]
+        },
+        {
+          "event": "Mashito? GO! #9 · Categoria B",
+          "eventKey": "tournament/mashito-go-9/event/categoria-b",
+          "displaySeparately": false,
+          "date": "2026-11-28",
+          "seed": 7,
+          "place": 19,
+          "entrants": 10,
+          "sets": [
+            {
+              "setId": "110652978",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "yuyi",
+              "opponentPlayerId": "5693460",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795893814,
+              "phaseOrder": 1,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Ness",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Kirby",
+                  "opponentCharacter": "Ness",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Kirby",
+                  "opponentCharacter": "Ness",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110653012",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "TowasPato",
+              "opponentPlayerId": "3332659",
+              "score": "1–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795895210,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Kirby",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Kirby",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Incineroar": 2,
+            "Kirby": 4
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "date": "2026-11-28",
+              "seed": 7,
+              "place": 19,
+              "entrants": 10,
+              "characterCounts": {
+                "Incineroar": 2,
+                "Kirby": 4
               }
             }
           ]

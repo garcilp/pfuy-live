@@ -26,6 +26,11 @@
           "wins": 0
         },
         {
+          "opponent": "yuyi",
+          "sets": 2,
+          "wins": 2
+        },
+        {
           "opponent": "elcusquerman",
           "sets": 1,
           "wins": 0
@@ -66,32 +71,42 @@
           "wins": 0
         },
         {
-          "opponent": "yuyi",
-          "sets": 1,
-          "wins": 1
-        },
-        {
           "opponent": "Zoro",
           "sets": 1,
           "wins": 0
-        }
-      ],
-      "events": 3,
-      "wins": 2,
-      "losses": 10,
-      "upsets": 0,
-      "bestPlace": 25,
-      "bestEvent": "Mashito? GO! #7 · Ultimate Singles",
-      "avgPlace": 30.3,
-      "avgSeed": 40,
-      "characters": [
-        {
-          "name": "Mega Man",
-          "usage": 59.3
         },
         {
+          "opponent": "NachoDevi_25",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "nicolazer",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Agualdemar",
+          "sets": 1,
+          "wins": 1
+        }
+      ],
+      "events": 4,
+      "wins": 4,
+      "losses": 12,
+      "upsets": 0,
+      "bestPlace": 15,
+      "bestEvent": "Mashito? GO! #9 · Categoria B",
+      "avgPlace": 26.5,
+      "avgSeed": 31,
+      "characters": [
+        {
           "name": "Byleth",
-          "usage": 40.7
+          "usage": 54.3
+        },
+        {
+          "name": "Mega Man",
+          "usage": 45.7
         }
       ],
       "notableWins": [],
@@ -224,6 +239,165 @@
               "entrants": 50,
               "characterCounts": {
                 "Byleth": 7
+              }
+            }
+          ]
+        },
+        {
+          "event": "Mashito? GO! #9 · Categoria B",
+          "eventKey": "tournament/mashito-go-9/event/categoria-b",
+          "displaySeparately": false,
+          "date": "2026-11-28",
+          "seed": 6,
+          "place": 15,
+          "entrants": 10,
+          "sets": [
+            {
+              "setId": "110652984",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "nicolazer",
+              "opponentPlayerId": "4447090",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795894032,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Byleth",
+                  "opponentCharacter": "Roy",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Byleth",
+                  "opponentCharacter": "Roy",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110653010",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "Agualdemar",
+              "opponentPlayerId": "3322534",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795895203,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Byleth",
+                  "opponentCharacter": "Min Min",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Byleth",
+                  "opponentCharacter": "Meta Knight",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110653014",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "yuyi",
+              "opponentPlayerId": "5693460",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795896056,
+              "phaseOrder": 1,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Byleth",
+                  "opponentCharacter": "Ness",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Byleth",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110653016",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Quarter-Final",
+              "opponent": "NachoDevi_25",
+              "opponentPlayerId": "2876329",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795896909,
+              "phaseOrder": 1,
+              "roundOrder": -6,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Byleth",
+                  "opponentCharacter": "Ridley",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Byleth",
+                  "opponentCharacter": "Ridley",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Byleth": 8
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "date": "2026-11-28",
+              "seed": 6,
+              "place": 15,
+              "entrants": 10,
+              "characterCounts": {
+                "Byleth": 8
               }
             }
           ]

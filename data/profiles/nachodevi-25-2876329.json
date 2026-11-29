@@ -21,6 +21,11 @@
       "name": "Ultimate",
       "headToHead": [
         {
+          "opponent": "TowasPato",
+          "sets": 3,
+          "wins": 3
+        },
+        {
           "opponent": "Casipeta",
           "sets": 2,
           "wins": 0
@@ -29,11 +34,6 @@
           "opponent": "BANANACHO",
           "sets": 2,
           "wins": 1
-        },
-        {
-          "opponent": "TowasPato",
-          "sets": 2,
-          "wins": 2
         },
         {
           "opponent": "Catwo",
@@ -82,6 +82,21 @@
         },
         {
           "opponent": "JoaquinYn",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "elcusquerman",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "YATTA",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "nicolazer",
           "sets": 1,
           "wins": 0
         },
@@ -216,30 +231,30 @@
           "wins": 1
         }
       ],
-      "events": 7,
-      "wins": 17,
-      "losses": 33,
+      "events": 8,
+      "wins": 19,
+      "losses": 35,
       "upsets": 2,
-      "bestPlace": 25,
-      "bestEvent": "4 times",
-      "avgPlace": 29.6,
-      "avgSeed": 34,
+      "bestPlace": 14,
+      "bestEvent": "Mashito? GO! #9 · Categoria B",
+      "avgPlace": 27.6,
+      "avgSeed": 30,
       "characters": [
         {
           "name": "Pokemon Trainer",
-          "usage": 48.5
+          "usage": 46.8
         },
         {
           "name": "Shulk",
-          "usage": 40.6
+          "usage": 38.5
         },
         {
           "name": "R.O.B.",
-          "usage": 7.9
+          "usage": 9.2
         },
         {
           "name": "Other",
-          "usage": 3.0
+          "usage": 5.5
         }
       ],
       "notableWins": [],
@@ -336,6 +351,171 @@
               "characterCounts": {
                 "R.O.B.": 1,
                 "Ridley": 2,
+                "Shulk": 1
+              }
+            }
+          ]
+        },
+        {
+          "event": "Mashito? GO! #9 · Categoria B",
+          "eventKey": "tournament/mashito-go-9/event/categoria-b",
+          "displaySeparately": false,
+          "date": "2026-11-28",
+          "seed": 5,
+          "place": 14,
+          "entrants": 10,
+          "sets": [
+            {
+              "setId": "110652982",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "TowasPato",
+              "opponentPlayerId": "3332659",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795893807,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Pokemon Trainer",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110652985",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Semi-Final",
+              "opponent": "elcusquerman",
+              "opponentPlayerId": "3124833",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795894761,
+              "phaseOrder": 1,
+              "roundOrder": 3,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "R.O.B.",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "R.O.B.",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110653016",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Quarter-Final",
+              "opponent": "YATTA",
+              "opponentPlayerId": "3927015",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795896909,
+              "phaseOrder": 1,
+              "roundOrder": -6,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ridley",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Ridley",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110653018",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Semi-Final",
+              "opponent": "nicolazer",
+              "opponentPlayerId": "4447090",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795897650,
+              "phaseOrder": 1,
+              "roundOrder": -7,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ridley",
+                  "opponentCharacter": "Roy",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Shulk",
+                  "opponentCharacter": "Roy",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Pokemon Trainer": 2,
+            "R.O.B.": 2,
+            "Ridley": 3,
+            "Shulk": 1
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "date": "2026-11-28",
+              "seed": 5,
+              "place": 14,
+              "entrants": 10,
+              "characterCounts": {
+                "Pokemon Trainer": 2,
+                "R.O.B.": 2,
+                "Ridley": 3,
                 "Shulk": 1
               }
             }

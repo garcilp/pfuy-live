@@ -22,27 +22,41 @@
       "headToHead": [
         {
           "opponent": "YATTA",
-          "sets": 1,
+          "sets": 2,
           "wins": 0
         },
         {
           "opponent": "Freakazoiid",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "warwick",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "s0uler",
+          "sets": 1,
+          "wins": 1
         }
       ],
-      "events": 1,
-      "wins": 0,
-      "losses": 2,
+      "events": 2,
+      "wins": 1,
+      "losses": 4,
       "upsets": 0,
-      "bestPlace": 49,
-      "bestEvent": "Mashito? GO! #9 · Smash Ultimate singles",
-      "avgPlace": 49.0,
-      "avgSeed": 49,
+      "bestPlace": 17,
+      "bestEvent": "Mashito? GO! #9 · Categoria B",
+      "avgPlace": 33.0,
+      "avgSeed": 30,
       "characters": [
         {
           "name": "Ness",
-          "usage": 100.0
+          "usage": 90.9
+        },
+        {
+          "name": "Link",
+          "usage": 9.1
         }
       ],
       "notableWins": [],
@@ -136,6 +150,140 @@
               "entrants": 50,
               "characterCounts": {
                 "Ness": 4
+              }
+            }
+          ]
+        },
+        {
+          "event": "Mashito? GO! #9 · Categoria B",
+          "eventKey": "tournament/mashito-go-9/event/categoria-b",
+          "displaySeparately": false,
+          "date": "2026-11-28",
+          "seed": 10,
+          "place": 17,
+          "entrants": 10,
+          "sets": [
+            {
+              "setId": "110652978",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "s0uler",
+              "opponentPlayerId": "5275264",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795893814,
+              "phaseOrder": 1,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ness",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Ness",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Ness",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110652983",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "warwick",
+              "opponentPlayerId": "4727436",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795895066,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ness",
+                  "opponentCharacter": "Steve",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ness",
+                  "opponentCharacter": "Steve",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110653014",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "YATTA",
+              "opponentPlayerId": "3927015",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795896056,
+              "phaseOrder": 1,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ness",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Link",
+                  "opponentCharacter": "Byleth",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Link": 1,
+            "Ness": 6
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "date": "2026-11-28",
+              "seed": 10,
+              "place": 17,
+              "entrants": 10,
+              "characterCounts": {
+                "Link": 1,
+                "Ness": 6
               }
             }
           ]

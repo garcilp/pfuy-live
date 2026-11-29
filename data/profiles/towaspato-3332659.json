@@ -292,12 +292,22 @@
           "wins": 4
         },
         {
+          "opponent": "NachoDevi_25",
+          "sets": 3,
+          "wins": 0
+        },
+        {
           "opponent": "Pato",
           "sets": 3,
           "wins": 0
         },
         {
           "opponent": "Pa.King",
+          "sets": 3,
+          "wins": 3
+        },
+        {
+          "opponent": "Yona",
           "sets": 3,
           "wins": 3
         },
@@ -352,11 +362,6 @@
           "wins": 0
         },
         {
-          "opponent": "NachoDevi_25",
-          "sets": 2,
-          "wins": 0
-        },
-        {
           "opponent": "Butifarra",
           "sets": 2,
           "wins": 0
@@ -402,11 +407,6 @@
           "wins": 0
         },
         {
-          "opponent": "Yona",
-          "sets": 2,
-          "wins": 2
-        },
-        {
           "opponent": "Nahubomba",
           "sets": 2,
           "wins": 2
@@ -440,6 +440,11 @@
           "opponent": "#Washu",
           "sets": 2,
           "wins": 0
+        },
+        {
+          "opponent": "s0uler",
+          "sets": 2,
+          "wins": 2
         },
         {
           "opponent": "BITS",
@@ -622,11 +627,6 @@
           "wins": 1
         },
         {
-          "opponent": "s0uler",
-          "sets": 1,
-          "wins": 1
-        },
-        {
           "opponent": "J",
           "sets": 1,
           "wins": 0
@@ -645,6 +645,11 @@
           "opponent": "Dono",
           "sets": 1,
           "wins": 1
+        },
+        {
+          "opponent": "nicolazer",
+          "sets": 1,
+          "wins": 0
         },
         {
           "opponent": "Link",
@@ -702,30 +707,30 @@
           "wins": 0
         }
       ],
-      "events": 30,
-      "wins": 44,
-      "losses": 110,
+      "events": 31,
+      "wins": 46,
+      "losses": 112,
       "upsets": 1,
-      "bestPlace": 17,
-      "bestEvent": "4 times",
-      "avgPlace": 31.8,
-      "avgSeed": 36,
+      "bestPlace": 15,
+      "bestEvent": "Mashito? GO! #9 · Categoria B",
+      "avgPlace": 31.3,
+      "avgSeed": 35,
       "characters": [
         {
           "name": "Incineroar",
-          "usage": 26.1
+          "usage": 27.9
         },
         {
           "name": "Bowser",
-          "usage": 13.2
-        },
-        {
-          "name": "Fox",
           "usage": 12.9
         },
         {
+          "name": "Fox",
+          "usage": 12.5
+        },
+        {
           "name": "Other",
-          "usage": 47.7
+          "usage": 46.7
         }
       ],
       "notableWins": [],
@@ -827,6 +832,173 @@
               "characterCounts": {
                 "Mii Brawler": 3,
                 "Mr. Game & Watch": 2
+              }
+            }
+          ]
+        },
+        {
+          "event": "Mashito? GO! #9 · Categoria B",
+          "eventKey": "tournament/mashito-go-9/event/categoria-b",
+          "displaySeparately": false,
+          "date": "2026-11-28",
+          "seed": 4,
+          "place": 15,
+          "entrants": 10,
+          "sets": [
+            {
+              "setId": "110652982",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "NachoDevi_25",
+              "opponentPlayerId": "2876329",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795893807,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Pokemon Trainer",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Pokemon Trainer",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110653012",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Round 1",
+              "opponent": "s0uler",
+              "opponentPlayerId": "5275264",
+              "score": "2–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795895210,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110653015",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "Yona",
+              "opponentPlayerId": "4116059",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795895706,
+              "phaseOrder": 1,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110653017",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Quarter-Final",
+              "opponent": "nicolazer",
+              "opponentPlayerId": "4447090",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795896461,
+              "phaseOrder": 1,
+              "roundOrder": -6,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Roy",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Incineroar",
+                  "opponentCharacter": "Roy",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Incineroar": 8,
+            "Mr. Game & Watch": 1
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "date": "2026-11-28",
+              "seed": 4,
+              "place": 15,
+              "entrants": 10,
+              "characterCounts": {
+                "Incineroar": 8,
+                "Mr. Game & Watch": 1
               }
             }
           ]

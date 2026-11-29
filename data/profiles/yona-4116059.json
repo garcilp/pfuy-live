@@ -1197,7 +1197,7 @@
         },
         {
           "opponent": "TowasPato",
-          "sets": 2,
+          "sets": 3,
           "wins": 0
         },
         {
@@ -1212,6 +1212,11 @@
         },
         {
           "opponent": "Joserus",
+          "sets": 2,
+          "wins": 0
+        },
+        {
+          "opponent": "elcusquerman",
           "sets": 2,
           "wins": 0
         },
@@ -1232,11 +1237,6 @@
         },
         {
           "opponent": "Pato",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "elcusquerman",
           "sets": 1,
           "wins": 0
         },
@@ -1324,32 +1324,37 @@
           "opponent": "Lucho",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Agualdemar",
+          "sets": 1,
+          "wins": 1
         }
       ],
-      "events": 10,
-      "wins": 4,
-      "losses": 31,
+      "events": 11,
+      "wins": 5,
+      "losses": 33,
       "upsets": 0,
-      "bestPlace": 23,
-      "bestEvent": "Ultimate Smashdown #24 · Categoria B",
-      "avgPlace": 34.4,
-      "avgSeed": 39,
+      "bestPlace": 17,
+      "bestEvent": "Mashito? GO! #9 · Categoria B",
+      "avgPlace": 32.8,
+      "avgSeed": 36,
       "characters": [
         {
+          "name": "Pikachu",
+          "usage": 28.9
+        },
+        {
           "name": "Piranha Plant",
-          "usage": 27.1
+          "usage": 25.0
         },
         {
           "name": "Mii Brawler",
-          "usage": 22.9
-        },
-        {
-          "name": "Pikachu",
-          "usage": 22.9
+          "usage": 21.1
         },
         {
           "name": "Other",
-          "usage": 27.1
+          "usage": 25.0
         }
       ],
       "notableWins": [],
@@ -1445,6 +1450,132 @@
               "characterCounts": {
                 "Incineroar": 1,
                 "Pikachu": 3
+              }
+            }
+          ]
+        },
+        {
+          "event": "Mashito? GO! #9 · Categoria B",
+          "eventKey": "tournament/mashito-go-9/event/categoria-b",
+          "displaySeparately": false,
+          "date": "2026-11-28",
+          "seed": 9,
+          "place": 17,
+          "entrants": 10,
+          "sets": [
+            {
+              "setId": "110652974",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Round 1",
+              "opponent": "Agualdemar",
+              "opponentPlayerId": "3322534",
+              "score": "2–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795893655,
+              "phaseOrder": 1,
+              "roundOrder": 1,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "110652981",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "elcusquerman",
+              "opponentPlayerId": "3124833",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795894164,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "110653015",
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "TowasPato",
+              "opponentPlayerId": "3332659",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1795895706,
+              "phaseOrder": 1,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Incineroar",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Pikachu": 6
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/mashito-go-9/event/categoria-b",
+              "event": "Mashito? GO! #9 · Categoria B",
+              "date": "2026-11-28",
+              "seed": 9,
+              "place": 17,
+              "entrants": 10,
+              "characterCounts": {
+                "Pikachu": 6
               }
             }
           ]
