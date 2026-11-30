@@ -892,6 +892,8 @@ document.addEventListener('mousedown', e => {
 document.addEventListener('dragstart', e => {
   const prow = e.target.closest && e.target.closest('.prow');
   if (prow) {
+    dragSubtype = null;
+    dragSubFrom = null;
     dragFrom = +prow.dataset.i;
     e.dataTransfer.effectAllowed = 'move';
     e.dataTransfer.setData('text/plain', '');
@@ -899,6 +901,7 @@ document.addEventListener('dragstart', e => {
   }
   const sortable = e.target.closest && e.target.closest('.rowf-sortable');
   if (sortable) {
+    dragFrom = null;
     dragSubtype = sortable.dataset.sortSection;
     dragSubFrom = +sortable.dataset.i;
     sortable.classList.add('dragging');
@@ -922,8 +925,10 @@ document.addEventListener('dragover', e => {
   }
 });
 document.addEventListener('dragend', () => {
+  document.querySelectorAll('.prow.over').forEach(x => x.classList.remove('over'));
   document.querySelectorAll('.rowf-sortable.dragging').forEach(x => x.classList.remove('dragging'));
   document.querySelectorAll('.rowf-sortable.drag-over').forEach(x => x.classList.remove('drag-over'));
+  dragFrom = null;
   dragSubtype = null;
   dragSubFrom = null;
 });

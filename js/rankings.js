@@ -326,7 +326,9 @@ async function init() {
         startDateInput.value = '';
         endDateInput.value = '';
       } else {
-        modeFilter.value = 'period_performance';
+        modeFilter.value = preset === '2026.1' || preset === '2026.2'
+          ? 'period_only'
+          : 'period_performance';
         if (preset === '2026.1') {
           startDateInput.value = '2026-01-01';
           endDateInput.value = '2026-06-30';
