@@ -1,5 +1,6 @@
-const impactState = { data: null, slug: '', game: '', metric: 'glicko2', expanded: new Map(), loadPromise: null };
+const impactState = { data: null, slug: '', game: '', metric: 'braacket', expanded: new Map(), loadPromise: null };
 const impactMetricKeys = {
+  braacket: 'impact.trueskill',
   glicko2: 'rankings.subtab.glicko2', sof: 'rankings.subtab.sof',
   quality_wins: 'rankings.subtab.qualityWins', loss_quality: 'rankings.subtab.lossQuality'
 };
@@ -35,7 +36,7 @@ async function ensureRankingImpactLoaded() {
       const data = await response.json();
       const games = [...new Set((currentEvent.subEvents || []).map(s => s.gameSlug))].filter(g => data[g]);
       if (!games.length) throw new Error(impactText('impact.unavailable'));
-      Object.assign(impactState, { data, games, game: games[0], metric: 'glicko2' });
+      Object.assign(impactState, { data, games, game: games[0], metric: 'braacket' });
       renderRankingImpact();
     } catch (error) {
       const host = document.getElementById('event-impact');
@@ -59,6 +60,13 @@ function openImpactDiagnostic(link) {
   const frame = document.createElement('iframe');
   frame.title = label;
   frame.src = link.href + '&embed=1';
+  frame.addEventListener('load', () => {
+    try {
+      frame.contentDocument?.getElementById('modal-close-btn')?.addEventListener('click', () => {
+        if (dialog.open) dialog.close();
+      }, { once: true });
+    } catch {}
+  });
   dialog.append(frame);
   document.body.append(dialog);
   function onMessage(event) {
@@ -139,7 +147,12 @@ async function attendanceWindow(game, baseline, eventDate) {
       active.add(String(set.winnerId)); active.add(String(set.loserId));
     }
     for (const row of data.placements) if (qualifies(row.eventId)) active.add(String(row.playerId));
-    return active;
+    const recent = new Set();
+    for (const set of data.sets) if (recentIds.has(String(set.eventId))) {
+      recent.add(String(set.winnerId)); recent.add(String(set.loserId));
+    }
+    for (const row of data.placements) if (recentIds.has(String(row.eventId))) recent.add(String(row.playerId));
+    return { active, recent };
   })();
   activityCache.set(game + '/' + baseline.slug + '/' + eventDate, promise);
   try { return await promise; } catch (error) { activityCache.delete(game + '/' + baseline.slug + '/' + eventDate); throw error; }
@@ -153,8 +166,8 @@ async function renderRankingImpact() {
   if (!block?.metrics?.[metric]) return;
   host.setAttribute('aria-labelledby', 'event-tab-ranking-impact');
   host.innerHTML = `<div class="event-impact-skeleton" role="status"><span></span><span></span><span></span><span>${esc(impactText('impact.activityLoading'))}</span></div>`;
-  let recent;
-  try { recent = await attendanceWindow(game, block.baseline, currentEvent.date); }
+  let activity;
+  try { activity = await attendanceWindow(game, block.baseline, currentEvent.date); }
   catch (error) {
     host.innerHTML = `<div class="event-impact-error" role="alert"><p class="eyebrow mono">${esc(impactText('impact.label'))}</p><h2>${esc(impactText('impact.errorTitle'))}</h2><p class="muted">${esc(error.message || impactText('impact.activityUnavailable'))}</p></div>`;
     return;
@@ -168,10 +181,10 @@ async function renderRankingImpact() {
   });
   const attendees = players.filter(p => p.attendance);
   const played = attendees.filter(p => p.before !== p.after).sort((a,b) => (a.after ?? Infinity) - (b.after ?? Infinity) || a.tag.localeCompare(b.tag));
-  const movers = players.filter(p => !p.attendance && p.delta && p.after != null && p.after <= 100 && recent.has(p.id)).sort((a,b) => Math.abs(b.delta) - Math.abs(a.delta) || a.after - b.after || a.tag.localeCompare(b.tag));
+  const movers = players.filter(p => !p.attendance && p.delta && p.after != null && p.after <= 100 && activity.recent.has(p.id)).sort((a,b) => a.after - b.after || a.tag.localeCompare(b.tag));
   const arrivals = players.filter(p => p.before == null && p.after != null);
   const cross = players.filter(p => (p.before != null && p.before <= 10) !== (p.after != null && p.after <= 10));
-  const thresholds = [...new Set([...arrivals, ...cross])].filter(p => p.attendance || recent.has(p.id)).sort((a,b) => (a.after ?? Infinity) - (b.after ?? Infinity) || a.tag.localeCompare(b.tag));
+  const thresholds = [...new Set([...arrivals, ...cross])].filter(p => p.attendance || activity.active.has(p.id)).sort((a,b) => (a.after ?? Infinity) - (b.after ?? Infinity) || a.tag.localeCompare(b.tag));
   const climbers = players.filter(p => p.delta > 0 && p.after != null && p.after <= 150).sort((a,b) => b.delta - a.delta || a.after - b.after || a.tag.localeCompare(b.tag));
   const climb = climbers[0];
   const seeded = attendees.filter(p => p.attendance[0] > 0 && p.attendance[1] > 0);

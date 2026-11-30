@@ -7,10 +7,11 @@
     "city": "Montevideo",
     "country": "Uruguay",
     "location": "Montevideo, Uruguay",
-    "activeSince": "2019-09-28",
+    "activeSince": "2019-02-23",
     "startgg": "https://www.start.gg/user/d6408ff2",
     "startggPlayerId": "1218909",
     "aliases": [
+      "Marroll",
       "TityMc-10"
     ]
   },
@@ -535,6 +536,16 @@
       "name": "Ultimate",
       "headToHead": [
         {
+          "opponent": "SrPaz",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "aalz",
+          "sets": 1,
+          "wins": 0
+        },
+        {
           "opponent": "Critical",
           "sets": 1,
           "wins": 0
@@ -590,15 +601,20 @@
           "wins": 1
         }
       ],
-      "events": 2,
+      "events": 3,
       "wins": 1,
-      "losses": 10,
+      "losses": 12,
       "upsets": 1,
-      "bestPlace": 49,
-      "bestEvent": "2 times",
-      "avgPlace": 49.0,
-      "avgSeed": 44,
-      "characters": [],
+      "bestPlace": 9,
+      "bestEvent": "Montevideo Melee Monthly 2019 #2 · Ultimate Singles",
+      "avgPlace": 35.7,
+      "avgSeed": 29,
+      "characters": [
+        {
+          "name": "Bowser",
+          "usage": 100.0
+        }
+      ],
       "notableWins": [],
       "results": [
         {
@@ -872,6 +888,99 @@
               "place": 49,
               "entrants": 64,
               "characterCounts": {}
+            }
+          ]
+        },
+        {
+          "event": "Montevideo Melee Monthly 2019 #2 · Ultimate Singles",
+          "eventKey": "tournament/montevideo-melee-monthly-2019-2/event/ultimate-singles",
+          "displaySeparately": false,
+          "date": "2019-02-23",
+          "seed": 1,
+          "place": 9,
+          "entrants": 16,
+          "sets": [
+            {
+              "setId": "18736834",
+              "eventKey": "tournament/montevideo-melee-monthly-2019-2/event/ultimate-singles",
+              "event": "Montevideo Melee Monthly 2019 #2 · Ultimate Singles",
+              "phase": "Bracket",
+              "round": "Winners Quarter-Final",
+              "opponent": "SrPaz",
+              "opponentPlayerId": "895125",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 1,
+              "opponentSeed": 8,
+              "isUpset": false,
+              "startedAt": 1550948192,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Bowser",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Bowser",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "18736866",
+              "eventKey": "tournament/montevideo-melee-monthly-2019-2/event/ultimate-singles",
+              "event": "Montevideo Melee Monthly 2019 #2 · Ultimate Singles",
+              "phase": "Bracket",
+              "round": "Losers Round 2",
+              "opponent": "aalz",
+              "opponentPlayerId": "663033",
+              "score": "0–2",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 1,
+              "opponentSeed": 14,
+              "isUpset": false,
+              "startedAt": 1550950882,
+              "phaseOrder": 1,
+              "roundOrder": -4,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Bowser",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Bowser",
+                  "opponentCharacter": "Diddy Kong",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Bowser": 4
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2019-2/event/ultimate-singles",
+              "event": "Montevideo Melee Monthly 2019 #2 · Ultimate Singles",
+              "date": "2019-02-23",
+              "seed": 1,
+              "place": 9,
+              "entrants": 16,
+              "characterCounts": {
+                "Bowser": 4
+              }
             }
           ]
         }

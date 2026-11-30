@@ -1,5 +1,11 @@
 /* Historical rankings hub and individual ranking article styles */
 
+/* The PR Creator keeps the player photo when available and shows their main stock underneath. */
+.pr-creator-avatar{position:relative;background:transparent;border-radius:0;overflow:visible}
+.pr-creator-avatar>[data-stock]{position:absolute;inset:auto;top:50%;left:50%;width:28px;height:28px;display:grid;place-items:center;transform:translate(-50%,-50%)}
+.pr-creator-avatar>[data-stock] img{width:28px;height:28px;object-fit:contain}
+.pr-creator-avatar>img{position:absolute;inset:0}
+
 /* Placement colors: 1st gold, 2nd silver, 3rd bronze, everyone else sky */
 .p1 { color: var(--gold); }
 .p2 { color: var(--silver); }

@@ -408,7 +408,6 @@ async function init() {
   }
   if (embedded && eventHistory) {
     document.documentElement.classList.add('embedded-diagnostic');
-    diagnosticModal.addEventListener('close', () => parent.postMessage('pfuy-diagnostic-closed', location.origin));
     if (state.system === 'overall') {
       currentData = await fetchSystemData(state.game, 'overall', 'historical', '', '');
     }
@@ -687,7 +686,7 @@ async function loadData() {
   activeFetchController = new AbortController();
   const signal = activeFetchController.signal;
 
-  if (activeSection === 'systems' && !stockIcons) {
+  if ((activeSection === 'systems' || activeSection === 'power_rankings') && !stockIcons) {
     stockIcons = new Map();
     fetch('data/profiles/index.json').then(response => response.ok ? response.json() : []).then(players => {
       for (const player of players) {
@@ -1532,7 +1531,7 @@ function renderCustomPowerRankings() {
             <span class="rank-col font-bold ${p.rank && p.rank <= 3 ? 'p' + p.rank : ''}">#${p.rank}</span>
             <div class="player-col">
               <a href="index.html?player=${encodeURIComponent(p.playerId)}" class="player-card-link" onclick="event.stopPropagation();">
-                <span class="player-avatar mini"><img src="assets/players/${esc(p.playerId)}.png" alt="" onerror="this.remove()"></span>
+                <span class="player-avatar mini pr-creator-avatar"><span data-stock="${esc(gameFilter.value + '/' + p.playerId)}">${stockImage(gameFilter.value + '/' + p.playerId)}</span><img src="assets/players/${esc(p.playerId)}.png" alt="" onerror="this.remove()"></span>
                 <b>${esc(p.playerTag)}</b>
               </a>
             </div>
@@ -2118,7 +2117,7 @@ function getAllTimeFactorSummary(playerRank) {
 
   const systemDescriptions = {
     glicko2: 'A strong overall rating anchors this all-time position.',
-    braacket: 'Binary TrueSkill set results and the configured monthly rebalance support this position; its scale was calibrated against Smash Ultimate.',
+    braacket: 'Binary TrueSkill set results and the configured monthly rebalance support this position; the score uses the configured strength and ranking period.',
     overview: 'A strong overall rating anchors this all-time position.',
     comparison: 'A strong overall rating anchors this all-time position.',
     quality_wins: 'Wins over highly rated opponents are a defining strength.',
@@ -2253,6 +2252,9 @@ function diagnosticUsesGlicko() {
 function closeDiagnosticModal() {
   if (diagnosticModal) {
     diagnosticModal.close();
+  }
+  if (document.documentElement.classList.contains('embedded-diagnostic') && window.parent !== window) {
+    window.parent.postMessage('pfuy-diagnostic-closed', location.origin);
   }
   document.body.classList.remove('mobile-scroll-locked');
   if (diagState.triggerElement) {
@@ -2653,14 +2655,14 @@ function renderDiagnosticHeader() {
   const decidedSentence = generateDecidedSentence(tag, rank, diagState.allSets, diagState.allEvents);
   const systemExplanation = ({
     glicko2: 'Ranks players by their overall skill, based on match results and opponent strength, with rating reliability also taken into account.',
-    braacket: 'Applies binary TrueSkill updates to each set, then rebalances accumulated points at month end using the per-game strength calibrated against Smash Ultimate.',
+    braacket: 'Applies binary TrueSkill updates to each set, then rebalances accumulated points at month end using the per-game strength and ranking period.',
     sof: 'Ranks players by the quality of the competition they face. Deeper runs in larger tournaments with stronger competitors earn more credit.',
     quality_wins: 'Ranks players by the strength of the opponents they defeat. Beating stronger players earns more credit, and the score becomes more reliable with more wins.',
     loss_quality: 'Ranks players by how reliably they perform against their opponents. Wins add credit, while losses are softened based on the opponent’s strength.'
   })[diagState.system] || '';
   const systemExplanationEs = ({
     glicko2: 'Ordena a los jugadores según su nivel general, a partir de los resultados y la fuerza de sus rivales, y también considera la confiabilidad de la puntuación.',
-    braacket: 'Aplica TrueSkill binario a cada set y luego reequilibra los puntos acumulados al cierre de cada mes con la fuerza configurada por juego, calibrada con Smash Ultimate.',
+    braacket: 'Aplica TrueSkill binario a cada set y luego reequilibra los puntos acumulados al cierre de cada mes según la fuerza y el período configurados para el juego.',
     sof: 'Ordena a los jugadores según el nivel de la competencia que enfrentan. Avanzar en torneos grandes contra rivales fuertes suma más puntos.',
     quality_wins: 'Ordena a los jugadores según el nivel de los rivales que vencen. Ganarles a jugadores más fuertes suma más puntos, y más victorias hacen que la puntuación sea más confiable.',
     loss_quality: 'Ordena a los jugadores según la regularidad de su rendimiento frente a sus rivales. Las victorias suman puntos y las derrotas pesan menos según la fuerza del rival.'

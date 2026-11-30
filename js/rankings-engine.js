@@ -1,6 +1,6 @@
 /**
  * rankings-engine.js
- * Client-side rankings calculation engine matching scripts/rankings_calculator.py (v2.7.0)
+ * Client-side rankings calculation engine matching scripts/rankings_calculator.py (v2.8.0)
  * Allows computing Glicko-2, Braacket TrueSkill, SoF, Quality Wins, Consistency, and Power Rankings
  * purely from static JSON files (data/rankings/data/<game>.json).
  */
@@ -8,9 +8,7 @@
 (function (global) {
   'use strict';
 
-  const ALGORITHM_VERSION = '2.7.0';
-  const BRAACKET_START_YEAR = 2019;
-  const BRAACKET_START_MONTH = 1;
+  const ALGORITHM_VERSION = '2.8.0';
   const BRAACKET_STRENGTH = 20.0;
   const BRAACKET_POINT_SCALE = 200.0;
   const TRUESKILL_MU = 25.0;
@@ -34,8 +32,8 @@
     return new Date(Date.UTC(year, month, 0));
   }
 
-  function braacketMonthIndex(date) {
-    return (date.getUTCFullYear() - BRAACKET_START_YEAR) * 12 + date.getUTCMonth() + 1 - BRAACKET_START_MONTH;
+  function braacketMonthIndex(date, startDate) {
+    return (date.getUTCFullYear() - startDate.getUTCFullYear()) * 12 + date.getUTCMonth() - startDate.getUTCMonth();
   }
 
   function getMontevideoToday() {
@@ -787,13 +785,21 @@
       const matchHistory = new Map();
       const rebalanceHistory = [];
       const today = getMontevideoToday();
-      const horizonMonths = Math.max(1, braacketMonthIndex(today));
-      let replayEnd = today;
-      const parsedEnd = parseIsoDate(endDate);
-      if (parsedEnd && parsedEnd < replayEnd) replayEnd = parsedEnd;
+      const { eventDates, tourneyDates } = buildTournamentDateMaps(prePeriodSets.concat(periodSets), []);
+      const normalizedDate = item => parseIsoDate(getTournamentDate(item, eventDates, tourneyDates));
+      const observedDates = prePeriodSets.concat(periodSets).map(normalizedDate).filter(Boolean).map(isoDate).sort();
+      const configuredPeriod = this.braacketSettings.perGamePeriods?.[this.gameSlug] || {};
+      let periodStart = parseIsoDate(configuredPeriod.startDate) || parseIsoDate(observedDates[0]) || parseIsoDate('2019-01-01');
+      let periodEnd = parseIsoDate(configuredPeriod.endDate) || parseIsoDate(observedDates[observedDates.length - 1]) || periodStart;
+      if (mode !== 'period_performance' && startDate) periodStart = parseIsoDate(startDate) || periodStart;
+      if (endDate) periodEnd = parseIsoDate(endDate) || periodEnd;
+      if (periodEnd < periodStart) periodEnd = periodStart;
+      const horizonMonths = Math.max(1, braacketMonthIndex(periodEnd, periodStart));
+      const periodMonthEnd = monthEndDate(periodEnd.getUTCFullYear(), periodEnd.getUTCMonth() + 1);
+      const replayEnd = periodMonthEnd < today ? periodMonthEnd : today;
 
-      let cursorYear = BRAACKET_START_YEAR;
-      let cursorMonth = BRAACKET_START_MONTH;
+      let cursorYear = periodStart.getUTCFullYear();
+      let cursorMonth = periodStart.getUTCMonth() + 1;
       const nextMonthEnd = () => monthEndDate(cursorYear, cursorMonth);
       const advanceMonth = () => {
         cursorMonth += 1;
@@ -803,7 +809,7 @@
         }
       };
 
-      const scoreForRating = rating => BRAACKET_POINT_SCALE * calc.conservativeScore(rating);
+      const scoreForRating = rating => Math.max(0, BRAACKET_POINT_SCALE * calc.conservativeScore(rating));
 
       const getRating = (pid) => {
         if (!ratings.has(pid)) {
@@ -817,7 +823,7 @@
         while (true) {
           const monthEnd = nextMonthEnd();
           if (monthEnd > replayEnd || (inclusive ? monthEnd > cutoff : monthEnd >= cutoff)) break;
-          const monthIndex = (cursorYear - BRAACKET_START_YEAR) * 12 + cursorMonth - BRAACKET_START_MONTH;
+          const monthIndex = (cursorYear - periodStart.getUTCFullYear()) * 12 + cursorMonth - 1 - periodStart.getUTCMonth();
           const factor = braacketRebalanceFactor(monthIndex, horizonMonths, rebalanceStrength);
           for (const [pid, rating] of ratings.entries()) {
             const oldScore = scoreForRating(rating);
@@ -842,13 +848,12 @@
         }
       };
 
-      const { eventDates, tourneyDates } = buildTournamentDateMaps(prePeriodSets.concat(periodSets), []);
       const orderedDateGroups = (sets) => {
         const valid = [];
         sets.forEach((item, index) => {
           const date = getTournamentDate(item, eventDates, tourneyDates);
           const parsedDate = parseIsoDate(date);
-          if (!parsedDate || parsedDate > replayEnd) return;
+          if (!parsedDate || parsedDate < periodStart || parsedDate > replayEnd) return;
           const roundMatch = String(item.roundText || '').match(/\d+/);
           valid.push({
             item,
@@ -969,7 +974,7 @@
           rating: pyRound(rating.mu, 3),
           sigma: pyRound(rating.sigma, 4),
           conservativeRating: pyRound(conservative, 3),
-          ratingScore: pyRound(conservative * BRAACKET_POINT_SCALE, 1),
+          ratingScore: pyRound(Math.max(0, conservative * BRAACKET_POINT_SCALE), 1),
           baselineScore: baseline,
           change,
           matches: stat.matches,
@@ -991,9 +996,10 @@
         conservativeFormula: 'mu - 3 * sigma',
         scoreScaleK: BRAACKET_POINT_SCALE,
         rebalanceStrength,
-        rebalanceStart: '2019-01',
+        rebalanceStart: isoDate(periodStart),
+        rebalanceEnd: isoDate(periodEnd),
         rebalanceHorizonMonths: horizonMonths,
-        rebalanceFormula: 'factor = min(1, 1 - strength/100 * (1 - monthIndex/horizonMonths)); monthIndex is zero-based from January 2019'
+        rebalanceFormula: 'factor = min(1, 1 - strength/100 * (1 - monthIndex/horizonMonths)); monthIndex is zero-based from the ranking start month and the horizon ends in the ranking end month'
       };
       const result = {
         gameSlug: this.gameSlug,
@@ -1007,8 +1013,8 @@
         algorithm: {
           version: ALGORITHM_VERSION,
           name: 'Trueskill (Braacket)',
-        description: `Binary TrueSkill updates per set using the package default draw probability (0.1); displayed score is k * (mu - 3*sigma), with both rating values rebalanced toward their priors each month using this game's configured strength-${rebalanceStrength} schedule.`,
-          limitations: "The monthly factor and score scale were fit to Marroll's Smash Ultimate chart. Match ordering and event inclusion can differ from Braacket; other games remain an extrapolation.",
+        description: `Binary TrueSkill updates per set (beta=${TRUESKILL_BETA}, tau=${TRUESKILL_TAU}); displayed points are max(0, k * (mu - 3*sigma)) with k=${BRAACKET_POINT_SCALE}. At month end, mu and sigma move toward their priors using this game's strength-${rebalanceStrength} schedule over its configured ranking period.`,
+          limitations: 'The TrueSkill defaults and zero-floor display closely match the available Rivals of Aether Braacket history. Match ordering, event inclusion, and per-game period settings can still differ from Braacket.',
           parameters
         }
       };
@@ -1025,7 +1031,7 @@
           rating: pyRound(rating.mu, 3),
           sigma: pyRound(rating.sigma, 4),
           conservativeRating: pyRound(conservative, 3),
-          ratingScore: pyRound(conservative * BRAACKET_POINT_SCALE, 1),
+          ratingScore: pyRound(Math.max(0, conservative * BRAACKET_POINT_SCALE), 1),
           score: finalScore,
           baselineScore: baseline,
           change,
@@ -1067,7 +1073,7 @@
             mode,
             startDate,
             endDate,
-            formula: 'Displayed score = k * (mu - 3*sigma); at month end, mu and sigma are each pulled toward their TrueSkill priors by the configured per-game factor.',
+            formula: 'Displayed points = max(0, k * (mu - 3*sigma)); at month end, mu and sigma are each pulled toward their TrueSkill priors by the configured per-game factor.',
             parameters,
             breakdown
           }
@@ -1991,7 +1997,7 @@
       if (startDate && endDate && startDate > endDate) {
         throw new Error('Start date must be before or on end date.');
       }
-      if (mode === 'historical') {
+      if (mode === 'historical' && system !== 'braacket') {
         startDate = null;
         endDate = null;
       }
