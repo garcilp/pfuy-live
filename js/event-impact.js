@@ -100,9 +100,18 @@ function impactPill(rank) {
   return `<b class="rank-pill ${tier}">#${rank}</b>`;
 }
 
+function eventCharacterIcon(playerId) {
+  for (const subEvent of currentEvent.subEvents || []) {
+    if (subEvent.gameSlug !== impactState.game) continue;
+    const standing = (subEvent.standings || []).find(row => String(row.playerId) === String(playerId));
+    if (standing?.character?.stockIcon) return standing.character.stockIcon;
+  }
+  const profile = playerDirectoryMap.get(String(playerId));
+  return profile?.games.find(game => game.slug === impactState.game)?.mostPlayedCharacterIcon || '';
+}
+
 function impactRow(p, { detail = '', played = false } = {}) {
-  const profile = playerDirectoryMap.get(String(p.id));
-  const icon = profile?.games.find(g => g.slug === impactState.game)?.mostPlayedCharacterIcon;
+  const icon = eventCharacterIcon(p.id);
   const avatar = `<span aria-hidden="true" class="rank-avatar">${esc(Array.from(p.tag)[0] || '?')}${icon ? `<img src="${esc(icon)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
   const score = p.scoreDelta == null ? '' : impactText('impact.score', { n: (p.scoreDelta > 0 ? '+' : '') + p.scoreDelta.toLocaleString(lang() ? 'es-UY' : 'en-US') });
   const rankText = played ? `<span class="impact-rank-pair mono">${p.before ? '#' + p.before : '–'} → ${p.after ? '#' + p.after : '–'}</span>` : `<span class="impact-rank mono" title="${esc(score)}">${impactPill(p.after)}</span>`;

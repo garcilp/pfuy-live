@@ -185,7 +185,9 @@ function render() {
   if (siteBadge) {
     siteBadge.textContent = profileId ? 'PLAYER PROFILE' : 'SAMPLE DATA';
   }
-  const id = location.hash.slice(1) || 'overview';
+  const hashState = readProfileHash();
+  const id = hashState.game || 'overview';
+  const historyTab = hashState.tab;
   const sel = games.find(g => g.id === id);
   const G = sel ? [sel] : games;
   const recentSetsForDisplay = sets => (Array.isArray(sets) ? sets : []).filter(set => {
@@ -518,14 +520,22 @@ function render() {
     </div>
     <div class="panel glass">
       <div class="chart-header">
-        <h2 style="margin:0">Placement history</h2>
+        <div class="profile-history-tabs" role="tablist" aria-label="Ranking history chart">
+          ${[['placement','Placement'],['points','Points'],['rank','Rank']].map(([key,label]) => `<button type="button" role="tab" id="profile-history-tab-${key}" aria-selected="${historyTab===key}" tabindex="${historyTab===key?'0':'-1'}" class="profile-history-tab${historyTab===key?' active':''}" data-history-tab="${key}">${label}</button>`).join('')}
+        </div>
         <div class="chart-controls">
           <button class="quiet-button chart-zoom-in" type="button" title="Zoom In">+</button>
           <button class="quiet-button chart-zoom-out" type="button" title="Zoom Out">−</button>
           <button class="quiet-button chart-zoom-reset" type="button" title="Reset Zoom">Reset</button>
         </div>
       </div>
-      ${chart(sel)}
+      <h2 class="profile-history-title" id="profile-history-title">${historyTab === 'points' ? 'Points history' : historyTab === 'rank' ? 'Rank position' : 'Placement history'}</h2>
+      <div id="profile-history" data-tab="${historyTab}" data-game="${esc(sel.slug || sel.id)}" data-player="${esc(player.playerId || player.startggPlayerId || profileId || '')}" data-system="${esc(hashState.system)}" data-mode="${esc(hashState.mode)}" data-start="${esc(hashState.start)}" data-end="${esc(hashState.end)}">
+        ${historyTab !== 'placement' ? profileHistoryFilters(hashState) : ''}
+        <div class="profile-history-stats" hidden></div>
+        <div class="profile-history-chart">${historyTab === 'placement' ? chart(sel) : '<p class="muted">Loading ranking history…</p>'}</div>
+        <div class="profile-history-legend">${historyTab === 'placement' ? 'Gold dot: 1st place' : ''}</div>
+      </div>
     </div>`;
   }
 
@@ -893,6 +903,35 @@ function render() {
   });
 
   setupInteractiveChart();
+  setupProfileHistory();
+}
+
+function readProfileHash() {
+  const raw = decodeURIComponent(location.hash.slice(1) || 'overview');
+  const [base, query = ''] = raw.split('?');
+  const match = base.match(/^(.*)-(points|rank)$/);
+  const params = new URLSearchParams(query);
+  return { game: match ? match[1] : base, tab: match?.[2] || 'placement', system: params.get('system') || 'braacket', mode: params.get('mode') || 'historical', start: params.get('start') || '', end: params.get('end') || '' };
+}
+
+function writeProfileHash(tab, fields = {}) {
+  const state = { ...readProfileHash(), ...fields, tab };
+  const params = new URLSearchParams();
+  if (state.system !== 'braacket') params.set('system', state.system);
+  if (state.mode !== 'historical') params.set('mode', state.mode);
+  if (state.start) params.set('start', state.start);
+  if (state.end) params.set('end', state.end);
+  const base = `${state.game}${tab === 'placement' ? '' : `-${tab}`}`;
+  location.hash = `${base}${params.size ? `?${params}` : ''}`;
+}
+
+function profileHistoryFilters(state) {
+  const systems = [['braacket','TrueSkill'],['overall','Overall'],['glicko2','Glicko-2'],['sof','Strength of Field'],['quality_wins','Quality Wins'],['loss_quality','Consistency']];
+  return `<div class="profile-history-filters">
+    <label>Calculation type<select data-history-filter="system">${systems.map(([v,n]) => `<option value="${v}"${state.system===v?' selected':''}>${n}</option>`).join('')}</select></label>
+    <label>Date range<select data-history-filter="mode"><option value="historical"${state.mode==='historical'?' selected':''}>Historical (All time)</option><option value="period_only"${state.mode==='period_only'?' selected':''}>Period-only</option><option value="period_performance"${state.mode==='period_performance'?' selected':''}>Period performance</option></select></label>
+    <label>Start date<input type="date" data-history-filter="start" value="${esc(state.start)}"></label><label>End date<input type="date" data-history-filter="end" value="${esc(state.end)}"></label>
+  </div><div class="profile-history-presets" role="group" aria-label="Ranking date presets"><button type="button" data-history-preset="all">All time</button><button type="button" data-history-preset="2023">2023</button><button type="button" data-history-preset="2024">2024</button><button type="button" data-history-preset="2025">2025</button><button type="button" data-history-preset="2026">2026</button><button type="button" data-history-preset="2026.1">2026.1</button><button type="button" data-history-preset="2026.2">2026.2</button></div>`;
 }
 
 if (window.i18n && window.i18n.onChange) {
@@ -1046,7 +1085,8 @@ function setupInteractiveChart() {
       const tourney = point.dataset.tourney;
       const date = point.dataset.date;
       const place = point.dataset.place;
-      tooltip.innerHTML = `<b>${esc(tourney)}</b><small>${fmt(date)}</small><div class="chart-place ${place <= 3 ? `top3 p${place}` : ''}">${ord(place)} Place</div>`;
+      const entrants = point.dataset.entrants;
+      tooltip.innerHTML = `<b>${esc(tourney)}</b><small>${fmt(date)}</small><div class="chart-place ${place <= 3 ? `top3 p${place}` : ''}">${ord(place)}${entrants ? ` of ${esc(entrants)}` : ''}</div>`;
       tooltip.hidden = false;
 
       const rect = point.getBoundingClientRect();
@@ -1069,6 +1109,204 @@ function setupInteractiveChart() {
   });
 
   updateTransform();
+}
+
+function setupProfileHistory() {
+  const root = $('#profile-history');
+  if (!root) return;
+  const tab = root.dataset.tab;
+  const controls = $('#main .chart-controls');
+  const currentState = () => ({ system: root.dataset.system, mode: root.dataset.mode, start: root.dataset.start, end: root.dataset.end });
+  const onTab = (key, focus = false) => {
+    writeProfileHash(key);
+    if (focus) requestAnimationFrame(() => $(`#profile-history-tab-${key}`)?.focus());
+  };
+  document.querySelectorAll('#main [data-history-tab]').forEach(button => button.addEventListener('click', () => onTab(button.dataset.historyTab)));
+  $('#main .profile-history-tabs')?.addEventListener('keydown', event => {
+    if (!['ArrowLeft','ArrowRight','Home','End'].includes(event.key)) return;
+    event.preventDefault();
+    const keys = ['placement','points','rank'];
+    const index = keys.indexOf(tab);
+    const next = event.key === 'Home' ? keys[0] : event.key === 'End' ? keys[2] : keys[(index + (event.key === 'ArrowRight' ? 1 : 2)) % 3];
+    onTab(next, true);
+  });
+  root.querySelectorAll('[data-history-filter]').forEach(input => input.addEventListener('change', () => {
+    root.dataset[input.dataset.historyFilter] = input.value;
+    writeProfileHash(tab, currentState());
+  }));
+  root.querySelectorAll('[data-history-preset]').forEach(button => button.addEventListener('click', () => {
+    const preset = button.dataset.historyPreset;
+    if (preset === 'all') { root.dataset.mode = 'historical'; root.dataset.start = ''; root.dataset.end = ''; }
+    else if (preset === '2026.1') { root.dataset.mode = 'period_only'; root.dataset.start = '2026-01-01'; root.dataset.end = '2026-06-30'; }
+    else if (preset === '2026.2') { root.dataset.mode = 'period_only'; root.dataset.start = '2026-07-01'; root.dataset.end = '2026-12-31'; }
+    else { root.dataset.mode = 'period_performance'; root.dataset.start = `${preset}-01-01`; root.dataset.end = `${preset}-12-31`; }
+    writeProfileHash(tab, currentState());
+  }));
+  if (tab === 'placement') return;
+
+  let snapshots = [];
+  const refresh = async () => {
+    const chartHost = root.querySelector('.profile-history-chart');
+    chartHost.innerHTML = '<p class="muted">Loading ranking history…</p>';
+    try {
+      snapshots = await window.ProfileRankingHistory.load(root.dataset.game, root.dataset.player, currentState());
+      drawProfileRankingChart(root, snapshots, tab, currentState());
+    } catch (error) {
+      chartHost.innerHTML = `<p class="muted">Could not load ranking history: ${esc(error.message)}</p>`;
+    }
+  };
+  let zoom = 1, pan = 0;
+  let dragging = false, lastX = 0;
+  const show = () => drawProfileRankingChart(root, snapshots, tab, currentState(), zoom, pan, updateZoom);
+  function updateZoom(anchor, factor, absolutePan = null) {
+    if (snapshots.length < 2) return;
+    if (absolutePan !== null) {
+      pan = Math.max(0, Math.min(1, absolutePan));
+      show();
+      return;
+    }
+    const oldCount = Math.max(2, Math.ceil(snapshots.length / zoom));
+    const oldStart = Math.round(pan * (snapshots.length - oldCount));
+    const anchorIndex = oldStart + anchor * oldCount;
+    zoom = Math.max(1, Math.min(5, zoom * factor));
+    const newCount = Math.max(2, Math.ceil(snapshots.length / zoom));
+    const newStart = Math.max(0, Math.min(snapshots.length - newCount, Math.round(anchorIndex - anchor * newCount)));
+    pan = snapshots.length === newCount ? 0 : newStart / (snapshots.length - newCount);
+    show();
+  }
+  controls?.querySelector('.chart-zoom-in')?.addEventListener('click', () => updateZoom(.5, 1.4));
+  controls?.querySelector('.chart-zoom-out')?.addEventListener('click', () => updateZoom(.5, 1 / 1.4));
+  controls?.querySelector('.chart-zoom-reset')?.addEventListener('click', () => { zoom = 1; pan = 0; show(); });
+  root.addEventListener('wheel', event => {
+    if (!event.target.closest?.('.profile-ranking-svg')) return;
+    event.preventDefault();
+    const rect = event.target.closest('.profile-ranking-svg').getBoundingClientRect();
+    const anchor = Math.max(0, Math.min(1, (event.clientX - rect.left) / rect.width));
+    const delta = Math.abs(event.deltaY) >= Math.abs(event.deltaX) ? event.deltaY : event.deltaX;
+    updateZoom(anchor, delta < 0 ? 1.2 : 1 / 1.2);
+  }, { passive: false, capture: true });
+  root.addEventListener('pointerdown', event => {
+    const svg = event.target.closest?.('.profile-ranking-svg');
+    if (zoom <= 1 || !svg) return;
+    const rect = svg.getBoundingClientRect();
+    const plotX = (event.clientX - rect.left) * 640 / rect.width;
+    const plotY = (event.clientY - rect.top) * 230 / rect.height;
+    if (plotX < 64 || plotX > 624 || plotY < 24 || plotY > 188) return;
+    event.preventDefault();
+    dragging = true;
+    lastX = event.clientX;
+    root.classList.add('is-dragging');
+    try { root.setPointerCapture(event.pointerId); } catch (_) {}
+  });
+  root.addEventListener('pointermove', event => {
+    if (!dragging || zoom <= 1 || snapshots.length < 2) return;
+    const wrap = root.querySelector('.profile-history-chart .chart-svg-wrap');
+    if (!wrap?.clientWidth) return;
+    const take = Math.max(2, Math.ceil(snapshots.length / zoom));
+    const maxStart = Math.max(1, snapshots.length - take);
+    const dx = event.clientX - lastX;
+    lastX = event.clientX;
+    const nextPan = Math.max(0, Math.min(1, pan - dx / wrap.clientWidth * take / maxStart));
+    if (Math.abs(nextPan - pan) > 0.0001) updateZoom(0, 1, nextPan);
+  });
+  const stopProfilePan = event => {
+    if (!dragging) return;
+    dragging = false;
+    root.classList.remove('is-dragging');
+    try { root.releasePointerCapture(event.pointerId); } catch (_) {}
+  };
+  root.addEventListener('pointerup', stopProfilePan);
+  root.addEventListener('pointercancel', stopProfilePan);
+  refresh();
+}
+
+function drawProfileRankingChart(root, points, tab, filters, zoom = 1, pan = 0, updateZoom = null) {
+  const chartHost = root.querySelector('.profile-history-chart');
+  const stats = root.querySelector('.profile-history-stats');
+  const isPoints = tab === 'points';
+  const all = [...points];
+  if (all.length < 2) {
+    stats.hidden = true;
+    chartHost.innerHTML = '<div class="profile-history-empty">No ranked events in this range</div>';
+    return;
+  }
+  const take = Math.max(2, Math.ceil(all.length / zoom));
+  const maxStart = Math.max(0, all.length - take);
+  const startIndex = Math.max(0, Math.min(maxStart, Math.round(pan * maxStart)));
+  const data = all.slice(startIndex, startIndex + take);
+  const values = all.map(point => isPoints ? point.points : point.rank);
+  const min = Math.min(...values), max = Math.max(...values);
+  const pad = isPoints ? Math.max(1, (max - min || max || 1) * .12) : 2;
+  const lo = isPoints ? Math.max(0, min - pad) : Math.max(1, min - pad);
+  const hi = max + pad || lo + 1;
+  const W = 640, H = 230, L = 64, R = 16, T = 24, B = 42, CW = W - L - R, CH = H - T - B;
+  const x = index => L + (data.length === 1 ? CW / 2 : index * CW / (data.length - 1));
+  const y = value => T + (isPoints ? (hi - value) / (hi - lo) : (value - lo) / (hi - lo)) * CH;
+  const coords = data.map((point, i) => ({ point, index: startIndex + i, x: x(i), y: y(isPoints ? point.points : point.rank), value: isPoints ? point.points : point.rank }));
+  const line = coords.map(c => `${c.x.toFixed(1)},${c.y.toFixed(1)}`).join(' ');
+  const fill = isPoints ? `<path d="M ${coords[0].x},${T + CH} L ${coords.map(c => `${c.x},${c.y}`).join(' L ')} L ${coords.at(-1).x},${T + CH} Z" fill="#9FD6FF" opacity=".1"/>` : '';
+  const yearLines = [];
+  const firstDate = new Date(`${data[0].date}T00:00:00`).getTime();
+  const lastDate = new Date(`${data.at(-1).date}T00:00:00`).getTime();
+  for (let year = new Date(firstDate).getFullYear() + 1; year <= new Date(lastDate).getFullYear(); year++) {
+    const jan1 = new Date(year, 0, 1).getTime();
+    if (jan1 <= firstDate || jan1 >= lastDate) continue;
+    let i = 1;
+    while (i < data.length && new Date(`${data[i].date}T00:00:00`).getTime() < jan1) i++;
+    if (i < data.length) {
+      const before = new Date(`${data[i-1].date}T00:00:00`).getTime();
+      const after = new Date(`${data[i].date}T00:00:00`).getTime();
+      const ratio = after === before ? 0 : (jan1 - before) / (after - before);
+      const xx = coords[i-1].x + (coords[i].x - coords[i-1].x) * ratio;
+      yearLines.push(`<line x1="${xx}" x2="${xx}" y1="${T}" y2="${T+CH}" class="profile-history-yearline"/>`);
+    }
+  }
+  const ticks = Array.from({ length: 4 }, (_, i) => lo + (hi - lo) * i / 3);
+  const yLabels = ticks.map(value => { const yy = y(value); const label = isPoints ? Math.round(value).toLocaleString('en-US') : `#${Math.round(value)}`; return `<line x1="${L}" x2="${W-R}" y1="${yy}" y2="${yy}" class="profile-history-grid"/><text x="${L-8}" y="${yy+4}" text-anchor="end">${label}</text>`; }).join('');
+  const peakValue = isPoints ? Math.max(...all.map(p => p.points)) : Math.min(...all.map(p => p.rank));
+  const peak = coords.find(c => c.value === peakValue);
+  const dateLabel = date => new Date(`${date}T00:00:00`).toLocaleDateString(locale(), { month: 'short', year: 'numeric' });
+  const marks = coords.map(c => `<g class="profile-history-point" data-point-index="${c.index}" aria-label="${esc(c.point.eventName)} · ${fmt(c.point.date)}"><circle class="profile-history-dot" cx="${c.x}" cy="${c.y}" r="2.25"/></g>`).join('');
+  const peakMark = peak ? `<circle class="profile-history-peak" cx="${peak.x}" cy="${peak.y}" r="7"/><text class="profile-history-peak-label" x="${peak.x}" y="${Math.max(13,peak.y-12)}" text-anchor="middle">Peak</text>` : '';
+  const current = all.at(-1), first = all[0];
+  const improvement = isPoints ? current.points - first.points : first.rank - current.rank;
+  const changeLabel = improvement > 0 ? 'Improved' : improvement < 0 ? 'Dropped' : 'No change';
+  const bestDate = all.find(p => (isPoints ? p.points : p.rank) === peakValue)?.date;
+  const deltaText = isPoints ? `${improvement >= 0 ? '+' : '−'}${Math.abs(improvement).toLocaleString('en-US')} pts` : `${improvement >= 0 ? '+' : '−'}${Math.abs(improvement)} places`;
+  stats.hidden = false;
+  stats.innerHTML = `<span>Current <b>${isPoints ? current.points.toLocaleString('en-US') : `#${current.rank}`}</b><small>${fmt(current.date)}</small></span><span>${isPoints?'Peak points':'Best rank'} <b class="gold">${isPoints?peakValue.toLocaleString('en-US'):`#${peakValue}`}</b><small>${fmt(bestDate)}</small></span><span class="${improvement>0?'improved':improvement<0?'dropped':''}">Change in range <b>${deltaText}</b><small>${changeLabel}${improvement ? ' since ' + fmt(first.date) : ''}</small></span>`;
+  const tooltip = `<div class="profile-history-tooltip" hidden></div>`;
+  chartHost.innerHTML = `<div class="chart-svg-wrap"><svg class="profile-ranking-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isPoints?'Player ranking points':'Player rank position'} history"><g>${yLabels}</g>${fill}${yearLines.join('')}<polyline points="${line}" class="profile-history-line"/>${peakMark}${marks}<line class="profile-history-crosshair" x1="0" x2="0" y1="${T}" y2="${T+CH}" hidden/><text x="${L}" y="${H-10}">${esc(dateLabel(all[0].date))}</text><text x="${W-R}" y="${H-10}" text-anchor="end">${esc(dateLabel(all.at(-1).date))}</text></svg>${tooltip}</div>`;
+  const legend = root.querySelector('.profile-history-legend');
+  legend.innerHTML = `Each point is one ranking event <span>Gold ring: peak</span>${filters.system==='braacket'?'<span>Monthly TrueSkill rebalance</span>':''}`;
+  const svg = chartHost.querySelector('svg');
+  const crosshair = svg.querySelector('.profile-history-crosshair');
+  const tip = chartHost.querySelector('.profile-history-tooltip');
+  const showPointTooltip = (c, event) => {
+    const rect = svg.getBoundingClientRect();
+    const prev = all[c.index - 1];
+    crosshair.setAttribute('x1', c.x); crosshair.setAttribute('x2', c.x); crosshair.hidden = false;
+    let change = '';
+    if (prev) { const d = isPoints ? c.point.points-prev.points : prev.rank-c.point.rank; change = isPoints ? ` (${d>=0?'+':'−'}${Math.abs(d).toLocaleString('en-US')})` : d ? ` (${d>0?'▲':'▼'} ${Math.abs(d)})` : ''; }
+    tip.innerHTML = `<b>${esc(c.point.eventName)}</b><small>${fmt(c.point.date)}</small><strong>${isPoints?`${c.point.points.toLocaleString('en-US')} pts${change}`:`#${c.point.rank}${change}`}</strong>`;
+    tip.hidden = false;
+    const wrap = tip.parentElement;
+    const wrapRect = wrap.getBoundingClientRect();
+    const halfTip = tip.offsetWidth / 2;
+    const localX = rect.left - wrapRect.left + c.x / W * rect.width;
+    const localY = rect.top - wrapRect.top + c.y / H * rect.height;
+    tip.style.left = `${Math.max(halfTip + 5, Math.min(wrap.clientWidth - halfTip - 5, localX))}px`;
+    tip.style.top = `${localY}px`;
+    tip.classList.toggle('is-below', localY < tip.offsetHeight + 14);
+  };
+  svg.querySelectorAll('.profile-history-point').forEach(point => {
+    const c = coords[Number(point.dataset.pointIndex) - startIndex];
+    point.addEventListener('pointerenter', event => showPointTooltip(c, event));
+    point.addEventListener('focus', event => showPointTooltip(c, event));
+    point.addEventListener('pointerleave', () => { crosshair.hidden = true; tip.hidden = true; });
+    point.addEventListener('blur', () => { crosshair.hidden = true; tip.hidden = true; });
+  });
+  const wrap = svg.parentElement;
 }
 
 function fitPlayerName() {
@@ -1152,7 +1390,7 @@ function chart(g) {
     const tSlug = getTournamentSlug(p.result);
     const eventUrl = `event.html?tournament=${encodeURIComponent(tSlug)}`;
     const placeCls = p.result.place <= 3 ? ` p${p.result.place}` : '';
-    return `<a class="chart-point${placeCls}" href="${esc(eventUrl)}" aria-label="${esc(tourneyName)}: ${ord(p.result.place)} place (${fmt(p.result.date)})" data-base-x="${p.x}" data-tourney="${esc(tourneyName)}" data-date="${esc(p.result.date)}" data-place="${esc(p.result.place)}">
+    return `<a class="chart-point${placeCls}" href="${esc(eventUrl)}" aria-label="${esc(tourneyName)}: ${ord(p.result.place)} of ${esc(p.result.entrants || 'unknown')} (${fmt(p.result.date)})" data-base-x="${p.x}" data-tourney="${esc(tourneyName)}" data-date="${esc(p.result.date)}" data-place="${esc(p.result.place)}" data-entrants="${esc(p.result.entrants || '')}">
       <circle class="hit-area" cx="${p.x}" cy="${p.y}" r="14" fill="transparent" pointer-events="all" />
       <circle class="dot" cx="${p.x}" cy="${p.y}" r="5" />
     </a>`;

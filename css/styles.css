@@ -267,6 +267,42 @@ svg{width:100%;height:auto}svg text{fill:var(--muted);font:12px 'JetBrains Mono'
 .chart-tooltip b{display:block;color:var(--text);font-size:14px;margin-bottom:2px}
 .chart-tooltip small{display:block;color:var(--muted);font-size:12px}
 .chart-tooltip .chart-place{font-weight:700;margin-top:2px}
+.profile-history-tabs{display:flex;gap:3px;padding:4px;border:1px solid var(--glass-border);border-radius:999px;background:var(--glass-bg,rgba(255,255,255,.04))}
+.profile-history-tab{border:0;border-radius:999px;background:transparent;color:var(--muted);padding:7px 13px;font:500 12px 'Space Grotesk',sans-serif;cursor:pointer}
+.profile-history-tab.active,.profile-history-tab[aria-selected="true"]{background:color-mix(in srgb,var(--sky) 18%,transparent);color:var(--sky)}
+.profile-history-tab:focus-visible{outline:2px solid var(--sky);outline-offset:2px}
+.profile-history-title{margin:0 0 12px;font-size:18px}
+.profile-history-filters{display:flex;flex-wrap:wrap;gap:10px;margin:0 0 12px}
+.profile-history-filters label{display:flex;flex:1 1 145px;min-width:130px;flex-direction:column;gap:5px;color:var(--muted);font:10px 'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:.04em}
+.profile-history-filters select,.profile-history-filters input{min-width:0;width:100%;height:38px;padding:0 10px;border:1px solid var(--glass-border);border-radius:12px;background:var(--glass-bg,rgba(255,255,255,.04));color:var(--text);font:12px 'Space Grotesk',sans-serif;text-transform:none;letter-spacing:0}
+.profile-history-filters option{color:#111}
+.profile-history-presets{display:flex;flex-wrap:wrap;gap:5px;margin:-4px 0 12px}
+.profile-history-presets button{border:1px solid var(--glass-border);border-radius:999px;background:transparent;color:var(--muted);padding:5px 9px;font:10px 'JetBrains Mono',monospace;cursor:pointer}
+.profile-history-presets button:hover,.profile-history-presets button:focus-visible{background:color-mix(in srgb,var(--sky) 14%,transparent);color:var(--sky)}
+.profile-history-stats{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 8px}
+.profile-history-stats>span{display:flex;flex-direction:column;gap:2px;min-width:120px;padding:8px 11px;border:1px solid var(--glass-border);border-radius:13px;background:var(--glass-bg,rgba(255,255,255,.035));color:var(--muted);font:9px 'JetBrains Mono',monospace;text-transform:uppercase}
+.profile-history-stats b{color:var(--text);font-size:14px;text-transform:none}
+.profile-history-stats small{font:10px 'Space Grotesk',sans-serif;text-transform:none}
+.profile-history-stats .gold,.profile-history-peak-label{color:var(--gold)}
+.profile-history-stats .improved b{color:var(--rank-up)}.profile-history-stats .dropped b{color:var(--rank-down)}
+.profile-ranking-svg{display:block;width:100%;height:auto;overflow:visible;user-select:none;-webkit-user-select:none}
+.profile-history-chart .chart-svg-wrap{touch-action:none;cursor:grab}
+#profile-history.is-dragging .chart-svg-wrap{cursor:grabbing}
+.profile-ranking-svg text{font:10px 'JetBrains Mono',monospace;user-select:none;-webkit-user-select:none;pointer-events:none}
+.profile-history-grid{stroke:rgba(255,255,255,.12);stroke-width:1}
+.profile-history-yearline{stroke:rgba(255,255,255,.075);stroke-width:1}
+.profile-history-line{fill:none;stroke:#9FD6FF;stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.profile-history-dot{fill:#9FD6FF;stroke:var(--bg);stroke-width:2}
+.profile-history-point{cursor:pointer}
+.profile-history-peak{fill:none;stroke:var(--gold);stroke-width:2}
+.profile-history-peak-label{font-weight:700}
+.profile-history-crosshair{stroke:var(--muted);stroke-width:1;stroke-dasharray:4 4;pointer-events:none}
+.profile-history-tooltip{position:absolute;z-index:15;transform:translate(-50%,-110%);padding:8px 10px;border:1px solid var(--glass-border);border-radius:10px;background:var(--bg);box-shadow:0 8px 24px var(--glass-shadow);font-size:11px;pointer-events:none;white-space:nowrap}
+.profile-history-tooltip.is-below{transform:translate(-50%,8px)}
+.profile-history-tooltip b,.profile-history-tooltip small,.profile-history-tooltip strong{display:block}
+.profile-history-tooltip small{color:var(--muted)}
+.profile-history-legend{display:flex;flex-wrap:wrap;gap:14px;padding:4px 2px;color:var(--muted);font-size:10px}
+.profile-history-empty{height:230px;display:grid;place-items:center;color:var(--muted);font-size:13px}
 .foot{max-width:1240px;margin:0 auto;padding:0 32px 48px;font-size:12px}
 
 

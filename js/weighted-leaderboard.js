@@ -98,3 +98,4 @@ function weightedLeaderboard(comparisonData, prWeights = HISTORY_WEIGHTS, prActi
 }
 
 if (typeof module !== 'undefined') module.exports = { weightedLeaderboard, HISTORY_WEIGHTS };
+if (typeof window !== 'undefined') window.weightedLeaderboard = weightedLeaderboard;

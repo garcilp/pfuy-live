@@ -373,10 +373,10 @@ for(const [key,games] of Object.entries(allRoster)){
  const icons=[...new Set(games.map(game=>rosters[game][key]).filter(Boolean))];
  desktopBrowseIcons[key]=icons.length>1?icons[Math.floor(seededBrowseRandom()*icons.length)]:icons[0]||'';
 }
-const desktopBrowsePortraits={};
+const desktopBrowseRenders={};
 for(const [key,games] of Object.entries(allRoster)){
- const portraits=[...new Set(games.map(game=>boards[game][key]?.art?.replace('/full/','/portraits/')).filter(Boolean))];
- desktopBrowsePortraits[key]=portraits.length>1?portraits[Math.floor(seededBrowseRandom()*portraits.length)]:portraits[0]||'';
+ const renders=[...new Set(games.map(game=>boards[game][key]?.art).filter(Boolean))];
+ desktopBrowseRenders[key]=renders.length>1?renders[Math.floor(seededBrowseRandom()*renders.length)]:renders[0]||'';
 }
 const collator=new Intl.Collator('en',{sensitivity:'base'});
 let previousScope='',query='',rosterFilter='all';
@@ -726,9 +726,9 @@ function desktopBrowse(scope,keys){
  const items=keys.filter(k=>k!==ALL).map(key=>{
   const gs=selectedGames.filter(g=>boards[g][key]);
   const stats=characterMetric(key,gs);
-  const portraitPaths=gs.map(g=>boards[g][key].art?.replace('/full/','/portraits/')).filter(Boolean);
-  const portrait=scope==='all'?desktopBrowsePortraits[key]:portraitPaths[0];
-  return {...stats,stock:gs.map(g=>rosters[g][key]).find(Boolean),art:gs.map(g=>art[g+'/'+key]).find(Boolean),portrait,artCandidates:portrait?[portrait]:[]};
+  const renderPaths=gs.map(g=>boards[g][key].art).filter(Boolean);
+  const render=scope==='all'?desktopBrowseRenders[key]:renderPaths[0];
+  return {...stats,stock:gs.map(g=>rosters[g][key]).find(Boolean),art:gs.map(g=>art[g+'/'+key]).find(Boolean),portrait:render,artCandidates:render?[render]:[]};
  }).filter(x=>x.players.length);
  const totalPlayers=distinctPlayers(items.flatMap(x=>x.players));
  const gamesPlayed=items.reduce((n,x)=>n+x.total,0);
