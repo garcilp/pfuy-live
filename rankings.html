@@ -5,10 +5,10 @@
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#050B1F">
 <title>Rankings &amp; Leaderboards · Platfighters.uy</title>
-<meta name="description" content="Explore Glicko-2, Braacket TrueSkill, Quality Wins, Strength of Field, Consistency and Power Rankings across Uruguay platform fighters.">
+<meta name="description" content="Explore live competitive standings across Uruguay platform fighters and build a ranking from the systems that matter to your scene.">
 <link rel="canonical" href="https://platfighters.uy/rankings.html">
 <meta property="og:title" content="Rankings &amp; Leaderboards · Platfighters.uy">
-<meta property="og:description" content="Explore Glicko-2, Braacket TrueSkill, Quality Wins, Strength of Field, Consistency and Power Rankings across Uruguay platform fighters.">
+<meta property="og:description" content="Explore live competitive standings across Uruguay platform fighters and build a ranking from the systems that matter to your scene.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://platfighters.uy/rankings.html">
 <meta property="og:image" content="https://platfighters.uy/assets/logo.jpg">
@@ -59,8 +59,8 @@
   <!-- Top-Level Navigation Tabs -->
   <nav id="section-tabs" class="ranking-section-tabs" aria-label="Ranking destinations" data-i18n-aria="rankings.destinations">
     <button class="ranking-section-tab active" data-section="historical" data-i18n="rankings.tab.historical">Rankings Archive</button>
-    <button class="ranking-section-tab" data-section="power_rankings" data-i18n="rankings.tab.powerRankings">PR Creator</button>
-    <button class="ranking-section-tab" data-section="systems" data-i18n="rankings.tab.systems">Ranked Systems</button>
+    <button class="ranking-section-tab" data-section="systems" data-i18n="rankings.tab.systems">Ranking Explorer</button>
+    <button class="ranking-section-tab" data-section="power_rankings" data-href="ranking-creator.html" data-i18n="rankings.tab.powerRankings">PR Creator</button>
   </nav>
 
   <!-- Filter & Controls Drawer -->
@@ -109,8 +109,12 @@
         </div>
       </label>
 
+      <div id="rank-min-events-control" class="ranking-control-group explorer-filter-control" aria-label="Minimum events"></div>
+
     </div>
   </section>
+
+  <p id="explorer-eligible" class="explorer-eligible mono muted" aria-live="polite"></p>
 
   <p id="ranking-status" class="directory-status mono muted" aria-live="polite" data-i18n="rankings.status.calculating">Calculating rankings…</p>
 
@@ -137,9 +141,11 @@
 
 <footer class="foot mono muted" data-i18n="badge.rankings">Platfighters.uy · Rankings Engine</footer>
 <script src="js/rankings-engine.js"></script>
+<script src="js/ranking-explorer-engine.js"></script>
 <script src="js/pr-badges.js"></script>
 <script src="js/weighted-leaderboard.js"></script>
 <script src="js/rankings.js"></script>
+<script src="js/rankings-explorer.js"></script>
 <script src="js/theme.js"></script>
   <script src="js/mobile-nav.js"></script>
 </body>

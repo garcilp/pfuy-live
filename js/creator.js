@@ -9,6 +9,23 @@ let adminCsrfToken = '';
 const urlParams = new URLSearchParams(window.location.search);
 const requestedMode = urlParams.get('mode');
 const rankingIdParam = urlParams.get('id');
+let explorerConfig = null;
+try { explorerConfig = JSON.parse(sessionStorage.getItem('platfighters_explorer_config') || 'null'); } catch {}
+let explorerSofMigrated = false;
+if (explorerConfig?.systems?.includes('sof')) {
+  const active = explorerConfig.systems.filter(key => key !== 'sof');
+  const weights = { ...(explorerConfig.weights || {}) };
+  if (Number(weights.sof) > 0 && active.length) {
+    const total = active.reduce((sum, key) => sum + Math.max(0, Number(weights[key]) || 0), 0);
+    if (total > 0) active.forEach(key => { weights[key] = Math.max(0, Number(weights[key]) || 0) * 100 / total; });
+    else active.forEach(key => { weights[key] = 100 / active.length; });
+    explorerSofMigrated = true;
+  }
+  delete weights.sof;
+  explorerConfig.systems = active;
+  explorerConfig.weights = weights;
+  try { sessionStorage.setItem('platfighters_explorer_config', JSON.stringify(explorerConfig)); } catch {}
+}
 
 // Read snapshot if coming from PR
 try {
@@ -113,6 +130,13 @@ Promise.all(loadPromises)
         players: []
       };
       dirty = false;
+    }
+
+    if (urlParams.get('fromExplorer') === '1' && !existingRanking) {
+      const selectedGame = games.find(item => item.slug === urlParams.get('game'));
+      if (selectedGame) draft.game = { id:selectedGame.id, name:selectedGame.name, slug:selectedGame.slug };
+      draft.status = 'seasonal';
+      draft.period = { start:urlParams.get('start') || '', end:urlParams.get('end') || '' };
     }
 
     // Resolve character portraits for initial players
@@ -1196,6 +1220,12 @@ function renderDetails() {
         </div>
       </div>
     `;
+  }
+
+  if (explorerConfig?.systems?.length && urlParams.get('fromExplorer') === '1') {
+    const labels = {skill:'Skill',placements:'Placements',quality_wins:'Quality Wins',overperformance:'Overperformance',consistency:'Consistency'};
+    const weighted = explorerConfig.systems.map(key => `${labels[key] || key} ${Math.round(explorerConfig.weights?.[key] || 0)}%`).join(' · ');
+    snapshotControlsHtml += `<div class="pr-snapshot-box glass" style="padding:12px 16px;border-radius:16px;margin-bottom:14px"><div class="eyebrow mono">${window.i18n?.getLang?.()==='es'?'CONFIGURACIÓN DEL EXPLORADOR':'EXPLORER CONFIGURATION'}</div><div style="margin-top:5px">${esc(weighted)}</div>${explorerSofMigrated?`<div class="muted" style="margin-top:4px;font-size:12px">${window.i18n?.getLang?.()==='es'?'Strength of Field fue retirado. Su peso se redistribuyó.':'Strength of Field was retired. Its weight was redistributed.'}</div>`:''}<div class="muted" style="margin-top:4px;font-size:12px">${esc([explorerConfig.filters?.start,explorerConfig.filters?.end].filter(Boolean).join(' – ') || (window.i18n?.getLang?.()==='es'?'Todo el período':'All time'))} · ${window.i18n?.getLang?.()==='es'?'Mín. eventos':'Min. events'} ${Number(explorerConfig.settings?.minEvents)||3}</div></div>`;
   }
 
   const isYearly = draft.status === 'yearly';

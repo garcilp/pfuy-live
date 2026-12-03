@@ -1,4 +1,4 @@
-importScripts('./rankings-engine.js', './ranking-event-order.js');
+importScripts('./rankings-engine.js', './ranking-event-order.js', './ranking-explorer-engine.js', './ranking-explorer-movement.js');
 
 async function readJSON(path) {
   const response = await fetch(path);
@@ -25,17 +25,39 @@ async function prepareComparison({ game, mode, start, end, gameData }) {
     ...data, sets: current.sets.filter(r => !latest.ids.has(r.eventId)),
     placements: current.placements.filter(r => !latest.ids.has(r.eventId))
   });
-  return { current, before, baseline: { name: previous.name, date: previous.date } };
+  return {
+    current, before, gameData: data,
+    beforeData: { ...data, sets: before.sets, placements: before.placements },
+    baseline: { name: previous.name, date: previous.date },
+    latestDate: latest.date
+  };
+}
+
+function calculateExplorerMovement(pair, system, settings, expected) {
+  if (!pair) return null;
+  const current = self.RankingExplorerEngine.calculate(pair.gameData, settings).systems[system] || {};
+  const expectedRows = expected || [];
+  const matches = Object.keys(current).length === expectedRows.length && expectedRows.every(([id, score]) =>
+    current[id] && current[id].rawScore === score
+  );
+  if (!matches) return null;
+  const previous = self.RankingExplorerEngine.calculate(pair.beforeData, settings).systems[system] || {};
+  const changes = self.RankingExplorerMovement.rankIntersectionDeltas(current, previous);
+  self.RankingExplorerMovement.suppressUnavailableDeltas(changes,
+    self.RankingExplorerMovement.olderThanTwelveMonths(pair.latestDate, pair.baseline?.date));
+  return changes.size ? { baseline: pair.baseline, changes } : null;
 }
 
 let prepared;
 self.onmessage = async ({ data }) => {
-  const { system, mode, start, end, expected } = data;
+  const { system, mode, start, end, expected, explorer, settings } = data;
   let result = null;
   try {
     prepared ||= prepareComparison(data);
     const pair = await prepared;
-    if (pair) {
+    if (explorer) {
+      result = calculateExplorerMovement(pair, system, settings, expected);
+    } else if (pair) {
       const current = pair.current.calculate(system, mode, start, end).rankings;
       // An updater can publish the game input and leaderboard at different times.
       const matches = current.length === expected.length && current.every((row, i) => {

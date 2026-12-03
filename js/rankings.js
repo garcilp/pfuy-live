@@ -31,17 +31,17 @@ function getStateFromURL() {
 
   // Backward compatibility & aliases
   if (system === 'custom' || system === 'power_rankings' || section === 'power_rankings' || section === 'pr_creator') {
-    section = 'power_rankings';
-    system = 'custom';
+    section = 'systems';
+    system = 'explorer';
   } else if (section === 'historical' || section === 'archive' || system === 'historical' || system === 'archive') {
     section = 'historical';
     system = 'historical';
-  } else if (section === 'systems' || section === 'ranked-systems') {
+  } else if (section === 'systems' || section === 'ranked-systems' || section === 'explorer') {
     section = 'systems';
-    if (!system || system === 'comparison') system = 'overview';
+    if (!system || system === 'comparison' || system === 'overview') system = 'explorer';
   } else if (system && !section) {
     section = 'systems';
-    if (system === 'comparison') system = 'overview';
+    if (system === 'comparison' || system === 'overview') system = 'explorer';
   } else if (!section) {
     section = 'historical';
     system = 'historical';
@@ -84,6 +84,12 @@ function updateURLState(state) {
   if (state.end) params.set('end', state.end);
   if (state.search) params.set('search', state.search);
   if (state.player) params.set('player', state.player);
+  if (state.section === 'systems' && activeSubsection === 'explorer') {
+    for (const key of ['xs','xw','xn','xm','xk','rb','ev']) {
+      const value = new URLSearchParams(window.location.search).get(key);
+      if (value) params.set(key,value);
+    }
+  }
 
   const newSearch = params.toString() ? `?${params.toString()}` : window.location.pathname;
   window.history.replaceState({}, '', newSearch);
@@ -170,14 +176,9 @@ function updateRankingsNav() {
   syncDateSummary();
   const heading = $('.directory-head h1');
   const subtitle = $('.directory-head p');
-  heading.dataset.i18n = activeSection === 'systems' ? 'rankings.tab.systems' : 'rankings.title';
-  subtitle.dataset.i18n = activeSection === 'systems' ? 'rankings.instructions' : 'rankings.standingsDesc';
-  if (activeSection === 'systems' && activeSubsection !== 'overview') {
-    delete heading.dataset.i18n;
-    heading.textContent = tr('rankings.metricTitle', {system: getSystemNames()[activeSubsection]});
-  } else {
-    heading.textContent = tr(heading.dataset.i18n);
-  }
+  heading.dataset.i18n = 'rankings.title';
+  subtitle.dataset.i18n = 'rankings.standingsDesc';
+  heading.textContent = tr('rankings.title');
   subtitle.textContent = tr(subtitle.dataset.i18n);
 }
 
@@ -186,6 +187,8 @@ if (window.i18n && window.i18n.onChange) {
     updateRankingsNav();
     if (activeSection === 'historical') {
       renderHistoricalRankings();
+    } else if (activeSection === 'systems' && activeSubsection === 'explorer' && window.RankingExplorer) {
+      window.RankingExplorer.render();
     } else {
       updateRankingStatusForLanguage();
       render();
@@ -220,7 +223,7 @@ window.navigateToSection = function(section, subsection = null) {
   } else if (section === 'historical') {
     activeSubsection = 'historical';
   } else {
-    activeSubsection = subsection || (activeSubsection === 'custom' || activeSubsection === 'historical' ? 'overview' : activeSubsection);
+    activeSubsection = subsection || 'explorer';
   }
   updateRankingsNav();
   visibleCount = batchSize;
@@ -307,12 +310,19 @@ async function init() {
     visibleCount = batchSize;
     const state = getCurrentFilterState();
     updateURLState(state);
-    render();
+    if (activeSection === 'systems' && activeSubsection === 'explorer' && window.RankingExplorer) window.RankingExplorer.render();
+    else render();
   });
 
   $$('.ranking-section-tab').forEach(btn => {
     btn.addEventListener('click', () => {
       const sec = btn.dataset.section;
+      if (btn.dataset.href) {
+        const query = new URLSearchParams(location.search);
+        query.set('fromExplorer', '1');
+        window.location.href = `${btn.dataset.href}?${query}`;
+        return;
+      }
       window.navigateToSection(sec);
     });
   });
@@ -710,6 +720,13 @@ async function loadData() {
   const start = isHistorical ? '' : startDateInput.value;
   const end = isHistorical ? '' : endDateInput.value;
   const isEs = (window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
+
+  if (activeSection === 'systems' && window.RankingExplorer) {
+    cleanupObserver();
+    rankingStatus.textContent = '';
+    window.RankingExplorer.mount();
+    return;
+  }
 
   if (mode === 'period_only' && !start && !end) {
     const msg = isEs
@@ -1604,8 +1621,9 @@ function header(label, column, tip, overview = false) {
     // Metric rows use rank order, so rank #1 first means descending scores.
     ascending = column === 'playerTag' ? overviewSort.ascending : !overviewSort.ascending;
   }
+  const heading = column === 'sof' ? `${esc(label)} <small class="muted">${window.i18n?.getLang?.()==='es'?'Legado':'Legacy'}</small>` : esc(label);
   return `<th scope="col" ${sorted ? 'aria-sort="' + (ascending ? 'ascending' : 'descending') + '"' : ''}>
-    <button type="button" data-column="${column}" title="${esc(tip)}">${esc(label)} <span aria-hidden="true">${sorted ? (ascending ? '▲' : '▼') : '↕'}</span></button></th>`;
+    <button type="button" data-column="${column}" title="${esc(tip)}">${heading} <span aria-hidden="true">${sorted ? (ascending ? '▲' : '▼') : '↕'}</span></button></th>`;
 }
 
 function rankPill(rank) {

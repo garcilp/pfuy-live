@@ -1,0 +1,73 @@
+{
+  "version": "1.0.0",
+  "systems": [
+    "skill",
+    "placements",
+    "quality_wins",
+    "overperformance",
+    "consistency",
+    "sof"
+  ],
+  "games": [
+    {
+      "slug": "melee",
+      "name": "Melee",
+      "files": [
+        "melee-skill-historical.json",
+        "melee-placements-historical.json",
+        "melee-quality_wins-historical.json",
+        "melee-overperformance-historical.json",
+        "melee-consistency-historical.json",
+        "melee-sof-historical.json"
+      ]
+    },
+    {
+      "slug": "project-plus",
+      "name": "Project+",
+      "files": [
+        "project-plus-skill-historical.json",
+        "project-plus-placements-historical.json",
+        "project-plus-quality_wins-historical.json",
+        "project-plus-overperformance-historical.json",
+        "project-plus-consistency-historical.json",
+        "project-plus-sof-historical.json"
+      ]
+    },
+    {
+      "slug": "rivals-2",
+      "name": "Rivals 2",
+      "files": [
+        "rivals-2-skill-historical.json",
+        "rivals-2-placements-historical.json",
+        "rivals-2-quality_wins-historical.json",
+        "rivals-2-overperformance-historical.json",
+        "rivals-2-consistency-historical.json",
+        "rivals-2-sof-historical.json"
+      ]
+    },
+    {
+      "slug": "rivals-of-aether",
+      "name": "Rivals of Aether",
+      "files": [
+        "rivals-of-aether-skill-historical.json",
+        "rivals-of-aether-placements-historical.json",
+        "rivals-of-aether-quality_wins-historical.json",
+        "rivals-of-aether-overperformance-historical.json",
+        "rivals-of-aether-consistency-historical.json",
+        "rivals-of-aether-sof-historical.json"
+      ]
+    },
+    {
+      "slug": "ultimate",
+      "name": "Ultimate",
+      "files": [
+        "ultimate-skill-historical.json",
+        "ultimate-placements-historical.json",
+        "ultimate-quality_wins-historical.json",
+        "ultimate-overperformance-historical.json",
+        "ultimate-consistency-historical.json",
+        "ultimate-sof-historical.json"
+      ]
+    }
+  ]
+}
