@@ -20,38 +20,10 @@
     if(state.data){render();document.querySelector(`[data-formula="${CSS.escape(formulaId)}"]`)?.focus({preventScroll:true});}
   });
   document.addEventListener('click',event=>{
-    if(!state.formulas.size||(event.target instanceof Element&&event.target.closest('.explorer-formula,[data-formula]')))return;
+    if(!state.formulas.size||event.target.closest('.explorer-formula,[data-formula]'))return;
     state.formulas.clear();
     if(state.data)render();
   });
-  let formulaPositionFrame=0;
-  function positionFormulaPopover(){
-    formulaPositionFrame=0;
-    const id=state.formulas.values().next().value;
-    const panel=document.querySelector('#explorer-formula-portal .explorer-formula');
-    if(!id||!panel||window.matchMedia?.('(max-width: 700px)').matches)return;
-    const button=document.querySelector(`[data-formula="${CSS.escape(id)}"]`);
-    const card=button?.closest('.explorer-system-card');
-    if(!button||!card)return;
-    const buttonRect=button.getBoundingClientRect();
-    const cardRect=card.getBoundingClientRect();
-    const below=Math.max(0,window.innerHeight-cardRect.bottom-8);
-    const above=Math.max(0,cardRect.top-8);
-    const flip=below<200;
-    const available=flip?above:below;
-    panel.style.left=`${cardRect.left}px`;
-    panel.style.width=`${cardRect.width}px`;
-    panel.style.maxHeight=`${Math.max(0,Math.min(280,available))}px`;
-    panel.style.top=flip?'auto':`${cardRect.bottom+8}px`;
-    panel.style.bottom=flip?`${window.innerHeight-cardRect.top+8}px`:'auto';
-    panel.dataset.anchorTop=String(buttonRect.top);
-  }
-  function scheduleFormulaPosition(){
-    if(formulaPositionFrame)return;
-    formulaPositionFrame=requestAnimationFrame(positionFormulaPopover);
-  }
-  window.addEventListener('scroll',scheduleFormulaPosition,{passive:true,capture:true});
-  window.addEventListener('resize',scheduleFormulaPosition,{passive:true});
   let movementWorker=null,movementRequestKey='',tableFitObserver=null;
   const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const tr = (en,es) => root.i18n?.getLang?.()==='es' ? es : en;
@@ -337,26 +309,13 @@
     const config=`<section class="panel glass explorer-config">${configHeader}<div class="explorer-weightbar" role="img" aria-label="${tr('System weights total 100 percent','Pesos de sistemas: 100 por ciento')}">${active.map(id=>`<span style="width:${state.weights[id]}%;background:${meta[id].hue}" title="${meta[id].name} ${Math.round(state.weights[id])}%"></span>`).join('')}</div><div class="explorer-weight-legend">${active.map(id=>`<span style="--system-hue:${meta[id].hue}"><i style="background:${meta[id].hue}"></i>${meta[id].name} ${Math.round(state.weights[id])}%</span>`).join('')}<strong>TOTAL ${Math.round(totalWeight())}%</strong></div><div class="explorer-card-grid">${cards}</div></section>`;
     const overlap=overlapHint();
     const tableCard=`<section class="panel glass explorer-ranking">${header}<p class="explorer-swipe-hint mono muted">${tr('swipe for systems →','desliza para ver sistemas →')}</p><div class="explorer-table-scroll"><table class="system-table"><thead><tr><th scope="col"><button data-sort="overall">${tr('Rank','Puesto')}</button></th><th scope="col"><button data-sort="player">${tr('Player','Jugador')}</button></th>${only?'':`<th scope="col" class="explorer-overall"><button data-sort="overall">Overall</button></th>`}${sysHeads}<th scope="col" class="explorer-diagnostic"><span class="sr-only">${tr('Diagnostic','Diagnóstico')}</span></th></tr></thead><tbody>${body}</tbody></table></div><div class="infinite-scroll-sentinel mono muted">${tr('Showing ','Mostrando ')}${tableRows.length} ${tr('of ','de ')}${data.length}</div></section>`;
-    document.querySelector('#explorer-formula-portal')?.remove();
     host.innerHTML=`<section class="explorer-workspace">${config}${overlap}${tableCard}</section>`;
     updatePresetLabels(host);
     observeTableFit(host);
     if(state.migrated||state.migratedSof)host.querySelector('.explorer-workspace')?.insertAdjacentHTML('afterbegin',`<div class="explorer-migration-note"><span>${state.migratedSof?tr('Strength of Field was retired. Its weight was redistributed.','Strength of Field fue retirado. Su peso se redistribuyó.'):tr('Migrated from Glicko-2: saved ranking weights now assign that share to Skill.','Migrado desde Glicko-2: los pesos guardados ahora asignan esa parte a Skill.')}</span><button type="button" data-dismiss-migration aria-label="${tr('Dismiss migration notice','Cerrar aviso de migración')}" title="${tr('Dismiss','Cerrar')}">×</button></div>`);
     bind(host, data.length);
-    syncFormulaPopover(host, mobileLayout);
     restoreFocusedControl(focusKey);
     requestMovement();
-  }
-  function syncFormulaPopover(host,mobileLayout){
-    const id=state.formulas.values().next().value;
-    if(!id||mobileLayout)return;
-    const panel=host.querySelector(`#explorer-formula-${CSS.escape(id)}`);
-    if(!panel)return;
-    const layer=document.createElement('div');
-    layer.id='explorer-formula-portal';
-    document.body.append(layer);
-    layer.append(panel);
-    scheduleFormulaPosition();
   }
   function bind(host, totalRows) {
     host.querySelectorAll('[data-enable]').forEach(el=>el.onchange=()=>{const id=el.dataset.enable;if(el.checked){const others=order.filter(x=>state.enabled[x]);const sum=others.reduce((n,x)=>n+state.weights[x],0);state.enabled[id]=true;state.weights[id]=10;if(others.length)others.forEach(x=>state.weights[x]=sum?90*state.weights[x]/sum:90/others.length);else state.weights[id]=100;}else{const removed=state.weights[id];state.enabled[id]=false;const peers=order.filter(x=>state.enabled[x]);if(peers.length){const sum=peers.reduce((n,x)=>n+state.weights[x],0);peers.forEach(x=>state.weights[x]+=sum?removed*state.weights[x]/sum:removed/peers.length);}state.weights[id]=0;}render();});
