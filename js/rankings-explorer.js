@@ -12,7 +12,7 @@
   const defaults = { skill:45, placements:20, quality_wins:25, overperformance:0, consistency:10 };
   const oldDefaults = { skill:40, placements:15, sof:15, quality_wins:20, overperformance:0, consistency:10 };
   const movementSystems = ['skill','quality_wins','consistency'];
-  const state = { enabled:{skill:true,placements:true,quality_wins:true,consistency:true,overperformance:false}, weights:{...defaults}, bestN:8, minEntrants:4, qualityWinsK:10, minEvents:3, rebalance:true, migrated:false, migratedSof:false, consistencyThresholds:null, formulas:new Set(), expandedCards:new Set(), sort:'overall', asc:false, visible:50, result:null, data:null, profiles:new Map(), movementResults:new Map(), lastFocusKey:null, lastFocusedElement:null };
+  const state = { enabled:{skill:true,placements:true,quality_wins:true,consistency:true,overperformance:false}, weights:{...defaults}, bestN:8, minEntrants:4, qualityWinsK:10, minEvents:3, rebalance:true, configOpen:false, migrated:false, migratedSof:false, consistencyThresholds:null, guideTrueSkillNote:{en:'',es:''}, formulas:new Set(), expandedCards:new Set(), sort:'overall', asc:false, visible:50, result:null, data:null, profiles:new Map(), movementResults:new Map(), lastFocusKey:null, lastFocusedElement:null };
   document.addEventListener('keydown',event=>{
     if(event.key!=='Escape'||!state.formulas.size)return;
     const formulaId=state.formulas.values().next().value;
@@ -41,7 +41,7 @@
   updateExplorerThemeContrast();
   function formulaPanelMarkup(id){
     const m=meta[id];
-    return `<h4>${tr('Formula','Fórmula')}</h4><p>${tr(m.formula,m.formulaEs)}</p>${id==='consistency'&&!state.consistencyThresholds?.[state.data?.metadata?.gameSlug]?.table?`<p class="muted">${tr('This game has no frozen calibration table yet; the previous placement rule is used.','Este juego aún no tiene una tabla de calibración fija; se usa la regla de puestos anterior.')}</p>`:''}${id==='skill'&&!state.rebalance?`<p>${tr('Inactive players’ scores freeze.','Los puntajes de jugadores inactivos quedan congelados.')}</p>`:''}`;
+    return `<h4>${tr('Formula','Fórmula')}</h4><p>${tr(m.formula,m.formulaEs)}</p><a class="explorer-guide-inline" href="#guide-${id}" data-guide-section-link="${id}">${tr('Read more in the guide','Más en la guía')}</a>${id==='consistency'&&!state.consistencyThresholds?.[state.data?.metadata?.gameSlug]?.table?`<p class="muted">${tr('This game has no frozen calibration table yet; the previous placement rule is used.','Este juego aún no tiene una tabla de calibración fija; se usa la regla de puestos anterior.')}</p>`:''}${id==='skill'&&!state.rebalance?`<p>${tr('Inactive players’ scores freeze.','Los puntajes de jugadores inactivos quedan congelados.')}</p>`:''}`;
   }
   function positionFormulaPortal(){
     const id=state.formulas.values().next().value;
@@ -345,15 +345,17 @@
       return `<article class="${cardClass}" style="--system-hue:${hue}">${head}${description}${slider}<div class="explorer-settings">${setting}</div>${actions}</article>`;
     }).join('');
     const presets=`<div class="explorer-presets"><button class="quiet-button" data-preset="default">${tr('Default','Predeterminado')}</button><button class="quiet-button" data-preset="skill">${tr('Skill only','Solo Skill')}</button><button class="quiet-button" data-preset="results">${tr('Results-focused','Enfocado en resultados')}</button><button class="quiet-button" data-preset="reset">${tr('Reset','Restablecer')}</button></div>`;
-    const configHeader=`<div class="explorer-config-head"><div><span class="eyebrow mono">${tr('Ranking systems','Sistemas de ranking')}</span><h2>${tr('Choose systems & weights','Elegir sistemas y pesos')}</h2></div>${presets}</div>`;
+    const configHeader=`<summary class="explorer-config-summary"><span><span class="eyebrow mono">${tr('Ranking systems','Sistemas de ranking')}</span><span class="explorer-config-title">${tr('Choose systems & weights','Elegir sistemas y pesos')}</span></span><span class="explorer-config-chevron" aria-hidden="true"></span></summary>`;
     const header=`<div class="explorer-table-head"><div><span class="eyebrow mono">${tr('Live ranking · ','Ranking en vivo · ')}${active.length} ${tr('systems','sistemas')}</span><h2>${esc(gameName)} · ${esc(dateRange)}</h2></div><button class="create-ranking-btn" data-create-pr>${tr('Create PR from this ranking','Crear PR desde este ranking')}</button></div>`;
     const sysHeads=active.map(id=>`<th scope="col" style="--system-hue:${meta[id].hue}"><button data-sort="${id}">${meta[id].name}<i aria-hidden="true"></i></button></th>`).join('');
     const only=active.length===1;
     const body=tableRows.map(p=>playerRow(p,active,only)).join('');
-    const config=`<section class="panel glass explorer-config">${configHeader}<div class="explorer-weightbar" role="img" aria-label="${tr('System weights total 100 percent','Pesos de sistemas: 100 por ciento')}">${active.map(id=>`<span style="width:${state.weights[id]}%;background:${meta[id].hue}" title="${meta[id].name} ${Math.round(state.weights[id])}%"></span>`).join('')}</div><div class="explorer-weight-legend">${active.map(id=>`<span style="--system-hue:${meta[id].hue}"><i style="background:${meta[id].hue}"></i>${meta[id].name} ${Math.round(state.weights[id])}%</span>`).join('')}<strong>TOTAL ${Math.round(totalWeight())}%</strong></div><div class="explorer-card-grid">${cards}</div></section>`;
+    const guideTile=`<article class="explorer-guide-tile"><div class="explorer-guide-eyebrow mono">${tr('GUIDE','GUÍA')}</div><h3>${tr('How these rankings work','Cómo funcionan estos rankings')}</h3><p>${tr('Plain-language guide to each system, with a worked example.','Guía en lenguaje simple de cada sistema, con un ejemplo resuelto.')}</p><button type="button" aria-haspopup="dialog" data-open-ranking-guide>${tr('Open guide','Abrir guía')}</button></article>`;
+    const config=`<details class="panel glass explorer-config" ${state.configOpen?'open':''}>${configHeader}<div class="explorer-config-body"><div class="explorer-config-head"><span class="eyebrow mono">${tr('Adjust systems and weights','Ajusta sistemas y pesos')}</span>${presets}</div><div class="explorer-weightbar" role="img" aria-label="${tr('System weights total 100 percent','Pesos de sistemas: 100 por ciento')}">${active.map(id=>`<span style="width:${state.weights[id]}%;background:${meta[id].hue}" title="${meta[id].name} ${Math.round(state.weights[id])}%"></span>`).join('')}</div><div class="explorer-weight-legend">${active.map(id=>`<span style="--system-hue:${meta[id].hue}"><i style="background:${meta[id].hue}"></i>${meta[id].name} ${Math.round(state.weights[id])}%</span>`).join('')}<strong>TOTAL ${Math.round(totalWeight())}%</strong></div><div class="explorer-card-grid">${cards}${guideTile}</div></div></details>`;
     const overlap=overlapHint();
     const tableCard=`<section class="panel glass explorer-ranking">${header}<p class="explorer-swipe-hint mono muted">${tr('swipe for systems →','desliza para ver sistemas →')}</p><div class="explorer-table-scroll"><table class="system-table"><thead><tr><th scope="col"><button data-sort="overall">${tr('Rank','Puesto')}</button></th><th scope="col"><button data-sort="player">${tr('Player','Jugador')}</button></th>${only?'':`<th scope="col" class="explorer-overall"><button data-sort="overall">Overall</button></th>`}${sysHeads}<th scope="col" class="explorer-diagnostic"><span class="sr-only">${tr('Diagnostic','Diagnóstico')}</span></th></tr></thead><tbody>${body}</tbody></table></div><div class="infinite-scroll-sentinel mono muted">${tr('Showing ','Mostrando ')}${tableRows.length} ${tr('of ','de ')}${data.length}</div></section>`;
     host.innerHTML=`<section class="explorer-workspace">${config}${overlap}${tableCard}</section>`;
+    root.RankingExplorerGuide?.update({minEvents:state.minEvents,N:state.bestN,M:state.minEntrants,K:state.qualityWinsK,weights:{skill:defaults.skill,placements:defaults.placements,qw:defaults.quality_wins,consistency:defaults.consistency},thresholds:state.consistencyThresholds,game:state.data?.metadata?.gameSlug||'',trueskillNote:state.guideTrueSkillNote});
     syncFormulaPortal(host);
     updatePresetLabels(host);
     observeTableFit(host);
@@ -363,6 +365,8 @@
     requestMovement();
   }
   function bind(host, totalRows) {
+    const config=host.querySelector('.explorer-config');
+    config?.addEventListener('toggle',()=>{state.configOpen=config.open;});
     host.querySelectorAll('[data-enable]').forEach(el=>el.onchange=()=>{const id=el.dataset.enable;if(el.checked){const others=order.filter(x=>state.enabled[x]);const sum=others.reduce((n,x)=>n+state.weights[x],0);state.enabled[id]=true;state.weights[id]=10;if(others.length)others.forEach(x=>state.weights[x]=sum?90*state.weights[x]/sum:90/others.length);else state.weights[id]=100;}else{const removed=state.weights[id];state.enabled[id]=false;const peers=order.filter(x=>state.enabled[x]);if(peers.length){const sum=peers.reduce((n,x)=>n+state.weights[x],0);peers.forEach(x=>state.weights[x]+=sum?removed*state.weights[x]/sum:removed/peers.length);}state.weights[id]=0;}render();});
     host.querySelectorAll('[data-weight]').forEach(el=>el.onchange=()=>{adjustWeight(el.dataset.weight,el.value);render();});
     bindSteppers(host);
@@ -455,7 +459,9 @@
     const [response,profiles,settings]=await Promise.all([fetch(`data/rankings/data/${encodeURIComponent(game)}.json`),fetch('data/profiles/index.json'),fetch('data/rankings/explorer-settings.json')]);
     if(!response.ok)throw new Error('Ranking data could not be loaded.');
     state.data=await response.json();
-    state.consistencyThresholds=settings.ok?(await settings.json()).consistencyThresholds||{}:{};
+    const explorerSettings=settings.ok?await settings.json():{};
+    state.consistencyThresholds=explorerSettings.consistencyThresholds||{};
+    state.guideTrueSkillNote=explorerSettings.guideTrueSkillNote||{en:'',es:''};
     state.profiles=new Map((profiles.ok?await profiles.json():[]).map(p=>{const gameEntry=(p.games||[]).find(g=>g.slug===game||g.id===game);return [String(p.playerId),{...p,icon:gameEntry?.mostPlayedCharacterIcon||''}];}));state.visible=50;render();
   }
   let diagnosticPlayer='';

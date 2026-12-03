@@ -1435,3 +1435,18 @@
 .game-tabs-strip button.active,.game-tabs-strip a.active {
   border-color:var(--accent); background:color-mix(in srgb,var(--accent) 20%,transparent); color:var(--accent); box-shadow:none;
 }
+@media(max-width:640px) {
+  .explorer-guide-tile { min-height:72px; height:72px; padding:10px 12px; grid-template-columns:minmax(0,1fr) auto; grid-template-rows:1fr; align-items:center; gap:10px; }
+  .explorer-guide-eyebrow,.explorer-guide-tile p { display:none; }
+  .explorer-guide-tile h3 { min-width:0; margin:0; font-size:15px; }
+  .explorer-guide-tile button { min-width:76px; min-height:44px; padding:0 12px; }
+  .ranking-guide-dialog { position:fixed !important; inset:0 !important; width:100vw !important; height:100dvh !important; max-width:100vw !important; max-height:100dvh !important; margin:0 !important; padding:calc(env(safe-area-inset-top) + 58px) 0 calc(env(safe-area-inset-bottom) + 10px) !important; border:0; border-radius:0; }
+  .ranking-guide-close { position:fixed; top:calc(env(safe-area-inset-top) + 8px); right:12px; }
+  .ranking-guide-layout { display:flex; flex-direction:column; gap:0; height:100%; }
+  .ranking-guide-nav { position:relative; flex:none; width:100%; max-height:none; overflow:visible; padding:4px 0 10px; }
+  .ranking-guide-nav-title { display:none; }
+  .ranking-guide-nav-links { display:flex; gap:8px; overflow-x:auto; overscroll-behavior-inline:contain; scroll-snap-type:x proximity; scroll-padding-inline:16px; padding:0 16px 4px; scrollbar-width:thin; }
+  .ranking-guide-nav a { flex:none; max-width:none; padding:9px 13px; border:1px solid var(--ui-control-border); border-radius:999px; white-space:nowrap; scroll-snap-align:start; }
+  .ranking-guide-content { width:100%; box-sizing:border-box; flex:1; min-height:0; padding:8px 18px calc(env(safe-area-inset-bottom) + 24px); }
+  .ranking-guide-header { padding-right:48px; }
+}
