@@ -24,7 +24,7 @@
     state.formulas.clear();
     if(state.data)render();
   });
-  let movementWorker=null,movementRequestKey='',tableFitObserver=null;
+  let movementWorker=null,movementRequestKey='',tableFitObserver=null,formulaPositionFrame=0;
   const esc = s => String(s ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   const tr = (en,es) => root.i18n?.getLang?.()==='es' ? es : en;
   const tagMap = () => state.data?.latestTags || {};
@@ -39,6 +39,50 @@
   }
   new MutationObserver(updateExplorerThemeContrast).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
   updateExplorerThemeContrast();
+  function formulaPanelMarkup(id){
+    const m=meta[id];
+    return `<h4>${tr('Formula','Fórmula')}</h4><p>${tr(m.formula,m.formulaEs)}</p>${id==='consistency'&&!state.consistencyThresholds?.[state.data?.metadata?.gameSlug]?.table?`<p class="muted">${tr('This game has no frozen calibration table yet; the previous placement rule is used.','Este juego aún no tiene una tabla de calibración fija; se usa la regla de puestos anterior.')}</p>`:''}${id==='skill'&&!state.rebalance?`<p>${tr('Inactive players’ scores freeze.','Los puntajes de jugadores inactivos quedan congelados.')}</p>`:''}`;
+  }
+  function positionFormulaPortal(){
+    const id=state.formulas.values().next().value;
+    if(!id||window.matchMedia?.('(max-width: 700px)').matches)return;
+    const panel=document.getElementById(`explorer-formula-${id}`);
+    const button=document.querySelector(`[data-formula="${CSS.escape(id)}"]`);
+    const card=button?.closest('.explorer-system-card');
+    if(!panel||!card)return;
+    const rect=card.getBoundingClientRect(),gap=8,pad=12;
+    const below=window.innerHeight-rect.bottom-gap-pad;
+    const flip=below<200;
+    const available=Math.max(80,Math.min(280,flip?rect.top-gap-pad:below));
+    panel.style.maxHeight=`${available}px`;
+    panel.style.width=`${Math.min(rect.width,window.innerWidth-pad*2)}px`;
+    panel.style.left=`${Math.max(pad,Math.min(rect.left,window.innerWidth-panel.offsetWidth-pad))}px`;
+    panel.style.top='0px';
+    const height=panel.getBoundingClientRect().height;
+    const top=flip?rect.top-gap-height:rect.bottom+gap;
+    panel.style.top=`${Math.max(pad,Math.min(top,window.innerHeight-height-pad))}px`;
+  }
+  function scheduleFormulaPosition(){
+    if(formulaPositionFrame)return;
+    formulaPositionFrame=requestAnimationFrame(()=>{formulaPositionFrame=0;positionFormulaPortal();});
+  }
+  window.addEventListener('resize',scheduleFormulaPosition,{passive:true});
+  window.addEventListener('scroll',scheduleFormulaPosition,{passive:true,capture:true});
+  function syncFormulaPortal(host){
+    const current=document.querySelector('.explorer-formula-portal');
+    const id=state.formulas.values().next().value;
+    if(!id||window.matchMedia?.('(max-width: 700px)').matches){current?.remove();return;}
+    const button=host.querySelector(`[data-formula="${CSS.escape(id)}"]`);
+    if(!button){current?.remove();return;}
+    const panel=current||document.createElement('div');
+    panel.id=`explorer-formula-${id}`;
+    panel.className='explorer-formula explorer-formula-portal';
+    panel.setAttribute('role','region');
+    panel.setAttribute('aria-label',tr('Formula','Fórmula'));
+    panel.innerHTML=formulaPanelMarkup(id);
+    if(!panel.isConnected)document.body.append(panel);
+    positionFormulaPortal();
+  }
   function urlState() {
     const p = new URLSearchParams(location.search);
     const sys = p.get('xs');
@@ -291,14 +335,14 @@
       const description=`<p class="explorer-card-description">${tr(m.answer,m.answerEs)}</p>`;
       const slider=`<input class="explorer-slider" type="range" min="0" max="100" value="${state.weights[id]}" style="--slider-percent:${state.weights[id]}%" aria-label="${m.name} ${tr('weight','peso')}" ${enabled?'':'disabled'} data-weight="${id}">`;
       const actions=`<div class="explorer-card-actions"><button type="button" class="quiet-button" data-formula="${id}" aria-expanded="${formula}" aria-controls="explorer-formula-${id}">${formula?tr('Hide formula','Ocultar fórmula'):tr('Formula','Fórmula')}</button><button type="button" class="quiet-button" data-solo="${id}">${tr('Solo','Solo')}</button></div>`;
-      const formulaPanel=`<div class="explorer-formula" id="explorer-formula-${id}" role="region" aria-label="${tr('Formula','Fórmula')}" ${formula?'':'hidden'}><h4>${tr('Formula','Fórmula')}</h4><p>${tr(m.formula,m.formulaEs)}</p>${id==='consistency'&&!state.consistencyThresholds?.[state.data?.metadata?.gameSlug]?.table?`<p class="muted">${tr('This game has no frozen calibration table yet; the previous placement rule is used.','Este juego aún no tiene una tabla de calibración fija; se usa la regla de puestos anterior.')}</p>`:''}${id==='skill'&&!state.rebalance?`<p>${tr('Inactive players’ scores freeze.','Los puntajes de jugadores inactivos quedan congelados.')}</p>`:''}</div>`;
+      const formulaPanel=formula?`<div class="explorer-formula" id="explorer-formula-${id}" role="region" aria-label="${tr('Formula','Fórmula')}">${formulaPanelMarkup(id)}</div>`:'';
       const head=`<div class="explorer-card-head">${toggle}<h3>${m.name}</h3><b>${enabled?Math.round(state.weights[id]):0}%</b></div>`;
       const cardClass=`explorer-system-card ${enabled?'':'is-off'} ${formula?'formula-open':''}`;
       if(mobileLayout){
         const expanded=state.expandedCards.has(id);
         return `<article class="${cardClass}" style="--system-hue:${hue}">${head}${slider}<details class="explorer-card-details" data-card-details="${id}" ${expanded?'open':''}><summary aria-label="${expanded?tr('Hide details','Ocultar detalles'):tr('Show details','Mostrar detalles')}" aria-expanded="${expanded}"><span class="sr-only">${tr('Card details','Detalles de la tarjeta')}</span><span class="explorer-chevron" aria-hidden="true"></span></summary><div class="explorer-card-extra">${description}<div class="explorer-settings">${setting}</div>${actions}${formulaPanel}</div></details></article>`;
       }
-      return `<article class="${cardClass}" style="--system-hue:${hue}">${head}${description}${slider}<div class="explorer-settings">${setting}</div>${actions}${formulaPanel}</article>`;
+      return `<article class="${cardClass}" style="--system-hue:${hue}">${head}${description}${slider}<div class="explorer-settings">${setting}</div>${actions}</article>`;
     }).join('');
     const presets=`<div class="explorer-presets"><button class="quiet-button" data-preset="default">${tr('Default','Predeterminado')}</button><button class="quiet-button" data-preset="skill">${tr('Skill only','Solo Skill')}</button><button class="quiet-button" data-preset="results">${tr('Results-focused','Enfocado en resultados')}</button><button class="quiet-button" data-preset="reset">${tr('Reset','Restablecer')}</button></div>`;
     const configHeader=`<div class="explorer-config-head"><div><span class="eyebrow mono">${tr('Ranking systems','Sistemas de ranking')}</span><h2>${tr('Choose systems & weights','Elegir sistemas y pesos')}</h2></div>${presets}</div>`;
@@ -310,6 +354,7 @@
     const overlap=overlapHint();
     const tableCard=`<section class="panel glass explorer-ranking">${header}<p class="explorer-swipe-hint mono muted">${tr('swipe for systems →','desliza para ver sistemas →')}</p><div class="explorer-table-scroll"><table class="system-table"><thead><tr><th scope="col"><button data-sort="overall">${tr('Rank','Puesto')}</button></th><th scope="col"><button data-sort="player">${tr('Player','Jugador')}</button></th>${only?'':`<th scope="col" class="explorer-overall"><button data-sort="overall">Overall</button></th>`}${sysHeads}<th scope="col" class="explorer-diagnostic"><span class="sr-only">${tr('Diagnostic','Diagnóstico')}</span></th></tr></thead><tbody>${body}</tbody></table></div><div class="infinite-scroll-sentinel mono muted">${tr('Showing ','Mostrando ')}${tableRows.length} ${tr('of ','de ')}${data.length}</div></section>`;
     host.innerHTML=`<section class="explorer-workspace">${config}${overlap}${tableCard}</section>`;
+    syncFormulaPortal(host);
     updatePresetLabels(host);
     observeTableFit(host);
     if(state.migrated||state.migratedSof)host.querySelector('.explorer-workspace')?.insertAdjacentHTML('afterbegin',`<div class="explorer-migration-note"><span>${state.migratedSof?tr('Strength of Field was retired. Its weight was redistributed.','Strength of Field fue retirado. Su peso se redistribuyó.'):tr('Migrated from Glicko-2: saved ranking weights now assign that share to Skill.','Migrado desde Glicko-2: los pesos guardados ahora asignan esa parte a Skill.')}</span><button type="button" data-dismiss-migration aria-label="${tr('Dismiss migration notice','Cerrar aviso de migración')}" title="${tr('Dismiss','Cerrar')}">×</button></div>`);
