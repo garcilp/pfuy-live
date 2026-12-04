@@ -101,6 +101,7 @@ const modeFilter = $('#mode-filter');
 const startDateInput = $('#start-date-input');
 const endDateInput = $('#end-date-input');
 const playerSearch = $('#player-search');
+let playerSearchTimeout = null;
 const rankingStatus = $('#ranking-status');
 const rankingsContent = $('#rankings-content');
 const diagnosticModal = $('#diagnostic-modal');
@@ -307,11 +308,15 @@ async function init() {
   endDateInput.addEventListener('input', onFilterChange);
 
   playerSearch.addEventListener('input', () => {
-    visibleCount = batchSize;
-    const state = getCurrentFilterState();
-    updateURLState(state);
-    if (activeSection === 'systems' && activeSubsection === 'explorer' && window.RankingExplorer) window.RankingExplorer.render();
-    else render();
+    clearTimeout(playerSearchTimeout);
+    playerSearchTimeout = setTimeout(() => {
+      playerSearchTimeout = null;
+      visibleCount = batchSize;
+      const state = getCurrentFilterState();
+      updateURLState(state);
+      if (activeSection === 'systems' && activeSubsection === 'explorer' && window.RankingExplorer) window.RankingExplorer.render();
+      else render();
+    }, 250);
   });
 
   $$('.ranking-section-tab').forEach(btn => {
@@ -475,6 +480,8 @@ function getCurrentFilterState() {
 }
 
 async function onFilterChange(event) {
+  clearTimeout(playerSearchTimeout);
+  playerSearchTimeout = null;
   if (event && [startDateInput, endDateInput, modeFilter].includes(event.target)) {
     markDatePreset(modeFilter.value === 'historical' ? 'all' : null);
   }

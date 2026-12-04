@@ -186,7 +186,7 @@
   function totalWeight() {return order.reduce((s,id)=>s+(state.enabled[id]?state.weights[id]:0),0);}
   function compute() {
     const minDate=document.querySelector('#start-date-input')?.value||'',maxDate=document.querySelector('#end-date-input')?.value||'';
-    const opts={minEvents:state.minEvents,bestN:state.bestN,minEntrants:state.minEntrants,qualityWinsK:state.qualityWinsK,rebalance:state.rebalance,startDate:minDate,endDate:maxDate,consistencyThresholds:state.consistencyThresholds};
+    const opts={minEvents:state.minEvents,bestN:state.bestN,minEntrants:state.minEntrants,qualityWinsK:state.qualityWinsK,rebalance:state.rebalance,startDate:minDate,endDate:maxDate,consistencyThresholds:state.consistencyThresholds,explainPlayerIds:[diagnosticPlayer,diagnosticReference].filter(Boolean)};
     state.result=root.RankingExplorerEngine.calculate(state.data,opts);
   }
   function rows() {
@@ -383,7 +383,7 @@
     host.querySelectorAll('[data-solo]').forEach(el=>el.onclick=()=>{const id=el.dataset.solo;order.forEach(x=>state.enabled[x]=x===id);state.weights=Object.fromEntries(order.map(x=>[x,x===id?100:0]));render();});
     host.querySelectorAll('[data-preset]').forEach(el=>el.onclick=()=>{const p=el.dataset.preset;state.enabled={skill:true,placements:true,quality_wins:true,consistency:true,overperformance:false};state.weights={...defaults};state.migrated=false;state.migratedSof=false;if(p==='skill'){state.enabled=Object.fromEntries(order.map(x=>[x,x==='skill']));state.weights=Object.fromEntries(order.map(x=>[x,x==='skill'?100:0]));}else if(p==='results')state.weights={skill:25,placements:35,quality_wins:30,consistency:10,overperformance:0};render();});
     host.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{const col=el.dataset.sort;state.asc=state.sort===col?!state.asc:false;state.sort=col;render();});
-    host.querySelectorAll('[data-diagnostic]').forEach(el=>el.onclick=()=>root.openDiagnosticModal?.(el.dataset.diagnostic));
+    host.querySelectorAll('[data-diagnostic]').forEach(el=>el.onclick=()=>openDiagnostic(el.dataset.diagnostic));
     host.querySelector('[data-dismiss-migration]')?.addEventListener('click',()=>{state.migrated=false;host.querySelector('.explorer-migration-note')?.remove();});
     bindPlayerRows(host);
     const tableScroller=host.querySelector('.explorer-table-scroll'),swipeHint=host.querySelector('.explorer-swipe-hint');
@@ -397,10 +397,11 @@
     if(sentinel&&state.visible<totalRows&&'IntersectionObserver'in window)new IntersectionObserver(entries=>{if(!entries.some(e=>e.isIntersecting))return;const activeElement=document.activeElement,rememberedElement=state.lastFocusedElement,focusKey=focusedControlKey()||state.lastFocusKey;const start=state.visible;state.visible=Math.min(state.visible+50,totalRows);const next=rows().slice(start,state.visible);const activeSystems=order.filter(id=>state.enabled[id]),onlySystem=activeSystems.length===1;const tbody=host.querySelector('.explorer-table-scroll tbody');tbody?.insertAdjacentHTML('beforeend',next.map(p=>playerRow(p,activeSystems,onlySystem)).join(''));bindPlayerRows(tbody);sentinel.textContent=`${tr('Showing ','Mostrando ')}${state.visible} ${tr('of ','de ')}${totalRows}`;state.movementResults.forEach((result,system)=>paintMovement(system,result));if(activeElement&&activeElement!==document.body&&activeElement.isConnected)activeElement.focus({preventScroll:true});else if(rememberedElement?.isConnected)rememberedElement.focus({preventScroll:true});else restoreFocusedControl(focusKey);},{rootMargin:'300px'}).observe(sentinel);
   }
   function bindPlayerRows(container){
+    if(root.RankingExplorerDiagnostic?.bindPlayerRows){root.RankingExplorerDiagnostic.bindPlayerRows(container,openDiagnostic);return;}
     container?.querySelectorAll('tr[data-player]:not([data-keyboard-bound])').forEach(el=>{
       el.dataset.keyboardBound='true';
-      el.addEventListener('click',event=>{if(!event.target.closest('button'))root.openDiagnosticModal?.(el.dataset.player);});
-      el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();root.openDiagnosticModal?.(el.dataset.player);}});
+      el.addEventListener('click',event=>{if(!event.target.closest('button'))openDiagnostic(el.dataset.player);});
+      el.addEventListener('keydown',event=>{if(event.key==='Enter'||event.key===' '){event.preventDefault();openDiagnostic(el.dataset.player);}});
     });
   }
   function updateModeLabel(){
@@ -465,26 +466,57 @@
     state.profiles=new Map((profiles.ok?await profiles.json():[]).map(p=>{const gameEntry=(p.games||[]).find(g=>g.slug===game||g.id===game);return [String(p.playerId),{...p,icon:gameEntry?.mostPlayedCharacterIcon||''}];}));state.visible=50;render();
   }
   let diagnosticPlayer='';
-  function renderDiagnosticView(view='summary') {
-    const player=diagnosticPlayer, tag=tagMap()[player]||`Player ${player}`, dialog=document.querySelector('#diagnostic-modal');
-    const enabled=order.filter(id=>state.enabled[id]), overall=rows().find(p=>p.id===player);
-    const orderedPlayers=[...Object.keys(state.result.systems.skill||{})].sort((a,b)=>{
-      const score=id=>enabled.reduce((sum,sys)=>sum+(state.result.systems[sys]?.[id]?.percentile||0)*state.weights[sys],0);
-      return (score(b)-score(a))||((state.result.systems.skill?.[b]?.rawScore||0)-(state.result.systems.skill?.[a]?.rawScore||0))||String(tagMap()[a]||a).localeCompare(String(tagMap()[b]||b));
-    });
-    let currentOverallRank=0,playerOverallRank=0,priorScore=null;
-    orderedPlayers.forEach((id,index)=>{const score=enabled.reduce((sum,sys)=>sum+(state.result.systems[sys]?.[id]?.percentile||0)*state.weights[sys],0);if(index===0||score!==priorScore)currentOverallRank=index+1;if(id===player)playerOverallRank=currentOverallRank;priorScore=score;});
-    const header=document.querySelector('#diag-header'),body=document.querySelector('#diag-body');
-    if(header)header.innerHTML=`<div class="diag-player-head"><div class="diag-player-avatar">${esc(tag[0]||'?')}</div><div class="diag-player-meta"><h2 id="diag-player-tag">${esc(tag)}</h2><span class="player-id mono muted">${tr('Overall rank','Puesto general')} ${overall?`#${playerOverallRank}`:'–'}</span></div></div><p class="muted">${esc(document.querySelector('#game-filter')?.selectedOptions?.[0]?.textContent||'')}</p>`;
-    const activeTab=view;
-    document.querySelectorAll('#diag-tabs .diag-tab').forEach(tab=>{const is=tab.id===`diag-tab-${activeTab}`;tab.classList.toggle('active',is);tab.setAttribute('aria-selected',String(is));tab.tabIndex=is?0:-1;});
-    if(!body)return;
-    if(view==='summary')body.innerHTML=`<section class="diag-card"><h3 class="diag-card-title">${tr('System scores','Puntajes por sistema')}</h3>${enabled.map(id=>{const score=state.result.systems[id]?.[player]?.rawScore??0;const rank=Object.keys(state.result.systems[id]||{}).sort((a,b)=>(state.result.systems[id]?.[b]?.rawScore??0)-(state.result.systems[id]?.[a]?.rawScore??0)||String(tagMap()[a]||a).localeCompare(String(tagMap()[b]||b))).findIndex(id2=>(state.result.systems[id]?.[id2]?.rawScore??0)>score)+1;return `<div class="diag-stat-row"><span>${meta[id].name}</span><b>${state.result.systems[id]?.[player]?`#${rank||'–'} · ${Number(score).toFixed(2)}`:'–'}</b></div>`;}).join('')}</section>`;
-    else if(view==='sets') {const sets=(state.data.sets||[]).filter(s=>String(s.winnerId)===player||String(s.loserId)===player).filter(s=>!document.querySelector('#start-date-input')?.value||s.date>=document.querySelector('#start-date-input').value).filter(s=>!document.querySelector('#end-date-input')?.value||s.date<=document.querySelector('#end-date-input').value).sort((a,b)=>String(b.date).localeCompare(String(a.date)));body.innerHTML=`<section class="diag-card"><h3 class="diag-card-title">${tr('Sets in selected dates','Sets en las fechas elegidas')}</h3>${sets.slice(0,100).map(s=>`<div class="diag-stat-row"><span>${esc(s.date||'')} · ${esc(s.tournamentName||s.eventName||'')}</span><b>${String(s.winnerId)===player?tr('Win','Victoria'):tr('Loss','Derrota')} · ${esc(tagMap()[String(s.winnerId)===player?s.loserId:s.winnerId]||'')}</b></div>`).join('')||`<p class="muted">${tr('No sets in this selection.','No hay sets para esta selección.')}</p>`}</section>`;}
-    else {const moments=(state.data.placements||[]).filter(p=>String(p.playerId)===player).filter(p=>!document.querySelector('#start-date-input')?.value||p.date>=document.querySelector('#start-date-input').value).filter(p=>!document.querySelector('#end-date-input')?.value||p.date<=document.querySelector('#end-date-input').value).sort((a,b)=>String(b.date).localeCompare(String(a.date)));body.innerHTML=`<section class="diag-card"><h3 class="diag-card-title">${tr('Method and event moments','Método y momentos en eventos')}</h3>${enabled.map(id=>`<div class="diag-card"><h4>${meta[id].name}</h4><p>${meta[id].formula}</p></div>`).join('')}<h4>${tr('Event finishes','Puestos en eventos')}</h4>${moments.map(p=>`<div class="diag-stat-row"><span>${esc(p.date||'')} · ${esc(p.tournamentName||p.eventName||'')}</span><b>#${esc(p.placement)} / ${esc(p.entrants)}</b></div>`).join('')||`<p class="muted">${tr('No event finishes in this selection.','No hay puestos en eventos para esta selección.')}</p>`}</section>`;}
-    if(dialog&&!dialog.open)dialog.showModal();document.body.classList.add('mobile-scroll-locked');
+  let diagnosticReference='';
+  try { diagnosticReference=String(sessionStorage.getItem('rankingExplorerReference')||''); } catch {}
+  function ensureDiagnosticOpen() {
+    const dialog=document.querySelector('#diagnostic-modal');
+    if(!dialog)return null;
+    if(!dialog.open){
+      if(typeof dialog.showModal==='function')dialog.showModal();
+      else dialog.setAttribute('open','');
+    }
+    document.body.classList.add('mobile-scroll-locked');
+    return dialog;
   }
-  function openDiagnostic(playerId) {diagnosticPlayer=String(playerId);renderDiagnosticView('summary');document.querySelector('#modal-close-btn')?.focus();}
+  function diagnosticLoading() {
+    ensureDiagnosticOpen();
+    const body=document.querySelector('#diag-body,.diag-body');
+    if(body)body.innerHTML=`<section class="diag-card diag-loading-card" role="status">${tr('Calculating…','Calculando…')}</section>`;
+  }
+  function diagnosticError(error) {
+    console.error('Ranking Explorer diagnostic failed to render',error);
+    ensureDiagnosticOpen();
+    const body=document.querySelector('#diag-body,.diag-body');
+    if(body)body.innerHTML=`<section class="diag-card diag-error-card" role="alert"><h3>${tr('Diagnostic could not be opened','No se pudo abrir el diagnóstico')}</h3><p>${esc(error?.message||String(error))}</p></section>`;
+  }
+  function renderDiagnosticView(view='summary') {
+    try {
+      ensureDiagnosticOpen();
+      const ids=[diagnosticPlayer,diagnosticReference].filter(Boolean);
+      if(!state.result||ids.some(id=>!state.result.explains?.[id])){
+        diagnosticLoading();
+        compute();
+      }
+      if(ids.some(id=>!state.result?.explains?.[id]))throw new Error(tr('Player explanation is unavailable for the current ranking.','No hay una explicación disponible para el ranking actual.'));
+      if(!root.RankingExplorerDiagnostic?.render)throw new Error(tr('Diagnostic UI did not load.','No se cargó la interfaz del diagnóstico.'));
+      root.RankingExplorerDiagnostic.render({state,player:diagnosticPlayer,referenceId:diagnosticReference,view,rows:rows(),order,meta,tagMap:tagMap(),esc,tr,onReference:setDiagnosticReference});
+    } catch(error) { diagnosticError(error); }
+  }
+  function setDiagnosticReference(playerId) {
+    const next=String(playerId||'');
+    if(next===diagnosticPlayer)return;
+    diagnosticReference=next;
+    try { if(next)sessionStorage.setItem('rankingExplorerReference',next);else sessionStorage.removeItem('rankingExplorerReference'); } catch {}
+    diagnosticLoading();
+    renderDiagnosticView(document.querySelector('#diag-tab-sets')?.getAttribute('aria-selected')==='true'?'sets':document.querySelector('#diag-tab-method')?.getAttribute('aria-selected')==='true'?'method':'summary');
+  }
+  function openDiagnostic(playerId) {
+    diagnosticPlayer=String(playerId);
+    if(diagnosticReference===diagnosticPlayer){diagnosticReference='';try{sessionStorage.removeItem('rankingExplorerReference');}catch{}}
+    diagnosticLoading();
+    renderDiagnosticView('summary');
+    document.querySelector('#modal-close-btn')?.focus();
+  }
   window.matchMedia?.('(max-width: 700px)').addEventListener?.('change',()=>{if(state.data)render();});
   document.querySelector('#diag-tabs')?.addEventListener('click',event=>{const tab=event.target.closest('.diag-tab');if(!tab||!diagnosticPlayer)return;event.stopImmediatePropagation();renderDiagnosticView(tab.id.replace('diag-tab-',''));},true);
   function mount() {updateModeLabel();urlState();load().catch(error=>{const host=document.querySelector('#rankings-content');if(host)host.innerHTML=`<div class="panel glass empty-state">${esc(error.message)}</div>`;});}

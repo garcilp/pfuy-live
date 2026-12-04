@@ -911,13 +911,19 @@ function readProfileHash() {
   const [base, query = ''] = raw.split('?');
   const match = base.match(/^(.*)-(points|rank)$/);
   const params = new URLSearchParams(query);
-  return { game: match ? match[1] : base, tab: match?.[2] || 'placement', system: params.get('system') || 'braacket', mode: params.get('mode') || 'historical', start: params.get('start') || '', end: params.get('end') || '' };
+  const requestedSystem = params.get('system') || 'skill';
+  const legacySystems = { braacket:'skill', glicko2:'skill', overall:'skill', sof:'skill', loss_quality:'consistency' };
+  const allowedSystems = ['skill','placements','quality_wins','overperformance','consistency'];
+  const system = legacySystems[requestedSystem] || (allowedSystems.includes(requestedSystem) ? requestedSystem : 'skill');
+  const requestedMode = params.get('mode') || 'historical';
+  const mode = requestedMode === 'period_performance' ? 'period_only' : requestedMode;
+  return { game: match ? match[1] : base, tab: match?.[2] || 'placement', system, mode, start: params.get('start') || '', end: params.get('end') || '' };
 }
 
 function writeProfileHash(tab, fields = {}) {
   const state = { ...readProfileHash(), ...fields, tab };
   const params = new URLSearchParams();
-  if (state.system !== 'braacket') params.set('system', state.system);
+  if (state.system !== 'skill') params.set('system', state.system);
   if (state.mode !== 'historical') params.set('mode', state.mode);
   if (state.start) params.set('start', state.start);
   if (state.end) params.set('end', state.end);
@@ -926,10 +932,10 @@ function writeProfileHash(tab, fields = {}) {
 }
 
 function profileHistoryFilters(state) {
-  const systems = [['braacket','TrueSkill'],['overall','Overall'],['glicko2','Glicko-2'],['sof','Strength of Field'],['quality_wins','Quality Wins'],['loss_quality','Consistency']];
+  const systems = [['skill','Skill'],['placements','Placements'],['quality_wins','Quality Wins'],['overperformance','Overperformance'],['consistency','Consistency']];
   return `<div class="profile-history-filters">
-    <label>Calculation type<select data-history-filter="system">${systems.map(([v,n]) => `<option value="${v}"${state.system===v?' selected':''}>${n}</option>`).join('')}</select></label>
-    <label>Date range<select data-history-filter="mode"><option value="historical"${state.mode==='historical'?' selected':''}>Historical (All time)</option><option value="period_only"${state.mode==='period_only'?' selected':''}>Period-only</option><option value="period_performance"${state.mode==='period_performance'?' selected':''}>Period performance</option></select></label>
+    <label>Ranking system<select data-history-filter="system">${systems.map(([v,n]) => `<option value="${v}"${state.system===v?' selected':''}>${n}</option>`).join('')}</select></label>
+    <label>Calculation period<select data-history-filter="mode"><option value="historical"${state.mode==='historical'?' selected':''}>All-time progression</option><option value="period_only"${state.mode==='period_only'?' selected':''}>Selected-period results</option></select></label>
     <label>Start date<input type="date" data-history-filter="start" value="${esc(state.start)}"></label><label>End date<input type="date" data-history-filter="end" value="${esc(state.end)}"></label>
   </div><div class="profile-history-presets" role="group" aria-label="Ranking date presets"><button type="button" data-history-preset="all">All time</button><button type="button" data-history-preset="2023">2023</button><button type="button" data-history-preset="2024">2024</button><button type="button" data-history-preset="2025">2025</button><button type="button" data-history-preset="2026">2026</button><button type="button" data-history-preset="2026.1">2026.1</button><button type="button" data-history-preset="2026.2">2026.2</button></div>`;
 }
@@ -951,19 +957,17 @@ function setupInteractiveChart() {
   if (!svg || !tooltip) return;
 
   const baseWidth = 640;
-  const baseHeight = 150;
-
   chartZoom = 1;
   chartPanX = 0;
 
-  const chartSpan = 580;
+  const chartSpan = 560;
 
   function updateTransform() {
     chartZoom = Math.max(1, Math.min(5, chartZoom));
     const maxPanX = (chartZoom - 1) * chartSpan;
     chartPanX = Math.max(0, Math.min(maxPanX, chartPanX));
 
-    svg.setAttribute('viewBox', '0 0 640 150');
+    svg.setAttribute('viewBox', '0 0 640 230');
 
     const points = container.querySelectorAll('.chart-point');
     const polyline = container.querySelector('polyline');
@@ -971,8 +975,8 @@ function setupInteractiveChart() {
     const pointCoords = [];
     points.forEach(point => {
       const baseX = parseFloat(point.dataset.baseX);
-      const relX = baseX - 40;
-      const xTrans = Math.round((40 + relX * chartZoom - chartPanX) * 100) / 100;
+      const relX = baseX - 64;
+      const xTrans = Math.round((64 + relX * chartZoom - chartPanX) * 100) / 100;
       const circles = point.querySelectorAll('circle');
       circles.forEach(circle => {
         circle.setAttribute('cx', xTrans);
@@ -991,8 +995,8 @@ function setupInteractiveChart() {
     const gridLines = container.querySelectorAll('.chart-grid-line');
     gridLines.forEach(line => {
       const baseX = parseFloat(line.dataset.baseX);
-      const relX = baseX - 40;
-      const xTrans = Math.round((40 + relX * chartZoom - chartPanX) * 100) / 100;
+      const relX = baseX - 64;
+      const xTrans = Math.round((64 + relX * chartZoom - chartPanX) * 100) / 100;
       line.setAttribute('x1', xTrans);
       line.setAttribute('x2', xTrans);
     });
@@ -1003,7 +1007,7 @@ function setupInteractiveChart() {
   }
 
   function zoomAt(targetSvgX, zoomFactor) {
-    const mouseRelX = targetSvgX - 40;
+    const mouseRelX = targetSvgX - 64;
     const relXTarget = (mouseRelX + chartPanX) / chartZoom;
     const newZoom = Math.max(1, Math.min(5, chartZoom * zoomFactor));
     chartPanX = relXTarget * newZoom - mouseRelX;
@@ -1139,7 +1143,7 @@ function setupProfileHistory() {
     if (preset === 'all') { root.dataset.mode = 'historical'; root.dataset.start = ''; root.dataset.end = ''; }
     else if (preset === '2026.1') { root.dataset.mode = 'period_only'; root.dataset.start = '2026-01-01'; root.dataset.end = '2026-06-30'; }
     else if (preset === '2026.2') { root.dataset.mode = 'period_only'; root.dataset.start = '2026-07-01'; root.dataset.end = '2026-12-31'; }
-    else { root.dataset.mode = 'period_performance'; root.dataset.start = `${preset}-01-01`; root.dataset.end = `${preset}-12-31`; }
+    else { root.dataset.mode = 'period_only'; root.dataset.start = `${preset}-01-01`; root.dataset.end = `${preset}-12-31`; }
     writeProfileHash(tab, currentState());
   }));
   if (tab === 'placement') return;
@@ -1278,7 +1282,7 @@ function drawProfileRankingChart(root, points, tab, filters, zoom = 1, pan = 0, 
   const tooltip = `<div class="profile-history-tooltip" hidden></div>`;
   chartHost.innerHTML = `<div class="chart-svg-wrap"><svg class="profile-ranking-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isPoints?'Player ranking points':'Player rank position'} history"><g>${yLabels}</g>${fill}${yearLines.join('')}<polyline points="${line}" class="profile-history-line"/>${peakMark}${marks}<line class="profile-history-crosshair" x1="0" x2="0" y1="${T}" y2="${T+CH}" hidden/><text x="${L}" y="${H-10}">${esc(dateLabel(all[0].date))}</text><text x="${W-R}" y="${H-10}" text-anchor="end">${esc(dateLabel(all.at(-1).date))}</text></svg>${tooltip}</div>`;
   const legend = root.querySelector('.profile-history-legend');
-  legend.innerHTML = `Each point is one ranking event <span>Gold ring: peak</span>${filters.system==='braacket'?'<span>Monthly TrueSkill rebalance</span>':''}`;
+  legend.innerHTML = `Each point is one ranking event <span>Gold ring: peak</span>${filters.system==='skill'?'<span>Skill includes monthly rebalancing</span>':''}`;
   const svg = chartHost.querySelector('svg');
   const crosshair = svg.querySelector('.profile-history-crosshair');
   const tip = chartHost.querySelector('.profile-history-tooltip');
@@ -1337,10 +1341,11 @@ function chart(g) {
   const rs = [...(g.results || [])].filter(r => r.place != null && Number.isFinite(Number(r.place)) && Number(r.place) > 0 && r.date).sort((a, b) => a.date.localeCompare(b.date));
   if (!rs.length) return '<p class="muted">No placement history recorded.</p>';
   const maxP = Math.max(4, ...rs.map(r => Number(r.place)));
+  const W = 640, H = 230, L = 64, R = 16, T = 24, B = 42, CW = W - L - R, CH = H - T - B;
   const pts = rs.map((r, i) => {
-    const x = rs.length === 1 ? 330 : 40 + i * 560 / (rs.length - 1);
-    const y = maxP === 1 ? 60 : 15 + (r.place - 1) / (maxP - 1) * 90;
-    return { x: Math.round(x), y: Math.round(y), result: r };
+    const x = L + (rs.length === 1 ? CW / 2 : i * CW / (rs.length - 1));
+    const y = T + (Number(r.place) - 1) / (maxP - 1) * CH;
+    return { x: Math.round(x * 10) / 10, y: Math.round(y * 10) / 10, result: r };
   });
 
   const gridLines = [];
@@ -1376,15 +1381,14 @@ function chart(g) {
     }
   }
 
-  const gridLinesHtml = gridLines.map(g => {
-    if (g.isYear) {
-      return `<line class="chart-grid-line chart-year-line" data-base-x="${g.baseX}" x1="${g.baseX}" y1="15" x2="${g.baseX}" y2="105" stroke="rgba(255,255,255,.35)" stroke-width="2" />`;
-    } else {
-      return `<line class="chart-grid-line" data-base-x="${g.baseX}" x1="${g.baseX}" y1="15" x2="${g.baseX}" y2="105" stroke="rgba(255,255,255,.15)" stroke-width="1" stroke-dasharray="3 3" />`;
-    }
-  }).join('');
+  const gridLinesHtml = gridLines.map(g => `<line class="chart-grid-line${g.isYear ? ' profile-history-yearline' : ''}" data-base-x="${g.baseX}" x1="${g.baseX}" y1="${T}" x2="${g.baseX}" y2="${T + CH}" />`).join('');
 
   const polylinePoints = pts.map(p => `${p.x},${p.y}`).join(' ');
+  const yLabels = Array.from({ length: 4 }, (_, i) => {
+    const place = Math.round(1 + (maxP - 1) * i / 3);
+    const y = T + CH * i / 3;
+    return `<line x1="${L}" x2="${W - R}" y1="${y}" y2="${y}" class="profile-history-grid"/><text x="${L - 8}" y="${y + 4}" text-anchor="end">#${place}</text>`;
+  }).join('');
   const pointsHtml = pts.map(p => {
     const tourneyName = (p.result.event || '').split(' · ')[0];
     const tSlug = getTournamentSlug(p.result);
@@ -1392,29 +1396,27 @@ function chart(g) {
     const placeCls = p.result.place <= 3 ? ` p${p.result.place}` : '';
     return `<a class="chart-point${placeCls}" href="${esc(eventUrl)}" aria-label="${esc(tourneyName)}: ${ord(p.result.place)} of ${esc(p.result.entrants || 'unknown')} (${fmt(p.result.date)})" data-base-x="${p.x}" data-tourney="${esc(tourneyName)}" data-date="${esc(p.result.date)}" data-place="${esc(p.result.place)}" data-entrants="${esc(p.result.entrants || '')}">
       <circle class="hit-area" cx="${p.x}" cy="${p.y}" r="14" fill="transparent" pointer-events="all" />
-      <circle class="dot" cx="${p.x}" cy="${p.y}" r="5" />
+      <circle class="dot" cx="${p.x}" cy="${p.y}" r="2.25" />
     </a>`;
   }).join('');
 
+  const dateLabel = date => new Date(`${date}T00:00:00`).toLocaleDateString(locale(), { month: 'short', year: 'numeric' });
   return `<div class="chart-container">
     <div class="chart-svg-wrap">
-      <svg viewBox="0 0 640 150" role="img" aria-label="Placement over recent events">
+      <svg class="profile-ranking-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Player placement history">
         <defs>
           <clipPath id="chart-clip">
-            <rect x="35" y="0" width="590" height="150" />
+            <rect x="${L}" y="${T}" width="${CW}" height="${CH}" />
           </clipPath>
         </defs>
-        <line x1="40" y1="15" x2="620" y2="15" stroke="rgba(255,255,255,.2)"/>
-        <line x1="40" y1="105" x2="620" y2="105" stroke="rgba(255,255,255,.2)"/>
-        <text x="0" y="19">1st</text>
-        <text x="0" y="109">${ord(maxP)}</text>
+        ${yLabels}
         <g clip-path="url(#chart-clip)">
           ${gridLinesHtml}
-          <polyline points="${polylinePoints}" fill="none" stroke="#9FD6FF" stroke-width="3" stroke-linejoin="round" stroke-linecap="round"/>
+          <polyline points="${polylinePoints}" class="profile-history-line"/>
           ${pointsHtml}
         </g>
-        <text x="40" y="140">Oldest</text>
-        <text x="560" y="140">Latest</text>
+        <text x="${L}" y="${H - 10}">${esc(dateLabel(rs[0].date))}</text>
+        <text x="${W - R}" y="${H - 10}" text-anchor="end">${esc(dateLabel(rs.at(-1).date))}</text>
       </svg>
     </div>
     <div class="chart-tooltip" id="chart-tooltip" hidden></div>

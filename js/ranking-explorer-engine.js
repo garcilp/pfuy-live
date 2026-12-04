@@ -120,7 +120,7 @@
     const events = new Map();
     for (const p of placements) {
       const key = eventKey(p);
-      if (!events.has(key)) events.set(key, { id: key, date: p.date || '', entrants: Number(p.entrants) || 0, placements: new Map(), name: p.tournamentName || p.eventName || key });
+      if (!events.has(key)) events.set(key, { id: key, date: p.date || '', entrants: Number(p.entrants) || 0, placements: new Map(), name: p.tournamentName || p.eventName || '' });
       const event = events.get(key);
       event.entrants = Math.max(event.entrants, Number(p.entrants) || 0);
       event.date = event.date || p.date || '';
@@ -128,7 +128,7 @@
     }
     for (const s of sets) {
       const key = eventKey(s);
-      if (!events.has(key)) events.set(key, { id: key, date: s.date || '', entrants: 0, placements: new Map(), name: s.tournamentName || s.eventName || key });
+      if (!events.has(key)) events.set(key, { id: key, date: s.date || '', entrants: 0, placements: new Map(), name: s.tournamentName || s.eventName || '' });
     }
     const eventPlayers = new Map();
     for (const [key, event] of events) eventPlayers.set(key, new Set([...event.placements.keys()]));
@@ -176,7 +176,7 @@
     const periodEvents = orderedEvents.filter(event => (!settings.startDate || event.date >= settings.startDate) && (!settings.endDate || event.date <= settings.endDate));
     const periodIds = new Set(periodEvents.map(event => event.id));
     const active = new Set([...periodIds].flatMap(key => [...(eventPlayers.get(key) || [])]));
-    const skillRebalanced = new Map(), skillFrozen = new Map(), preSkill = new Map();
+    const skillRebalanced = new Map(), skillFrozen = new Map(), preSkill = new Map(), skillTrace = [];
     const initial = () => ({ mu: MU, sigma: SIGMA });
     const processTrack = (ratings, rebalance, saveSnapshots = false) => {
       let previousMonth = null;
@@ -188,7 +188,11 @@
         if (rebalance && previousMonth !== null && month !== previousMonth) {
           const index = monthIndex(date, startDate);
           const factor = rebalanceFactor(index, snapshotHorizon, strength);
-          for (const [id, rating] of ratings) ratings.set(id, { mu: MU + factor * (rating.mu - MU), sigma: SIGMA + factor * (rating.sigma - SIGMA) });
+      for (const [id, rating] of ratings) {
+            const next={ mu: MU + factor * (rating.mu - MU), sigma: SIGMA + factor * (rating.sigma - SIGMA) };
+            if(rebalance===!!settings.rebalance&&(settings.explainPlayerIds||[settings.explainPlayerId]).some(x=>String(x||'')===id)&&(!settings.startDate||date.toISOString().slice(0,10)>=settings.startDate))skillTrace.push({playerId:id,setId:'',eventId:'',name:event.name,date:date.toISOString().slice(0,10),opponentId:'',won:null,ratingBefore:conservative(rating),ratingAfter:conservative(next),delta:conservative(next)-conservative(rating),rebalance:true});
+            ratings.set(id,next);
+          }
         }
         for (const id of eventPlayers.get(event.id) || []) if (!ratings.has(id)) ratings.set(id, initial());
         if (saveSnapshots) preSkill.set(event.id, new Map([...allActive].map(id => [id, conservative(ratings.get(id) || initial())])));
@@ -196,8 +200,11 @@
           const wid = String(s.winnerId), lid = String(s.loserId);
           if (!ratings.has(wid)) ratings.set(wid, initial());
           if (!ratings.has(lid)) ratings.set(lid, initial());
+          const explainIds=new Set((settings.explainPlayerIds||[settings.explainPlayerId]).filter(Boolean).map(String));
+          const traced=[...(explainIds.has(wid)?[{id:wid,before:ratings.get(wid),opponent:lid}]:[]),...(explainIds.has(lid)?[{id:lid,before:ratings.get(lid),opponent:wid}]:[])];
           const [w, l] = updateMatch({ ...ratings.get(wid) }, { ...ratings.get(lid) });
           ratings.set(wid, w); ratings.set(lid, l);
+          if(traced.length&&rebalance===!!settings.rebalance&&(!settings.startDate||event.date>=settings.startDate))for(const row of traced){const after=row.id===wid?w:l;skillTrace.push({playerId:row.id,setId:String(s.setId||''),eventId:event.id,name:event.name,date:event.date,opponentId:row.opponent,won:wid===row.id,ratingBefore:conservative(row.before),ratingAfter:conservative(after),delta:conservative(after)-conservative(row.before)});}
         }
         previousMonth = month;
       }
@@ -222,7 +229,7 @@
       sysScores.overperformance.set(id, 0);
       sysScores.consistency.set(id, 50);
     }
-    const expectationEvents = new Map(), consistencyEvents = new Map();
+    const expectationEvents = new Map(), consistencyEvents = new Map(), placementRows = new Map();
     for (const event of periodEvents) {
       const ps = [...event.placements.entries()];
       const pre = preSkill.get(event.id) || new Map();
@@ -237,17 +244,18 @@
         if (event.entrants >= settings.minEntrants) {
           if (!placementEventPoints.has(id)) placementEventPoints.set(id, []);
           placementEventPoints.get(id).push(placementPoints(place));
+          if (!placementRows.has(id)) placementRows.set(id, []);
+          placementRows.get(id).push({ eventId:event.id, name:event.name, date:event.date, placement:place, entrants:event.entrants, points:placementPoints(place) });
         }
         const d = (expectedTier.get(id) ?? tierIndex(entrantsBySkill.findIndex(x => x.id === id) + 1 || 1)) - tierIndex(place);
         if (!expectationEvents.has(id)) expectationEvents.set(id, []);
-        expectationEvents.get(id).push({ d });
+        expectationEvents.get(id).push({ d,eventId:event.id,name:event.name,date:event.date,expectedTier:expectedTier.get(id)??tierIndex(1),actualTier:tierIndex(place),expectedPlacement:entrantsBySkill.findIndex(x=>x.id===id)+1||1,actualPlacement:place });
         if (event.entrants >= settings.minEntrants && consistencyExpectedPlacement.has(id)) {
           if (!consistencyEvents.has(id)) consistencyEvents.set(id, []);
           const expectedPlacement = consistencyExpectedPlacement.get(id);
           const table = settings.consistencyThresholds?.[gameData.metadata?.gameSlug]?.table;
-          consistencyEvents.get(id).push({ expectedPlacement, actualPlacement: place, onPar: table
-            ? place <= Number(table[String(expectedPlacement)] ?? Math.max(expectedPlacement + 2, 2 * expectedPlacement))
-            : consistencyOnPar(expectedPlacement, place) });
+          const threshold=Number(table?.[String(expectedPlacement)] ?? Math.max(expectedPlacement + 2, 2 * expectedPlacement));
+          consistencyEvents.get(id).push({ eventId:event.id, name:event.name, date:event.date, expectedPlacement, actualPlacement:place, threshold, onPar:place<=threshold });
         }
       }
     }
@@ -269,7 +277,7 @@
       const winner = String(s.winnerId), loser = String(s.loserId);
       if (!eligible.has(winner)) continue;
       const list = matchOpponents.get(winner) || [];
-      list.push({ opponent: loser, rating: pre.get(loser) ?? conservative(initial()), event: event.id });
+      list.push({ opponent: loser, setId:String(s.setId||''), rating: pre.get(loser) ?? conservative(initial()), event: event.id });
       matchOpponents.set(winner, list);
     }
     const eventSkillCohorts = new Map();
@@ -277,27 +285,57 @@
       const peers = [...eligible].map(pid => ({ id: pid, value: preSkill.get(event.id)?.get(pid) ?? conservative(initial()) }));
       eventSkillCohorts.set(event.id, peers);
     }
+    for(const row of skillTrace){if(row.rebalance||!row.eventId)continue;const value=preSkill.get(row.eventId)?.get(row.opponentId)??conservative(initial()),peers=eventSkillCohorts.get(row.eventId)||[];row.opponentPercentileAtMatch=percentileAgainst(value,peers);row.opponentRankAtMatch=peers.length<=1?1:peers.length-row.opponentPercentileAtMatch/100*(peers.length-1);}
     for (const [id, wins] of matchOpponents) {
       const counts = new Map(), q = [];
       for (const win of wins) {
         const count = counts.get(win.opponent) || 0;
-        if (count >= 2) continue;
         counts.set(win.opponent, count + 1);
-        // Compare the opponent against the Overall-eligible cohort at this event boundary.
         const opponentSkill = preSkill.get(win.event)?.get(win.opponent) ?? conservative(initial());
         const p = percentileAgainst(opponentSkill, eventSkillCohorts.get(win.event) || []);
-        q.push(p);
+        q.push({ ...win, percentile:p, value:10*Math.pow(Math.max(0,(p/100-.5)/.5),1.8), skipped:count>=2 });
       }
-      sysScores.quality_wins.set(id, qualityWinScore(q, settings.qualityWinsK));
+      const candidates=q.filter(row=>!row.skipped).sort((a,b)=>b.value-a.value);
+      const counted=new Set(candidates.slice(0,settings.qualityWinsK));
+      for(const row of q)row.counted=counted.has(row);
+      sysScores.quality_wins.set(id, q.filter(row=>row.counted).reduce((sum,row)=>sum+row.value,0));
     }
     const cohort = [...eligible];
     const systems = {};
     for (const name of SYSTEMS) {
       const rows = cohort.map(id => ({ id, value: sysScores[name].get(id) ?? 0 }));
       const ranks = averageRanks(rows), pct = percentiles(rows);
-      systems[name] = Object.fromEntries(rows.map(row => [row.id, { rawScore: row.value, rank: ranks.get(row.id), percentile: name === 'quality_wins' && row.value === 0 ? 0 : (sysScores[name].has(row.id) ? pct.get(row.id) : 0) }]));
+      const rankGroups=new Map();
+      for(const row of rows){const rank=ranks.get(row.id);if(!rankGroups.has(rank))rankGroups.set(rank,[]);rankGroups.get(rank).push(row.id);}
+      systems[name] = Object.fromEntries(rows.map(row => {const rank=ranks.get(row.id),ties=rankGroups.get(rank);return [row.id, { rawScore: row.value, rank, rankMin:rank-(ties.length-1)/2, tieCount:ties.length, percentile: name === 'quality_wins' && row.value === 0 ? 0 : (sysScores[name].has(row.id) ? pct.get(row.id) : 0) }];}));
     }
-    return { systems, eligible: cohort.length, players: active.size, minEvents: settings.minEvents, eventCount: periodEvents.length };
+    const explainIds=[...new Set((settings.explainPlayerIds||[settings.explainPlayerId]).filter(x=>x!=null&&String(x)!=='').map(String))];
+    const explains={};
+    for(const explainId of explainIds){
+      const placementExplain=(placementRows.get(explainId)||[]).sort((a,b)=>b.points-a.points||a.date.localeCompare(b.date));
+      placementExplain.forEach((row,index)=>{row.counted=index<settings.bestN;});
+      const consistency=consistencyEvents.get(explainId)||[];
+      const onParCount=consistency.filter(row=>row.onPar).length;
+      const scoreWith=consistencyScore(onParCount,consistency.length);
+      const firstPeriod=periodEvents[0],skillStart=conservative(preSkill.get(firstPeriod?.id)?.get(explainId)??initial());
+      explains[explainId]={
+        placements:placementExplain,
+        quality_wins:(matchOpponents.get(explainId)||[]).map(win=>{
+          const opponentSkill=preSkill.get(win.event)?.get(win.opponent)??conservative(initial());
+          const peers=eventSkillCohorts.get(win.event)||[],p=percentileAgainst(opponentSkill,peers);
+          return {...win,eventId:win.event,name:events.get(win.event)?.name||'',date:events.get(win.event)?.date||'',opponentId:win.opponent,opponentPercentileAtMatch:p,opponentRankAtMatch:peers.length<=1?1:peers.length-p/100*(peers.length-1),value:10*Math.pow(Math.max(0,(p/100-.5)/.5),1.8)};
+        }).reduce((list,row)=>{const n=list.filter(x=>x.opponentId===row.opponentId).length;row.skipped=n>=2;list.push(row);return list;},[]),
+        consistency:consistency.map(row=>({...row,scoreDelta:scoreWith-consistencyScore(onParCount-(row.onPar?1:0),Math.max(0,consistency.length-1))})),
+        onParCount,eventCount:consistency.length,
+        overperformance:expectationEvents.get(explainId)||[],
+        skill:{start:Math.max(0,200*skillStart),peak:Math.max(0,200*skillStart,...skillTrace.filter(row=>row.playerId===explainId).map(row=>200*row.ratingAfter)),current:Math.max(0,200*conservative((settings.rebalance?skillRebalanced:skillFrozen).get(explainId)||initial())),movementLabel:'Rating movement',sets:skillTrace.filter(row=>row.playerId===explainId)}
+      };
+      explains[explainId].placements.forEach(row=>{row.counted=row.counted&&row.entrants>=settings.minEntrants;});
+      const qualityCandidates=explains[explainId].quality_wins.filter(row=>!row.skipped).sort((a,b)=>b.value-a.value);
+      const countedQuality=new Set(qualityCandidates.slice(0,settings.qualityWinsK));
+      explains[explainId].quality_wins.forEach(row=>{row.counted=countedQuality.has(row);});
+    }
+    return { systems, eligible: cohort.length, players: active.size, minEvents: settings.minEvents, eventCount: periodEvents.length, ...(explainIds.length?{explain:explains[explainIds[0]],explains}:{}) };
   }
 
   const api = { SYSTEMS, DEFAULTS, tierIndex, consistencyOnPar, consistencyScore, percentileAgainst, placementPoints, qualityWinScore, normalizeWeights, migrateRetiredSof, weightedPercentile, calculate };
