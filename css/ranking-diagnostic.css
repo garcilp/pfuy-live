@@ -108,4 +108,19 @@ html[data-theme='high-contrast'] .diagnostic-modal{--diag-surface:#000000;--diag
 .diag-score-track>.diag-ref-tick,.diag-percent-track>.diag-ref-tick{z-index:2;background:var(--behind)}
 @media(forced-colors:active){.diag-score-track>.diag-ref-tick,.diag-percent-track>.diag-ref-tick{background:CanvasText}}
 
+.diag-compact-header{box-sizing:border-box;display:flex;align-items:center;gap:12px;min-width:0;height:0;max-height:0;overflow:hidden;opacity:0;transform:translateY(-6px);pointer-events:none;transition:height 180ms ease,max-height 180ms ease,opacity 160ms ease,transform 180ms ease}
+.diag-sticky-area.is-stuck{top:-22px;padding:0 0 8px;border-bottom:0}
+.diag-sticky-area.is-stuck .diag-compact-header{height:68px;max-height:68px;opacity:1;transform:translateY(0);pointer-events:auto;border-bottom:1px solid var(--ui-panel-border);margin-bottom:4px}
+.diag-compact-medal{width:34px;height:38px;flex:0 0 34px}
+.diag-compact-medal::before{inset:2px}
+.diag-compact-medal span{font-size:15px}
+.diag-compact-avatar{width:40px;height:40px;flex:0 0 40px;border-radius:50%;font-size:17px}
+.diag-compact-tag{flex:0 1 auto;min-width:0;max-width:40%;margin:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:20px;line-height:1.1}
+.diag-compact-pills{display:flex;align-items:center;justify-content:flex-end;gap:6px;min-width:0;margin-left:auto;overflow:hidden}
+.diag-compact-pills .diag-chip{min-height:26px;padding:0 9px;font-size:10px}
+.diag-sticky-area.is-stuck #modal-close-btn{position:static;top:auto;right:auto;z-index:2;flex:0 0 40px;width:40px;height:40px;padding:0;border-radius:50%;margin-left:2px}
+@media(max-width:700px){.diag-sticky-area.is-stuck{top:-18px}.diag-compact-header{gap:8px}.diag-compact-tag{flex:1;max-width:none;font-size:18px}.diag-compact-pills{display:none}}
+@media(max-width:380px){.diag-sticky-area.is-stuck .diag-compact-header{gap:6px}.diag-compact-avatar{width:36px;height:36px;flex-basis:36px}.diag-compact-medal{width:32px;height:36px;flex-basis:32px}}
+@media(prefers-reduced-motion:reduce){.diag-compact-header{transition:none}}
+
 .diag-player-avatar.has-icon{background:transparent;border-color:transparent}
