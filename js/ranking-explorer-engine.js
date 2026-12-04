@@ -100,6 +100,11 @@
     return Object.keys(normalized).reduce((sum, id) => sum + normalized[id] * (Number(percentileBySystem[id]) || 0), 0) / 100;
   }
   function eventKey(row) { return String(row.eventId || row.eventKey || ''); }
+  function isAmateurPlacement(row) {
+    const text = [row.eventName, row.phaseName, row.phase, row.tournamentSlug, row.eventKey]
+      .filter(Boolean).join(' ').replace(/[_-]+/g, ' ');
+    return /\b(?:bracket\s*b|categoria\s*b|amateur|singles\s*b|categoria\s*bits|falsa\s*b)\b/i.test(text);
+  }
   function isDisqualified(row) {
     const status = [row.status, row.result, row.placementText, row.placementStatus].filter(Boolean).join(' ').toLowerCase();
     return Number(row.placement) <= 0 || row.disqualified === true || row.dq === true || /(^|\W)(dq|disqualif\w*)(\W|$)/.test(status);
@@ -115,7 +120,9 @@
     settings.qualityWinsK = Math.max(1, Number(settings.qualityWinsK) || 10);
     settings.startDate = String(settings.startDate || '');
     settings.endDate = String(settings.endDate || '');
-    const placements = (gameData.placements || []).filter(p => p.playerId && p.eventId && p.placement > 0);
+    // Amateur brackets can share a tournament with the main event, but their
+    // finishes should not count as competitive placements.
+    const placements = (gameData.placements || []).filter(p => p.playerId && p.eventId && p.placement > 0 && !isAmateurPlacement(p));
     const sets = (gameData.sets || []).filter(s => s.winnerId && s.loserId && s.eventId);
     const events = new Map();
     for (const p of placements) {

@@ -522,6 +522,8 @@
     if(diagnosticReference===diagnosticPlayer){diagnosticReference='';try{sessionStorage.removeItem('rankingExplorerReference');}catch{}}
     diagnosticLoading();
     renderDiagnosticView('summary');
+    const diagnosticScroll=document.querySelector('#diagnostic-modal .diag-scroll, #diagnostic-modal .diag-scroll-area, #diag-body');
+    if(diagnosticScroll)diagnosticScroll.scrollTop=0;
     document.querySelector('#modal-close-btn')?.focus({preventScroll:true});
   }
   window.matchMedia?.('(max-width: 700px)').addEventListener?.('change',()=>{if(state.data)render();});

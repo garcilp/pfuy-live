@@ -2449,6 +2449,8 @@ window.openDiagnosticModal = async function(playerId) {
   }
 
   diagnosticModal.showModal();
+  const diagnosticScroll = diagnosticModal.querySelector('.diag-scroll, .diag-scroll-area') || diagBody;
+  if (diagnosticScroll) diagnosticScroll.scrollTop = 0;
   if (!document.body.classList.contains('ranked-systems')) document.body.classList.add('mobile-scroll-locked');
 
   // Focus modal

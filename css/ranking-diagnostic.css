@@ -124,3 +124,6 @@ html[data-theme='high-contrast'] .diagnostic-modal{--diag-surface:#000000;--diag
 @media(prefers-reduced-motion:reduce){.diag-compact-header{transition:none}}
 
 .diag-player-avatar.has-icon{background:transparent;border-color:transparent}
+
+/* Keep the desktop diagnostic centered in the viewport while the page scrolls. */
+@media(min-width:701px){.diagnostic-modal[open]{position:fixed;inset:0;margin:auto}}
