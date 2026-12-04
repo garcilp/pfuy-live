@@ -375,11 +375,86 @@ async function renderOnThisWeek() {
   startOfWeek.setDate(today.getDate() - 3);
   const endOfWeek = new Date(today);
   endOfWeek.setDate(today.getDate() + 3);
-  const locale = window.i18n?.getLang() === 'es' ? 'es-UY' : 'en-US';
-  const weekRange = `${startOfWeek.toLocaleDateString(locale, { month: 'short', day: 'numeric' })} – ${endOfWeek.toLocaleDateString(locale, { month: 'short', day: 'numeric' })}`;
+  const currentYear = now.getFullYear();
+  const isSpanish = () => window.i18n?.getLang() === 'es';
+  const pastEvents = eventsIndex.filter(e => {
+    if (!e.date || e.isTemporary) return false;
+    const parts = e.date.split('-');
+    if (parts.length < 3) return false;
+    const year = parseInt(parts[0], 10);
+    return Number.isFinite(year) && year < currentYear;
+  });
+
+  const groupEvents = matchingEvents => {
+    const groupedTournaments = new Map();
+    matchingEvents.forEach(e => {
+      const key = e.tournamentSlug || e.tournament;
+      if (!groupedTournaments.has(key)) {
+        const year = parseInt(e.date.split('-')[0], 10);
+        groupedTournaments.set(key, {
+          year,
+          date: e.date,
+          tournament: e.tournament,
+          slug: e.tournamentSlug,
+          games: new Map(),
+          entrants: e.entrants || 0
+        });
+      } else {
+        const item = groupedTournaments.get(key);
+        if (e.entrants && e.entrants > item.entrants) {
+          item.entrants = e.entrants;
+        }
+      }
+      const item = groupedTournaments.get(key);
+      if (e.game) {
+        const gameKey = (e.gameSlug || e.game).toLowerCase();
+        if (!item.games.has(gameKey)) {
+          item.games.set(gameKey, { game: e.game, gameSlug: e.gameSlug || '', entrants: e.entrants || 0 });
+        } else if (e.entrants && e.entrants > item.games.get(gameKey).entrants) {
+          item.games.get(gameKey).entrants = e.entrants;
+        }
+      }
+    });
+    return [...groupedTournaments.values()];
+  };
+
+  const inDateRange = (event, start, end) => {
+    const [, month, day] = event.date.split('-').map(Number);
+    // Test both adjacent calendar years so windows crossing New Year work too.
+    return [currentYear - 1, currentYear, currentYear + 1].some(year => {
+      const anniversary = new Date(year, month - 1, day);
+      return anniversary >= start && anniversary <= end;
+    });
+  };
+  const windowGroups = (start, end) => groupEvents(pastEvents.filter(e => inDateRange(e, start, end)));
+
+  const widerStart = new Date(today);
+  widerStart.setDate(today.getDate() - 14);
+  const widerEnd = new Date(today);
+  widerEnd.setDate(today.getDate() + 14);
+  let items = windowGroups(startOfWeek, endOfWeek);
+  let subtitleMode = 'week';
+  if (items.length < 3) {
+    items = windowGroups(widerStart, widerEnd);
+    subtitleMode = 'around';
+  }
+  if (items.length < 3) {
+    items = groupEvents(pastEvents.filter(e => Number(e.date.split('-')[1]) === today.getMonth() + 1));
+    subtitleMode = 'month';
+  }
+
   const updateSubtitle = () => {
-    const isSpanish = window.i18n?.getLang() === 'es';
-    if (subtitle) subtitle.textContent = `${weekRange}, ${isSpanish ? 'en años anteriores' : 'in past years'}`;
+    const lang = isSpanish() ? 'es-UY' : 'en-US';
+    const monthName = today.toLocaleDateString(lang, { month: 'long' });
+    const weekRange = `${startOfWeek.toLocaleDateString(lang, { month: 'short', day: 'numeric' })} - ${endOfWeek.toLocaleDateString(lang, { month: 'short', day: 'numeric' })}`;
+    const pastYears = isSpanish() ? 'en años anteriores' : 'in past years';
+    if (subtitle) {
+      subtitle.textContent = subtitleMode === 'week'
+        ? `${weekRange}, ${pastYears}`
+        : subtitleMode === 'around'
+          ? (isSpanish() ? 'Por estas fechas en años anteriores' : 'Around this time in past years')
+          : `${monthName[0].toLocaleUpperCase(lang)}${monthName.slice(1)} ${pastYears}`;
+    }
   };
   updateSubtitle();
   if (subtitle && window.i18n?.onChange && !subtitle.dataset.langListener) {
@@ -387,63 +462,21 @@ async function renderOnThisWeek() {
     window.i18n.onChange(updateSubtitle);
   }
 
-  const currentYear = now.getFullYear();
-
-  // Match events that occurred in the calendar week (+/- 3 days) in past years
-  const matchingEvents = eventsIndex.filter(e => {
-    if (!e.date || e.isTemporary) return false;
-    const parts = e.date.split('-');
-    if (parts.length < 3) return false;
-    const year = parseInt(parts[0], 10);
-    if (year >= currentYear) return false;
-
-    // Project the event month/day onto the local calendar window. If needed, the
-    // next-year date handles a window that crosses December/January.
-    let anniversary = new Date(currentYear, parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-    if (anniversary < startOfWeek) {
-      anniversary = new Date(currentYear + 1, parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-    }
-    return anniversary >= startOfWeek && anniversary <= endOfWeek;
-  });
-
-  if (!matchingEvents.length) {
-    container.innerHTML = `<p class="empty-notice">${esc(window.i18n?.t('home.empty.history') || 'No tournaments were played during this week in past years.')}</p>`;
-    return;
-  }
-
-  // Group tournaments and collect all events if multiple sub-entries
-  const groupedTournaments = new Map();
-  matchingEvents.forEach(e => {
-    const key = e.tournamentSlug || e.tournament;
-    if (!groupedTournaments.has(key)) {
-      const year = parseInt(e.date.split('-')[0], 10);
-      groupedTournaments.set(key, {
-        year,
-        date: e.date,
-        tournament: e.tournament,
-        slug: e.tournamentSlug,
-        games: new Map(),
-        entrants: e.entrants || 0
-      });
-    } else {
-      const item = groupedTournaments.get(key);
-      if (e.entrants && e.entrants > item.entrants) {
-        item.entrants = e.entrants;
-      }
-    }
-    const item = groupedTournaments.get(key);
-    if (e.game) {
-      const gameKey = (e.gameSlug || e.game).toLowerCase();
-      if (!item.games.has(gameKey)) {
-        item.games.set(gameKey, { game: e.game, gameSlug: e.gameSlug || '', entrants: e.entrants || 0 });
-      } else if (e.entrants && e.entrants > item.games.get(gameKey).entrants) {
-        item.games.get(gameKey).entrants = e.entrants;
-      }
-    }
-  });
-
-  const items = [...groupedTournaments.values()];
   items.sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+  items = items.slice(0, 5);
+
+  let fromArchive = false;
+  if (!items.length) {
+    const archiveItems = groupEvents(pastEvents).sort((a, b) => (b.date || '').localeCompare(a.date || ''));
+    if (archiveItems.length) {
+      // A simple day-keyed hash keeps the archive pick stable for the whole day.
+      const dayKey = `${today.getFullYear()}-${today.getMonth() + 1}-${today.getDate()}`;
+      let hash = 0;
+      for (const char of dayKey) hash = (hash * 31 + char.charCodeAt(0)) >>> 0;
+      items = [archiveItems[hash % archiveItems.length]];
+      fromArchive = true;
+    }
+  }
 
   // Fetch canonical totals and per-game entrant counts from tournament details.
   await Promise.all(items.map(async h => {
@@ -499,6 +532,7 @@ async function renderOnThisWeek() {
       <div class="home-result-row home-history-row">
         <span class="mono muted">${h.year}</span>
         <span class="home-result-tournament">
+          ${fromArchive ? `<small class="home-history-archive-label">${esc(window.i18n?.t('home.history.archiveLabel') || (isSpanish() ? 'Del archivo' : 'From the archive'))}</small>` : ''}
           <a class="home-result-title" href="${esc(tourneyUrl)}">${esc(h.tournament)}</a>
           <small>${esc(dateLabel)}${esc(totalLabel)}</small>
         </span>

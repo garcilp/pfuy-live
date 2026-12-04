@@ -383,7 +383,7 @@
     host.querySelectorAll('[data-solo]').forEach(el=>el.onclick=()=>{const id=el.dataset.solo;order.forEach(x=>state.enabled[x]=x===id);state.weights=Object.fromEntries(order.map(x=>[x,x===id?100:0]));render();});
     host.querySelectorAll('[data-preset]').forEach(el=>el.onclick=()=>{const p=el.dataset.preset;state.enabled={skill:true,placements:true,quality_wins:true,consistency:true,overperformance:false};state.weights={...defaults};state.migrated=false;state.migratedSof=false;if(p==='skill'){state.enabled=Object.fromEntries(order.map(x=>[x,x==='skill']));state.weights=Object.fromEntries(order.map(x=>[x,x==='skill'?100:0]));}else if(p==='results')state.weights={skill:25,placements:35,quality_wins:30,consistency:10,overperformance:0};render();});
     host.querySelectorAll('[data-sort]').forEach(el=>el.onclick=()=>{const col=el.dataset.sort;state.asc=state.sort===col?!state.asc:false;state.sort=col;render();});
-    host.querySelectorAll('[data-diagnostic]').forEach(el=>el.onclick=()=>openDiagnostic(el.dataset.diagnostic));
+    host.querySelectorAll('[data-diagnostic]').forEach(el=>el.onclick=()=>openDiagnostic(el.dataset.diagnostic,el.closest('tr[data-player]')||el));
     host.querySelector('[data-dismiss-migration]')?.addEventListener('click',()=>{state.migrated=false;host.querySelector('.explorer-migration-note')?.remove();});
     bindPlayerRows(host);
     const tableScroller=host.querySelector('.explorer-table-scroll'),swipeHint=host.querySelector('.explorer-swipe-hint');
@@ -467,6 +467,12 @@
   }
   let diagnosticPlayer='';
   let diagnosticReference='';
+  let diagnosticScrollSnapshot=null;
+  document.querySelector('#diagnostic-modal')?.addEventListener('close',()=>{
+    document.body.classList.remove('mobile-scroll-locked');
+    const snapshot=diagnosticScrollSnapshot;diagnosticScrollSnapshot=null;
+    window.RankingExplorerDiagnostic?.helpers?.restorePageScroll(snapshot,window);
+  });
   try { diagnosticReference=String(sessionStorage.getItem('rankingExplorerReference')||''); } catch {}
   function ensureDiagnosticOpen() {
     const dialog=document.querySelector('#diagnostic-modal');
@@ -475,7 +481,6 @@
       if(typeof dialog.showModal==='function')dialog.showModal();
       else dialog.setAttribute('open','');
     }
-    document.body.classList.add('mobile-scroll-locked');
     return dialog;
   }
   function diagnosticLoading() {
@@ -510,17 +515,19 @@
     diagnosticLoading();
     renderDiagnosticView(document.querySelector('#diag-tab-sets')?.getAttribute('aria-selected')==='true'?'sets':document.querySelector('#diag-tab-method')?.getAttribute('aria-selected')==='true'?'method':'summary');
   }
-  function openDiagnostic(playerId) {
+  function openDiagnostic(playerId,opener) {
+    const list=document.querySelector('#rankings-content .explorer-table-scroll'),row=opener?.closest?.('tr[data-player]')||opener||document.activeElement?.closest?.('tr[data-player]')||document.activeElement;
+    diagnosticScrollSnapshot=window.RankingExplorerDiagnostic?.helpers?.capturePageScroll(window,list,row)||{x:window.scrollX||0,y:window.scrollY||0,list,listTop:list?.scrollTop||0,trigger:row};
     diagnosticPlayer=String(playerId);
     if(diagnosticReference===diagnosticPlayer){diagnosticReference='';try{sessionStorage.removeItem('rankingExplorerReference');}catch{}}
     diagnosticLoading();
     renderDiagnosticView('summary');
-    document.querySelector('#modal-close-btn')?.focus();
+    document.querySelector('#modal-close-btn')?.focus({preventScroll:true});
   }
   window.matchMedia?.('(max-width: 700px)').addEventListener?.('change',()=>{if(state.data)render();});
   document.querySelector('#diag-tabs')?.addEventListener('click',event=>{const tab=event.target.closest('.diag-tab');if(!tab||!diagnosticPlayer)return;event.stopImmediatePropagation();renderDiagnosticView(tab.id.replace('diag-tab-',''));},true);
   function mount() {updateModeLabel();urlState();load().catch(error=>{const host=document.querySelector('#rankings-content');if(host)host.innerHTML=`<div class="panel glass empty-state">${esc(error.message)}</div>`;});}
   root.RankingExplorer={mount,render,order,meta,openDiagnostic};
   const previousDiagnostic=root.openDiagnosticModal;
-  root.openDiagnosticModal=function(playerId){if(document.body.classList.contains('ranked-systems'))return openDiagnostic(playerId);return previousDiagnostic?.(playerId);};
+  root.openDiagnosticModal=function(playerId,opener){if(document.body.classList.contains('ranked-systems'))return openDiagnostic(playerId,opener);return previousDiagnostic?.(playerId);};
 })(window);

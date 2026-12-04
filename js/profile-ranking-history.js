@@ -67,6 +67,8 @@
           placements: (source.placements || []).filter(row => includedIds.has(String(row.eventId)))
         };
         const options = {
+          // Profile charts include players from their first event.
+          minEvents: 1,
           ...(filters.mode === 'period_only' ? { startDate: filters.start || '', endDate: event.date } : {}),
           consistencyThresholds: explorerSettings.consistencyThresholds || {}
         };

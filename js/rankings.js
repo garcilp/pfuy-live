@@ -1782,7 +1782,7 @@ function showRankingTable(headers, rows, total, overview) {
     const row = event.target.closest('tr[data-player]');
     if (row) {
       row.querySelector('button').focus({preventScroll: true});
-      window.openDiagnosticModal(row.dataset.player);
+      window.openDiagnosticModal(row.dataset.player,row);
     }
   });
   bindSystemTabsEvents();
@@ -2285,7 +2285,7 @@ function closeDiagnosticModal() {
   }
   document.body.classList.remove('mobile-scroll-locked');
   if (diagState.triggerElement) {
-    try { diagState.triggerElement.focus(); } catch (e) {}
+    try { diagState.triggerElement.focus({ preventScroll: true }); } catch (e) {}
     diagState.triggerElement = null;
   }
 }
@@ -2449,11 +2449,11 @@ window.openDiagnosticModal = async function(playerId) {
   }
 
   diagnosticModal.showModal();
-  document.body.classList.add('mobile-scroll-locked');
+  if (!document.body.classList.contains('ranked-systems')) document.body.classList.add('mobile-scroll-locked');
 
   // Focus modal
   const closeBtn = $('#modal-close-btn');
-  if (closeBtn) closeBtn.focus();
+  if (closeBtn) closeBtn.focus({ preventScroll: true });
 
   try {
     const gameData = await getGameData(game);

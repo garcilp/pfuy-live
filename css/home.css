@@ -429,6 +429,21 @@
   flex-direction: column;
 }
 
+.home .home-history-footer {
+  align-self: flex-start;
+  margin-top: auto;
+}
+
+.home .home-history-archive-label {
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 3px;
+  color: var(--muted);
+  font: 10px 'JetBrains Mono', monospace;
+  text-transform: uppercase;
+  letter-spacing: .06em;
+}
+
 .home .home-history-head {
   align-items: baseline;
 }

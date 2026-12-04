@@ -285,7 +285,7 @@
       const peers = [...eligible].map(pid => ({ id: pid, value: preSkill.get(event.id)?.get(pid) ?? conservative(initial()) }));
       eventSkillCohorts.set(event.id, peers);
     }
-    for(const row of skillTrace){if(row.rebalance||!row.eventId)continue;const value=preSkill.get(row.eventId)?.get(row.opponentId)??conservative(initial()),peers=eventSkillCohorts.get(row.eventId)||[];row.opponentPercentileAtMatch=percentileAgainst(value,peers);row.opponentRankAtMatch=peers.length<=1?1:peers.length-row.opponentPercentileAtMatch/100*(peers.length-1);}
+    for(const row of skillTrace){if(row.rebalance||!row.eventId)continue;const peers=eventSkillCohorts.get(row.eventId)||[],opponentValue=preSkill.get(row.eventId)?.get(row.opponentId)??conservative(initial()),playerValue=preSkill.get(row.eventId)?.get(row.playerId)??conservative(initial());row.opponentPercentileAtMatch=percentileAgainst(opponentValue,peers);row.opponentRankAtMatch=peers.length<=1?1:peers.length-row.opponentPercentileAtMatch/100*(peers.length-1);const playerPercentile=percentileAgainst(playerValue,peers);row.playerRankAtMatch=peers.length<=1?1:peers.length-playerPercentile/100*(peers.length-1);}
     for (const [id, wins] of matchOpponents) {
       const counts = new Map(), q = [];
       for (const win of wins) {
