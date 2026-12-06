@@ -1,43 +1,43 @@
 {
-  "weekOf": "2026-11-29",
+  "weekOf": "2026-12-06",
   "players": [
     {
-      "playerId": "312977",
-      "tag": "Smeag",
-      "slug": "smeag-312977",
-      "photo": "assets/renders/melee/portraits/mr-game-watch.webp"
+      "playerId": "1000031",
+      "tag": "Aminas",
+      "slug": "aminas-1000031",
+      "photo": "assets/renders/ultimate/portraits/link.webp"
     },
     {
-      "playerId": "895125",
-      "tag": "SrPaz",
-      "slug": "srpaz-895125",
-      "photo": "assets/renders/melee/portraits/falco.webp"
+      "playerId": "575693",
+      "tag": "Pato",
+      "slug": "pato-575693",
+      "photo": "assets/renders/ultimate/portraits/pit.webp"
     }
   ],
   "overall": {
     "score": [
-      7,
-      8
+      8,
+      0
     ],
-    "totalSets": 15,
+    "totalSets": 8,
     "distinctGames": 2,
-    "lastEncounterDate": "2026-03-07"
+    "lastEncounterDate": "2025-07-19"
   },
   "games": [
+    {
+      "gameId": "ult",
+      "gameName": "Ultimate",
+      "gameSlug": "ultimate",
+      "score": [
+        7,
+        0
+      ],
+      "sets": 7
+    },
     {
       "gameId": "melee",
       "gameName": "Melee",
       "gameSlug": "melee",
-      "score": [
-        6,
-        8
-      ],
-      "sets": 14
-    },
-    {
-      "gameId": "pplus",
-      "gameName": "Project+",
-      "gameSlug": "project-plus",
       "score": [
         1,
         0
@@ -45,5 +45,5 @@
       "sets": 1
     }
   ],
-  "seed": 4194361929
+  "seed": 2536718651
 }
