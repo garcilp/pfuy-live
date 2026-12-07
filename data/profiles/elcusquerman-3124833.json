@@ -11,10 +11,162 @@
     "startgg": "https://www.start.gg/user/2f13e2f2",
     "startggPlayerId": "3124833",
     "aliases": [
+      "ElKuskerMan",
       "elcusquerman"
     ]
   },
   "games": [
+    {
+      "id": "project-plus",
+      "slug": "project-plus",
+      "name": "Project+",
+      "headToHead": [
+        {
+          "opponent": "francokiwi",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Smeag",
+          "sets": 1,
+          "wins": 0
+        }
+      ],
+      "events": 1,
+      "wins": 0,
+      "losses": 2,
+      "upsets": 0,
+      "bestPlace": 17,
+      "bestEvent": "Montevideo Melee Monthly 2026 #12 · Project +",
+      "avgPlace": 17.0,
+      "avgSeed": 22,
+      "characters": [
+        {
+          "name": "Link",
+          "usage": 85.7
+        },
+        {
+          "name": "Sheik",
+          "usage": 14.3
+        }
+      ],
+      "notableWins": [],
+      "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 22,
+          "place": 17,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a676-9bc50de1f55c",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "francokiwi",
+              "opponentPlayerId": "1154899",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796592917,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Sheik",
+                  "opponentCharacter": "Sheik",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Link",
+                  "opponentCharacter": "Sheik",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Link",
+                  "opponentCharacter": "Sheik",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a68e-f8cc0e3f3293",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 1",
+              "opponent": "Smeag",
+              "opponentPlayerId": "312977",
+              "score": "1–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796595465,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Link",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Link",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Link",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Link",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Link": 6,
+            "Sheik": 1
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 22,
+              "place": 17,
+              "entrants": 22,
+              "characterCounts": {
+                "Link": 6,
+                "Sheik": 1
+              }
+            }
+          ]
+        }
+      ]
+    },
     {
       "id": "rivals-of-aether",
       "slug": "rivals-of-aether",

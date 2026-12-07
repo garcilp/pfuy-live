@@ -16,6 +16,151 @@
   },
   "games": [
     {
+      "id": "project-plus",
+      "slug": "project-plus",
+      "name": "Project+",
+      "headToHead": [
+        {
+          "opponent": "byfriend",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Catwo",
+          "sets": 1,
+          "wins": 0
+        }
+      ],
+      "events": 1,
+      "wins": 0,
+      "losses": 2,
+      "upsets": 0,
+      "bestPlace": 17,
+      "bestEvent": "Montevideo Melee Monthly 2026 #12 · Project +",
+      "avgPlace": 17.0,
+      "avgSeed": 20,
+      "characters": [
+        {
+          "name": "Pikachu",
+          "usage": 83.3
+        },
+        {
+          "name": "Donkey Kong",
+          "usage": 16.7
+        }
+      ],
+      "notableWins": [],
+      "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 20,
+          "place": 17,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a66c-6686196b33ed",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "Catwo",
+              "opponentPlayerId": "3326405",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796591021,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Ice Climbers",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a689-0b49818fce9b",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 1",
+              "opponent": "byfriend",
+              "opponentPlayerId": "4790544",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796594697,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Falco",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Donkey Kong": 1,
+            "Pikachu": 5
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 20,
+              "place": 17,
+              "entrants": 22,
+              "characterCounts": {
+                "Donkey Kong": 1,
+                "Pikachu": 5
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "rivals-2",
       "slug": "rivals-2",
       "name": "Rivals 2",

@@ -430,6 +430,11 @@
       "name": "Project+",
       "headToHead": [
         {
+          "opponent": "Rey Rata",
+          "sets": 2,
+          "wins": 2
+        },
+        {
           "opponent": "Pladson",
           "sets": 1,
           "wins": 0
@@ -440,27 +445,288 @@
           "wins": 0
         },
         {
-          "opponent": "Rey Rata",
+          "opponent": "Freakazoiid",
           "sets": 1,
           "wins": 1
+        },
+        {
+          "opponent": "Iguana",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "francokiwi",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Zeeka",
+          "sets": 1,
+          "wins": 0
         }
       ],
-      "events": 1,
-      "wins": 1,
-      "losses": 2,
+      "events": 2,
+      "wins": 4,
+      "losses": 4,
       "upsets": 0,
-      "bestPlace": 17,
-      "bestEvent": "Montevideo Melee Monthly 2026 #3 · Project +",
-      "avgPlace": 17.0,
+      "bestPlace": 7,
+      "bestEvent": "Montevideo Melee Monthly 2026 #12 · Project +",
+      "avgPlace": 12.0,
       "avgSeed": 12,
       "characters": [
         {
           "name": "Ice Climbers",
-          "usage": 100.0
+          "usage": 44.0
+        },
+        {
+          "name": "Ganondorf",
+          "usage": 32.0
+        },
+        {
+          "name": "Donkey Kong",
+          "usage": 20.0
+        },
+        {
+          "name": "Other",
+          "usage": 4.0
         }
       ],
       "notableWins": [],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 13,
+          "place": 7,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a66c-6686196b33ed",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "Freakazoiid",
+              "opponentPlayerId": "3008029",
+              "score": "3–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796591021,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ice Climbers",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Pikachu",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Pikachu",
+                  "opponentCharacter": "Donkey Kong",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a679-435b974022f4",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 2",
+              "opponent": "Iguana",
+              "opponentPlayerId": "264244",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796593289,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ice Climbers",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a695-519e33e8eb1b",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 2",
+              "opponent": "Rey Rata",
+              "opponentPlayerId": "3654948",
+              "score": "3–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796596984,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ness",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ness",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ness",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a699-e87d50a9f6e8",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 3",
+              "opponent": "francokiwi",
+              "opponentPlayerId": "1154899",
+              "score": "3–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796599628,
+              "phaseOrder": null,
+              "roundOrder": 3,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Sheik",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Falco",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a69e-79292530b6f5",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 4",
+              "opponent": "Zeeka",
+              "opponentPlayerId": "3260814",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796601774,
+              "phaseOrder": null,
+              "roundOrder": 4,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Donkey Kong",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Donkey Kong": 5,
+            "Ganondorf": 8,
+            "Ice Climbers": 2,
+            "Pikachu": 1
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 13,
+              "place": 7,
+              "entrants": 22,
+              "characterCounts": {
+                "Donkey Kong": 5,
+                "Ganondorf": 8,
+                "Ice Climbers": 2,
+                "Pikachu": 1
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #3 · Project +",
           "eventKey": "tournament/montevideo-melee-monthly-2026-3/event/project",

@@ -16,6 +16,201 @@
   },
   "games": [
     {
+      "id": "project-plus",
+      "slug": "project-plus",
+      "name": "Project+",
+      "headToHead": [
+        {
+          "opponent": "Pollo",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "EmilioLoco28",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Mingudai",
+          "sets": 1,
+          "wins": 0
+        }
+      ],
+      "events": 1,
+      "wins": 1,
+      "losses": 2,
+      "upsets": 0,
+      "bestPlace": 13,
+      "bestEvent": "Montevideo Melee Monthly 2026 #12 · Project +",
+      "avgPlace": 13.0,
+      "avgSeed": 19,
+      "characters": [
+        {
+          "name": "Marth",
+          "usage": 100.0
+        }
+      ],
+      "notableWins": [],
+      "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 19,
+          "place": 13,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a674-f4fbaea8af9a",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "EmilioLoco28",
+              "opponentPlayerId": "362971",
+              "score": "3–2",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796593186,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Knuckles",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Knuckles",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Marth",
+                  "opponentCharacter": "Knuckles",
+                  "outcome": "win"
+                },
+                {
+                  "game": 5,
+                  "character": "Marth",
+                  "opponentCharacter": "Sonic",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a67d-88f06d2304b9",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 2",
+              "opponent": "Mingudai",
+              "opponentPlayerId": "2503277",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796593792,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Peach",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a693-d8d1d3fa8edf",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 2",
+              "opponent": "Pollo",
+              "opponentPlayerId": "4352886",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796596606,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Marth": 11
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 19,
+              "place": 13,
+              "entrants": 22,
+              "characterCounts": {
+                "Marth": 11
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
       "id": "rivals-2",
       "slug": "rivals-2",
       "name": "Rivals 2",

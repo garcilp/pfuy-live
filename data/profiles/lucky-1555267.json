@@ -499,32 +499,7 @@
       "name": "Project+",
       "headToHead": [
         {
-          "opponent": "kalarse",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Mingudai",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Pladson",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Pencil",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "EmilioLoco28",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Cody",
+          "opponent": "Smeag",
           "sets": 1,
           "wins": 0
         },
@@ -537,24 +512,132 @@
           "opponent": "francokiwi",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Cody",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "EmilioLoco28",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Pencil",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Pladson",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Mingudai",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "kalarse",
+          "sets": 1,
+          "wins": 0
         }
       ],
-      "events": 3,
+      "events": 4,
       "wins": 2,
-      "losses": 6,
+      "losses": 7,
       "upsets": 2,
       "bestPlace": 9,
       "bestEvent": "3 times",
-      "avgPlace": 9,
+      "avgPlace": 11.0,
       "avgSeed": 14,
       "characters": [
         {
           "name": "Link",
-          "usage": 100
+          "usage": 100.0
         }
       ],
       "notableWins": [],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 16,
+          "place": 17,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a668-e6b98d34dad8",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "Smeag",
+              "opponentPlayerId": "312977",
+              "score": "2–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796590686,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Link",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Link",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Link",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Link",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                },
+                {
+                  "game": 5,
+                  "character": "Link",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Link": 5
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 16,
+              "place": 17,
+              "entrants": 22,
+              "characterCounts": {
+                "Link": 5
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #5 · Project +",
           "eventKey": "tournament/montevideo-melee-monthly-2026-5/event/project",

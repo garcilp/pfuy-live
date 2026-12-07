@@ -26,6 +26,11 @@
           "wins": 1
         },
         {
+          "opponent": "byfriend",
+          "sets": 3,
+          "wins": 1
+        },
+        {
           "opponent": "Sol!d",
           "sets": 2,
           "wins": 0
@@ -46,7 +51,12 @@
           "wins": 0
         },
         {
-          "opponent": "byfriend",
+          "opponent": "francokiwi",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "Smeag",
           "sets": 2,
           "wins": 1
         },
@@ -86,54 +96,244 @@
           "wins": 0
         },
         {
-          "opponent": "francokiwi",
-          "sets": 1,
-          "wins": 1
-        },
-        {
           "opponent": "Azrad",
           "sets": 1,
           "wins": 1
         },
         {
-          "opponent": "Smeag",
+          "opponent": "Pladson",
           "sets": 1,
           "wins": 0
         },
         {
-          "opponent": "Pladson",
+          "opponent": "jwilli",
           "sets": 1,
           "wins": 0
         }
       ],
-      "events": 9,
-      "wins": 5,
-      "losses": 18,
+      "events": 10,
+      "wins": 7,
+      "losses": 20,
       "upsets": 4,
       "bestPlace": 4,
       "bestEvent": "Montevideo Melee Monthly 2026 #10 · Super Smash Bros. Melee",
-      "avgPlace": 12.0,
+      "avgPlace": 11.5,
       "avgSeed": 13,
       "characters": [
         {
           "name": "Marth",
-          "usage": 76.2
+          "usage": 79.6
         },
         {
           "name": "Roy",
-          "usage": 9.5
+          "usage": 8.2
         },
         {
           "name": "Mewtwo",
-          "usage": 8.3
+          "usage": 7.1
         },
         {
           "name": "Other",
-          "usage": 6.0
+          "usage": 5.1
         }
       ],
       "notableWins": [],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 12,
+          "place": 7,
+          "entrants": 14,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee:match:01a24c83-66b6-755b-855f-25746db34842",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "francokiwi",
+              "opponentPlayerId": "1154899",
+              "score": "3–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796581065,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Marth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Captain Falcon",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee:match:01a24c83-66b6-755b-8565-a2a70c3d240e",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "phase": "Phase not recorded",
+              "round": "Winners Quarter-Final",
+              "opponent": "jwilli",
+              "opponentPlayerId": "pfuy-721072b0fdddb4dbdd37",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796582514,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Sheik",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Sheik",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Sheik",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee:match:01a24c83-66b6-755b-856e-3ab9a5196111",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 2",
+              "opponent": "Smeag",
+              "opponentPlayerId": "312977",
+              "score": "3–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796583535,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Marth",
+                  "opponentCharacter": "Yoshi",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee:match:01a24c83-66b6-755b-8573-6de70c645f39",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 3",
+              "opponent": "byfriend",
+              "opponentPlayerId": "4790544",
+              "score": "1–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796584726,
+              "phaseOrder": null,
+              "roundOrder": 3,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Marth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Marth",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Marth": 14
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "date": "2026-12-06",
+              "seed": 12,
+              "place": 7,
+              "entrants": 14,
+              "characterCounts": {
+                "Marth": 14
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #11 · Super Smash Bros. Melee",
           "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/super-smash-bros-melee",
@@ -1435,14 +1635,29 @@
           "wins": 1
         },
         {
+          "opponent": "Luryena",
+          "sets": 3,
+          "wins": 2
+        },
+        {
           "opponent": "Smeag",
           "sets": 2,
           "wins": 0
         },
         {
-          "opponent": "Luryena",
+          "opponent": "Zeeka",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "Celi",
           "sets": 2,
           "wins": 1
+        },
+        {
+          "opponent": "Mint",
+          "sets": 2,
+          "wins": 0
         },
         {
           "opponent": "emesse",
@@ -1475,22 +1690,7 @@
           "wins": 0
         },
         {
-          "opponent": "Zeeka",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Celi",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "Gerix",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Mint",
           "sets": 1,
           "wins": 0
         },
@@ -1503,32 +1703,42 @@
           "opponent": "francokiwi",
           "sets": 1,
           "wins": 1
+        },
+        {
+          "opponent": "Pladson",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Iguana",
+          "sets": 1,
+          "wins": 0
         }
       ],
-      "events": 8,
-      "wins": 10,
-      "losses": 16,
+      "events": 9,
+      "wins": 14,
+      "losses": 18,
       "upsets": 6,
-      "bestPlace": 5,
-      "bestEvent": "2 times",
-      "avgPlace": 9.2,
-      "avgSeed": 14,
+      "bestPlace": 4,
+      "bestEvent": "Montevideo Melee Monthly 2026 #12 · Project +",
+      "avgPlace": 8.7,
+      "avgSeed": 13,
       "characters": [
         {
           "name": "Marth",
-          "usage": 67.0
+          "usage": 74.1
         },
         {
           "name": "Meta Knight",
-          "usage": 19.3
+          "usage": 15.2
         },
         {
           "name": "Roy",
-          "usage": 12.5
+          "usage": 9.8
         },
         {
           "name": "Other",
-          "usage": 1.1
+          "usage": 0.9
         }
       ],
       "notableWins": [
@@ -1546,6 +1756,303 @@
         }
       ],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 8,
+          "place": 4,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a678-1668d9a34c2f",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 2",
+              "opponent": "Zeeka",
+              "opponentPlayerId": "3260814",
+              "score": "3–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796591797,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a68f-de17eb56df57",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Quarter-Final",
+              "opponent": "Mint",
+              "opponentPlayerId": "2441157",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796594484,
+              "phaseOrder": null,
+              "roundOrder": 3,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Squirtle",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Squirtle",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Squirtle",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a698-0a8204e6248e",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 3",
+              "opponent": "Pladson",
+              "opponentPlayerId": "330339",
+              "score": "3–2",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796598475,
+              "phaseOrder": null,
+              "roundOrder": 3,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Link",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Marth",
+                  "opponentCharacter": "Link",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 5,
+                  "character": "Marth",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a69d-8048132146b8",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 4",
+              "opponent": "Celi",
+              "opponentPlayerId": "4409479",
+              "score": "3–2",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796600440,
+              "phaseOrder": null,
+              "roundOrder": 4,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Bowser",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Bowser",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Bowser",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Marth",
+                  "opponentCharacter": "Bowser",
+                  "outcome": "win"
+                },
+                {
+                  "game": 5,
+                  "character": "Marth",
+                  "opponentCharacter": "Bowser",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a69f-26d42a4dbbfc",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Quarter-Final",
+              "opponent": "Luryena",
+              "opponentPlayerId": "4728479",
+              "score": "3–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796601370,
+              "phaseOrder": null,
+              "roundOrder": 5,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Zelda",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a6a2-4b9be067b320",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Semi-Final",
+              "opponent": "Iguana",
+              "opponentPlayerId": "264244",
+              "score": "2–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796603878,
+              "phaseOrder": null,
+              "roundOrder": 6,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Marth",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Marth",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Marth",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Marth",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "win"
+                },
+                {
+                  "game": 5,
+                  "character": "Marth",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Marth": 24
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 8,
+              "place": 4,
+              "entrants": 22,
+              "characterCounts": {
+                "Marth": 24
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #11 · Project +",
           "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/project",

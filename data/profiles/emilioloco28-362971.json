@@ -624,6 +624,11 @@
           "wins": 0
         },
         {
+          "opponent": "Zeeka",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "S1R",
           "sets": 2,
           "wins": 0
@@ -689,11 +694,6 @@
           "wins": 0
         },
         {
-          "opponent": "Zeeka",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "ElAbuelo",
           "sets": 1,
           "wins": 0
@@ -727,32 +727,37 @@
           "opponent": "Transformación",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Salieri",
+          "sets": 1,
+          "wins": 0
         }
       ],
-      "events": 15,
+      "events": 16,
       "wins": 9,
-      "losses": 33,
+      "losses": 35,
       "upsets": 4,
       "bestPlace": 5,
       "bestEvent": "2 times",
-      "avgPlace": 9.9,
+      "avgPlace": 10.4,
       "avgSeed": 12,
       "characters": [
         {
-          "name": "Ivysaur",
-          "usage": 27.5
+          "name": "Knuckles",
+          "usage": 29.9
         },
         {
-          "name": "Knuckles",
-          "usage": 27.5
+          "name": "Ivysaur",
+          "usage": 24.7
         },
         {
           "name": "Sonic",
-          "usage": 21.7
+          "usage": 24.7
         },
         {
           "name": "Other",
-          "usage": 23.2
+          "usage": 20.8
         }
       ],
       "notableWins": [
@@ -782,6 +787,125 @@
         }
       ],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 14,
+          "place": 17,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a674-f4fbaea8af9a",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "Salieri",
+              "opponentPlayerId": "1670804",
+              "score": "2–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796593186,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Sonic",
+                  "opponentCharacter": "Marth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Knuckles",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Knuckles",
+                  "opponentCharacter": "Marth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Knuckles",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 5,
+                  "character": "Sonic",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a68d-6f3d5f142662",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 1",
+              "opponent": "Zeeka",
+              "opponentPlayerId": "3260814",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796595455,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Sonic",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Sonic",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Knuckles",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Knuckles": 4,
+            "Sonic": 4
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 14,
+              "place": 17,
+              "entrants": 22,
+              "characterCounts": {
+                "Knuckles": 4,
+                "Sonic": 4
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #11 · Project +",
           "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/project",

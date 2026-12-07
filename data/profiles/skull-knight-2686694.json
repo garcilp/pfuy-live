@@ -34,11 +34,21 @@
           "opponent": "Zeeka",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Transformación",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "byfriend",
+          "sets": 1,
+          "wins": 0
         }
       ],
-      "events": 2,
+      "events": 3,
       "wins": 0,
-      "losses": 4,
+      "losses": 6,
       "upsets": 0,
       "bestPlace": 9,
       "bestEvent": "El Japi Beerday · Super Smash Bros. Melee",
@@ -47,15 +57,120 @@
       "characters": [
         {
           "name": "Ganondorf",
-          "usage": 69.2
+          "usage": 78.9
         },
         {
           "name": "Marth",
-          "usage": 30.8
+          "usage": 21.1
         }
       ],
       "notableWins": [],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 14,
+          "place": 13,
+          "entrants": 14,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee:match:01a24c83-66b6-755b-8562-c056dd04c00e",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "Transformación",
+              "opponentPlayerId": "312992",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796580848,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee:match:01a24c83-66b6-755b-856b-0dc901b57639",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 1",
+              "opponent": "byfriend",
+              "opponentPlayerId": "4790544",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796582878,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Falco",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Falco",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Ganondorf": 6
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "date": "2026-12-06",
+              "seed": 14,
+              "place": 13,
+              "entrants": 14,
+              "characterCounts": {
+                "Ganondorf": 6
+              }
+            }
+          ]
+        },
         {
           "event": "El Japi Beerday · Super Smash Bros. Melee",
           "eventKey": "tournament/el-japi-beerday/event/super-smash-bros-melee",
@@ -308,28 +423,143 @@
           "opponent": "byfriend",
           "sets": 1,
           "wins": 0
-        }
-      ],
-      "events": 2,
-      "wins": 0,
-      "losses": 4,
-      "upsets": 0,
-      "bestPlace": 17,
-      "bestEvent": "2 times",
-      "avgPlace": 17.0,
-      "avgSeed": 20,
-      "characters": [
-        {
-          "name": "Captain Falcon",
-          "usage": 53.8
         },
         {
+          "opponent": "BugSmasher",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Rey Rata",
+          "sets": 1,
+          "wins": 0
+        }
+      ],
+      "events": 3,
+      "wins": 0,
+      "losses": 6,
+      "upsets": 0,
+      "bestPlace": 17,
+      "bestEvent": "3 times",
+      "avgPlace": 17.0,
+      "avgSeed": 18,
+      "characters": [
+        {
           "name": "Ganondorf",
-          "usage": 46.2
+          "usage": 63.2
+        },
+        {
+          "name": "Captain Falcon",
+          "usage": 36.8
         }
       ],
       "notableWins": [],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 15,
+          "place": 17,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a670-f744d7dfb8e4",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "BugSmasher",
+              "opponentPlayerId": "328352",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796591176,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a68b-d6d5a01996e1",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 1",
+              "opponent": "Rey Rata",
+              "opponentPlayerId": "3654948",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796596381,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ness",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ness",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ness",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Ganondorf": 6
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 15,
+              "place": 17,
+              "entrants": 22,
+              "characterCounts": {
+                "Ganondorf": 6
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #2 · Project +",
           "eventKey": "tournament/montevideo-melee-monthly-2026-2/event/project",

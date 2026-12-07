@@ -151,19 +151,24 @@
           "wins": 2
         },
         {
+          "opponent": "Pollo",
+          "sets": 3,
+          "wins": 1
+        },
+        {
           "opponent": "EmilioLoco28",
           "sets": 2,
           "wins": 2
         },
         {
-          "opponent": "Pollo",
+          "opponent": "byfriend",
           "sets": 2,
           "wins": 1
         },
         {
-          "opponent": "byfriend",
+          "opponent": "EpicDVD",
           "sets": 2,
-          "wins": 1
+          "wins": 0
         },
         {
           "opponent": "Aminas",
@@ -204,11 +209,6 @@
           "opponent": "Abridura",
           "sets": 1,
           "wins": 1
-        },
-        {
-          "opponent": "EpicDVD",
-          "sets": 1,
-          "wins": 0
         },
         {
           "opponent": "Alfa",
@@ -271,9 +271,9 @@
           "wins": 1
         }
       ],
-      "events": 51,
+      "events": 52,
       "wins": 114,
-      "losses": 118,
+      "losses": 120,
       "upsets": 28,
       "bestPlace": 2,
       "bestEvent": "Montevideo Melee Monthly 2018 #1 · Melee Singles",
@@ -282,15 +282,15 @@
       "characters": [
         {
           "name": "Mr. Game & Watch",
-          "usage": 47.8
+          "usage": 46.6
         },
         {
           "name": "Yoshi",
-          "usage": 30.5
+          "usage": 32.3
         },
         {
           "name": "Jigglypuff",
-          "usage": 17.9
+          "usage": 17.4
         },
         {
           "name": "Other",
@@ -348,6 +348,129 @@
         }
       ],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 10,
+          "place": 9,
+          "entrants": 14,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee:match:01a24c83-66b6-755b-8561-5187f9b7c095",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "Pollo",
+              "opponentPlayerId": "4352886",
+              "score": "2–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796581893,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                },
+                {
+                  "game": 5,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee:match:01a24c83-66b6-755b-856e-3ab9a5196111",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 2",
+              "opponent": "EpicDVD",
+              "opponentPlayerId": "3990957",
+              "score": "1–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796583535,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Marth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Yoshi",
+                  "opponentCharacter": "Marth",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Yoshi": 9
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/melee",
+              "event": "Montevideo Melee Monthly 2026 #12",
+              "date": "2026-12-06",
+              "seed": 10,
+              "place": 9,
+              "entrants": 14,
+              "characterCounts": {
+                "Yoshi": 9
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #11 · Super Smash Bros. Melee",
           "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/super-smash-bros-melee",
@@ -8708,6 +8831,11 @@
           "wins": 2
         },
         {
+          "opponent": "Zeeka",
+          "sets": 4,
+          "wins": 1
+        },
+        {
           "opponent": "kalarse",
           "sets": 3,
           "wins": 3
@@ -8718,7 +8846,7 @@
           "wins": 3
         },
         {
-          "opponent": "Zeeka",
+          "opponent": "Mint",
           "sets": 3,
           "wins": 1
         },
@@ -8736,11 +8864,6 @@
           "opponent": "Pollo",
           "sets": 2,
           "wins": 2
-        },
-        {
-          "opponent": "Mint",
-          "sets": 2,
-          "wins": 1
         },
         {
           "opponent": "EpicDVD",
@@ -8801,32 +8924,42 @@
           "opponent": "aalz",
           "sets": 1,
           "wins": 1
+        },
+        {
+          "opponent": "Lucky",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "elcusquerman",
+          "sets": 1,
+          "wins": 1
         }
       ],
-      "events": 19,
-      "wins": 44,
-      "losses": 37,
+      "events": 20,
+      "wins": 46,
+      "losses": 39,
       "upsets": 10,
       "bestPlace": 2,
       "bestEvent": "Montevideo Melee Monthly 2025 #8 · Project +",
-      "avgPlace": 4.7,
-      "avgSeed": 4,
+      "avgPlace": 5.2,
+      "avgSeed": 5,
       "characters": [
         {
           "name": "Ganondorf",
-          "usage": 26.9
-        },
-        {
-          "name": "ROB",
-          "usage": 24.4
+          "usage": 27.4
         },
         {
           "name": "Mr. Game & Watch",
-          "usage": 20.3
+          "usage": 23.6
+        },
+        {
+          "name": "ROB",
+          "usage": 22.6
         },
         {
           "name": "Other",
-          "usage": 28.4
+          "usage": 26.4
         }
       ],
       "notableWins": [
@@ -8868,6 +9001,209 @@
         }
       ],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 17,
+          "place": 13,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a668-e6b98d34dad8",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 1",
+              "opponent": "Lucky",
+              "opponentPlayerId": "1555267",
+              "score": "3–2",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796590686,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Link",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Link",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 5,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a677-830447a40b63",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 2",
+              "opponent": "Mint",
+              "opponentPlayerId": "2441157",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796592366,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Squirtle",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Squirtle",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Squirtle",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a68e-f8cc0e3f3293",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 1",
+              "opponent": "elcusquerman",
+              "opponentPlayerId": "3124833",
+              "score": "3–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796595465,
+              "phaseOrder": null,
+              "roundOrder": 1,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Link",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Mr. Game & Watch",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Link",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a696-e8c3f81d7af5",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Round 2",
+              "opponent": "Zeeka",
+              "opponentPlayerId": "3260814",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796597517,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Ganondorf",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Ganondorf": 5,
+            "Mr. Game & Watch": 10
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 17,
+              "place": 13,
+              "entrants": 22,
+              "characterCounts": {
+                "Ganondorf": 5,
+                "Mr. Game & Watch": 10
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #11 · Project +",
           "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/project",

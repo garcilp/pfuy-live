@@ -1052,7 +1052,12 @@
       "headToHead": [
         {
           "opponent": "Mingudai",
-          "sets": 8,
+          "sets": 10,
+          "wins": 5
+        },
+        {
+          "opponent": "Iguana",
+          "sets": 5,
           "wins": 5
         },
         {
@@ -1066,12 +1071,12 @@
           "wins": 1
         },
         {
-          "opponent": "byfriend",
+          "opponent": "Smeag",
           "sets": 3,
-          "wins": 3
+          "wins": 2
         },
         {
-          "opponent": "Iguana",
+          "opponent": "byfriend",
           "sets": 3,
           "wins": 3
         },
@@ -1081,17 +1086,17 @@
           "wins": 2
         },
         {
-          "opponent": "Smeag",
-          "sets": 2,
-          "wins": 1
-        },
-        {
           "opponent": "Pollo",
           "sets": 2,
           "wins": 2
         },
         {
           "opponent": "Pladson",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "EpicDVD",
           "sets": 2,
           "wins": 2
         },
@@ -1134,37 +1139,32 @@
           "opponent": "EmilioLoco28",
           "sets": 1,
           "wins": 1
-        },
-        {
-          "opponent": "EpicDVD",
-          "sets": 1,
-          "wins": 1
         }
       ],
-      "events": 8,
-      "wins": 29,
-      "losses": 10,
+      "events": 9,
+      "wins": 33,
+      "losses": 12,
       "upsets": 7,
       "bestPlace": 1,
       "bestEvent": "3 times",
-      "avgPlace": 3.0,
+      "avgPlace": 2.9,
       "avgSeed": 4,
       "characters": [
         {
           "name": "Squirtle",
-          "usage": 71.0
+          "usage": 74.7
         },
         {
           "name": "Roy",
-          "usage": 24.6
+          "usage": 21.6
         },
         {
           "name": "Ivysaur",
-          "usage": 3.6
+          "usage": 3.1
         },
         {
           "name": "Other",
-          "usage": 0.7
+          "usage": 0.6
         }
       ],
       "notableWins": [
@@ -1194,6 +1194,305 @@
         }
       ],
       "results": [
+        {
+          "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+          "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+          "displaySeparately": false,
+          "date": "2026-12-06",
+          "seed": 1,
+          "place": 2,
+          "entrants": 22,
+          "sets": [
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a677-830447a40b63",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Round 2",
+              "opponent": "Smeag",
+              "opponentPlayerId": "312977",
+              "score": "3–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796592366,
+              "phaseOrder": null,
+              "roundOrder": 2,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Mr. Game & Watch",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a68f-de17eb56df57",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Quarter-Final",
+              "opponent": "EpicDVD",
+              "opponentPlayerId": "3990957",
+              "score": "3–0",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796594484,
+              "phaseOrder": null,
+              "roundOrder": 3,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Marth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Marth",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Marth",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a69b-ba559f6d5fba",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Semi-Final",
+              "opponent": "Iguana",
+              "opponentPlayerId": "264244",
+              "score": "3–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796597787,
+              "phaseOrder": null,
+              "roundOrder": 4,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a6a1-70fe322e9e0e",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Winners Final",
+              "opponent": "Mingudai",
+              "opponentPlayerId": "2503277",
+              "score": "2–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796599194,
+              "phaseOrder": null,
+              "roundOrder": 5,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Roy",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                },
+                {
+                  "game": 4,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                },
+                {
+                  "game": 5,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a6a3-40cf58f53cdd",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Losers Final",
+              "opponent": "Iguana",
+              "opponentPlayerId": "264244",
+              "score": "3–1",
+              "outcome": "win",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796605761,
+              "phaseOrder": null,
+              "roundOrder": 7,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "win"
+                },
+                {
+                  "game": 2,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Zero Suit Samus",
+                  "outcome": "win"
+                }
+              ]
+            },
+            {
+              "setId": "parry:montevideo-melee-monthly-2026-12-01a20afc:tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project:match:01a24cef-77cf-7fb9-a6a4-99e036bc899d",
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "phase": "Phase not recorded",
+              "round": "Grand Final",
+              "opponent": "Mingudai",
+              "opponentPlayerId": "2503277",
+              "score": "2–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": null,
+              "opponentSeed": null,
+              "isUpset": false,
+              "startedAt": 1796608397,
+              "phaseOrder": null,
+              "roundOrder": 6,
+              "bracketType": null,
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                },
+                {
+                  "game": 3,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 4,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "win"
+                },
+                {
+                  "game": 5,
+                  "character": "Squirtle",
+                  "opponentCharacter": "Fox",
+                  "outcome": "loss"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Roy": 1,
+            "Squirtle": 23
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2026-12-01a20afc/event/project",
+              "event": "Montevideo Melee Monthly 2026 #12 · Project +",
+              "date": "2026-12-06",
+              "seed": 1,
+              "place": 2,
+              "entrants": 22,
+              "characterCounts": {
+                "Roy": 1,
+                "Squirtle": 23
+              }
+            }
+          ]
+        },
         {
           "event": "Montevideo Melee Monthly 2026 #11 · Project +",
           "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/project",
