@@ -47,9 +47,6 @@ const nameOf=k=>k===ALL?tr('All characters','Todos los personajes'):labels[k]||k
 const MIN_GAMES_FOR_WINRATE=10;
 const view=document.querySelector('#view');
 const safe=v=>String(v).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-function tournamentLabel(highlight) {
- return [highlight.event, highlight.date].filter(Boolean).map(safe).join(' · ');
-}
 // The first four places are unique. After that each pair of tiers doubles in width.
 function placementTier(seed){
  if(!Number.isSafeInteger(seed)||seed<1)return null;
@@ -65,105 +62,79 @@ function notableSeedGap(own,other){
  const expected=placementTier(own),result=placementTier(other);
  return expected&&result&&expected.tier-result.tier>=2;
 }
-function winStory(win, tag) {
- const player = safe(tag), opponent = safe(win.opponent);
- const upset = notableSeedGap(win.own,win.seed);
- const subject = upset ? tr(`As seed #${win.own}, ${player}`, `Como seed #${win.own}, ${player}`) : player;
- const rival = upset ? tr(`#${win.seed} seed ${opponent}`, `${opponent}, seed #${win.seed},`) : opponent;
- const scores = win.scores.map(score => safe(score).replace('-', '–'));
- const sweep = scores.length === 1 && /^[2-9]–0$/.test(scores[0]);
- let action = sweep ? tr('swept','barrió a') : tr('beat','venció a');
- let result = scores.join(tr(' and ', ' y '));
- if (scores.length > 1 && win.title) {
-  action = tr('beat','venció a');
-  const last = scores.pop();
-  result = scores.join(tr(' and ', ' y ')) + tr(`, then won the deciding set ${last}`, ` y luego ganó el set decisivo ${last}`);
- }
- const reversals = win.reverseSweeps || [];
- if (reversals.length && win.scores.length === 1) {
-  action = tr('reverse swept', 'completó una barrida inversa ante');
- } else if (reversals.length) {
-  const setScores = win.scores.map((score, index) => reversals.includes(index)
-   ? tr(`a ${safe(score)} reverse sweep`, `una barrida inversa por ${safe(score)}`)
-   : safe(score));
-  result = setScores.map((score, i) => reversals.includes(i) ? tr('with ', 'con ') + score : score).join(tr(', then ', ' y luego '));
-  if (win.title) result += tr(' in the deciding set', ' en el set decisivo');
- }
- let stakes = '';
- if (win.title) stakes = win.scores.length === 1 ? tr(' in grand final to win the title', ' en la gran final para llevarse el título') : tr(' to take the title', ' para quedarse con el título');
- else if (win.cut) stakes = tr(` to secure a top-${win.cut} finish`, ` para asegurar su lugar en el top ${win.cut}`);
- else if (win.place === 1) stakes = tr(' on the way to the title', ' camino al título');
- else if (win.place && win.size) stakes = tr(` on the way to finishing #${win.place} in a field of ${win.size}`, ` camino al puesto #${win.place} entre ${win.size} participantes`);
-
- const context = [];
- if (win.rank) context.push(tr(`was #${win.rank} on the ${safe(win.season)} PR`, `ocupaba el puesto #${win.rank} en el PR ${safe(win.season)}`));
- else if (win.opponentPlace > 0 && win.opponentPlace <= 8 && win.size > win.opponentPlace) {
-  context.push(tr(`finished #${win.opponentPlace} out of ${win.size}`, `terminó en el puesto #${win.opponentPlace} entre ${win.size} participantes`));
- }
- const [wins, losses] = win.prior || [0, 0];
- if (losses && !wins) {
-  context.push(tr(`had won ${losses === 1 ? 'their only previous recorded meeting' : `all ${losses} of their previous recorded sets`}`, `había ganado ${losses === 1 ? 'el único cruce registrado entre ambos' : `los ${losses} cruces anteriores entre ambos`}`));
- } else if (losses > wins || (wins && wins - losses <= 2)) {
-  if (wins === losses) context.push(tr(`had split their previous ${2*wins} sets with ${player}`, `llegaba con el historial empatado ${wins}–${losses} frente a ${player}`));
-  else context.push(losses > wins
-   ? tr(`led their recorded head-to-head ${losses}–${wins} going into the set`, `llegaba con un historial de ${losses}–${wins} a favor frente a ${player}`)
-   : tr(`trailed ${player} ${losses}–${wins} going into the set`, `llegaba ${losses}–${wins} abajo en el historial frente a ${player}`));
- }
- const background = context.length ? ` ${opponent} ${context.join(tr(' and ', ' y '))}.` : '';
- return `<strong>${tournamentLabel(win)}</strong><br>${subject} ${action} ${rival} ${result}${stakes}.${background}`;
+const isSpanish=()=>window.i18n?.getLang()==='es';
+const SMALL_NUMBERS={en:['zero','one','two','three','four','five','six','seven','eight','nine'],es:['cero','una','dos','tres','cuatro','cinco','seis','siete','ocho','nueve']};
+function smallNumber(n,lang=isSpanish()?'es':'en'){return Number.isInteger(n)&&n>=0&&n<10?SMALL_NUMBERS[lang][n]:String(n);}
+// English article for a count: "an eight-set", "an 11-set".
+const countArticle=n=>/^(8|11|18|8\d)$/.test(String(n))?'an':'a';
+function ordinal(n){
+ if(isSpanish())return `${n}.º`;
+ const tens=n%100,last=n%10;
+ return n+(tens>=11&&tens<=13?'th':last===1?'st':last===2?'nd':last===3?'rd':'th');
 }
-function highlightList(player, id, character, columns = 6) {
- const lines = (player.highlights || []).map(win => {
-  if (win.kind === 'story') return winStory(win, player.tag);
-  if (win.kind === 'amateurTitles') {
-   if (win.count === 1) {
-    const event = tournamentLabel(win);
-    return tr(`Won the amateur bracket at ${event}`, `Ganó el cuadro amateur de ${event}`);
-   }
-   return tr(`Won ${win.count} amateur brackets`, `Ganó ${win.count} cuadros amateur`);
-  }
-  if (win.kind === 'appearances') {
-   const played = tr(`Played this character at ${win.count} recorded ${win.count === 1 ? 'event' : 'events'}`,
-             `Usó este personaje en ${win.count} ${win.count === 1 ? 'evento registrado' : 'eventos registrados'}`);
-   if (win.titles === 1) {
-    const event = safe(win.event) + (win.date ? ` (${safe(win.date)})` : '');
-    return played + tr(`, winning ${event}`, ` y ganó ${event}`);
-   }
-   return win.titles ? played + tr(`, winning ${win.titles} of them`, ` y ganó ${win.titles} de ellos`) : played;
-  }
-  if (win.kind === 'firstTopCut') {
-   if (win.size) {
-    const ordinal = ['1st','2nd','3rd','4th','5th','6th','7th','8th'][win.place - 1];
-    return tr(`First made top cut at ${safe(win.event)}, placing ${ordinal} of ${win.size}`,
-              `Llegó al top cut por primera vez en ${safe(win.event)}, donde quedó en el puesto ${win.place} de ${win.size}`) + ' · ' + safe(win.date);
-   }
-   return tr('First made top cut at', 'Llegó al top cut por primera vez en') + ' ' + tournamentLabel(win);
-  }
-  if (win.kind === 'best') {
-   const field = win.size ? tr(` of ${win.size}`, ` de ${win.size}`) : '';
-   const seed = win.startSeed > win.place ? tr(` (seed #${win.startSeed})`, ` (seed #${win.startSeed})`) : '';
-   return tr(`Placed #${win.place}${field} playing mostly ${safe(character)}`, `Puesto #${win.place}${field} usando principalmente a ${safe(character)}`) + seed + ' · ' + tournamentLabel(win);
-  }
-  const opponent = safe(win.opponent);
-  const upset = win.complete && notableSeedGap(win.own,win.seed);
-  let action;
-  if (upset) {
-   action = tr(`Upset ${opponent} (seed ${win.own} vs ${win.seed})`, `Venció a ${opponent} (seed ${win.own} vs ${win.seed})`);
-  } else if (win.complete) {
-   action = tr(`Beat ${opponent}`, `Venció a ${opponent}`);
-  } else {
-   const games = win.wins === 1 ? tr('game','partida') : tr('games','partidas');
-   action = tr(`Won ${win.wins} ${games} against ${opponent}`, `Ganó ${win.wins} ${games} contra ${opponent}`);
-  }
-  return [action, tournamentLabel(win)].filter(Boolean).join(' · ');
- });
- if (!lines.length && !player.profile) return '';
- const profileLink = player.profile
-  ? `<a class="highlight-profile" href="player.html?player=${encodeURIComponent(player.profile)}">${tr('See player profile','Ver perfil del jugador')}</a>`
-  : '';
- return `<tr class="character-highlights" id="${id}" hidden><td colspan="${columns}"><strong>${tr('Character highlights','Destacados del personaje')}</strong><ul>${lines.map(line=>`<li>${line}</li>`).join('')}</ul>${profileLink}</td></tr>`;
+const listFormats={en:new Intl.ListFormat('en',{type:'conjunction'}),es:new Intl.ListFormat('es',{type:'conjunction'})};
+function joinNames(items){return listFormats[isSpanish()?'es':'en'].format(items);}
+// Tidy shouted or badly spaced event names without touching short acronyms.
+function humanEventName(value){
+ const text=String(value||'').trim().replace(/\(\s+/g,'(').replace(/\s+\)/g,')').replace(/\s{2,}/g,' ');
+ const letters=text.replace(/[^A-Za-zÁÉÍÓÚÜÑáéíóúüñ]/g,'');
+ if(letters.length<8||letters!==letters.toUpperCase())return text;
+ return text.replace(/[A-Za-zÁÉÍÓÚÜÑáéíóúüñ]+/g,word=>word.length<=2?word:word[0]+word.slice(1).toLowerCase());
 }
-function eventDate(date){return formatDate(date);}
+const dash=score=>String(score).replace(/-/g,'–');
+// "3–2" won from behind means the player was down 0–2 first.
+function deficit(score){const losses=Number(String(score).split('–')[1]);return losses>0?`0–${losses}`:'';}
+function storyParts(win,tag){
+ const player=safe(tag),opponent=safe(win.opponent);
+ const upset=notableSeedGap(win.own,win.seed);
+ const subject=upset?tr(`Seeded ${ordinal(win.own)}, ${player}`,`Desde el seed ${win.own}, ${player}`):player;
+ const rival=upset?tr(`${ordinal(win.seed)}-seeded ${opponent}`,`${opponent} (seed ${win.seed})`):opponent;
+ const scores=(win.scores||[]).map(score=>dash(safe(score)));
+ const reversals=win.reverseSweeps||[];
+ const sweep=score=>/^[2-9]–0$/.test(score);
+ const fromBehind=(score,i)=>reversals.includes(i)&&deficit(score)?tr(`${score} from ${deficit(score)} down`,`${score} tras ir ${deficit(score)} abajo`):score;
+ let text,plainScore='';
+ if(scores.length<=1){
+  const score=scores[0]||'';
+  if(reversals.includes(0)&&deficit(score))text=tr(`came back from ${deficit(score)} down to beat ${rival} ${score}`,`remontó un ${deficit(score)} ante ${rival} y ganó ${score}`);
+  else if(sweep(score)){text=tr(`swept ${rival} ${score}`,`barrió a ${rival} ${score}`);plainScore=score;}
+  else text=tr(`beat ${rival} ${score}`.trim(),`venció a ${rival} ${score}`.trim());
+ }else{
+  const count=scores.length===2?tr('twice','dos veces'):tr(`${smallNumber(scores.length,'en')} times`,`${smallNumber(scores.length,'es')} veces`);
+  const allSweeps=scores.every(sweep);
+  if(!reversals.length&&scores.every(score=>score===scores[0])){
+   text=tr(`${allSweeps?'swept':'beat'} ${rival} ${count}, ${scores[0]} ${scores.length===2?'both times':'each time'},`,`${allSweeps?'barrió a':'venció a'} ${rival} ${count}, ${scores[0]} ${scores.length===2?'en ambas':'en todas'},`);
+  }else{
+   const parts=scores.map(fromBehind);
+   const last=parts.pop();
+   text=tr(`beat ${rival} ${count} (${parts.join(', ')}, then ${last})`,`venció a ${rival} ${count} (${parts.join(', ')} y luego ${last})`);
+  }
+ }
+ let stakes='';
+ if(win.title)stakes=scores.length<=1?tr(' in the grand final to win the title',' en la gran final para llevarse el título'):tr(' to take the title',' para quedarse con el título');
+ else if(win.place===1)stakes=tr(' on the way to the title',' camino al título');
+ else if(win.cut)stakes=tr(` to secure a top-${win.cut} finish`,` para asegurar su lugar en el top ${win.cut}`);
+ else if(win.place&&win.size)stakes=tr(` on the way to finishing ${ordinal(win.place)} of ${win.size}`,` camino al ${ordinal(win.place)} puesto entre ${win.size}`);
+ const [wins,losses]=win.prior||[0,0];
+ let streak='';
+ if(!wins&&losses>=2)streak=tr(`, snapping ${countArticle(losses)} ${smallNumber(losses,'en')}-set losing streak in the matchup`,`, cortando una racha de ${smallNumber(losses,'es')} derrotas ante ese rival`);
+ else if(!wins&&losses===1)streak=tr(', avenging a loss in their only previous meeting',' y se cobró la revancha del único cruce previo');
+ const notes=[];
+ if(win.rank)notes.push(tr(`${opponent} was #${win.rank} on the ${safe(win.season)} PR.`,`${opponent} era #${win.rank} en el PR ${safe(win.season)}.`));
+ else if(win.opponentPlace>0&&win.opponentPlace<=8&&win.size>win.opponentPlace&&!(win.title&&win.opponentPlace===2)){
+  notes.push(tr(`${opponent} finished ${ordinal(win.opponentPlace)} of ${win.size}.`,`${opponent} terminó ${ordinal(win.opponentPlace)} de ${win.size}.`));
+ }
+ if(wins&&losses>wins&&losses>=3)notes.push(tr(`${opponent} led their head-to-head ${losses}–${wins} going in.`,`${opponent} llegaba ganando el historial ${losses}–${wins}.`));
+ else if(wins&&wins===losses&&wins>=2)notes.push(tr(`They had split their previous ${2*wins} sets.`,`Llegaban con el historial empatado ${wins}–${losses}.`));
+ const plain=!!plainScore&&!upset&&!streak&&!notes.length&&!win.title;
+ return {subject,text,stakes,streak,notes,plain,score:plainScore,opponent};
+}
+function storySentence(parts){
+ const main=`${parts.subject} ${parts.text}${parts.stakes}${parts.streak}`.replace(/,$/,'')+'.';
+ return [main,...parts.notes].join(' ');
+}
+const cardDateFormats={en:new Intl.DateTimeFormat('en-US',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'}),es:new Intl.DateTimeFormat('es-UY',{day:'numeric',month:'short',year:'numeric',timeZone:'UTC'})};
+function eventDate(date){const day=formatDate(date);return day==='—'?day:cardDateFormats[isSpanish()?'es':'en'].format(new Date(day+'T00:00:00Z'));}
 function opponentMarkup(win, narrative){
  if(!win.opponent)return narrative;
  const profile=profileByTag.get(String(win.opponent).toLocaleLowerCase());
@@ -171,12 +142,29 @@ function opponentMarkup(win, narrative){
  return id?narrative.replaceAll(safe(win.opponent),`<a href="player.html?player=${encodeURIComponent(id)}">${safe(win.opponent)}</a>`):narrative;
 }
 function highlightNarrative(win,player,character){
- if(win.kind==='story')return opponentMarkup(win,winStory(win,player.tag).replace(/^<strong>.*?<\/strong><br>/,''));
- if(win.kind==='amateurTitles')return win.count===1?tr('Won an amateur bracket','Ganó un cuadro amateur'):`${tr('Won','Ganó')} ${win.count} ${tr('amateur brackets','cuadros amateur')}`;
- if(win.kind==='best')return tr(`Placed #${win.place}${win.size?` of ${win.size}`:''} playing mostly ${safe(character)}`,`Quedó #${win.place}${win.size?` de ${win.size}`:''} usando principalmente a ${safe(character)}`);
- if(win.kind==='firstTopCut')return tr(`First top cut at ${safe(win.event)}`,`Primer top cut en ${safe(win.event)}`);
- if(win.opponent){const opp=safe(win.opponent),action=win.complete?tr('Beat','Venció a'):tr(`Won ${win.wins||1} games against`,`Ganó ${win.wins||1} partidas contra`);return opponentMarkup(win,`${action} ${opp}`);}
+ if(win.kind==='story')return opponentMarkup(win,storySentence(storyParts(win,player.tag)));
+ if(win.kind==='amateurTitles')return win.count===1?tr('Won an amateur bracket.','Ganó un cuadro amateur.'):tr(`Won ${smallNumber(win.count,'en')} amateur brackets.`,`Ganó ${smallNumber(win.count,'es').replace(/^una$/,'un')} cuadros amateur.`);
+ if(win.kind==='best')return tr(`Finished ${ordinal(win.place)}${win.size?` of ${win.size}`:''}.`,`Terminó ${ordinal(win.place)}${win.size?` de ${win.size}`:''}.`);
+ if(win.kind==='firstTopCut')return tr(`First top cut at ${safe(humanEventName(win.event))}.`,`Primer top cut en ${safe(humanEventName(win.event))}.`);
+ if(win.opponent){const opp=safe(win.opponent),games=win.wins||1;return opponentMarkup(win,win.complete?tr(`Beat ${opp}.`,`Venció a ${opp}.`):tr(`Took ${games===1?'a game':`${smallNumber(games,'en')} games`} off ${opp}.`,`Le ganó ${games===1?'una partida':`${smallNumber(games,'es')} partidas`} a ${opp}.`));}
  return '';
+}
+// Several routine sweeps at one event read better as one line.
+function notableLines(wins,player,character){
+ const lines=[],merged=new Map();
+ for(const win of wins){
+  const parts=win.kind==='story'&&win.opponent?storyParts(win,player.tag):null;
+  if(!parts?.plain){lines.push(highlightNarrative(win,player,character));continue;}
+  const key=parts.score+'\u0000'+parts.stakes;
+  if(!merged.has(key)){merged.set(key,{parts,wins:[]});lines.push(merged.get(key));}
+  merged.get(key).wins.push(win);
+ }
+ return lines.map(line=>{
+  if(typeof line==='string')return line;
+  if(line.wins.length===1)return opponentMarkup(line.wins[0],storySentence(line.parts));
+  const names=joinNames(line.wins.map(win=>opponentMarkup(win,safe(win.opponent))));
+  return tr(`${line.parts.subject} swept ${names} ${line.parts.score}${line.parts.stakes}.`,`${line.parts.subject} barrió a ${names} ${line.parts.score}${line.parts.stakes}.`);
+ });
 }
 function highlightContent(player,id,character){
  const facts=player.highlights||[];
@@ -185,11 +173,11 @@ function highlightContent(player,id,character){
  const tiles=[];
  if(appearances?.count!=null)tiles.push(`<div class="highlight-stat"><small>${tx('eventsPlayed','Events played','Eventos jugados')}</small><strong>${appearances.count}</strong></div>`);
  if(appearances?.titles!=null)tiles.push(`<div class="highlight-stat"><small>${tx('eventsWon','Events won','Eventos ganados')}</small><strong>${appearances.titles}</strong></div>`);
- if(first)tiles.push(`<div class="highlight-stat highlight-first"><small>${tx('firstTopCut','First top cut','Primer top cut')}</small><strong>${safe(first.event||'')}</strong>${first.date?`<small>${eventDate(first.date)}</small>`:''}</div>`);
+ if(first)tiles.push(`<div class="highlight-stat highlight-first"><small>${tx('firstTopCut','First top cut','Primer top cut')}</small><strong>${safe(humanEventName(first.event||''))}</strong>${first.date?`<small>${eventDate(first.date)}</small>`:''}</div>`);
  const wins=facts.filter(x=>['story','win','best','amateurTitles'].includes(x.kind));
  const groupedWins=new Map();
  wins.forEach((win,index)=>{
-  const event=win.event||(win.kind==='amateurTitles'?tr('Amateur brackets','Cuadros amateur'):tx('tournamentResult','Tournament result','Resultado del torneo'));
+  const event=(win.event&&humanEventName(win.event))||(win.kind==='amateurTitles'?tr('Amateur brackets','Cuadros amateur'):tx('tournamentResult','Tournament result','Resultado del torneo'));
   const key=`${win.event||`${event}#${index}`}\u0000${win.date||''}`;
   if(!groupedWins.has(key))groupedWins.set(key,{event,date:win.date,key:win.key,wins:[],places:[]});
   const group=groupedWins.get(key);group.wins.push(win);if(Number(win.place)>0)group.places.push(Number(win.place));
@@ -200,7 +188,7 @@ function highlightContent(player,id,character){
   const place=group.places.length?Math.min(...group.places):0;
   const placeLabel=place?(window.i18n?.getLang()==='es'?`${place}.º`:`${place}${place===1?'st':place===2?'nd':place===3?'rd':'th'}`):'';
   const placeClass=place===1?'rank-gold':place===2?'rank-silver':place===3?'rank-bronze':'';
-  const lines=group.wins.map(win=>`<li>${highlightNarrative(win,player,character)}</li>`).join('');
+  const lines=notableLines(group.wins,player,character).map(line=>`<li>${line}</li>`).join('');
   return `<article class="notable-win">${placeLabel?`<span class="placement-badge ${placeClass}">${placeLabel}</span>`:''}<div><strong>${eventName}</strong>${group.date?`<small>${eventDate(group.date)}</small>`:''}<ul class="notable-win-lines">${lines}</ul></div></article>`;
  }).join('');
  const profile=player.profile?`<a class="highlight-profile secondary-button" href="player.html?player=${encodeURIComponent(player.profile)}#characters">${tr('See player profile','Ver perfil del jugador')}</a>`:'';
@@ -574,10 +562,13 @@ function playerSpotlightFacts(player,character,characterKey){
    const prefix=day==='—'?'':spotlightDateFormats[index].format(new Date(day+'T00:00:00Z'))+' · ';
    return {long:prefix+long,short:prefix+short};
   };
-  facts.push({id,priority,game:player.game,en:forms(0,en,shortEn),es:forms(1,es,shortEs)});
+  facts.push({id,priority,game:player.game,key:`${day}|${factSubject}`,en:forms(0,en,shortEn),es:forms(1,es,shortEs)});
  }
+ // One fact per opponent per day, so a single set is not retold three ways.
+ let factSubject='';
  for(const h of player.highlights||[]){
-  const {opponent:opp,event,date}=h;
+  const {opponent:opp,date}=h,event=h.event&&humanEventName(h.event);
+  factSubject=opp?'vs '+opp:h.kind;
   if(h.kind==='story'&&opp){
    const scores=h.scores||[],score=scores[0]||'';
    const reverse=scores[h.reverseSweeps?.[0]];
@@ -589,7 +580,7 @@ function playerSpotlightFacts(player,character,characterKey){
     const veces=scores.length===2?'dos veces':`${scores.length} veces`;
     const en=`${tag} upsets ${opp} ${count} with ${character}`;
     const es=`${tag} da la sorpresa ${veces} ante ${opp} con ${character}`;
-    const streakEn=losses>=2?`, ending a ${losses}-set losing streak against them`:'';
+    const streakEn=losses>=2?`, ending ${countArticle(losses)} ${losses}-set losing streak against them`:'';
     const streakEs=losses>=2?` y corta una racha de ${losses} derrotas ante ese rival`:'';
     const shortEn=en+' at one event'+streakEn+'.',shortEs=es+' en un torneo'+streakEs+'.';
     add('repeat-wins',3,date,event?`${en} at ${event}${streakEn}.`:shortEn,
@@ -602,7 +593,7 @@ function playerSpotlightFacts(player,character,characterKey){
     const result=score?' '+score:'';
     const action=reversal?'reverse sweeps':beat;
     const seeds=upset?` (seed #${h.own})`:'',opponentSeed=upset?` (#${h.seed})`:'';
-    const en=`${tag}${seeds} ${action} ${opp}${opponentSeed}${result} with ${character}, ending a ${losses}-set losing streak against them.`;
+    const en=`${tag}${seeds} ${action} ${opp}${opponentSeed}${result} with ${character}, ending ${countArticle(losses)} ${losses}-set losing streak against them.`;
     const es=`${tag}${seeds} ${reversal?'remonta ante':upset?'da la sorpresa ante':'vence a'} ${opp}${opponentSeed}${result} con ${character} y corta una racha de ${losses} derrotas ante ese rival.`;
     add(reversal?'comeback':'breakthrough',3,date,en,es,
      `After ${losses} losses to ${opp}, ${tag} ${action} them${result} with ${character}.`,
@@ -666,8 +657,9 @@ function playerSpotlightFacts(player,character,characterKey){
    if(picks.length)titleFact(` ${tag} also holds titles with ${titleLists.en.format(picks)}.`,` También suma títulos con ${titleLists.es.format(picks)}.`);
    if(!games.length&&!picks.length)titleFact();
   }
+  factSubject='pick';
   if(h.pickEvent){
-   const pick=h.pickEvent;
+   const pick={...h.pickEvent,event:humanEventName(h.pickEvent.event)};
    const otherPicks=new Set(pick.others);
    const others=[...new Set([...(player.others||[]).filter(name=>otherPicks.has(name)),...otherPicks])].slice(0,2);
    const en=`${tag} plays ${character} at ${pick.event}`,es=`${tag} juega con ${character} en ${pick.event}`;
@@ -677,8 +669,10 @@ function playerSpotlightFacts(player,character,characterKey){
    add('event-pick',1,date,`${tag} plays ${character} at ${event}.`,`${tag} juega con ${character} en ${event}.`);
   }
  }
+ factSubject='recorded';
  if(formatDate(player.date)!=='—')add('recorded-pick',0.5,player.date,`${tag} plays ${character}.`,`${tag} juega con ${character}.`);
- return facts;
+ const seen=new Set();
+ return facts.filter(fact=>!seen.has(fact.key)&&seen.add(fact.key)).map(({key,...fact})=>fact);
 }
 function spotlightFact(character,topPlayers,items,activeGame=''){
  if(!character)return [];
@@ -709,6 +703,7 @@ function spotlightFact(character,topPlayers,items,activeGame=''){
  return facts;
 }
 window.CharactersLeaderboard.spotlightFacts=spotlightFact;
+Object.assign(window.CharactersLeaderboard,{playerSpotlightFacts,highlightContent,notableLines,storySentence:(win,tag)=>storySentence(storyParts(win,tag)),humanEventName,eventDate});
 window.CharactersLeaderboard.spotlightFactCopy=spotlightFactCopy;
 window.CharactersLeaderboard.chooseSpotlightFact=chooseSpotlightFact;
 window.CharactersLeaderboard.spotlightFactForLoad=spotlightFactForLoad;
