@@ -332,11 +332,15 @@
           <button type="button" class="mobile-lang-btn ${currentLang === 'es' ? 'active' : ''}" data-lang="es">ES</button>
         </div>
       </div>
+
+      <div class="mobile-menu-section" id="mobile-app-section" style="margin-bottom: 12px;" hidden></div>
     `;
 
     sheet.innerHTML = html;
     document.body.appendChild(sheet);
     loadHubBadges(hubs);
+    // Install / notifications rows, filled in by js/pwa.js when they apply.
+    if (window.pfuyApp && window.pfuyApp.render) window.pfuyApp.render();
 
     // Event listeners inside menu
     const closeBtn = document.getElementById('mobile-menu-close-btn');
@@ -603,6 +607,9 @@
 
     const drawer = document.getElementById('mobile-search-drawer');
     if (drawer) drawer.remove();
+
+    const appHint = document.getElementById('app-install-hint');
+    if (appHint) appHint.remove();
   }
 
   const mobileQuery = window.matchMedia ? window.matchMedia('(max-width: 640px)') : null;

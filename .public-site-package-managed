@@ -1,6 +1,10 @@
 Managed by scripts/package_public_site.py
 Output: build\public-site
 Files:
+assets/app/apple-touch-icon.png
+assets/app/badge-96.png
+assets/app/icon-192.png
+assets/app/icon-512.png
 assets/hubs/melee.webp
 assets/hubs/project-plus.webp
 assets/hubs/rivals-2.webp
@@ -3103,6 +3107,7 @@ js/players.js
 js/pr-badges.js
 js/profile-characters.js
 js/profile-ranking-history.js
+js/pwa.js
 js/ranking-diagnostic.js
 js/ranking-event-order.js
 js/ranking-explorer-engine.js
@@ -3120,8 +3125,11 @@ js/site-footer.js
 js/theme.js
 js/tiermaker.js
 js/weighted-leaderboard.js
+manifest.webmanifest
 player.html
 players.html
+push-config.json
 ranking-creator.html
 ranking.html
 rankings.html
+sw.js
