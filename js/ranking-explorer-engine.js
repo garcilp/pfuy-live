@@ -121,8 +121,10 @@
     settings.startDate = String(settings.startDate || '');
     settings.endDate = String(settings.endDate || '');
     // Amateur brackets can share a tournament with the main event, but their
-    // finishes should not count as competitive placements.
-    const placements = (gameData.placements || []).filter(p => p.playerId && p.eventId && p.placement > 0 && !isAmateurPlacement(p));
+    // finishes should not count as competitive placements. Entrants DQ'd out
+    // of every set keep a start.gg standing but never played, so they count
+    // neither as attending the event nor as placing in it.
+    const placements = (gameData.placements || []).filter(p => p.playerId && p.eventId && p.placement > 0 && !isAmateurPlacement(p) && !isDisqualified(p));
     const sets = (gameData.sets || []).filter(s => s.winnerId && s.loserId && s.eventId);
     const events = new Map();
     for (const p of placements) {
@@ -345,7 +347,43 @@
     return { systems, eligible: cohort.length, players: active.size, minEvents: settings.minEvents, eventCount: periodEvents.length, ...(explainIds.length?{explain:explains[explainIds[0]],explains}:{}) };
   }
 
-  const api = { SYSTEMS, DEFAULTS, tierIndex, consistencyOnPar, consistencyScore, percentileAgainst, placementPoints, qualityWinScore, normalizeWeights, migrateRetiredSof, weightedPercentile, calculate };
+  // The Explorer's default Overall configuration. Overperformance is available
+  // but disabled by default (weight 0).
+  const DEFAULT_WEIGHTS = { skill: 45, placements: 20, quality_wins: 25, overperformance: 0, consistency: 10 };
+
+  // Builds the Explorer leaderboard from a calculate() result: per-system
+  // competition ranks by raw score, the weighted-percentile Overall score and
+  // its competition rank. Shared by the Explorer UI and the impact exporter.
+  function leaderboard(result, weights = DEFAULT_WEIGHTS, enabled = SYSTEMS.filter(id => Number(weights[id]) > 0)) {
+    const active = SYSTEMS.filter(id => enabled.includes(id));
+    const ids = Object.keys(result?.systems?.skill || {});
+    const totalWeight = active.reduce((sum, id) => sum + (Number(weights[id]) || 0), 0);
+    const rankMaps = Object.fromEntries(SYSTEMS.map(sys => {
+      const scores = ids.map(id => ({ id, value: result.systems[sys]?.[id]?.rawScore ?? 0 })).sort((a, b) => b.value - a.value);
+      const map = new Map();
+      let previous = null, rank = 0;
+      scores.forEach((row, index) => { if (index === 0 || row.value !== previous) rank = index + 1; map.set(row.id, rank); previous = row.value; });
+      return [sys, map];
+    }));
+    const rows = ids.map(id => {
+      const scores = Object.fromEntries(SYSTEMS.map(sys => {
+        const score = result.systems[sys]?.[id] || { rawScore: 0, percentile: 0 };
+        return [sys, { ...score, rank: rankMaps[sys].get(id) ?? null }];
+      }));
+      const overall = active.reduce((sum, sys) => sum + scores[sys].percentile * (Number(weights[sys]) || 0), 0) / Math.max(1, totalWeight);
+      return { id, overall, scores };
+    });
+    rows.sort((a, b) => b.overall - a.overall || b.scores.skill.rawScore - a.scores.skill.rawScore || a.id.localeCompare(b.id));
+    let priorOverall = null, overallRank = 0;
+    rows.forEach((row, index) => {
+      if (index === 0 || row.overall !== priorOverall) overallRank = index + 1;
+      row.overallRank = active.length === 1 ? row.scores[active[0]].rank : overallRank;
+      priorOverall = row.overall;
+    });
+    return rows;
+  }
+
+  const api = { SYSTEMS, DEFAULTS, DEFAULT_WEIGHTS, leaderboard, tierIndex, consistencyOnPar, consistencyScore, percentileAgainst, placementPoints, qualityWinScore, normalizeWeights, migrateRetiredSof, weightedPercentile, calculate };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else root.RankingExplorerEngine = api;
 })(typeof window !== 'undefined' ? window : globalThis);

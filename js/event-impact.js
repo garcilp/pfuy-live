@@ -1,8 +1,8 @@
-const impactState = { data: null, slug: '', game: '', metric: 'braacket', expanded: new Map(), loadPromise: null };
+const impactState = { data: null, slug: '', game: '', metric: 'overall', expanded: new Map(), loadPromise: null };
+// Matches the Ranking Explorer's default systems (scripts/build-ranking-impact.js).
 const impactMetricKeys = {
-  braacket: 'impact.trueskill',
-  glicko2: 'rankings.subtab.glicko2', sof: 'rankings.subtab.sof',
-  quality_wins: 'rankings.subtab.qualityWins', loss_quality: 'rankings.subtab.lossQuality'
+  overall: 'impact.overall', skill: 'impact.system.skill', placements: 'impact.system.placements',
+  quality_wins: 'impact.system.qualityWins', consistency: 'impact.system.consistency'
 };
 const impactText = (key, params) => window.i18n.t(key, params);
 let impactAvailabilityPromise;
@@ -36,7 +36,7 @@ async function ensureRankingImpactLoaded() {
       const data = await response.json();
       const games = [...new Set((currentEvent.subEvents || []).map(s => s.gameSlug))].filter(g => data[g]);
       if (!games.length) throw new Error(impactText('impact.unavailable'));
-      Object.assign(impactState, { data, games, game: games[0], metric: 'braacket' });
+      Object.assign(impactState, { data, games, game: games[0], metric: 'overall' });
       renderRankingImpact();
     } catch (error) {
       const host = document.getElementById('event-impact');
@@ -47,7 +47,10 @@ async function ensureRankingImpactLoaded() {
 }
 
 function impactURL(player) {
-  const query = new URLSearchParams({ section: 'systems', game: impactState.game, system: impactState.metric, event: impactState.slug });
+  // Opens the Ranking Explorer as it stood after this event; a system tab
+  // shows that system alone.
+  const query = new URLSearchParams({ section: 'systems', system: 'explorer', game: impactState.game, event: impactState.slug });
+  if (impactState.metric !== 'overall') query.set('xs', impactState.metric);
   if (player) query.set('player', player);
   return 'rankings.html?' + query;
 }
@@ -112,7 +115,7 @@ function eventCharacterIcon(playerId) {
 
 function impactRow(p, { detail = '', played = false } = {}) {
   const icon = eventCharacterIcon(p.id);
-  const avatar = `<span aria-hidden="true" class="rank-avatar">${esc(Array.from(p.tag)[0] || '?')}${icon ? `<img src="${esc(icon)}" alt="" loading="lazy" onerror="this.remove()">` : ''}</span>`;
+  const avatar = `<span aria-hidden="true" class="rank-avatar">${esc(Array.from(p.tag)[0] || '?')}${icon ? `<img src="${esc(icon)}" alt="" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : ''}</span>`;
   const score = p.scoreDelta == null ? '' : impactText('impact.score', { n: (p.scoreDelta > 0 ? '+' : '') + p.scoreDelta.toLocaleString(lang() ? 'es-UY' : 'en-US') });
   const rankText = played ? `<span class="impact-rank-pair mono">${p.before ? '#' + p.before : '–'} → ${p.after ? '#' + p.after : '–'}</span>` : `<span class="impact-rank mono" title="${esc(score)}">${impactPill(p.after)}</span>`;
   return `<a class="impact-row ${played ? 'impact-row-played' : ''}" data-diagnostic aria-description="${esc(score)}" href="${esc(impactURL(p.id))}"><span class="impact-identity">${avatar}<strong title="${esc(p.tag)}">${esc(p.tag)}</strong>${detail ? `<small>${esc(detail)}</small>` : ''}</span><span class="impact-rank-side">${rankText}${impactDelta(p)}</span></a>`;

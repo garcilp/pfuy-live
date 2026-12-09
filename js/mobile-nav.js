@@ -18,7 +18,7 @@
     const isHome = pathname.endsWith('index.html') || pathname === '/' || pathname === '';
     const isPlayers = pathname.includes('players.html');
     const isEvents = pathname.includes('events.html');
-    const isRankings = pathname.includes('rankings.html') || pathname.includes('ranking.html');
+    const isRankings = pathname.includes('rankings.html') || pathname.includes('ranking.html') || pathname.includes('ranking-creator.html');
 
     // 1. Setup Top Bar Actions (Search + Menu)
     setupTopBar(isHome);
@@ -318,18 +318,19 @@
 
   async function loadHubBadges(hubs) {
     try {
-      const [playersRes, eventsRes] = await Promise.all([
-        fetch('data/profiles/index.json', { cache: 'no-store' }),
-        fetch('data/events-index.json', { cache: 'no-store' })
-      ]);
-      if (!playersRes.ok || !eventsRes.ok) return;
-      const [players, events] = await Promise.all([playersRes.json(), eventsRes.json()]);
+      const data = window.SiteData;
+      if (!data) return;
+      const [players, events] = await Promise.all([data.loadPlayers(), data.loadEvents()]);
+      const { playersByGame } = data.computeCounts(players, events);
       const today = new Date().toISOString().slice(0, 10);
       const hubStats = new Map();
-      hubs.forEach(hub => {
-        const count = players.filter(p => (p.games || []).some(g => (g.slug || g.id) === hub.slug)).length;
+      const renderHubCounts = () => hubs.forEach(hub => {
         const countEl = document.querySelector(`[data-hub-count="${hub.slug}"]`);
-        if (countEl) countEl.textContent = `${Math.floor(count / 5) * 5}+ players`;
+        if (countEl) countEl.textContent = t('menu.hubPlayers', '{n} players').replace('{n}', window.i18n?.formatNumber ? window.i18n.formatNumber(playersByGame[hub.slug] || 0) : (playersByGame[hub.slug] || 0));
+      });
+      renderHubCounts();
+      window.i18n?.onChange?.(renderHubCounts);
+      hubs.forEach(hub => {
         const gameEvents = events.filter(event => (event.gameSlug || '').toLowerCase() === hub.slug);
         const hasUpcoming = gameEvents.some(event => {
           const takenPlace = event.hasTakenPlace !== undefined

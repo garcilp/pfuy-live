@@ -214,7 +214,7 @@ function render() {
       ? games.find(game => (game.slug || game.id) === selectedGame)
       : null;
     const stockIcon = (selectedGameData || mostPlayedGame)?.mostPlayedCharacterIcon || '';
-    const picture = p.photo || `assets/players/${entry.playerId}.png`;
+    const picture = p.photo || '';
     const avatarImage = p.photo || (selectedGame ? stockIcon : (stockIcon || picture));
     const playerTag = p.tag || entry.tag;
     let miniBadgesHtml = '';

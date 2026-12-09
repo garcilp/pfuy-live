@@ -88,8 +88,16 @@ const stock = (g, name) => {
   const cslug = charStockSlug(name);
   return `<span class="stock" title="${esc(name)}" role="img" aria-label="${esc(name)}"><i>${esc(name ? name[0] : '?')}</i><img src="assets/renders/${esc(gslug)}/stocks/${esc(cslug)}.webp" alt="" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(gslug)}/stocks/other.webp';}else{this.remove();}"></span>`;
 };
-const pts = p => (p.points !== null && p.points !== undefined && !Number.isNaN(Number(p.points)))
-  ? `<span class="pts mono">${Number(p.points).toLocaleString('en-US', { minimumFractionDigits: 0, maximumFractionDigits: 4 })} pts</span>`
+// Every player in one ranking shows points with the same precision: the most decimals any
+// of them needs, capped at two (92.27 · 93.00, not 92.27 · 93).
+let pointsDigits = 0;
+const hasPoints = p => p.points !== null && p.points !== undefined && p.points !== '' && !Number.isNaN(Number(p.points));
+function setPointsPrecision(players) {
+  pointsDigits = Math.min(2, Math.max(0, ...(players || []).filter(hasPoints)
+    .map(p => ((String(Number(p.points)).split('.')[1]) || '').length)));
+}
+const pts = p => hasPoints(p)
+  ? `<span class="pts mono">${window.i18n?.formatPoints ? window.i18n.formatPoints(p.points, pointsDigits) : Number(p.points).toFixed(pointsDigits)} pts</span>`
   : '';
 
 function decodeCommunityPayload(base64Str) {
@@ -182,6 +190,7 @@ async function render(r) {
 
   document.title = `${r.title} · ${isCommunity ? (isEs ? 'Ranking Comunitario' : 'Community Ranking') : 'Platfighters.uy'}`;
   const players = [...(r.players || [])].sort((a, b) => a.placement - b.placement);
+  setPointsPrecision(players);
   const mains = p => p.mains && p.mains.length ? `<div class="stocks">${p.mains.map(m => stock(r.game, m)).join('')}</div>` : '';
   const real = p => p.realName ? `<div class="muted" style="font-size:15px">${esc(p.realName)}</div>` : '';
   const win = w => `<div>${esc(w.opponent)} <span class="muted">· ${w.times > 1 ? (isEs ? w.times + ' veces' : w.times + ' times') : esc(w.tournament || '')}</span></div>`;
@@ -314,6 +323,24 @@ async function render(r) {
   }
 
   $('#col').innerHTML = finalHtml;
+  trackCurrentEntry();
+}
+
+// Highlight the player being read in the sticky index (desktop), so the left column doubles as a progress marker.
+let entryObserver = null;
+function trackCurrentEntry() {
+  if (entryObserver) entryObserver.disconnect();
+  if (!('IntersectionObserver' in window)) return;
+  const links = new Map([...document.querySelectorAll('#side-players .jump')].map(a => [a.getAttribute('href').slice(1), a]));
+  entryObserver = new IntersectionObserver(entries => {
+    entries.forEach(entry => {
+      if (!entry.isIntersecting) return;
+      links.forEach(link => link.classList.remove('is-current'));
+      const link = links.get(entry.target.id);
+      if (link) link.classList.add('is-current');
+    });
+  }, { rootMargin: '-30% 0px -60% 0px' });
+  document.querySelectorAll('#col [id^="p-"]').forEach(el => entryObserver.observe(el));
 }
 
 if (window.i18n && window.i18n.onChange) {

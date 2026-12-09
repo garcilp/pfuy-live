@@ -42,10 +42,36 @@
   --game-ultimate: #E9A1B0;
   --game-melee: #E9B58E;
   --game-rivals-of-aether: #94C9B2;
+  /* Head-to-head player colours: each theme keeps both readable on its own surfaces. */
+  --player-a: #9FD6FF;
+  --player-b: #F5C542;
+  --on-player: #071024;
+
+  /* Opaque surfaces by role. Every theme defines these, so anything that must not
+     show the page through it (sheets, menus, table headers, tier rows) follows the theme. */
+  --surface-1: #0F1830;        /* opaque card or panel on the page */
+  --surface-2: #172342;        /* card inside a sheet, hover, inner tiles */
+  --surface-sheet: #0F1830;    /* modals, bottom sheets, menus, popovers */
+  --surface-header: #131E3B;   /* table header strips */
+  --border-1: #2A3A63;         /* border on opaque surfaces */
+  --scrim: rgba(5, 11, 31, .78); /* behind text placed on images */
+  --shadow-strong: rgba(0, 0, 0, .55);
+  --hero-art-filter: none;     /* recolours the navy hero artwork */
+  --success: var(--rank-up);
+  --danger: var(--rank-down);
 
   /* Legacy variable compatibility aliases */
   --blue: #0038A8;
   --sky: var(--accent);
+  --primary: var(--accent);
+  --panel: var(--surface-1);
+  --text-muted: var(--muted);
+  --text-dim: color-mix(in srgb, var(--muted) 75%, var(--bg));
+  --surface-glass: var(--glass-fill);
+  --surface-glass-hover: color-mix(in srgb, var(--text) 16%, transparent);
+  --border-glass: var(--glass-border);
+  --bg-glass: color-mix(in srgb, var(--surface-sheet) 90%, transparent);
+  --glass-bg: color-mix(in srgb, var(--text) 4%, transparent);
 }
 
 [data-theme='daylight'] {
@@ -66,6 +92,9 @@
   --silver: #5F6B7C;
   --bronze: #9A5A1E;
   --behind: #8A3A12;
+  --player-a: #0050C8;
+  --player-b: #8A6508;
+  --on-player: #FFFFFF;
   --glass-fill: rgba(255, 255, 255, .55);
   --glass-border: rgba(255, 255, 255, .85);
   --glass-highlight: rgba(255, 255, 255, .90);
@@ -81,6 +110,14 @@
   --ui-divider: color-mix(in srgb, var(--text) 8%, transparent);
   --ui-control-fill: color-mix(in srgb, var(--text) 8%, transparent);
   --ui-control-border: color-mix(in srgb, var(--text) 18%, transparent);
+  --surface-1: #FFFFFF;
+  --surface-2: #F3F7FF;
+  --surface-sheet: #EAF2FF;
+  --surface-header: #E1EAF8;
+  --border-1: #A8B7D2;
+  --scrim: rgba(234, 242, 255, .82);
+  --shadow-strong: rgba(11, 22, 51, .22);
+  --hero-art-filter: saturate(.85) brightness(1.25);
 }
 
 /* Shared Liquid Glass scrollbars; colors follow the active theme accent. */
@@ -143,6 +180,8 @@
   --gold: #FFD84D;
   --silver: #E6EBF2;
   --bronze: #FF9F52;
+  --player-a: #BFE6FF;
+  --player-b: #FFD84D;
   --glass-fill: #0A0A0A;
   --glass-border: rgba(255, 255, 255, .80);
   --glass-highlight: rgba(255, 255, 255, 0);
@@ -158,14 +197,38 @@
   --ui-divider: color-mix(in srgb, var(--text) 45%, transparent);
   --ui-control-fill: color-mix(in srgb, var(--text) 12%, transparent);
   --ui-control-border: color-mix(in srgb, var(--text) 80%, transparent);
+  --surface-1: #000000;
+  --surface-2: #0A0A0A;
+  --surface-sheet: #000000;
+  --surface-header: #000000;
+  --border-1: #FFFFFF;
+  --scrim: rgba(0, 0, 0, .86);
+  --shadow-strong: rgba(0, 0, 0, 0);
+  --hero-art-filter: grayscale(1) brightness(.55);
 }
 
+/* OLED black: true black everywhere, so unlit pixels stay off. Surfaces are black or
+   near-black greys; the glows and glass tints are switched off. */
 [data-theme='oled-black'] {
   --bg: #000000;
-  --glow-1: rgba(0, 56, 168, .38);
-  --glow-2: rgba(245, 197, 66, .10);
-  --glow-3: rgba(120, 190, 255, .16);
-  --glass-shadow: rgba(0, 0, 0, .60);
+  --glow-1: rgba(0, 0, 0, 0);
+  --glow-2: rgba(0, 0, 0, 0);
+  --glow-3: rgba(0, 0, 0, 0);
+  --line: rgba(255, 255, 255, .16);
+  --glass-fill: rgba(255, 255, 255, .045);
+  --glass-border: rgba(255, 255, 255, .16);
+  --glass-highlight: rgba(255, 255, 255, .18);
+  --glass-shadow: rgba(0, 0, 0, 0);
+  --sheen-a: rgba(255, 255, 255, .05);
+  --sheen-b: rgba(255, 255, 255, 0);
+  --surface-1: #000000;
+  --surface-2: #121212;
+  --surface-sheet: #000000;
+  --surface-header: #0B0B0B;
+  --border-1: #2E2E2E;
+  --scrim: rgba(0, 0, 0, .82);
+  --shadow-strong: rgba(0, 0, 0, 0);
+  --hero-art-filter: grayscale(1) brightness(.5);
 }
 
 [data-theme='dusk'] {
@@ -179,6 +242,16 @@
   --on-accent: #1B0F3D;
   --silver: #D4CCE6;
   --bronze: #E0904F;
+  --player-a: #FF8FD0;
+  --player-b: #FFC861;
+  --on-player: #1B0F3D;
+  --surface-1: #24154F;
+  --surface-2: #2F1D63;
+  --surface-sheet: #22134B;
+  --surface-header: #2A1959;
+  --border-1: #4A3584;
+  --scrim: rgba(27, 15, 61, .8);
+  --hero-art-filter: hue-rotate(58deg) saturate(.9);
 }
 
 [data-theme='yerba'] {
@@ -192,6 +265,15 @@
   --on-accent: #06201A;
   --silver: #C9D6D0;
   --bronze: #D08A4A;
+  --player-a: #8CF0C8;
+  --player-b: #F5C542;
+  --on-player: #06201A;
+  --surface-1: #0A2B23;
+  --surface-2: #10372D;
+  --surface-sheet: #08271F;
+  --surface-header: #0D3128;
+  --border-1: #22574A;
+  --scrim: rgba(6, 32, 26, .8);
 }
 
 [data-theme] { --rank-band: var(--accent); }
@@ -211,9 +293,23 @@
 }
 
 /* High contrast specific link underlines and focus outline */
-[data-theme='high-contrast'] a:not(.brand):not(.btn):not(.lang-btn) {
+/* Underline inline text links only. Links that wrap cards, art, big numbers or block
+   content keep their own affordance (border/outline) and get an underline on hover/focus. */
+[data-theme='high-contrast'] a:not(.brand, .btn, .lang-btn, :has(div, img, svg, picture, h1, h2, h3, h4, p, strong, b, .val, .rec), .event-podium-card a, .card a, .tile a, h1 a, h2 a, .topbar nav a, .mobile-bottom-bar a, a.tab) {
   text-decoration: underline;
 }
+[data-theme='high-contrast'] a:hover,
+[data-theme='high-contrast'] a:focus-visible,
+[data-theme='high-contrast'] .topbar nav a[aria-current] {
+  text-decoration: underline;
+}
+/* Keep character renders visible on Characters' Most played cards: scrim only behind the text. */
+[data-theme='high-contrast'] .characters-page .browse-top-card::before {
+  background: linear-gradient(0deg, #000 0%, rgba(0, 0, 0, .82) 42%, transparent 72%);
+  backdrop-filter: none;
+  -webkit-backdrop-filter: none;
+}
+[data-theme='high-contrast'] .characters-page .browse-top-card .browse-watermark.is-hires-render { opacity: .85; }
 [data-theme='high-contrast'] :focus-visible {
   outline: 3px solid var(--accent) !important;
   outline-offset: 2px !important;
@@ -284,6 +380,27 @@
 
 .theme-dropdown.open {
   display: flex;
+}
+
+/* Docked in the header next to EN/ES: same height as the language pill, menu opens downwards.
+   The header is raised above the page so the open menu is not covered by later panels. */
+.topbar:has(.theme-selector-container.is-docked) { z-index: 80; }
+.theme-selector-container.is-docked {
+  position: relative;
+  bottom: auto;
+  right: auto;
+  z-index: 60;
+}
+.theme-selector-container.is-docked .theme-toggle-btn {
+  min-height: 34px;
+  padding: 0 12px;
+  font-size: var(--fs-xs);
+}
+.theme-selector-container.is-docked .theme-toggle-btn:hover { transform: none; }
+.theme-selector-container.is-docked .theme-dropdown {
+  position: absolute; /* .glass would otherwise put it back in the header's flow */
+  top: calc(100% + 10px);
+  bottom: auto;
 }
 
 .theme-option {

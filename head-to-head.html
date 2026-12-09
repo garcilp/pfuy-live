@@ -11,8 +11,11 @@
 (function(){var t=null;try{t=localStorage.getItem('pfuy-theme')}catch(e){}if(!t){if(window.matchMedia&&window.matchMedia('(prefers-contrast: more)').matches)t='high-contrast';else if(window.matchMedia&&window.matchMedia('(prefers-color-scheme: light)').matches)t='daylight';else t='default'}document.documentElement.dataset.theme=t})();
 </script>
 <script src="js/i18n.js"></script>
+<script src="js/site-data.js"></script>
+<script src="js/site-footer.js" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/foundation.css">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/mobile.css">
 <link rel="stylesheet" href="css/head-to-head.css">
@@ -26,18 +29,18 @@
   <div class="lang glass pill"><button type="button" class="lang-btn on" data-lang="en">EN</button><button type="button" class="lang-btn" data-lang="es">ES</button></div>
 </header>
 <main class="h2h-page page-single">
-  <div class="h2h-heading"><div><div class="eyebrow mono" data-i18n="h2h.eyebrow">PLAYER DATA / HEAD-TO-HEAD</div><h1 id="h2h-title">Compare players</h1></div><button id="h2h-export" class="h2h-export-btn glass pill" type="button" data-i18n="h2h.export" disabled>Export as PNG</button></div>
+  <div class="h2h-heading"><div><div class="eyebrow mono" data-i18n="h2h.eyebrow">PLAYER DATA / HEAD-TO-HEAD</div><h1 id="h2h-title">Compare players</h1></div><button id="h2h-export" class="ui-btn h2h-export-btn" type="button" data-i18n="h2h.export" disabled>Export as PNG</button></div>
   <section class="h2h-controls glass" aria-label="Comparison controls">
     <label id="player-one-wrap" hidden><span>Player 1</span><select id="player-one" class="game-filter glass" aria-label="Player 1"><option value="">Choose player 1</option></select></label>
     <label><span data-i18n="h2h.player2">Opponent</span><select id="player-two" class="game-filter glass" aria-label="Opponent"><option value="" data-i18n="h2h.choosePlayer">Choose opponent</option></select></label>
-    <label><span data-i18n="h2h.game">Game</span><select id="h2h-game" class="game-filter glass" aria-label="Game" title="Game" disabled><option value="">Choose opponent first</option></select></label>
-    <label><span data-i18n="h2h.period">Period</span><select id="h2h-period" class="game-filter glass" aria-label="Period" title="Period" disabled><option value="all">All history</option></select></label>
+    <label><span data-i18n="h2h.game">Game</span><select id="h2h-game" class="game-filter glass" aria-label="Game" title="Game" disabled><option value="" data-i18n="h2h.chooseOpponentFirst">Choose opponent first</option></select></label>
+    <label><span data-i18n="h2h.period">Period</span><select id="h2h-period" class="game-filter glass" aria-label="Period" title="Period" disabled><option value="all" data-i18n="h2h.allHistory">All history</option></select></label>
     <label><span data-i18n="h2h.phase">Phase</span><select id="h2h-phase" class="game-filter glass" aria-label="Phase" title="Phase"><option value="all" data-i18n="h2h.filter.allPhases">All phases</option><option value="pools" data-i18n="h2h.filter.pools">Pools</option><option value="bracket" data-i18n="h2h.filter.bracket">Bracket</option><option value="top8" data-i18n="h2h.filter.top8">Top 8</option><option value="top3" data-i18n="h2h.filter.top3">Top 3</option></select></label>
   </section>
   <div id="h2h-status" class="h2h-status mono muted" role="status" aria-live="polite"></div>
   <div id="h2h-content" hidden></div>
 </main>
-<footer class="foot mono muted"><span data-i18n="footer.source">Data from start.gg · Updated</span> <span id="synced"></span></footer>
+<footer class="site-footer" data-site-footer><p class="site-footer__data" data-i18n="footer.source">Data from start.gg, parry.gg &amp; challonge</p></footer>
 <script src="js/pr-badges.js"></script>
 <script src="js/head-to-head-export.js"></script>
 <script src="js/head-to-head.js"></script>

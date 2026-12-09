@@ -28,8 +28,11 @@
 })();
 </script>
 <script src="js/i18n.js"></script>
+<script src="js/site-data.js"></script>
+<script src="js/site-footer.js" defer></script>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=JetBrains+Mono:wght@400;500&display=swap">
 <link rel="stylesheet" href="css/themes.css">
+<link rel="stylesheet" href="css/foundation.css">
 <link rel="stylesheet" href="css/styles.css">
 <link rel="stylesheet" href="css/historical-rankings.css">
 <link rel="stylesheet" href="css/ranking-diagnostic.css">
@@ -131,7 +134,8 @@
     <!-- Populated dynamically: player head, chips, rank & score badges, decided sentence -->
   </div>
   <div id="diag-tabs" class="diag-tabs-bar" role="tablist" aria-label="Diagnostic views">
-    <button id="diag-tab-summary" class="diag-tab active" role="tab" aria-selected="true" aria-controls="diag-panel-summary" tabindex="0">Summary</button>
+    <button id="diag-tab-overview" class="diag-tab active" role="tab" aria-selected="true" aria-controls="diag-panel-overview" tabindex="0">Summary</button>
+    <button id="diag-tab-summary" class="diag-tab" role="tab" aria-selected="false" aria-controls="diag-panel-summary" tabindex="-1">Point breakdown</button>
     <button id="diag-tab-sets" class="diag-tab" role="tab" aria-selected="false" aria-controls="diag-panel-sets" tabindex="-1">Sets</button>
     <button id="diag-tab-method" class="diag-tab" role="tab" aria-selected="false" aria-controls="diag-panel-method" tabindex="-1">Method</button>
   </div>
@@ -149,7 +153,7 @@
   </div>
 </dialog>
 
-<footer class="foot mono muted" data-i18n="badge.rankings">Platfighters.uy · Rankings Engine</footer>
+<footer class="site-footer" data-site-footer><p class="site-footer__data" data-i18n="footer.source">Data from start.gg, parry.gg &amp; challonge</p></footer>
 <script src="js/rankings-engine.js"></script>
 <script src="js/ranking-explorer-engine.js"></script>
 <script src="js/ranking-guide-content.js"></script>

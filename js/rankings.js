@@ -22,6 +22,8 @@ let currentRequestId = 0;
 let activeFetchController = null;
 let scrollObserver = null;
 let eventHistory = null;
+// The Ranking Explorer reads this to show the ranking as of an event.
+window.getRankingEventHistory = () => eventHistory;
 
 // URL State Sync
 function getStateFromURL() {
@@ -65,10 +67,6 @@ function updateURLState(state) {
     params.set('event', eventHistory.slug);
   } else if (eventHistory) {
     eventHistory = null;
-    if (activeSubsection === 'overall') {
-      activeSubsection = state.system = 'glicko2';
-      updateRankingsNav();
-    }
   }
   if (state.section && state.section !== 'historical') params.set('section', state.section);
   if (state.section === 'historical') {
@@ -148,7 +146,6 @@ function renderSystemTabsNav() {
       <button class="ranking-tab ${activeSubsection === 'quality_wins' ? 'active' : ''}" data-system="quality_wins">${names.quality_wins}</button>
       <button class="ranking-tab ${activeSubsection === 'loss_quality' ? 'active' : ''}" data-system="loss_quality">${names.loss_quality}</button>
       <button class="ranking-tab ${activeSubsection === 'braacket' ? 'active' : ''}" data-system="braacket">${names.braacket}</button>
-      ${eventHistory ? `<button class="ranking-tab ${activeSubsection === 'overall' ? 'active' : ''}" data-system="overall">${names.overall}</button>` : ''}
     </nav>
   `;
 }
@@ -423,12 +420,14 @@ async function init() {
       return;
     }
   }
-  if (embedded && eventHistory) {
+  if (embedded && eventHistory && window.RankingExplorer) {
+    // Event-page diagnostic: the Explorer diagnostic on the ranking as of the event.
     document.documentElement.classList.add('embedded-diagnostic');
-    if (state.system === 'overall') {
-      currentData = await fetchSystemData(state.game, 'overall', 'historical', '', '');
-    }
-    openDiagnosticModal(state.player);
+    activeSection = 'systems';
+    activeSubsection = 'explorer';
+    updateRankingsNav();
+    window.RankingExplorer.mount();
+    window.RankingExplorer.openDiagnostic(state.player);
     parent.postMessage('pfuy-diagnostic-open', location.origin);
     return;
   }
@@ -923,17 +922,6 @@ async function fetchSystemData(game, system, mode, start, end, signal) {
   }
 
   // 1. If mode is historical (no date filter applied), load pre-calculated snapshot directly for fast load
-  if (system === 'overall' && eventHistory) {
-    const components = {};
-    for (const key of Object.keys(HISTORY_WEIGHTS)) {
-      components[key] = await fetchSystemData(game, key, mode, start, end, signal);
-      if (components[key]?.error) return components[key];
-    }
-    const rankings = weightedLeaderboard(components).players;
-    const board = { gameSlug: game, system, mode, rankings, totalPlayers: rankings.length };
-    calculatedRankingsCache.set(cacheKey, board);
-    return board;
-  }
   if (mode === 'historical' && !eventHistory && system !== 'braacket') {
     const staticURL = `data/rankings/${encodeURIComponent(game)}-${encodeURIComponent(system)}-historical.json`;
     try {
@@ -1698,18 +1686,6 @@ function showMovement(table, overview) {
       paintMovement(system, movementCache.get(board));
       continue;
     }
-    if (eventHistory) {
-      const rows = eventHistory.impact.metrics[system];
-      if (!rows) continue;
-      const changes = new Map(board.rankings.filter(p => p.rank > 0).map(p => [String(p.playerId), { rank: 0, score: 0 }]));
-      for (const [id, before, oldScore, after, score] of rows) {
-        if (after > 0) changes.set(id, before > 0 ? { rank: before - after, score: Math.round((score - oldScore) * 10) / 10 } : { isNew: true });
-      }
-      const result = { baseline: eventHistory.impact.baseline, changes };
-      movementCache.set(board, result);
-      paintMovement(system, result);
-      continue;
-    }
     if (movementPending.has(system) || !window.Worker) continue;
     try {
       const first = !movementWorker;
@@ -1743,7 +1719,7 @@ function showMovement(table, overview) {
 
 function stockImage(key) {
   const url = stockIcons?.get(key);
-  return url ? `<img src="${esc(url)}" alt="" loading="lazy" onerror="this.remove()">` : '';
+  return url ? `<img src="${esc(url)}" alt="" loading="lazy" onload="this.classList.add('is-loaded')" onerror="this.remove()">` : '';
 }
 
 function playerCell(p) {
@@ -2428,6 +2404,8 @@ window.openDiagnosticModal = async function(playerId) {
   const methodTab = $('#diag-tab-method');
   const diagTabs = $('#diag-tabs');
   if (diagTabs) diagTabs.setAttribute('aria-label', diagCopy('Diagnostic views', 'Vistas de diagnóstico'));
+  const overviewTab = $('#diag-tab-overview');
+  if (overviewTab) overviewTab.hidden = true;
   if (summaryTab) summaryTab.textContent = diagCopy('Summary', 'Resumen');
   if (setsTab) setsTab.textContent = diagCopy('Sets', 'Partidas');
   if (methodTab) methodTab.textContent = diagCopy('Method', 'Método');

@@ -162,14 +162,38 @@ function playerSponsor(st) {
   const sponsor = String(st.sponsor || profile?.sponsor || '').trim();
   return sponsor ? `<span class="podium-sponsor mono">${esc(sponsor)}</span>` : '';
 }
+// Generated data titles the main bracket "Main event" or "Main event (Game)"; show it in the page language.
+function bracketTitle(sub) {
+  const title = sub.title || sub.game || '';
+  const match = /^Main event(?: \((.+)\))?$/.exec(title);
+  if (!match) return title;
+  const label = window.i18n?.t?.('event.mainEvent') || 'Main event';
+  return match[1] ? `${label} (${match[1]})` : label;
+}
+
+// A bracket with no imported placements says so in the page language and links to the bracket itself.
+function emptyStandings(sub) {
+  const url = sub.url || (sub.eventKey && /^tournament\//.test(sub.eventKey) ? `https://www.start.gg/${sub.eventKey}` : '');
+  const text = lang() ? 'Todavía no hay posiciones cargadas para este bracket.' : 'No placements have been imported for this bracket yet.';
+  const link = url ? ` <a href="${esc(url)}" target="_blank" rel="noopener noreferrer">${lang() ? 'Ver el bracket' : 'View the bracket'} ↗</a>` : '';
+  return `<p class="muted standings-empty">${text}${link}</p>`;
+}
+
 function renderBracket(sub) {
   const standings = sub.standings || [];
   const podium = standings.filter(st => Number(st.placement) <= 3);
   const remaining = standings.filter(st => Number(st.placement) > 3);
   const podiumHtml = podium.length ? `<div class="event-podium">${podium.map(st => `<article class="event-podium-card place-${st.placement}">${fullCharacterArt(st.character)}<div class="podium-player">${playerSponsor(st)}${playerLink(st)}</div><span class="podium-place">${ord(st.placement)}</span></article>`).join('')}</div>` : '';
-  const rows = remaining.map(st => `<div class="standing-row"><span class="placement-badge p${st.placement} mono">${ord(st.placement)}</span>${charIcon(st.character)}${playerLink(st)}</div>`).join('');
+  // The top 8 show first; anyone below that sits behind a "Show all placements" toggle.
+  const row = st => `<div class="standing-row"><span class="placement-badge p${st.placement} mono">${ord(st.placement)}</span>${charIcon(st.character)}${playerLink(st)}</div>`;
+  const topRows = remaining.filter(st => Number(st.placement) <= 8);
+  const restRows = remaining.filter(st => Number(st.placement) > 8);
+  const showAll = lang() ? `Ver todas las posiciones (${standings.length})` : `Show all placements (${standings.length})`;
+  const rows = topRows.map(row).join('') + (restRows.length
+    ? `<details class="standings-more"><summary class="ui-btn ui-btn--ghost ui-btn--sm">${esc(showAll)}</summary>${restRows.map(row).join('')}</details>`
+    : '');
   const entrantsLabel = lang() ? `${sub.entrants} participante${sub.entrants === 1 ? '' : 's'}` : `${sub.entrants} entrant${sub.entrants === 1 ? '' : 's'}`;
-  return `<section class="panel glass bracket-card"><header class="bracket-card-head"><div><h2>${esc(sub.title || sub.game)}</h2></div><span class="mono muted event-entrant-count">${esc(entrantsLabel)}</span></header>${podiumHtml}<div class="standings-list">${rows || (!podium.length ? '<p class="muted">No standings recorded.</p>' : '')}</div></section>`;
+  return `<section class="panel glass bracket-card"><header class="bracket-card-head"><div><h2>${esc(bracketTitle(sub))}</h2></div><span class="mono muted event-entrant-count">${esc(entrantsLabel)}</span></header>${podiumHtml}<div class="standings-list">${rows || (!podium.length ? emptyStandings(sub) : '')}</div></section>`;
 }
 
 function isAmateurVod(vod) {
@@ -317,7 +341,7 @@ function renderEvent(event) {
   document.title = `${event.tournament} · Platfighters.uy`;
   const games = event.games || [];
   const logo = event.image ? `<span class="event-tournament-logo-frame"><img class="event-tournament-logo" src="${esc(event.image)}" alt="${esc(event.tournament)} logo" loading="lazy"></span>` : '';
-  const gamePills = games.map(g => `<span class="game-chip">${esc(g.name)}</span>`).join('');
+  const gamePills = games.map(g => `<span class="ui-chip ui-chip--sm game-chip">${esc(g.name)}</span>`).join('');
   const brackets = (event.subEvents || []).map(renderBracket).join('');
   const vods = event.vods || [];
   const vodGames = [...new Map(vods.map(v => [gameKey(v.game), v.game]).filter(([key]) => key)).entries()];
@@ -326,7 +350,7 @@ function renderEvent(event) {
   main.innerHTML = `
     <section class="panel glass event-header-panel"><div class="event-header-top">${logo}<div class="event-header-info">${event.date ? `<p class="eyebrow mono">${esc(fmt(event.date))}</p>` : ''}<h1>${esc(event.tournament)}</h1><div class="event-games">${gamePills}</div></div><div class="event-header-actions">${event.startggUrl ? `<a class="action-button" href="${esc(event.startggUrl)}" target="_blank" rel="noopener noreferrer">${externalEventLabel(event.startggUrl)} ↗</a>` : ''}</div></div></section>
     <div id="event-tabs" class="event-tabs" role="tablist" aria-label="${esc(window.i18n.t('event.tabsAria'))}"></div>
-    <section id="event-results-panel" class="event-section" role="tabpanel" aria-labelledby="event-tab-results"><div class="event-section-head"><div><p class="eyebrow mono">${lang() ? 'RESULTADOS' : 'RESULTS'}</p><h2>${lang() ? 'Posiciones finales' : 'Final standings'}</h2></div></div><div class="brackets-grid">${brackets || '<div class="panel glass empty-state"><p class="muted">No bracket standings available for this tournament.</p></div>'}</div></section>
+    <section id="event-results-panel" class="event-section" role="tabpanel" aria-labelledby="event-tab-results"><div class="event-section-head"><div><p class="eyebrow mono">${lang() ? 'RESULTADOS' : 'RESULTS'}</p><h2>${lang() ? 'Posiciones finales' : 'Final standings'}</h2></div></div><div class="brackets-grid">${brackets || `<div class="panel glass empty-state"><p class="muted">${lang() ? 'Este torneo todavía no tiene posiciones cargadas.' : 'No bracket standings available for this tournament.'}</p></div>`}</div></section>
     <section id="event-impact" class="event-section" role="tabpanel" hidden></section>
     ${vods.length ? `<section id="event-vods-panel" class="event-section event-vods-section" role="tabpanel" aria-labelledby="event-tab-vods" hidden><div class="event-section-head"><div><p class="eyebrow mono">${lang() ? 'PARTIDAS GRABADAS' : 'RECORDED SETS'}</p><h2>${lang() ? 'VODs del torneo' : 'Tournament VODs'}</h2></div></div><div class="event-vod-controls"><label class="search glass"><span aria-hidden="true">⌕</span><input id="event-vod-search" type="search" placeholder="${lang() ? 'Buscar jugador' : 'Search players'}" aria-label="${lang() ? 'Buscar partidas' : 'Search matches'}"></label><label class="event-vod-game-label"><span class="sr-only">${lang() ? 'Filtrar por juego' : 'Filter by game'}</span><select id="event-vod-game" class="game-filter">${filterOptions}</select></label><button type="button" class="quiet-button event-play-all" id="event-play-all">${lang() ? 'Reproducir todo' : 'Play all'}</button></div><div id="event-vod-now-playing" class="event-vod-now-playing mono" aria-live="polite"></div><div id="event-vod-player" class="event-vod-player"></div><div id="event-vod-playing-match" class="event-vod-playing-match" aria-live="polite"></div><div id="event-vod-list" class="event-vod-list"></div></section>` : ''}`;
   buildEventTabButtons(vods.length);

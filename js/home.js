@@ -8,7 +8,7 @@ const fmt = d => d ? new Date(`${d}T00:00:00`).toLocaleDateString(window.i18n?.g
 const collator = new Intl.Collator(undefined, { sensitivity: 'base', numeric: true });
 
 function renderHomeGameLine(game, winnerHtml, entrantsHtml = '') {
-  return `<div class="home-result-game"><span class="home-result-game-main"><span class="game-chip">${esc(game)}</span>${winnerHtml}</span>${entrantsHtml}</div>`;
+  return `<div class="home-result-game"><span class="home-result-game-main"><span class="ui-chip ui-chip--sm game-chip">${esc(game)}</span>${winnerHtml}</span>${entrantsHtml}</div>`;
 }
 
 function externalProvider(url) {
@@ -82,18 +82,15 @@ async function getTournamentDetail(slug) {
 
 async function initHome() {
   try {
-    const [eventsRes, playersRes, socialsRes] = await Promise.all([
-      fetch('data/events-index.json', { cache: 'no-store' }),
-      fetch('data/profiles/index.json', { cache: 'no-store' }),
+    // Players and events come from the shared loader, so Home, Events and the menu count the same data.
+    const [events, players, socialsRes] = await Promise.all([
+      window.SiteData.loadEvents().catch(() => null),
+      window.SiteData.loadPlayers().catch(() => null),
       fetch('data/community_socials.json', { cache: 'no-store' })
     ]);
 
-    if (eventsRes.ok) {
-      eventsIndex = await eventsRes.json();
-    }
-    if (playersRes.ok) {
-      playerDirectory = await playersRes.json();
-    }
+    if (events) eventsIndex = events;
+    if (players) playerDirectory = players;
     if (socialsRes.ok) communitySocials = await socialsRes.json();
 
     renderStats();
@@ -104,12 +101,6 @@ async function initHome() {
     await renderTopPlayers();
     await renderRivalry();
     setupSearch();
-
-    // Set synced timestamp
-    const syncedEl = $('#synced');
-    if (syncedEl) {
-      syncedEl.textContent = new Date().toLocaleDateString(window.i18n?.getLang() === 'es' ? 'es-UY' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' });
-    }
   } catch (err) {
     console.error('Error loading homepage data:', err);
   }
@@ -120,14 +111,11 @@ function renderStats() {
   const statsContainer = $('#stats');
   if (!statsContainer) return;
 
-  const totalPlayers = playerDirectory.length || 0;
-
-  // Group events by tournament slug or title to count distinct tournaments
-  const uniqueTournaments = new Set(eventsIndex.map(e => e.tournamentSlug || e.tournament).filter(Boolean));
-  const totalTournaments = uniqueTournaments.size || eventsIndex.length;
-
-  // Crossover players: players participating in 2 or more games
-  const crossoverCount = playerDirectory.filter(p => (p.games || []).length >= 2).length;
+  // Same counting rules as the Events page and the mobile menu (js/site-data.js).
+  const counts = window.SiteData.computeCounts(playerDirectory, eventsIndex);
+  const totalPlayers = counts.players;
+  const totalTournaments = counts.tournaments;
+  const crossoverCount = counts.crossover;
 
   const isEs = (window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
   const stats = [
@@ -205,10 +193,14 @@ function renderUpcomingEvents() {
       : (t.date ? t.date <= todayIso : true);
     return !takenPlace;
   }).sort((a, b) => (a.date || '').localeCompare(b.date || '') || collator.compare(a.tournament, b.tournament));
+  // With nothing scheduled the section is hidden instead of showing a card with one sentence.
+  const section = container.closest('section');
   if (!upcoming.length) {
-    container.innerHTML = `<p class="empty-notice">${esc(window.i18n?.t('home.empty.upcoming') || 'No upcoming tournaments currently scheduled. Check back soon or view past events!')}</p>`;
+    container.innerHTML = '';
+    if (section) section.hidden = true;
     return;
   }
+  if (section) section.hidden = false;
 
   container.innerHTML = upcoming.map((e, i) => {
     const dt = e.date ? new Date(`${e.date}T00:00:00`) : new Date();
@@ -711,7 +703,7 @@ async function renderTopPlayers() {
 
     return `
       <div class="tr rank">
-        <span class="mono gold">#1</span>
+        <img class="top-player-game" src="assets/hubs/${esc(p.gameSlug)}.webp" alt="" width="32" height="32" onerror="this.style.visibility='hidden'">
         <span>
           <a class="opponent-link" href="player.html?player=${encodeURIComponent(p.playerId)}"><b>${esc(p.tag)}</b></a>
           <small>${esc(p.game)}</small>
@@ -812,9 +804,8 @@ function renderCommunityPanel() {
     return value?.enabled !== false && value?.url ? value.url.trim() : '';
   };
   const gameName = gameSlug => activeCommunities.find(game => game.slug === gameSlug)?.name || gameSlug;
-  const playerCount = gameSlug => playerDirectory.filter(player =>
-    (player.games || []).some(game => (game.slug || game.id) === gameSlug)
-  ).length;
+  const playersByGame = window.SiteData.computeCounts(playerDirectory, eventsIndex).playersByGame;
+  const playerCount = gameSlug => playersByGame[gameSlug] || 0;
 
   container.innerHTML = communityCardGroups.map(group => {
     const firstGame = group.games[0];

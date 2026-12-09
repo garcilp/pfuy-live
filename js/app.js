@@ -4,10 +4,21 @@ const $ = s => document.querySelector(s);
 const ord = n => {
   if (!Number.isFinite(Number(n)) || Number(n) < 1) return '—';
   n = Number(n);
+  if (window.i18n?.getLang?.() === 'es') return `${n}.º`;
   return n + ((n % 100 >= 11 && n % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th'));
 };
 const slug = x => String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
 const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+// Translate with an English fallback (i18n.t returns the key itself when it is missing).
+const tr = (key, fallback, params) => {
+  const value = window.i18n?.t?.(key, params);
+  if (value && value !== key) return value;
+  return params ? String(fallback).replace(/\{(\w+)\}/g, (m, k) => (k in params ? params[k] : m)) : fallback;
+};
+const plural = (n, base, params = {}) => {
+  const form = new Intl.PluralRules(window.i18n?.getLang() === 'es' ? 'es-UY' : 'en-US').select(Number(n)) === 'one' ? 'one' : 'other';
+  return tr(`${base}.${form}`, '', { n, ...params });
+};
 const locale = () => window.i18n?.getLang() === 'es' ? 'es-UY' : 'en-US';
 const fmt = d => d ? new Date(`${d}T00:00:00`).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
 const fmtMonthYear = d => d ? new Date(d.includes('T') ? d : `${d}T00:00:00`).toLocaleDateString(locale(), { month: 'long', year: 'numeric' }) : '';
@@ -168,11 +179,6 @@ Promise.all([
 ]).then(([d, characterData]) => {
   data = d;
   window.ProfileCharacters.setData(characterData);
-  const syncedEl = $('#synced');
-  if (syncedEl) {
-    const lastSync = document.documentElement.dataset.lastSync || document.body.dataset.lastSync || new Date().toISOString();
-    syncedEl.textContent = new Date(lastSync).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
-  }
   render();
   addEventListener('hashchange', () => { resultPage = 1; selectedBestPlacement = null; selectedBestFinishKey = null; render(); });
 }).catch(error => {
@@ -217,7 +223,7 @@ function render() {
   });
   const mg = sel || [...games].sort((a, b) => b.events - a.events)[0];
   const firstCharacter = mg?.characters?.[0]?.name;
-  const playerPhoto = player.photo || `assets/players/${player.playerId || player.startggPlayerId || profileId || slug(player.tag)}.png`;
+  const playerPhoto = player.photo || '';
   const hasStructuredLocation = Object.hasOwn(player, 'city') || Object.hasOwn(player, 'country');
   const profileLocation = hasStructuredLocation
     ? [player.city, player.country || 'Uruguay'].filter(value => typeof value === 'string' && value.trim()).join(', ')
@@ -237,8 +243,8 @@ function render() {
        </div>`
     : (player.startgg ? `<div class="profile-compare-links"><a class="profile-action profile-action-secondary" href="${esc(player.startgg)}" target="_blank" rel="noopener noreferrer" aria-label="${profileText('player.viewStartggNewTab')}" title="${profileText('player.viewStartggNewTab')}"><span>start.gg</span><svg aria-hidden="true" viewBox="0 0 16 16" focusable="false"><path d="M9 3h4v4m0-4L7 9M12 9v4H3V4h4"/></svg></a></div>` : '');
   $('#profile').innerHTML =
-    `<span class="ini">${esc(player.tag?.[0] || '?')}</span>
-     <div class="art"><img src="${esc(playerPhoto)}" alt="${esc(player.tag)}" onerror="this.closest('.profile').querySelector('.ini').classList.add('show'); this.closest('.art').remove()"></div>
+    `<span class="ini${playerPhoto ? '' : ' show'}">${esc(player.tag?.[0] || '?')}</span>
+     ${playerPhoto ? `<div class="art"><img src="${esc(playerPhoto)}" alt="${esc(player.tag)}" onerror="this.closest('.profile').querySelector('.ini').classList.add('show'); this.closest('.art').remove()"></div>` : ''}
      ${player.sponsor ? `<div class="profile-detail">${esc(player.sponsor)}</div>` : ''}
      <h1>${esc(player.tag)}</h1>
      ${profileLocation ? `<div class="profile-detail">${esc(profileLocation)}</div>` : ''}
@@ -265,14 +271,14 @@ function render() {
   const placedResults = G.flatMap(game => game.results || []).filter(result => Number.isFinite(Number(result.place)) && Number(result.place) > 0);
   const bestPlace = placedResults.length ? Math.min(...placedResults.map(result => Number(result.place))) : null;
   const bestResults = placedResults.filter(result => Number(result.place) === bestPlace);
-  const bestEvent = bestResults.length > 1 ? `${bestResults.length} times` : bestResults[0]?.event?.split(' · ')[0] || 'No placement recorded';
+  const bestEvent = bestResults.length > 1 ? tr('profile.timesCount', '{n} times', { n: bestResults.length }) : bestResults[0]?.event?.split(' · ')[0] || tr('profile.noPlacement', 'No placement recorded');
   const scoreGames = score => {
     const match = String(score || '').match(/^\s*(\d+)\s*[-–—:]\s*(\d+)\s*$/);
     return match ? { own: Number(match[1]), opp: Number(match[2]), total: Number(match[1]) + Number(match[2]) } : null;
   };
   const stats = [
-    ...(!sel ? [['EVENTS ENTERED', ev, ev === 1 ? '' : `Across ${G.length} game${G.length === 1 ? '' : 's'}`]] : []),
-    ['SET RECORD', `${w}–${l}`, `${w + l ? Math.round(100 * w / (w + l)) : 0}% set win rate`]
+    ...(!sel ? [['EVENTS ENTERED', ev, ev === 1 ? '' : plural(G.length, 'profile.acrossGames')]] : []),
+    ['SET RECORD', `${w}–${l}`, tr('profile.setWinRate', '{n}% set win rate', { n: w + l ? Math.round(100 * w / (w + l)) : 0 })]
   ];
   let mostPlayedOpponent = null;
   if (sel) {
@@ -286,10 +292,10 @@ function render() {
         || (b.parsedScore?.total || 0) - (a.parsedScore?.total || 0));
     const closestLoss = seededLosses[0];
     const closestLossDetail = closestLoss
-      ? `Seed ${closestLoss.opponentSeed}${closestLoss.score ? ` (${closestLoss.score})` : ''}`
-      : 'No seeded losses recorded';
+      ? `${tr('profile.seed', 'Seed')} ${closestLoss.opponentSeed}${closestLoss.score ? ` (${closestLoss.score})` : ''}`
+      : tr('profile.noSeededLosses', 'No seeded losses recorded');
     const upsetStat = upsetCount > 0
-      ? ['UPSET WINS', upsetCount, 'Higher seeds beaten']
+      ? ['UPSET WINS', upsetCount, tr('profile.higherSeedsBeaten', 'Higher seeds beaten')]
       : ['CLOSEST UPSET', linkifyOpponent(closestLoss?.opponent, closestLoss?.opponentPlayerId), closestLossDetail];
     stats.push(['BEST PLACING', ord(bestPlace), bestEvent], upsetStat);
   } else {
@@ -314,15 +320,15 @@ function render() {
     const activeDuration = activeDurationYears === null
       ? '—'
       : activeDurationYears < 1
-        ? `${activeDurationMonths} month${activeDurationMonths === 1 ? '' : 's'}`
-        : `${activeDurationYears.toFixed(1).replace(/\.0$/, '')} years`;
+        ? plural(activeDurationMonths, 'profile.months')
+        : plural(Number(activeDurationYears.toFixed(1)), 'profile.years', { n: activeDurationYears.toLocaleString(locale(), { maximumFractionDigits: 1 }) });
     const formatActivityDate = date => date.toLocaleDateString(locale(), { month: 'short', year: 'numeric' });
     const activityPeriod = singleEventResult
       ? (singleEventResult.event || '').split(' · ')[0]
       : since
         ? latestTournament
-          ? stillActive ? `Since ${formatActivityDate(since)}` : `${formatActivityDate(since)} – ${formatActivityDate(latestTournament)}`
-          : `Since ${formatActivityDate(since)}`
+          ? stillActive ? tr('profile.since', 'Since {date}', { date: formatActivityDate(since) }) : `${formatActivityDate(since)} – ${formatActivityDate(latestTournament)}`
+          : tr('profile.since', 'Since {date}', { date: formatActivityDate(since) })
         : '';
     const tot = {};
     games.forEach(g => (g.headToHead || []).forEach(h => {
@@ -337,9 +343,9 @@ function render() {
     const opp = topOpponents[0] || null;
     const oppName = opp ? opp.name : null;
     mostPlayedOpponent = oppName;
-    const gameCountLabel = opp ? (opp.games > 1 ? ` · ${opp.games} games` : '') : '';
-    stats.push(['ACTIVE FOR', singleEventResult ? '1 Event' : activeDuration, activityPeriod],
-      ['MOST-PLAYED OPPONENT', oppName || '—', opp ? `${opp.sets} sets · ${window.i18n?.t?.('profile.viewRivalries') || 'View rivalries'}` : 'No set data']);
+    const gameCountLabel = opp ? (opp.games > 1 ? ` · ${plural(opp.games, 'profile.gamesCount')}` : '') : '';
+    stats.push(['ACTIVE FOR', singleEventResult ? tr('profile.oneEvent', '1 Event') : activeDuration, activityPeriod],
+      ['MOST-PLAYED OPPONENT', oppName || '—', opp ? `${plural(opp.sets, 'profile.sets')} · ${tr('profile.viewRivalries', 'View rivalries')}` : tr('profile.noSetData', 'No set data')]);
   }
   const notableWinsList = [];
   const seenOpponents = new Map();
@@ -371,7 +377,7 @@ function render() {
   const tiles = stats.map(([a, b, c]) => {
     const tileClass = `tile glass${a === 'MOST-PLAYED OPPONENT' ? ' tile-opponent' : a === 'BEST PLACING' ? ' tile-best-placement' : a === 'ACTIVE FOR' ? ' tile-active-for' : a === 'CLOSEST UPSET' ? ' tile-upset-fallback' : ''}`;
     const valHtml = a === 'CLOSEST UPSET' ? b : esc(b);
-    const contents = `<span class="label">${esc(a)}</span><span class="val">${valHtml}</span>${c ? `<span class="sub">${esc(c)}</span>` : ''}`;
+    const contents = `<span class="label">${esc(tr(`profile.stat.${slug(a)}`, a))}</span><span class="val">${valHtml}</span>${c ? `<span class="sub">${esc(c)}</span>` : ''}`;
     return a === 'MOST-PLAYED OPPONENT' && mostPlayedOpponent
       ? `<button class="${tileClass} opponent-tile-button" type="button" aria-expanded="${isOpponentListOpen}" aria-controls="opponent-history">${contents}<svg class="tile-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>`
       : a === 'BEST PLACING' && sel && bestPlace !== null
@@ -455,7 +461,7 @@ function render() {
 
       let toggleButtonHtml = '';
       if (hasMoreThanThree) {
-        toggleButtonHtml = `<button class="quiet-button load-more-results pr-history-toggle" type="button" aria-expanded="false" aria-controls="pr-history-extra-rows">Show all results</button>`;
+        toggleButtonHtml = `<button class="quiet-button load-more-results pr-history-toggle" type="button" aria-expanded="false" aria-controls="pr-history-extra-rows">${esc(tr('profile.showAllResults', 'Show all results'))}</button>`;
       }
 
       prHistoryHtml = `
@@ -472,13 +478,13 @@ function render() {
 
   let middle;
   if (!sel) {
-    middle = `<h2 class="sec" style="margin:4px 4px 0">Games played</h2><div class="cards">` +
+    middle = `<h2 class="sec" style="margin:4px 4px 0">${esc(tr('profile.gamesPlayed', 'Games played'))}</h2><div class="cards">` +
       gamesBySetsPlayed.map(g => {
         const character = g.characters?.[0]?.name || 'other';
         const eventWins = (g.results || []).filter(result => Number(result.place) === 1).length;
         const bestLabel = eventWins
-          ? `Won ${eventWins} event${eventWins === 1 ? '' : 's'}`
-          : `Best: ${ord(g.bestPlace)}`;
+          ? plural(eventWins, 'profile.wonEvents')
+          : tr('profile.bestPlace', 'Best: {place}', { place: ord(g.bestPlace) });
 
         // Check if player is ranked in the latest chronologically published PR for this game
         let badgeHtml = '';
@@ -495,7 +501,7 @@ function render() {
         }
 
         return `<a class="card glass" href="#${encodeURIComponent(g.id)}"><span class="ini">${esc(character[0])}</span><img class="bg" src="assets/renders/${esc(g.slug)}/portraits/${slug(character)}.webp" alt="" onload="this.previousElementSibling.remove()" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(g.slug)}/portraits/other.webp'}else{this.remove()}">
-        <b>${esc(g.name)}</b><span class="muted">${g.events} event${g.events === 1 ? '' : 's'}</span>
+        <b>${esc(g.name)}</b><span class="muted">${esc(plural(g.events, 'profile.eventsCount'))}</span>
         <span class="rec">${g.wins}–${g.losses}</span><span class="muted">${bestLabel}</span>${badgeHtml}</a>`;
       }).join('') + `</div>`;
   } else {
@@ -671,8 +677,8 @@ function render() {
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const pageSize = sel ? 8 : 5;
   const rows = allRows.slice(0, pageSize * resultPage);
-  const results = `<div class="panel glass"><h2>${sel ? `${esc(sel.name)} results` : 'Recent results'}</h2><div class="table">
-    <div class="tr head"><span>EVENT</span><span>DATE</span><span>SEED</span><span>PLACE</span><span>ENTRANTS</span></div>` +
+  const results = `<div class="panel glass"><h2>${sel ? esc(tr('profile.gameResults', '{game} results', { game: sel.name })) : esc(tr('profile.recentResults', 'Recent results'))}</h2><div class="table profile-results-table">
+    <div class="tr head"><span>${esc(tr('profile.col.event', 'EVENT'))}</span><span>${esc(tr('profile.col.date', 'DATE'))}</span><span>${esc(tr('profile.col.seed', 'SEED'))}</span><span>${esc(tr('profile.col.place', 'PLACE'))}</span><span>${esc(tr('profile.col.entrants', 'ENTRANTS'))}</span></div>` +
     (rows.length ? rows.map((r, index) => {
       const detailsId = `set-details-${index}`;
       const sets = recentSetsForDisplay(r.sets);
@@ -715,9 +721,9 @@ function render() {
           <span class="set-result ${outcome}">${window.i18n?.t?.(`profile.result.${outcome}`) || (outcome === 'unknown' ? 'RESULT UNKNOWN' : outcome.toUpperCase())}</span>
           ${vodHtml}
         </div>`;
-      }).join('') : '<p class="set-empty muted">No set details were recorded for this event.</p>';
+      }).join('') : `<p class="set-empty muted">${esc(tr('profile.noSetDetails', 'No set details were recorded for this event.'))}</p>`;
       const setCount=window.i18n?.t?.(`profile.sets.${new Intl.PluralRules(locale()).select(sets.length)}`,{n:sets.length}) || `${sets.length} sets`;
-      const rowContent=`<span>${esc((r.event || '').split(' · ')[0])}${sel ? '' : `<small>${esc(r.game)}</small>`}</span><span>${fmt(r.date)}</span><span>${esc(r.seed ?? '—')}</span><span class="${r.place <= 3 ? `top3 p${r.place}` : ''}">${ord(r.place)}</span><span>${esc(r.entrants ?? '—')}<small class="expand-hint">${setCount}</small></span>`;
+      const rowContent=`<span class="result-event">${esc((r.event || '').split(' · ')[0])}${sel ? '' : `<small>${esc(r.game)}</small>`}</span><span class="result-date">${fmt(r.date)}</span><span class="result-seed" data-label="${esc(tr('profile.seed', 'Seed'))}">${esc(r.seed ?? '—')}</span><span class="result-place ${r.place <= 3 ? `top3 p${r.place}` : ''}">${ord(r.place)}</span><span class="result-entrants" data-label="${esc(tr('profile.entrantsLabel', 'Entrants'))}">${esc(r.entrants ?? '—')}<small class="expand-hint">${setCount}</small></span>`;
       return `<div class="result-entry">
         ${sets.length ? `<button class="tr result-toggle" type="button" aria-expanded="false" aria-controls="${detailsId}">${rowContent}<svg class="result-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>` : `<div class="tr result-toggle">${rowContent}<span></span></div>`}
         ${sets.length ? `<div class="set-details result-set-details${hasVods?' has-vods':''}" id="${detailsId}" hidden>
@@ -725,8 +731,8 @@ function render() {
           ${setRows}
         </div>` : ''}
       </div>`;
-    }).join('') : '<p class="muted">No event results recorded.</p>') +
-    `</div>${rows.length < allRows.length ? '<button class="quiet-button load-more-results" type="button">Show more events</button>' : ''}</div>`;
+    }).join('') : `<p class="muted">${esc(tr('profile.noResults', 'No event results recorded.'))}</p>`) +
+    `</div>${rows.length < allRows.length ? `<button class="quiet-button load-more-results" type="button">${esc(tr('profile.showMoreEvents', 'Show more events'))}</button>` : ''}</div>`;
   $('#main').innerHTML = `<div class="tiles">${tiles}</div>${middle}${bestPlacementHistory}${opponentHistory}${results}`;
   fitStatValues();
   $('#main').querySelector('.load-more-results:not(.pr-history-toggle)')?.addEventListener('click', () => {
@@ -739,7 +745,7 @@ function render() {
       const isExpanded = prToggleBtn.getAttribute('aria-expanded') === 'true';
       const newExpanded = !isExpanded;
       prToggleBtn.setAttribute('aria-expanded', String(newExpanded));
-      prToggleBtn.textContent = newExpanded ? 'Show fewer' : 'Show all results';
+      prToggleBtn.textContent = newExpanded ? tr('profile.showFewer', 'Show fewer') : tr('profile.showAllResults', 'Show all results');
       const extraRows = $('#main').querySelectorAll('.pr-history-row-extra');
       extraRows.forEach(row => {
         row.hidden = !newExpanded;

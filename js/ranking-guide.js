@@ -25,7 +25,7 @@
     language.setAttribute('aria-label',lang==='es'?'Switch to English':'Cambiar a español');
     const fill=s=>String(s).replace(/\{\{([^}]+)\}\}/g,(_,key)=>vals[key]??'');
     nav.innerHTML=`<div class="ranking-guide-nav-title">${esc(label('Guide sections','Secciones'))}</div><div class="ranking-guide-nav-links">${copy.sections.map(s=>`<a href="#guide-${s.id}" data-guide-link="${s.id}">${esc(s.title)}</a>`).join('')}</div>`;
-    body.innerHTML=`<header class="ranking-guide-header"><span class="eyebrow mono">${esc(label('RANKING EXPLORER','RANKING EXPLORER'))}</span><h1 id="ranking-guide-title" tabindex="-1">${esc(copy.title)}</h1><p>${esc(copy.intro)}</p></header>${copy.sections.map(s=>{
+    body.innerHTML=`<header class="ranking-guide-header"><span class="eyebrow mono">${esc(label('RANKING EXPLORER','EXPLORADOR DE RANKINGS'))}</span><h1 id="ranking-guide-title" tabindex="-1">${esc(copy.title)}</h1><p>${esc(copy.intro)}</p></header>${copy.sections.map(s=>{
       let paragraphs=s.paragraphs;
       if(s.id==='consistency') paragraphs=paragraphs.slice(0,2).concat(context.thresholds?.[context.game]?.table?(vals.TRUESKILL_NOTE?[vals.TRUESKILL_NOTE]:[]):[paragraphs[2].replace(' {{TRUESKILL_NOTE}}','')]);
       return `<section class="ranking-guide-section" id="guide-${s.id}" data-guide-section="${s.id}" style="--guide-hue:${s.hue}"><h2>${esc(s.title)}</h2><p class="ranking-guide-question">${esc(s.question)}</p>${paragraphs.map(p=>`<p>${inline(fill(p))}</p>`).join('')}${s.id==='example'?exampleTable(lang):''}</section>`;

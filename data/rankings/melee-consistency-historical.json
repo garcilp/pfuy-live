@@ -5,56 +5,56 @@
   "mode": "historical",
   "version": "1.0.0",
   "minEvents": 3,
-  "totalPlayers": 60,
-  "eligiblePlayers": 60,
-  "eventCount": 80,
+  "totalPlayers": 59,
+  "eligiblePlayers": 59,
+  "eventCount": 81,
   "algorithm": {
     "formula": "Raw score with cohort rank and percentile"
   },
   "rankings": [
     {
+      "playerId": "330371",
+      "playerTag": "Sol!d",
+      "score": 94.853,
+      "rawScore": 94.8529411764706,
+      "percentile": 100,
+      "rank": 1,
+      "events": 65
+    },
+    {
       "playerId": "3260814",
       "playerTag": "Zeeka",
       "score": 94.828,
       "rawScore": 94.82758620689656,
-      "percentile": 100,
-      "rank": 1,
+      "percentile": 98.27586206896552,
+      "rank": 2,
       "events": 26
     },
     {
-      "playerId": "330371",
-      "playerTag": "Sol!d",
-      "score": 94.776,
-      "rawScore": 94.77611940298507,
-      "percentile": 98.30508474576271,
-      "rank": 2,
-      "events": 64
+      "playerId": "2503277",
+      "playerTag": "Mingudai",
+      "score": 93.75,
+      "rawScore": 93.75,
+      "percentile": 96.55172413793103,
+      "rank": 3,
+      "events": 37
     },
     {
       "playerId": "312992",
       "playerTag": "Transformación",
-      "score": 91.964,
-      "rawScore": 91.96428571428571,
-      "percentile": 96.61016949152543,
-      "rank": 3,
-      "events": 53
+      "score": 92.105,
+      "rawScore": 92.10526315789474,
+      "percentile": 94.82758620689656,
+      "rank": 4,
+      "events": 54
     },
     {
       "playerId": "152484",
       "playerTag": "kalarse",
       "score": 91.026,
       "rawScore": 91.02564102564102,
-      "percentile": 94.0677966101695,
-      "rank": 4.5,
-      "events": 36
-    },
-    {
-      "playerId": "2503277",
-      "playerTag": "Mingudai",
-      "score": 91.026,
-      "rawScore": 91.02564102564102,
-      "percentile": 94.0677966101695,
-      "rank": 4.5,
+      "percentile": 93.10344827586206,
+      "rank": 5,
       "events": 36
     },
     {
@@ -62,7 +62,7 @@
       "playerTag": "Sagat",
       "score": 90.816,
       "rawScore": 90.81632653061224,
-      "percentile": 91.52542372881356,
+      "percentile": 91.37931034482759,
       "rank": 6,
       "events": 46
     },
@@ -71,7 +71,7 @@
       "playerTag": "BugSmasher",
       "score": 90.741,
       "rawScore": 90.74074074074075,
-      "percentile": 89.83050847457628,
+      "percentile": 89.65517241379311,
       "rank": 7,
       "events": 25
     },
@@ -80,89 +80,80 @@
       "playerTag": "S1R",
       "score": 88.75,
       "rawScore": 88.75,
-      "percentile": 88.13559322033899,
+      "percentile": 87.93103448275862,
       "rank": 8,
       "events": 37
     },
     {
       "playerId": "312977",
       "playerTag": "Smeag",
-      "score": 87.963,
-      "rawScore": 87.96296296296296,
-      "percentile": 86.44067796610169,
+      "score": 88.182,
+      "rawScore": 88.18181818181819,
+      "percentile": 86.20689655172414,
       "rank": 9,
-      "events": 51
+      "events": 52
+    },
+    {
+      "playerId": "264244",
+      "playerTag": "Iguana",
+      "score": 87.681,
+      "rawScore": 87.68115942028986,
+      "percentile": 84.48275862068965,
+      "rank": 10,
+      "events": 66
     },
     {
       "playerId": "2915041",
       "playerTag": "Azrad",
       "score": 87.5,
       "rawScore": 87.5,
-      "percentile": 83.89830508474576,
-      "rank": 10.5,
+      "percentile": 82.75862068965517,
+      "rank": 11,
       "events": 9
     },
     {
-      "playerId": "264244",
-      "playerTag": "Iguana",
-      "score": 87.5,
-      "rawScore": 87.5,
-      "percentile": 83.89830508474576,
-      "rank": 10.5,
-      "events": 65
+      "playerId": "1154899",
+      "playerTag": "francokiwi",
+      "score": 86.842,
+      "rawScore": 86.84210526315789,
+      "percentile": 79.3103448275862,
+      "rank": 13,
+      "events": 54
     },
     {
-      "playerId": "4409479",
-      "playerTag": "Celi",
-      "score": 87.037,
-      "rawScore": 87.03703703703704,
-      "percentile": 81.35593220338983,
-      "rank": 12,
-      "events": 24
+      "playerId": "4352886",
+      "playerTag": "Pollo",
+      "score": 86.842,
+      "rawScore": 86.84210526315789,
+      "percentile": 79.3103448275862,
+      "rank": 13,
+      "events": 16
     },
     {
       "playerId": "958669",
       "playerTag": "Rockletz",
       "score": 86.842,
       "rawScore": 86.84210526315789,
-      "percentile": 79.66101694915254,
+      "percentile": 79.3103448275862,
       "rank": 13,
       "events": 17
     },
     {
-      "playerId": "1154899",
-      "playerTag": "francokiwi",
-      "score": 86.607,
-      "rawScore": 86.60714285714286,
-      "percentile": 77.96610169491525,
-      "rank": 14,
-      "events": 53
-    },
-    {
-      "playerId": "4352886",
-      "playerTag": "Pollo",
-      "score": 86.111,
-      "rawScore": 86.11111111111111,
-      "percentile": 76.27118644067797,
-      "rank": 15,
-      "events": 15
-    },
-    {
       "playerId": "330339",
       "playerTag": "Pladson",
-      "score": 85.227,
-      "rawScore": 85.22727272727273,
-      "percentile": 74.57627118644068,
-      "rank": 16,
-      "events": 42
+      "score": 85.556,
+      "rawScore": 85.55555555555556,
+      "percentile": 75.86206896551724,
+      "rank": 15,
+      "events": 43
     },
     {
       "playerId": "2441157",
       "playerTag": "Mint",
       "score": 85,
       "rawScore": 85,
-      "percentile": 72.88135593220339,
-      "rank": 17,
+      "percentile": 74.13793103448276,
+      "rank": 16,
       "events": 7
     },
     {
@@ -170,16 +161,25 @@
       "playerTag": "SrPaz",
       "score": 84.259,
       "rawScore": 84.25925925925925,
-      "percentile": 71.1864406779661,
-      "rank": 18,
+      "percentile": 72.41379310344827,
+      "rank": 17,
       "events": 51
+    },
+    {
+      "playerId": "4409479",
+      "playerTag": "Celi",
+      "score": 83.929,
+      "rawScore": 83.92857142857143,
+      "percentile": 70.6896551724138,
+      "rank": 18,
+      "events": 25
     },
     {
       "playerId": "329838",
       "playerTag": "RazorBlade",
       "score": 83.333,
       "rawScore": 83.33333333333333,
-      "percentile": 69.49152542372882,
+      "percentile": 68.96551724137932,
       "rank": 19,
       "events": 6
     },
@@ -188,7 +188,7 @@
       "playerTag": "Cody",
       "score": 82.692,
       "rawScore": 82.6923076923077,
-      "percentile": 67.79661016949153,
+      "percentile": 67.24137931034483,
       "rank": 20,
       "events": 25
     },
@@ -197,7 +197,7 @@
       "playerTag": "DIO",
       "score": 82.143,
       "rawScore": 82.14285714285714,
-      "percentile": 66.10169491525424,
+      "percentile": 65.51724137931035,
       "rank": 21,
       "events": 11
     },
@@ -206,7 +206,7 @@
       "playerTag": "Pritah",
       "score": 81.944,
       "rawScore": 81.94444444444444,
-      "percentile": 64.40677966101696,
+      "percentile": 63.793103448275865,
       "rank": 22,
       "events": 34
     },
@@ -215,8 +215,17 @@
       "playerTag": "Alberti",
       "score": 81.25,
       "rawScore": 81.25,
-      "percentile": 59.32203389830509,
-      "rank": 25,
+      "percentile": 57.758620689655174,
+      "rank": 25.5,
+      "events": 5
+    },
+    {
+      "playerId": "4790544",
+      "playerTag": "byfriend",
+      "score": 81.25,
+      "rawScore": 81.25,
+      "percentile": 57.758620689655174,
+      "rank": 25.5,
       "events": 5
     },
     {
@@ -224,8 +233,8 @@
       "playerTag": "Codigoseptimo",
       "score": 81.25,
       "rawScore": 81.25,
-      "percentile": 59.32203389830509,
-      "rank": 25,
+      "percentile": 57.758620689655174,
+      "rank": 25.5,
       "events": 5
     },
     {
@@ -233,8 +242,8 @@
       "playerTag": "ElAbuelo",
       "score": 81.25,
       "rawScore": 81.25,
-      "percentile": 59.32203389830509,
-      "rank": 25,
+      "percentile": 57.758620689655174,
+      "rank": 25.5,
       "events": 5
     },
     {
@@ -242,8 +251,8 @@
       "playerTag": "Rey Rata",
       "score": 81.25,
       "rawScore": 81.25,
-      "percentile": 59.32203389830509,
-      "rank": 25,
+      "percentile": 57.758620689655174,
+      "rank": 25.5,
       "events": 6
     },
     {
@@ -251,17 +260,35 @@
       "playerTag": "RIGONARDO",
       "score": 81.25,
       "rawScore": 81.25,
-      "percentile": 59.32203389830509,
-      "rank": 25,
+      "percentile": 57.758620689655174,
+      "rank": 25.5,
       "events": 5
+    },
+    {
+      "playerId": "3990957",
+      "playerTag": "EpicDVD",
+      "score": 80.769,
+      "rawScore": 80.76923076923077,
+      "percentile": 50.86206896551724,
+      "rank": 29.5,
+      "events": 10
+    },
+    {
+      "playerId": "4728479",
+      "playerTag": "Luryena",
+      "score": 80.769,
+      "rawScore": 80.76923076923077,
+      "percentile": 50.86206896551724,
+      "rank": 29.5,
+      "events": 11
     },
     {
       "playerId": "264064",
       "playerTag": "Cubax",
       "score": 80.556,
       "rawScore": 80.55555555555556,
-      "percentile": 53.389830508474574,
-      "rank": 28.5,
+      "percentile": 47.41379310344828,
+      "rank": 31.5,
       "events": 15
     },
     {
@@ -269,53 +296,26 @@
       "playerTag": "Link",
       "score": 80.556,
       "rawScore": 80.55555555555556,
-      "percentile": 53.389830508474574,
-      "rank": 28.5,
+      "percentile": 47.41379310344828,
+      "rank": 31.5,
       "events": 15
-    },
-    {
-      "playerId": "3990957",
-      "playerTag": "EpicDVD",
-      "score": 79.167,
-      "rawScore": 79.16666666666667,
-      "percentile": 49.152542372881356,
-      "rank": 31,
-      "events": 9
     },
     {
       "playerId": "1013311",
       "playerTag": "HairybalD",
       "score": 79.167,
       "rawScore": 79.16666666666667,
-      "percentile": 49.152542372881356,
-      "rank": 31,
+      "percentile": 44.827586206896555,
+      "rank": 33,
       "events": 9
-    },
-    {
-      "playerId": "4728479",
-      "playerTag": "Luryena",
-      "score": 79.167,
-      "rawScore": 79.16666666666667,
-      "percentile": 49.152542372881356,
-      "rank": 31,
-      "events": 10
-    },
-    {
-      "playerId": "4790544",
-      "playerTag": "byfriend",
-      "score": 78.571,
-      "rawScore": 78.57142857142857,
-      "percentile": 43.220338983050844,
-      "rank": 34.5,
-      "events": 4
     },
     {
       "playerId": "1555267",
       "playerTag": "Lucky",
       "score": 78.571,
       "rawScore": 78.57142857142857,
-      "percentile": 43.220338983050844,
-      "rank": 34.5,
+      "percentile": 41.37931034482759,
+      "rank": 35,
       "events": 5
     },
     {
@@ -323,8 +323,8 @@
       "playerTag": "Pencil",
       "score": 78.571,
       "rawScore": 78.57142857142857,
-      "percentile": 43.220338983050844,
-      "rank": 34.5,
+      "percentile": 41.37931034482759,
+      "rank": 35,
       "events": 46
     },
     {
@@ -332,8 +332,8 @@
       "playerTag": "Rivels T.R.D",
       "score": 78.571,
       "rawScore": 78.57142857142857,
-      "percentile": 43.220338983050844,
-      "rank": 34.5,
+      "percentile": 41.37931034482759,
+      "rank": 35,
       "events": 4
     },
     {
@@ -341,8 +341,8 @@
       "playerTag": "Homerino",
       "score": 75,
       "rawScore": 75,
-      "percentile": 34.74576271186441,
-      "rank": 39.5,
+      "percentile": 32.758620689655174,
+      "rank": 40,
       "events": 3
     },
     {
@@ -350,8 +350,8 @@
       "playerTag": "Mitsu",
       "score": 75,
       "rawScore": 75,
-      "percentile": 34.74576271186441,
-      "rank": 39.5,
+      "percentile": 32.758620689655174,
+      "rank": 40,
       "events": 3
     },
     {
@@ -359,8 +359,8 @@
       "playerTag": "Ordo",
       "score": 75,
       "rawScore": 75,
-      "percentile": 34.74576271186441,
-      "rank": 39.5,
+      "percentile": 32.758620689655174,
+      "rank": 40,
       "events": 3
     },
     {
@@ -368,8 +368,8 @@
       "playerTag": "Renzo",
       "score": 75,
       "rawScore": 75,
-      "percentile": 34.74576271186441,
-      "rank": 39.5,
+      "percentile": 32.758620689655174,
+      "rank": 40,
       "events": 3
     },
     {
@@ -377,8 +377,17 @@
       "playerTag": "Riku",
       "score": 75,
       "rawScore": 75,
-      "percentile": 34.74576271186441,
-      "rank": 39.5,
+      "percentile": 32.758620689655174,
+      "rank": 40,
+      "events": 3
+    },
+    {
+      "playerId": "2686694",
+      "playerTag": "Skull Knight",
+      "score": 75,
+      "rawScore": 75,
+      "percentile": 32.758620689655174,
+      "rank": 40,
       "events": 3
     },
     {
@@ -386,8 +395,8 @@
       "playerTag": "Trim",
       "score": 75,
       "rawScore": 75,
-      "percentile": 34.74576271186441,
-      "rank": 39.5,
+      "percentile": 32.758620689655174,
+      "rank": 40,
       "events": 3
     },
     {
@@ -395,8 +404,8 @@
       "playerTag": "aalz",
       "score": 72.5,
       "rawScore": 72.5,
-      "percentile": 28.8135593220339,
-      "rank": 43,
+      "percentile": 25.862068965517242,
+      "rank": 44,
       "events": 17
     },
     {
@@ -404,8 +413,8 @@
       "playerTag": "EmilioLoco28",
       "score": 72.222,
       "rawScore": 72.22222222222223,
-      "percentile": 27.11864406779661,
-      "rank": 44,
+      "percentile": 24.137931034482758,
+      "rank": 45,
       "events": 6
     },
     {
@@ -413,8 +422,8 @@
       "playerTag": "Waka",
       "score": 68.75,
       "rawScore": 68.75,
-      "percentile": 25.423728813559322,
-      "rank": 45,
+      "percentile": 22.413793103448278,
+      "rank": 46,
       "events": 5
     },
     {
@@ -422,8 +431,8 @@
       "playerTag": "Pato",
       "score": 64.286,
       "rawScore": 64.28571428571429,
-      "percentile": 22.88135593220339,
-      "rank": 46.5,
+      "percentile": 19.82758620689655,
+      "rank": 47.5,
       "events": 4
     },
     {
@@ -431,8 +440,8 @@
       "playerTag": "ZAPO",
       "score": 64.286,
       "rawScore": 64.28571428571429,
-      "percentile": 22.88135593220339,
-      "rank": 46.5,
+      "percentile": 19.82758620689655,
+      "rank": 47.5,
       "events": 4
     },
     {
@@ -440,8 +449,8 @@
       "playerTag": "Casipeta",
       "score": 61.111,
       "rawScore": 61.111111111111114,
-      "percentile": 20.338983050847457,
-      "rank": 48,
+      "percentile": 17.24137931034483,
+      "rank": 49,
       "events": 6
     },
     {
@@ -449,8 +458,8 @@
       "playerTag": "SFAN",
       "score": 59.091,
       "rawScore": 59.09090909090909,
-      "percentile": 18.64406779661017,
-      "rank": 49,
+      "percentile": 15.517241379310345,
+      "rank": 50,
       "events": 8
     },
     {
@@ -458,8 +467,8 @@
       "playerTag": "Aminas",
       "score": 58.333,
       "rawScore": 58.333333333333336,
-      "percentile": 12.711864406779661,
-      "rank": 52.5,
+      "percentile": 9.482758620689655,
+      "rank": 53.5,
       "events": 3
     },
     {
@@ -467,8 +476,8 @@
       "playerTag": "BLAZAM",
       "score": 58.333,
       "rawScore": 58.333333333333336,
-      "percentile": 12.711864406779661,
-      "rank": 52.5,
+      "percentile": 9.482758620689655,
+      "rank": 53.5,
       "events": 3
     },
     {
@@ -476,8 +485,8 @@
       "playerTag": "Catwo",
       "score": 58.333,
       "rawScore": 58.333333333333336,
-      "percentile": 12.711864406779661,
-      "rank": 52.5,
+      "percentile": 9.482758620689655,
+      "rank": 53.5,
       "events": 3
     },
     {
@@ -485,8 +494,8 @@
       "playerTag": "Gerix",
       "score": 58.333,
       "rawScore": 58.333333333333336,
-      "percentile": 12.711864406779661,
-      "rank": 52.5,
+      "percentile": 9.482758620689655,
+      "rank": 53.5,
       "events": 3
     },
     {
@@ -494,8 +503,8 @@
       "playerTag": "RandomX",
       "score": 58.333,
       "rawScore": 58.333333333333336,
-      "percentile": 12.711864406779661,
-      "rank": 52.5,
+      "percentile": 9.482758620689655,
+      "rank": 53.5,
       "events": 3
     },
     {
@@ -503,8 +512,8 @@
       "playerTag": "TityMc-10",
       "score": 58.333,
       "rawScore": 58.333333333333336,
-      "percentile": 12.711864406779661,
-      "rank": 52.5,
+      "percentile": 9.482758620689655,
+      "rank": 53.5,
       "events": 3
     },
     {
@@ -512,8 +521,8 @@
       "playerTag": "Berry",
       "score": 57.692,
       "rawScore": 57.69230769230769,
-      "percentile": 6.779661016949152,
-      "rank": 56,
+      "percentile": 3.4482758620689653,
+      "rank": 57,
       "events": 10
     },
     {
@@ -521,27 +530,9 @@
       "playerTag": "ENEMA",
       "score": 43.75,
       "rawScore": 43.75,
-      "percentile": 5.084745762711864,
-      "rank": 57,
+      "percentile": 1.7241379310344827,
+      "rank": 58,
       "events": 5
-    },
-    {
-      "playerId": "355770",
-      "playerTag": "emesse",
-      "score": 0,
-      "rawScore": 0,
-      "percentile": 0,
-      "rank": 59,
-      "events": 3
-    },
-    {
-      "playerId": "1033918",
-      "playerTag": "Fronk",
-      "score": 0,
-      "rawScore": 0,
-      "percentile": 0,
-      "rank": 59,
-      "events": 3
     },
     {
       "playerId": "1495478",

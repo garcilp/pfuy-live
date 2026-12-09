@@ -1242,13 +1242,13 @@ function renderDetails() {
        <div class="fld" style="flex:1 1 160px">${lab(isEs ? 'FIN DEL PERIODO' : 'PERIOD END')}<input type="date" class="inp inp-req" data-bind="end" value="${draft.period.end}"></div>`;
 
   $('#details').innerHTML = `${snapshotControlsHtml}<div><h2>${isEs ? 'Detalles del ranking' : 'Ranking details'}</h2><div class="sub">${isEs ? 'Se muestra en el archivo y al inicio del artículo.' : 'Shown in the archive and at the top of the article.'}</div></div>
-    <div class="frow"><div class="fld" style="flex:2 1 320px">${lab(isEs ? 'NOMBRE' : 'NAME')}<input class="inp inp-req" data-bind="title" value="${esc(draft.title)}" placeholder="e.g. Montevideo Season 1 PR"></div>
+    <div class="frow"><div class="fld" style="flex:2 1 320px">${lab(isEs ? 'NOMBRE' : 'NAME')}<input class="inp inp-req" data-bind="title" value="${esc(draft.title)}" placeholder="${isEs ? 'p. ej. PR Montevideo Temporada 1' : 'e.g. Montevideo Season 1 PR'}"></div>
       <div class="fld" style="flex:1 1 200px">${lab(isEs ? 'JUEGO' : 'GAME')}<select class="inp inp-req" data-bind="game">${games.map(g => `<option value="${g.id}"${g.id === draft.game.id ? ' selected' : ''}>${esc(g.name)}</option>`).join('')}</select></div></div>
     <div class="frow">${periodInputsHtml}
       <div class="fld">${lab(isEs ? 'CLASIFICACIÓN' : 'CLASSIFICATION')}<div class="seg seg-req glass pill" id="status">${['yearly', 'seasonal'].map(s => `<button type="button" class="${draft.status === s ? 'on' : ''}" data-act="status" data-v="${s}">${s === 'yearly' ? (isEs ? 'Anual' : 'Yearly') : (isEs ? 'De temporada' : 'Seasonal')}</button>`).join('')}</div></div></div>
     ${(isAdmin && requestedMode === 'admin') ? `<div class="fld">${lab(isEs ? 'PUBLICADO POR' : 'PUBLISHED BY')}<input class="inp" data-bind="publishedBy" value="${esc(draft.publishedBy || '')}"></div>` : ''}
     <div class="fld">${lab(isEs ? 'CREADO POR' : 'CREATED BY')}<input class="inp" data-bind="createdBy" maxlength="80" value="${esc(draft.createdBy || '')}" placeholder="${isEs ? 'Alias o nombre para mostrar' : 'Display name, alias, or handle'}"></div>
-    <div class="fld">${lab(isEs ? 'INTRODUCCIÓN' : 'INTRO')}<textarea class="inp" data-bind="intro" placeholder="Introductory notes...">${esc(draft.intro || '')}</textarea><div class="cnt" id="introCount">${(draft.intro || '').length} ${isEs ? 'caracteres' : 'characters'}</div></div>
+    <div class="fld">${lab(isEs ? 'INTRODUCCIÓN' : 'INTRO')}<textarea class="inp" data-bind="intro" placeholder="${isEs ? 'Notas introductorias...' : 'Introductory notes...'}">${esc(draft.intro || '')}</textarea><div class="cnt" id="introCount">${(draft.intro || '').length} ${isEs ? 'caracteres' : 'characters'}</div></div>
     ${renderImageBoxDetails()}`;
 }
 

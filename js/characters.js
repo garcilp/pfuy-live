@@ -778,10 +778,12 @@ function render(){
  const rosterOffset = scope === previousScope ? document.querySelector('#grid')?.scrollTop ?? 0 : 0;
  if(scope!==previousScope){previousScope=scope;query=''}
  const hashFor=(key,g)=>key===ALL?'#all-characters':`#${key}/${g}`;
- const isMobile=mobileMode();
+ // Phones get the same overview as desktop (most played, win rates, spotlight, roster);
+ // its CSS already stacks it. Only a single character's leaderboard keeps the phone card layout.
+ const isMobile=mobileMode()&&!!char;
  view.innerHTML=isMobile ? (char?mobileLeaderboard(game,char):mobileOverview(scope,keys,game)) : char ? `<div class="page-heading"><small>${tr('RANKINGS / CHARACTERS','RANKINGS / PERSONAJES')} / ${safe(nameOf(char)).toUpperCase()}</small><h1>${tr('Characters','Personajes')}</h1></div><div class="workspace"><aside class="panel sidebar"><div class="controls"><label>${tx('filterRosterGame','Filter roster by game','Filtrar lista por juego')}<select id="game">${Object.entries({all:tr('All games','Todos los juegos'),...names}).map(([k,n])=>`<option value="${k}" ${k===scope?'selected':''}>${n}</option>`).join('')}</select></label><label>${tr('CHARACTER','PERSONAJE')}<input type="search" id="search" placeholder="${tr('Search roster','Buscar personaje')}"></label></div><h2>${scope==='all'?tr('All characters','Todos los personajes'):tr(names[scope]+' roster','Personajes de '+names[scope])}</h2><div class="grid" id="grid"></div></aside><article class="detail">${detailView(game,char)}</article></div>` : desktopBrowse(scope,keys);
- if(!isMobile&&!char){const grid=view.querySelector('.browse-roster-grid');if(grid){const columns=getComputedStyle(grid).gridTemplateColumns.split(/\s+/).filter(Boolean).length;window.characterBrowseColumns=columns;const limit=Math.max(1,columns*2-1);if(limit!==window.characterBrowseLimit){window.characterBrowseLimit=limit;render();return;}}}
- if(!isMobile&&!char){enhanceBrowseArtwork();}
+ if(!char){const grid=view.querySelector('.browse-roster-grid');if(grid){const columns=getComputedStyle(grid).gridTemplateColumns.split(/\s+/).filter(Boolean).length;window.characterBrowseColumns=columns;const limit=Math.max(1,columns*(columns<3?6:2)-1);if(limit!==window.characterBrowseLimit){window.characterBrowseLimit=limit;render();return;}}}
+ if(!char){enhanceBrowseArtwork();}
  view.querySelectorAll('.character-highlights:not([hidden]),.mobile-player-details:not([hidden])').forEach(hydrateHighlights);
  if(!isMobile&&char===ALL&&desktopAllRows<allEntries.length){
   const ratingScroll=view.querySelector('.rating-scroll');

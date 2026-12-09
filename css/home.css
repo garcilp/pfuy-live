@@ -12,7 +12,7 @@
   position: relative;
   z-index: 50;
   padding: 40px;
-  border-radius: 32px;
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   gap: 24px;
@@ -26,10 +26,10 @@
   width: 55%;
   pointer-events: none;
   overflow: hidden;
-  border-top-right-radius: 32px;
-  border-bottom-right-radius: 32px;
+  border-top-right-radius: var(--radius-lg);
+  border-bottom-right-radius: var(--radius-lg);
   z-index: 0;
-  /* Prominent fade on the left side into the dark navy background */
+  /* Fade the artwork into the hero's theme-coloured background on the left */
   mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.4) 25%, rgba(0, 0, 0, 0.95) 70%, black 100%);
   -webkit-mask-image: linear-gradient(to right, transparent 0%, rgba(0, 0, 0, 0.4) 25%, rgba(0, 0, 0, 0.95) 70%, black 100%);
 }
@@ -40,6 +40,7 @@
   object-fit: cover;
   object-position: right center;
   opacity: 0.85;
+  filter: var(--hero-art-filter, none);
 }
 
 .home .hero-content {
@@ -52,7 +53,7 @@
 }
 
 .home .eyebrow {
-  font: 12px 'JetBrains Mono', monospace;
+  font: var(--fs-xs) 'JetBrains Mono', monospace;
   color: var(--muted);
   text-transform: uppercase;
   letter-spacing: 0.04em;
@@ -84,7 +85,7 @@
   width: 100%;
   min-height: 60px;
   padding: 6px 6px 6px 20px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   box-sizing: border-box;
 }
 
@@ -95,7 +96,7 @@
   border: 0;
   outline: 0;
   color: var(--text);
-  font: 400 16px 'Space Grotesk', system-ui, sans-serif;
+  font: 400 var(--fs-md) 'Space Grotesk', system-ui, sans-serif;
 }
 
 .home .search input::placeholder {
@@ -114,7 +115,7 @@
   overscroll-behavior: contain;
   background: var(--bg);
   border: 1px solid var(--glass-border);
-  border-radius: 20px;
+  border-radius: var(--radius-md);
   box-shadow: 0 16px 40px var(--glass-shadow);
   z-index: 100;
   display: flex;
@@ -129,7 +130,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 14px;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
   color: var(--text);
   text-decoration: none;
   transition: background 150ms ease;
@@ -157,7 +158,7 @@
 }
 
 .home .search-item-sub {
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--muted);
   white-space: nowrap;
   overflow: hidden;
@@ -167,7 +168,7 @@
 .home .search-item-tag {
   font: 11px 'JetBrains Mono', monospace;
   padding: 2px 8px;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: color-mix(in srgb, var(--accent) 15%, transparent);
   color: var(--sky);
   flex-shrink: 0;
@@ -177,7 +178,7 @@
   min-height: 48px;
   padding: 0 24px;
   border: 0;
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   background: var(--sky);
   color: var(--bg);
   font: 700 15px 'Space Grotesk', system-ui, sans-serif;
@@ -192,7 +193,7 @@
 
 .home .panel.lg {
   padding: 28px;
-  border-radius: 28px;
+  border-radius: var(--radius-lg);
 }
 
 .home .panel.lg h2 {
@@ -211,7 +212,7 @@
 .home .link {
   display: inline-block;
   color: var(--sky);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   padding: 8px 0;
   text-decoration: none;
 }
@@ -222,12 +223,12 @@
 }
 
 .home .sm {
-  font-size: 14px;
+  font-size: var(--fs-sm);
   margin-bottom: 8px;
 }
 
 .home .sm0 {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 .home .events {
@@ -247,7 +248,7 @@
 
 .home .event {
   padding: 18px;
-  border-radius: 20px;
+  border-radius: var(--radius-md);
   display: flex;
   gap: 16px;
   align-items: center;
@@ -293,7 +294,7 @@
   width: 52px;
   height: 52px;
   overflow: hidden;
-  border-radius: 12px;
+  border-radius: var(--radius-sm);
 }
 
 .home .home-event-avatar img {
@@ -308,7 +309,7 @@
   width: 68px;
   height: 58px;
   border: 1px solid color-mix(in srgb, var(--gold) 24%, var(--glass-border));
-  border-radius: 14px;
+  border-radius: var(--radius-md);
   background: linear-gradient(145deg, color-mix(in srgb, var(--gold) 14%, var(--glass-fill)), var(--glass-fill));
   box-shadow: 0 4px 14px color-mix(in srgb, #000 22%, transparent);
 }
@@ -343,7 +344,7 @@
 }
 
 .home .info .mono {
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 .home .next {
@@ -352,7 +353,7 @@
   color: var(--gold);
   border: 1px solid color-mix(in srgb, var(--gold) 60%, transparent);
   background: color-mix(in srgb, var(--gold) 15%, transparent);
-  border-radius: 999px;
+  border-radius: var(--radius-pill);
   padding: 2px 8px;
   margin-bottom: 2px;
 }
@@ -365,7 +366,7 @@
 
 .home .tile {
   padding: 20px;
-  border-radius: 24px;
+  border-radius: var(--radius-lg);
   display: flex;
   flex-direction: column;
   gap: 6px;
@@ -394,19 +395,19 @@
 }
 
 .home .tile .label {
-  font: 12px 'JetBrains Mono', monospace;
+  font: var(--fs-xs) 'JetBrains Mono', monospace;
   color: var(--muted);
 }
 
 .home .tile .val {
-  font-size: 40px;
+  font-size: var(--fs-2xl);
   font-weight: 700;
   line-height: 1;
   color: var(--text);
 }
 
 .home .tile .sub {
-  font-size: 14px;
+  font-size: var(--fs-sm);
   color: var(--muted);
 }
 
@@ -450,7 +451,7 @@
 
 .home .home-history-head small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-xs);
   text-align: right;
 }
 
@@ -505,13 +506,13 @@
 .home .tr.head {
   border: 0;
   padding: 10px 4px;
-  font: 12px 'JetBrains Mono', monospace;
+  font: var(--fs-xs) 'JetBrains Mono', monospace;
   color: var(--muted);
 }
 
 .home .tr small {
   display: block;
-  font-size: 12px;
+  font-size: var(--fs-xs);
   color: var(--muted);
 }
 
@@ -534,6 +535,21 @@
   grid-template-columns: 36px minmax(0, 1fr) auto;
   gap: 12px;
   align-items: center;
+}
+
+/* Top players: the community's own logo marks which game each #1 belongs to. */
+.home .top-player-game {
+  width: 32px;
+  height: 32px;
+  object-fit: contain;
+}
+
+/* Stats: a 2×2 grid on phones instead of four full-width cards. */
+@media (max-width: 720px) {
+  .home .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-3); }
+  .home .tile { padding: var(--space-4); gap: var(--space-1); }
+  .home .tile .val { font-size: var(--fs-xl); }
+  .home .tile .sub { font-size: var(--fs-xs); }
 }
 
 /* Recent results tournament rows */
@@ -580,7 +596,7 @@
 .home-result-tournament small,
 .home-result-game > small {
   color: var(--muted);
-  font-size: 12px;
+  font-size: var(--fs-xs);
 }
 
 .home-result-games {
@@ -608,24 +624,13 @@
 
 .home-result-game .game-chip {
   box-sizing: border-box;
-  display: inline-flex;
-  align-items: center;
   justify-self: start;
-  padding: 2px 8px;
-  border: 1px solid var(--glass-border);
-  border-radius: 999px;
-  background: var(--faint);
-  font-size: 12px;
-  font-weight: 500;
-  line-height: 1.2;
-  min-height: 0;
-  white-space: nowrap;
 }
 
 .home-result-winner {
   overflow: hidden;
   color: var(--accent);
-  font-size: 14px;
+  font-size: var(--fs-sm);
   font-weight: 500;
   text-overflow: ellipsis;
   white-space: nowrap;
@@ -877,7 +882,7 @@ a.home-result-winner:focus-visible {
   gap: 12px;
   padding: 10px 4px;
   border-top: 1px solid var(--line);
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 .home .communities-panel {
@@ -907,7 +912,7 @@ a.home-result-winner:focus-visible {
   overflow: hidden;
   padding: 14px 16px;
   border-left: 3px solid var(--group-accent);
-  border-radius: 18px;
+  border-radius: var(--radius-md);
   container-type: inline-size;
 }
 .home .community-card-art {
@@ -950,7 +955,7 @@ a.home-result-winner:focus-visible {
 .home .newcomer-accordion { display: grid; gap: 10px; margin-top: 0; }
 .home .newcomer-question {
   width: 100%; min-height: 52px; padding: 12px 16px; display: flex; align-items: center; justify-content: space-between; gap: 16px;
-  border: 1px solid var(--glass-border); border-radius: 16px; background: var(--glass-fill); color: var(--text);
+  border: 1px solid var(--glass-border); border-radius: var(--radius-md); background: var(--glass-fill); color: var(--text);
   backdrop-filter: var(--glass-filter, blur(16px)); -webkit-backdrop-filter: var(--glass-filter, blur(16px));
   text-align: left; font: 600 15px 'Space Grotesk', system-ui, sans-serif; cursor: pointer;
 }
@@ -961,7 +966,7 @@ a.home-result-winner:focus-visible {
   .home .newcomer-chevron { transition: transform 150ms ease, color 150ms ease; }
 }
 .home .newcomer-question[aria-expanded="true"] .newcomer-chevron { transform: rotate(180deg); }
-.home .newcomer-answer { padding: 4px 16px 14px; color: var(--muted); font-size: 14px; line-height: 1.5; }
+.home .newcomer-answer { padding: 4px 16px 14px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
 .home .newcomer-answer[hidden] { display: none; }
 @container (max-width: 440px) {
   .home .community-card-art { display: none; }
@@ -970,7 +975,7 @@ a.home-result-winner:focus-visible {
 .home .empty-notice {
   padding: 16px 4px;
   color: var(--muted);
-  font-size: 14px;
+  font-size: var(--fs-sm);
 }
 
 @media (max-width: 768px) {

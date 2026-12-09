@@ -243,7 +243,15 @@
 
     container.appendChild(dropdown);
     container.appendChild(toggleBtn);
-    document.body.appendChild(container);
+    // Dock the theme control in the header next to the language switch, so it never
+    // floats over page content. Pages without that switch keep the floating button.
+    const langSwitch = document.querySelector('.topbar .lang');
+    if (langSwitch) {
+      container.classList.add('is-docked');
+      langSwitch.insertAdjacentElement('afterend', container);
+    } else {
+      document.body.appendChild(container);
+    }
   }
 
   // Listen to system preference changes if user hasn't explicitly chosen a theme

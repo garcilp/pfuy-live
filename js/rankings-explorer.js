@@ -9,10 +9,10 @@
     overperformance: { name:'Overperformance', hue:'#f472b6', answer:'Who beats their expected finish?', answerEs:'¿Quién supera el puesto esperado?', formula:'Expected tier comes from pre-event Skill rank. Score is the sum of (expected tier − actual tier) divided by events + 3.', formulaEs:'El nivel esperado surge del puesto de Skill previo al evento. El puntaje suma (nivel esperado − nivel real) y lo divide por eventos + 3.' },
     consistency: { name:'Consistency', hue:'#a78bfa', answer:'Who usually meets their expected finish?', answerEs:'¿Quién suele alcanzar el puesto esperado?', formula:'On par if you finish at or better than the placement 80% of similarly seeded players reach. Score is 100 x (on-par events + 1.5) / (events + 3).', formulaEs:'Se considera acorde si terminas en un puesto igual o mejor que el alcanzado por el 80% de jugadores con una siembra similar. Puntaje: 100 x (eventos acordes + 1.5) / (eventos + 3).' }
   };
-  const defaults = { skill:45, placements:20, quality_wins:25, overperformance:0, consistency:10 };
+  const defaults = { ...root.RankingExplorerEngine.DEFAULT_WEIGHTS };
   const oldDefaults = { skill:40, placements:15, sof:15, quality_wins:20, overperformance:0, consistency:10 };
   const movementSystems = ['skill','quality_wins','consistency'];
-  const state = { enabled:{skill:true,placements:true,quality_wins:true,consistency:true,overperformance:false}, weights:{...defaults}, bestN:8, minEntrants:4, qualityWinsK:10, minEvents:3, rebalance:true, configOpen:false, migrated:false, migratedSof:false, consistencyThresholds:null, guideTrueSkillNote:{en:'',es:''}, formulas:new Set(), expandedCards:new Set(), sort:'overall', asc:false, visible:50, result:null, data:null, profiles:new Map(), movementResults:new Map(), lastFocusKey:null, lastFocusedElement:null };
+  const state = { enabled:{skill:true,placements:true,quality_wins:true,consistency:true,overperformance:false}, weights:{...defaults}, bestN:8, minEntrants:4, qualityWinsK:10, minEvents:3, rebalance:true, configOpen:false, migrated:false, migratedSof:false, consistencyThresholds:null, guideTrueSkillNote:{en:'',es:''}, formulas:new Set(), expandedCards:new Set(), sort:'overall', asc:false, visible:50, result:null, data:null, eventHistory:null, pendingDiagnostic:'', profiles:new Map(), movementResults:new Map(), lastFocusKey:null, lastFocusedElement:null };
   document.addEventListener('keydown',event=>{
     if(event.key!=='Escape'||!state.formulas.size)return;
     const formulaId=state.formulas.values().next().value;
@@ -188,25 +188,20 @@
     const minDate=document.querySelector('#start-date-input')?.value||'',maxDate=document.querySelector('#end-date-input')?.value||'';
     const opts={minEvents:state.minEvents,bestN:state.bestN,minEntrants:state.minEntrants,qualityWinsK:state.qualityWinsK,rebalance:state.rebalance,startDate:minDate,endDate:maxDate,consistencyThresholds:state.consistencyThresholds,explainPlayerIds:[diagnosticPlayer,diagnosticReference].filter(Boolean)};
     state.result=root.RankingExplorerEngine.calculate(state.data,opts);
+    state.mainIcons=periodMainIcons(state.data,minDate,maxDate);
   }
+  // Each player's stock icon is the character they played most in the selected dates (games
+  // counted per event in the export), not their all-time main. Falls back to the profile icon.
+  // Stock file names that differ from the character's slug, per game (see assets/renders/<game>/stocks).
+  const STOCK_ALIASES={ultimate:{'simon-belmont':'simon','rob':'r-o-b','sheik-zelda':'sheik'},melee:{'sheik-zelda':'sheik'},'project-plus':{'sheik-zelda':'sheik'},'rivals-2':{'la-reina':'reina'}};
+  function stockSlug(game,name){const slug=String(name||'').toLowerCase().replace(/[^a-z0-9]+/g,'-').replace(/^-|-$/g,'');return STOCK_ALIASES[game]?.[slug]||slug;}
+  function periodMainIcons(data,start,end){const game=data?.metadata?.gameSlug,totals=new Map(),icons=new Map();if(!game)return icons;for(const row of data.placements||[]){if(!row.character||/^(other|random)/i.test(row.character)||(start&&row.date<start)||(end&&row.date>end))continue;const pid=String(row.playerId);let byChar=totals.get(pid);if(!byChar)totals.set(pid,byChar=new Map());const cur=byChar.get(row.character)||{games:0,last:''};cur.games+=Number(row.characterGames)||1;if(String(row.date)>cur.last)cur.last=String(row.date);byChar.set(row.character,cur);}for(const [pid,byChar] of totals){const [name]=[...byChar].sort((a,b)=>b[1].games-a[1].games||b[1].last.localeCompare(a[1].last))[0];icons.set(pid,{name,src:`assets/renders/${game}/stocks/${stockSlug(game,name)}.webp`});}return icons;}
+  function playerIcon(id){const period=state.mainIcons?.get(String(id)),fallback=state.profiles?.get(String(id))?.icon||'';return period?{src:period.src,fallback,name:period.name}:{src:fallback,fallback:'',name:''};}
   function rows() {
     const active=order.filter(id=>state.enabled[id]);
-    const ids=Object.keys(state.result.systems.skill||{});
     const search=(document.querySelector('#player-search')?.value||'').trim().toLowerCase();
-    const rankMaps=Object.fromEntries(order.map(sys=>{
-      const scores=ids.map(id=>({id,value:state.result.systems[sys]?.[id]?.rawScore??0})).sort((a,b)=>b.value-a.value);
-      const map=new Map();let previous=null,rank=0;
-      scores.forEach((row,index)=>{if(index===0||row.value!==previous)rank=index+1;map.set(row.id,rank);previous=row.value;});
-      return [sys,map];
-    }));
-    const allRows=ids.map(id=>{
-      const scores=Object.fromEntries(order.map(sys=>{const score=state.result.systems[sys]?.[id]||{rawScore:0,percentile:0};return [sys,{...score,rank:rankMaps[sys].get(id)??null}];}));
-      const overall=active.reduce((s,sys)=>s+scores[sys].percentile*state.weights[sys],0)/Math.max(1,totalWeight());
-      return {id,tag:tagMap()[id]||`Player ${id}`,overall,scores};
-    });
-    const rankOrder=[...allRows].sort((a,b)=>b.overall-a.overall||(b.scores.skill.rawScore-a.scores.skill.rawScore)||a.tag.localeCompare(b.tag));
-    let priorOverall=null,overallRank=0;
-    rankOrder.forEach((player,index)=>{if(index===0||player.overall!==priorOverall)overallRank=index+1;player.overallRank=active.length===1?player.scores[active[0]].rank:overallRank;priorOverall=player.overall;});
+    // Shared with the event ranking-impact exporter, so both rank identically.
+    const allRows=root.RankingExplorerEngine.leaderboard(state.result,state.weights,active).map(row=>({...row,tag:tagMap()[row.id]||`Player ${row.id}`}));
     const out=allRows.filter(p=>!search||p.tag.toLowerCase().includes(search));
     const only=active.length===1?active[0]:null, sort=state.sort;
     out.sort((a,b)=>{
@@ -238,7 +233,7 @@
     return `<aside class="explorer-overlap" role="status">${strong.map(pair=>`<span><b>${meta[pair.a].name}</b> ${tr('and','y')} <b>${meta[pair.b].name}</b> (r = ${pair.r.toFixed(2)})</span>`).join(' · ')} ${tr('are strongly correlated in this cohort.','tienen una correlación alta en este grupo.')}</aside>`;
   }
   function cellRank(rank){const cls=rank===1?'medal-1':rank===2?'medal-2':rank===3?'medal-3':'explorer-rank';return `<span class="rank-pill explorer-rank-pill ${cls}">#${Number.isInteger(rank)?rank:'–'}</span>`;}
-  function playerRow(p,active,only){return `<tr data-player="${esc(p.id)}" role="button" tabindex="0" aria-label="${tr('Open diagnostic for ','Abrir diagnóstico de ')+esc(p.tag)}"${p.overallRank<=12?' class="rank-top-twelve"':''}><td>${cellRank(p.overallRank)}</td><td><span class="rank-player"><span class="rank-avatar">${esc(Array.from(p.tag)[0]||'?')}${state.profiles.get(p.id)?.icon?`<img src="${esc(state.profiles.get(p.id).icon)}" alt="" loading="lazy" onerror="this.remove()">`:''}</span><b>${esc(p.tag)}</b></span></td>${only?'':`<td class="explorer-overall">${p.overall.toFixed(1)}</td>`}${active.map(id=>`<td><span class="explorer-system-cell">${cellRank(p.scores[id].rank)}<span class="explorer-score">${['skill','placements'].includes(id)?String(Math.round(p.scores[id].rawScore)):Number(p.scores[id].rawScore).toFixed(1)}</span>${deltaMarkup(id,p.id)}</span></td>`).join('')}<td class="explorer-diagnostic"><button type="button" class="rank-open" data-diagnostic="${esc(p.id)}" aria-label="${tr('Diagnostic for ','Diagnóstico de ')+esc(p.tag)}">›</button></td></tr>`;}
+  function playerRow(p,active,only){return `<tr data-player="${esc(p.id)}" role="button" tabindex="0" aria-label="${tr('Open diagnostic for ','Abrir diagnóstico de ')+esc(p.tag)}"${p.overallRank<=12?' class="rank-top-twelve"':''}><td>${cellRank(p.overallRank)}</td><td><span class="rank-player"><span class="rank-avatar">${esc(Array.from(p.tag)[0]||'?')}${(icon=>icon.src?`<img src="${esc(icon.src)}" alt=""${icon.name?` title="${esc(icon.name)}"`:''} loading="lazy" onload="this.classList.add('is-loaded')" ${icon.fallback?`data-fallback="${esc(icon.fallback)}" `:''}onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;delete this.dataset.fallback;}else{this.remove()}">`:'')(playerIcon(p.id))}</span><b>${esc(p.tag)}</b></span></td>${only?'':`<td class="explorer-overall">${p.overall.toFixed(1)}</td>`}${active.map(id=>`<td><span class="explorer-system-cell">${cellRank(p.scores[id].rank)}<span class="explorer-score">${['skill','placements'].includes(id)?String(Math.round(p.scores[id].rawScore)):Number(p.scores[id].rawScore).toFixed(1)}</span>${deltaMarkup(id,p.id)}</span></td>`).join('')}<td class="explorer-diagnostic"><button type="button" class="rank-open" data-diagnostic="${esc(p.id)}" aria-label="${tr('Diagnostic for ','Diagnóstico de ')+esc(p.tag)}">›</button></td></tr>`;}
   function deltaFor(system,playerId){return state.movementResults.get(system)?.changes?.get(String(playerId))||null;}
   function deltaMarkup(system,playerId){
     if(!movementSystems.includes(system))return `<span class="explorer-delta" aria-hidden="true"></span>`;
@@ -362,6 +357,7 @@
     if(state.migrated||state.migratedSof)host.querySelector('.explorer-workspace')?.insertAdjacentHTML('afterbegin',`<div class="explorer-migration-note"><span>${state.migratedSof?tr('Strength of Field was retired. Its weight was redistributed.','Strength of Field fue retirado. Su peso se redistribuyó.'):tr('Migrated from Glicko-2: saved ranking weights now assign that share to Skill.','Migrado desde Glicko-2: los pesos guardados ahora asignan esa parte a Skill.')}</span><button type="button" data-dismiss-migration aria-label="${tr('Dismiss migration notice','Cerrar aviso de migración')}" title="${tr('Dismiss','Cerrar')}">×</button></div>`);
     bind(host, data.length);
     restoreFocusedControl(focusKey);
+    if(state.eventHistory){const ev=state.eventHistory.impact.event||{},name=ev.name||state.eventHistory.slug;host.querySelector('.explorer-workspace')?.insertAdjacentHTML('afterbegin',`<div class="explorer-migration-note" role="status"><span>${tr('Ranking as it stood right after ','Ranking tal como quedó después de ')}<b>${esc(name)}</b>${ev.date?` (${esc(ev.date)})`:''}. ${tr('Movement compares it with ','El movimiento lo compara con ')}${esc(state.eventHistory.impact.baseline?.name||'')}.</span></div>`);}
     requestMovement();
   }
   function bind(host, totalRows) {
@@ -432,8 +428,25 @@
       slot.dataset.direction=direction;slot.setAttribute('aria-label',label);slot.title=label;slot.removeAttribute('aria-hidden');
     });
   }
+  function eventMovement(){
+    // Event history: deltas come from the published impact rows, which were
+    // computed with the Explorer defaults. Other settings get no deltas.
+    const history=state.eventHistory;
+    const defaultSettings=state.bestN===8&&state.minEntrants===4&&state.qualityWinsK===10&&state.minEvents===3&&state.rebalance&&!document.querySelector('#start-date-input')?.value&&!document.querySelector('#end-date-input')?.value;
+    state.movementResults.clear();
+    if(!defaultSettings)return;
+    for(const system of movementSystems){
+      const rows=history.impact.metrics?.[system];if(!rows)continue;
+      const changes=new Map(Object.keys(state.result.systems[system]||{}).map(id=>[String(id),{rank:0}]));
+      for(const [id,before,,after] of rows)if(after>0)changes.set(String(id),before>0?{rank:before-after}:{isNew:true});
+      const result={baseline:history.impact.baseline,changes};
+      state.movementResults.set(system,result);paintMovement(system,result);
+    }
+  }
   function requestMovement(){
-    if(!('Worker'in window)||!state.data||!state.result)return;
+    if(!state.data||!state.result)return;
+    if(state.eventHistory){movementRequestKey='';movementWorker?.terminate();movementWorker=null;eventMovement();return;}
+    if(!('Worker'in window))return;
     const game=document.querySelector('#game-filter')?.value||'ultimate';
     const mode=document.querySelector('#mode-filter')?.value||'historical';
     const start=document.querySelector('#start-date-input')?.value||'',end=document.querySelector('#end-date-input')?.value||'';
@@ -460,10 +473,18 @@
     const [response,profiles,settings]=await Promise.all([fetch(`data/rankings/data/${encodeURIComponent(game)}.json`),fetch('data/profiles/index.json'),fetch('data/rankings/explorer-settings.json')]);
     if(!response.ok)throw new Error('Ranking data could not be loaded.');
     state.data=await response.json();
+    // rankings.js resolves ?event= into the published impact block for this game.
+    const history=root.getRankingEventHistory?.();
+    state.eventHistory=history&&history.game===game?history:null;
+    if(state.eventHistory){
+      const included=new Set(state.eventHistory.impact.through.map(String));
+      state.data={...state.data,sets:state.data.sets.filter(row=>included.has(String(row.eventId))),placements:state.data.placements.filter(row=>included.has(String(row.eventId)))};
+    }
     const explorerSettings=settings.ok?await settings.json():{};
     state.consistencyThresholds=explorerSettings.consistencyThresholds||{};
     state.guideTrueSkillNote=explorerSettings.guideTrueSkillNote||{en:'',es:''};
     state.profiles=new Map((profiles.ok?await profiles.json():[]).map(p=>{const gameEntry=(p.games||[]).find(g=>g.slug===game||g.id===game);return [String(p.playerId),{...p,icon:gameEntry?.mostPlayedCharacterIcon||''}];}));state.visible=50;render();
+    if(state.pendingDiagnostic){const player=state.pendingDiagnostic;state.pendingDiagnostic='';openDiagnostic(player);}
   }
   let diagnosticPlayer='';
   let diagnosticReference='';
@@ -494,7 +515,7 @@
     const body=document.querySelector('#diag-body,.diag-body');
     if(body)body.innerHTML=`<section class="diag-card diag-error-card" role="alert"><h3>${tr('Diagnostic could not be opened','No se pudo abrir el diagnóstico')}</h3><p>${esc(error?.message||String(error))}</p></section>`;
   }
-  function renderDiagnosticView(view='summary') {
+  function renderDiagnosticView(view='overview') {
     try {
       ensureDiagnosticOpen();
       const ids=[diagnosticPlayer,diagnosticReference].filter(Boolean);
@@ -513,15 +534,16 @@
     diagnosticReference=next;
     try { if(next)sessionStorage.setItem('rankingExplorerReference',next);else sessionStorage.removeItem('rankingExplorerReference'); } catch {}
     diagnosticLoading();
-    renderDiagnosticView(document.querySelector('#diag-tab-sets')?.getAttribute('aria-selected')==='true'?'sets':document.querySelector('#diag-tab-method')?.getAttribute('aria-selected')==='true'?'method':'summary');
+    renderDiagnosticView(document.querySelector('#diag-tabs [aria-selected="true"]')?.id.replace('diag-tab-','')||'overview');
   }
   function openDiagnostic(playerId,opener) {
+    if(!state.data){state.pendingDiagnostic=String(playerId);return;}
     const list=document.querySelector('#rankings-content .explorer-table-scroll'),row=opener?.closest?.('tr[data-player]')||opener||document.activeElement?.closest?.('tr[data-player]')||document.activeElement;
     diagnosticScrollSnapshot=window.RankingExplorerDiagnostic?.helpers?.capturePageScroll(window,list,row)||{x:window.scrollX||0,y:window.scrollY||0,list,listTop:list?.scrollTop||0,trigger:row};
     diagnosticPlayer=String(playerId);
     if(diagnosticReference===diagnosticPlayer){diagnosticReference='';try{sessionStorage.removeItem('rankingExplorerReference');}catch{}}
     diagnosticLoading();
-    renderDiagnosticView('summary');
+    renderDiagnosticView('overview');
     const diagnosticScroll=document.querySelector('#diagnostic-modal .diag-scroll, #diagnostic-modal .diag-scroll-area, #diag-body');
     if(diagnosticScroll)diagnosticScroll.scrollTop=0;
     document.querySelector('#modal-close-btn')?.focus({preventScroll:true});
@@ -529,7 +551,7 @@
   window.matchMedia?.('(max-width: 700px)').addEventListener?.('change',()=>{if(state.data)render();});
   document.querySelector('#diag-tabs')?.addEventListener('click',event=>{const tab=event.target.closest('.diag-tab');if(!tab||!diagnosticPlayer)return;event.stopImmediatePropagation();renderDiagnosticView(tab.id.replace('diag-tab-',''));},true);
   function mount() {updateModeLabel();urlState();load().catch(error=>{const host=document.querySelector('#rankings-content');if(host)host.innerHTML=`<div class="panel glass empty-state">${esc(error.message)}</div>`;});}
-  root.RankingExplorer={mount,render,order,meta,openDiagnostic};
+  root.RankingExplorer={mount,render,order,meta,openDiagnostic,playerIcon};
   const previousDiagnostic=root.openDiagnosticModal;
   root.openDiagnosticModal=function(playerId,opener){if(document.body.classList.contains('ranked-systems'))return openDiagnostic(playerId,opener);return previousDiagnostic?.(playerId);};
 })(window);

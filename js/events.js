@@ -42,6 +42,7 @@ function groupTournaments(entries) {
         isTemporary: !!event.isTemporary,
         hasTakenPlace: event.hasTakenPlace,
         online: !!event.online,
+        totalEntrants: 0,
         games: new Map(),
       });
     }
@@ -55,13 +56,18 @@ function groupTournaments(entries) {
     if (event.game) {
       const gSlug = event.gameSlug || event.game;
       if (!tournament.games.has(gSlug)) {
-        tournament.games.set(gSlug, { slug: event.gameSlug, name: event.game, url: event.url || '', provider: event.provider || externalProvider(event.url) });
-      } else if (!tournament.games.get(gSlug).url && event.url) {
+        tournament.games.set(gSlug, { slug: event.gameSlug, name: event.game, url: event.url || '', provider: event.provider || externalProvider(event.url), entrants: event.entrants || 0 });
+      } else if (event.entrants > (tournament.games.get(gSlug).entrants || 0)) {
+        tournament.games.get(gSlug).entrants = event.entrants;
+      }
+      if (!tournament.games.get(gSlug).url && event.url) {
         tournament.games.get(gSlug).url = event.url;
       }
     }
     if (!tournament.image && event.image) tournament.image = event.image;
     if (event.online) tournament.online = true;
+    // Unique players across the row's events (built by the pipeline); older indexes fall back to the biggest bracket.
+    tournament.totalEntrants = Math.max(tournament.totalEntrants, event.tournamentEntrants || 0, event.entrants || 0);
     if (!tournament.date || (event.date && event.date < tournament.date)) tournament.date = event.date;
   });
   return [...grouped.values()].map(tournament => {
@@ -123,7 +129,13 @@ function populateGameFilter() {
 
 function renderCard(event, isUpcoming = false, selectedGame = '') {
   const avatar = `<span class="event-avatar" aria-hidden="true">${esc((event.tournament || '?').slice(0, 1))}${event.image ? `<img src="${esc(event.image)}" alt="" loading="lazy">` : ''}</span>`;
-  const gameDate = [event.games.map(game => game.name).join(' · '), event.date].filter(Boolean).join(' · ');
+  // Past rows end with the tournament's unique entrants: a player in two games counts once.
+  const isEs = window.i18n?.getLang?.() === 'es';
+  const total = event.totalEntrants;
+  const entrantsLabel = !isUpcoming && total
+    ? (isEs ? `${total} participante${total === 1 ? '' : 's'}` : `${total} entrant${total === 1 ? '' : 's'}`)
+    : '';
+  const gameDate = [event.games.map(game => game.name).join(' · '), window.i18n?.formatDate ? window.i18n.formatDate(event.date) : event.date, entrantsLabel].filter(Boolean).join(' · ');
   const onlineBadge = isUpcoming && event.online ? '<span class="online-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8.8a17 17 0 0 1 22 0M4.5 12.4a12 12 0 0 1 15 0M8.5 16a6.5 6.5 0 0 1 7 0M12 19h.01"/></svg><span>Online</span></span>' : '';
   const body = `<span class="event-card-copy"><b>${esc(event.tournament)}</b><span>${esc(gameDate)}</span></span>${onlineBadge}${avatar}`;
 
@@ -231,7 +243,18 @@ function render() {
   }
 
   if (past.length) {
-    list.innerHTML = past.map(event => renderCard(event, false, selectedGame)).join('');
+    // Past events are grouped under a heading per year (they are already sorted newest first).
+    const countLabel = n => isEs ? `${n} torneo${n === 1 ? '' : 's'}` : `${n} tournament${n === 1 ? '' : 's'}`;
+    const byYear = new Map();
+    past.forEach(event => {
+      const year = (event.date || '').slice(0, 4) || '—';
+      if (!byYear.has(year)) byYear.set(year, []);
+      byYear.get(year).push(event);
+    });
+    list.innerHTML = [...byYear].map(([year, items]) =>
+      `<h2 class="events-year"><span>${esc(year)}</span><small class="mono muted">${countLabel(items.length)}</small></h2>` +
+      items.map(event => renderCard(event, false, selectedGame)).join('')
+    ).join('');
   } else if (upcoming.length) {
     list.innerHTML = '';
   } else {

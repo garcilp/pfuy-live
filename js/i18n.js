@@ -28,6 +28,50 @@
       'characters.scoreExplanation': 'Score combines four components, each normalized against the eligible players for that game: Glicko-2 (50%), Quality Wins (25%), Strength of Field (15%), and Consistency (10%).',
       'characters.change': 'Change',
       'characters.close': 'Close',
+      // Profile overview (stat tiles, game cards, results table)
+      'profile.timesCount': '{n} times',
+      'profile.noPlacement': 'No placement recorded',
+      'profile.acrossGames.one': 'Across {n} game',
+      'profile.acrossGames.other': 'Across {n} games',
+      'profile.setWinRate': '{n}% set win rate',
+      'profile.seed': 'Seed',
+      'profile.noSeededLosses': 'No seeded losses recorded',
+      'profile.higherSeedsBeaten': 'Higher seeds beaten',
+      'profile.months.one': '{n} month',
+      'profile.months.other': '{n} months',
+      'profile.years.one': '{n} year',
+      'profile.years.other': '{n} years',
+      'profile.since': 'Since {date}',
+      'profile.gamesCount.one': '{n} game',
+      'profile.gamesCount.other': '{n} games',
+      'profile.oneEvent': '1 Event',
+      'profile.noSetData': 'No set data',
+      'profile.stat.events-entered': 'EVENTS ENTERED',
+      'profile.stat.set-record': 'SET RECORD',
+      'profile.stat.active-for': 'ACTIVE FOR',
+      'profile.stat.most-played-opponent': 'MOST-PLAYED OPPONENT',
+      'profile.stat.best-placing': 'BEST PLACING',
+      'profile.stat.upset-wins': 'UPSET WINS',
+      'profile.stat.closest-upset': 'CLOSEST UPSET',
+      'profile.gamesPlayed': 'Games played',
+      'profile.wonEvents.one': 'Won {n} event',
+      'profile.wonEvents.other': 'Won {n} events',
+      'profile.bestPlace': 'Best: {place}',
+      'profile.eventsCount.one': '{n} event',
+      'profile.eventsCount.other': '{n} events',
+      'profile.gameResults': '{game} results',
+      'profile.recentResults': 'Recent results',
+      'profile.col.event': 'EVENT',
+      'profile.col.date': 'DATE',
+      'profile.col.seed': 'SEED',
+      'profile.col.place': 'PLACE',
+      'profile.col.entrants': 'ENTRANTS',
+      'profile.entrantsLabel': 'Entrants',
+      'profile.noResults': 'No event results recorded.',
+      'profile.showMoreEvents': 'Show more events',
+      'profile.noSetDetails': 'No set details were recorded for this event.',
+      'profile.showFewer': 'Show fewer',
+      'profile.showAllResults': 'Show all results',
       'profile.characters': 'Characters',
       'profile.charactersIntro': 'Every character {player} has played, ranked against the other players of that character.',
       'profile.charactersCount': '{n} characters',
@@ -86,6 +130,7 @@
       'menu.theme': 'Theme',
       'menu.language': 'Language',
       'menu.selected': 'SELECTED',
+      'menu.hubPlayers': '{n} players',
       'menu.search': 'Search',
       'menu.searchPlaceholder': 'Search players, events...',
       'menu.noResults': 'No results found',
@@ -100,11 +145,9 @@
       'badge.rankings': 'RANKINGS ENGINE',
       'badge.historical': 'HISTORICAL RANKING',
       'badge.eventPage': 'EVENT PAGE',
-      'footer.source': 'Data from start.gg, parry.gg & challonge · Updated',
-      'footer.creator': 'Platfighters.uy · Community Rankings',
-      'footer.players': 'Platfighters.uy · Player directory',
-      'footer.events': 'Platfighters.uy · Event details',
-      'footer.historical': 'Platfighters.uy · Historical Rankings',
+      'footer.source': 'Data from start.gg, parry.gg & challonge',
+      'footer.through': 'Results through',
+      'directory.filters': 'Filters',
 
       // Home page
       'home.hero.eyebrow': 'The Uruguayan platfighter scene',
@@ -181,6 +224,8 @@
       'h2h.period': 'Period',
       'h2h.phase': 'Phase',
       'h2h.choosePlayer': 'Choose opponent',
+      'h2h.chooseOpponentFirst': 'Choose opponent first',
+      'h2h.allHistory': 'All history',
       'h2h.filter.allPhases': 'All phases',
       'h2h.filter.pools': 'Pools',
       'h2h.filter.bracket': 'Bracket',
@@ -231,10 +276,13 @@
       'impact.label': "RANKING IMPACT",
       'impact.title': "Ranking impact",
       'impact.metric': "Ranking system",
-      'impact.trueskill': 'TrueSkill',
       'impact.overall': "Overall",
+      'impact.system.skill': 'Skill',
+      'impact.system.placements': 'Placements',
+      'impact.system.qualityWins': 'Quality Wins',
+      'impact.system.consistency': 'Consistency',
       'impact.climb': "Biggest climb",
-      'impact.weights': '60% Glicko-2, 15% Quality Wins, 15% Strength of Field, 10% Consistency',
+      'impact.weights': 'Ranking Explorer defaults: 45% Skill, 20% Placements, 25% Quality Wins, 10% Consistency',
       'impact.over': "Biggest overperformance",
       'impact.overExpected': "Seed {seed} [{expected}] → finished {place}",
       'impact.new': "Tournament debuts",
@@ -746,6 +794,50 @@
       'characters.scoreExplanation': 'El puntaje combina cuatro componentes, normalizados frente a los jugadores elegibles de ese juego: Glicko-2 (50%), victorias de calidad (25%), nivel del torneo (15%) y consistencia (10%).',
       'characters.change': 'Cambiar',
       'characters.close': 'Cerrar',
+      // Profile overview (stat tiles, game cards, results table)
+      'profile.timesCount': '{n} veces',
+      'profile.noPlacement': 'Sin posición registrada',
+      'profile.acrossGames.one': 'En {n} juego',
+      'profile.acrossGames.other': 'En {n} juegos',
+      'profile.setWinRate': '{n}% de sets ganados',
+      'profile.seed': 'Seed',
+      'profile.noSeededLosses': 'Sin derrotas con seed registradas',
+      'profile.higherSeedsBeaten': 'Seeds superiores vencidos',
+      'profile.months.one': '{n} mes',
+      'profile.months.other': '{n} meses',
+      'profile.years.one': '{n} año',
+      'profile.years.other': '{n} años',
+      'profile.since': 'Desde {date}',
+      'profile.gamesCount.one': '{n} juego',
+      'profile.gamesCount.other': '{n} juegos',
+      'profile.oneEvent': '1 torneo',
+      'profile.noSetData': 'Sin datos de sets',
+      'profile.stat.events-entered': 'TORNEOS JUGADOS',
+      'profile.stat.set-record': 'RÉCORD DE SETS',
+      'profile.stat.active-for': 'ACTIVO DURANTE',
+      'profile.stat.most-played-opponent': 'RIVAL MÁS FRECUENTE',
+      'profile.stat.best-placing': 'MEJOR POSICIÓN',
+      'profile.stat.upset-wins': 'UPSETS GANADOS',
+      'profile.stat.closest-upset': 'UPSET MÁS CERCANO',
+      'profile.gamesPlayed': 'Juegos',
+      'profile.wonEvents.one': 'Ganó {n} torneo',
+      'profile.wonEvents.other': 'Ganó {n} torneos',
+      'profile.bestPlace': 'Mejor: {place}',
+      'profile.eventsCount.one': '{n} torneo',
+      'profile.eventsCount.other': '{n} torneos',
+      'profile.gameResults': 'Resultados de {game}',
+      'profile.recentResults': 'Resultados recientes',
+      'profile.col.event': 'TORNEO',
+      'profile.col.date': 'FECHA',
+      'profile.col.seed': 'SEED',
+      'profile.col.place': 'PUESTO',
+      'profile.col.entrants': 'PARTICIPANTES',
+      'profile.entrantsLabel': 'Participantes',
+      'profile.noResults': 'No hay resultados registrados.',
+      'profile.showMoreEvents': 'Mostrar más torneos',
+      'profile.noSetDetails': 'No se registraron sets para este torneo.',
+      'profile.showFewer': 'Mostrar menos',
+      'profile.showAllResults': 'Mostrar todos los resultados',
       'profile.characters': 'Personajes',
       'profile.charactersIntro': 'Cada personaje que jugó {player}, ordenado frente a los demás jugadores de ese personaje.',
       'profile.charactersCount': '{n} personajes',
@@ -804,6 +896,7 @@
       'menu.theme': 'Tema',
       'menu.language': 'Idioma',
       'menu.selected': 'SELECCIONADO',
+      'menu.hubPlayers': '{n} jugadores',
       'menu.search': 'Buscar',
       'menu.searchPlaceholder': 'Buscar jugadores, torneos...',
       'menu.noResults': 'Sin resultados',
@@ -818,11 +911,9 @@
       'badge.rankings': 'MOTOR DE RANKINGS',
       'badge.historical': 'RANKING HISTÓRICO',
       'badge.eventPage': 'PÁGINA DE EVENTO',
-      'footer.source': 'Datos de start.gg, parry.gg y challonge · Actualizado',
-      'footer.creator': 'Platfighters.uy · Rankings de la Comunidad',
-      'footer.players': 'Platfighters.uy · Directorio de jugadores',
-      'footer.events': 'Platfighters.uy · Detalles del evento',
-      'footer.historical': 'Platfighters.uy · Rankings históricos',
+      'footer.source': 'Datos de start.gg, parry.gg y challonge',
+      'footer.through': 'Resultados hasta',
+      'directory.filters': 'Filtros',
 
       // Página de inicio
       'home.hero.eyebrow': 'La escena uruguaya de platform fighters',
@@ -899,6 +990,8 @@
       'h2h.period': 'Período',
       'h2h.phase': 'Fase',
       'h2h.choosePlayer': 'Elige un oponente',
+      'h2h.chooseOpponentFirst': 'Primero elige un oponente',
+      'h2h.allHistory': 'Todo el historial',
       'h2h.filter.allPhases': 'Todas las fases',
       'h2h.filter.pools': 'Grupos',
       'h2h.filter.bracket': 'Bracket',
@@ -949,10 +1042,13 @@
       'impact.label': "IMPACTO EN EL RANKING",
       'impact.title': "Impacto en el ranking",
       'impact.metric': "Sistema de ranking",
-      'impact.trueskill': 'TrueSkill',
       'impact.overall': "General",
+      'impact.system.skill': 'Skill',
+      'impact.system.placements': 'Placements',
+      'impact.system.qualityWins': 'Quality Wins',
+      'impact.system.consistency': 'Consistency',
       'impact.climb': "Mayor ascenso",
-      'impact.weights': '60% Glicko-2, 15% Victorias de Calidad, 15% Fuerza de Campo, 10% Consistencia',
+      'impact.weights': 'Valores por defecto del Ranking Explorer: 45% Skill, 20% Placements, 25% Quality Wins, 10% Consistency',
       'impact.over': "Mayor mejora sobre el seed",
       'impact.overExpected': "Seed {seed} [{expected}] → terminó {place}",
       'impact.new': "Debuts en torneos",
@@ -1558,6 +1654,46 @@
     return currentLang;
   }
 
+  // Shared, language-aware formatters. Dates read "Dec 6, 2026" / "6 dic 2026" everywhere.
+  function locale() {
+    return currentLang === 'es' ? 'es-UY' : 'en-US';
+  }
+
+  const DATE_STYLES = {
+    medium: { month: 'short', day: 'numeric', year: 'numeric' },
+    long: { month: 'long', day: 'numeric', year: 'numeric' },
+    monthYear: { month: 'short', year: 'numeric' }
+  };
+
+  function toDate(value) {
+    if (value instanceof Date) return value;
+    if (typeof value === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(value)) {
+      // A bare ISO day is a calendar date, not midnight UTC: keep it on the same day locally.
+      const [y, m, d] = value.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+    return new Date(value);
+  }
+
+  function formatDate(value, style = 'medium') {
+    if (value === undefined || value === null || value === '') return '';
+    const date = toDate(value);
+    if (Number.isNaN(date.getTime())) return String(value);
+    const options = DATE_STYLES[style] || DATE_STYLES.medium;
+    return date.toLocaleDateString(locale(), options).replace(/\.(?=\s|$)/g, '');
+  }
+
+  function formatNumber(value, options = {}) {
+    const number = Number(value);
+    if (!Number.isFinite(number)) return '';
+    return number.toLocaleString(locale(), options);
+  }
+
+  // Points always show the same precision (one decimal unless told otherwise).
+  function formatPoints(value, digits = 1) {
+    return formatNumber(value, { minimumFractionDigits: digits, maximumFractionDigits: digits });
+  }
+
   function onChange(cb) {
     if (typeof cb === 'function') listeners.push(cb);
   }
@@ -1617,6 +1753,10 @@
     setLang,
     getLang,
     applyTranslations,
-    onChange
+    onChange,
+    locale,
+    formatDate,
+    formatNumber,
+    formatPoints
   };
 })();
