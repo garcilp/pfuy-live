@@ -12,7 +12,7 @@
   const defaults = { ...root.RankingExplorerEngine.DEFAULT_WEIGHTS };
   const oldDefaults = { skill:40, placements:15, sof:15, quality_wins:20, overperformance:0, consistency:10 };
   const movementSystems = ['skill','quality_wins','consistency'];
-  const state = { enabled:{skill:true,placements:true,quality_wins:true,consistency:true,overperformance:false}, weights:{...defaults}, bestN:8, minEntrants:4, qualityWinsK:10, minEvents:3, rebalance:true, configOpen:false, migrated:false, migratedSof:false, consistencyThresholds:null, guideTrueSkillNote:{en:'',es:''}, formulas:new Set(), expandedCards:new Set(), sort:'overall', asc:false, visible:50, result:null, data:null, eventHistory:null, pendingDiagnostic:'', profiles:new Map(), movementResults:new Map(), lastFocusKey:null, lastFocusedElement:null };
+  const state = { enabled:{skill:true,placements:true,quality_wins:true,consistency:true,overperformance:false}, weights:{...defaults}, bestN:8, minEntrants:4, qualityWinsK:10, minEvents:3, rebalance:true, configOpen:false, migrated:false, migratedSof:false, consistencyThresholds:null, guideTrueSkillNote:{en:'',es:''}, formulas:new Set(), expandedCards:new Set(), sort:'overall', asc:false, mobileCol:'overall', sheetOpen:false, visible:50, result:null, data:null, eventHistory:null, pendingDiagnostic:'', profiles:new Map(), movementResults:new Map(), lastFocusKey:null, lastFocusedElement:null };
   document.addEventListener('keydown',event=>{
     if(event.key!=='Escape'||!state.formulas.size)return;
     const formulaId=state.formulas.values().next().value;
@@ -233,7 +233,7 @@
     return `<aside class="explorer-overlap" role="status">${strong.map(pair=>`<span><b>${meta[pair.a].name}</b> ${tr('and','y')} <b>${meta[pair.b].name}</b> (r = ${pair.r.toFixed(2)})</span>`).join(' · ')} ${tr('are strongly correlated in this cohort.','tienen una correlación alta en este grupo.')}</aside>`;
   }
   function cellRank(rank){const cls=rank===1?'medal-1':rank===2?'medal-2':rank===3?'medal-3':'explorer-rank';return `<span class="rank-pill explorer-rank-pill ${cls}">#${Number.isInteger(rank)?rank:'–'}</span>`;}
-  function playerRow(p,active,only){return `<tr data-player="${esc(p.id)}" role="button" tabindex="0" aria-label="${tr('Open diagnostic for ','Abrir diagnóstico de ')+esc(p.tag)}"${p.overallRank<=12?' class="rank-top-twelve"':''}><td>${cellRank(p.overallRank)}</td><td><span class="rank-player"><span class="rank-avatar">${esc(Array.from(p.tag)[0]||'?')}${(icon=>icon.src?`<img src="${esc(icon.src)}" alt=""${icon.name?` title="${esc(icon.name)}"`:''} loading="lazy" onload="this.classList.add('is-loaded')" ${icon.fallback?`data-fallback="${esc(icon.fallback)}" `:''}onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;delete this.dataset.fallback;}else{this.remove()}">`:'')(playerIcon(p.id))}</span><b>${esc(p.tag)}</b></span></td>${only?'':`<td class="explorer-overall">${p.overall.toFixed(1)}</td>`}${active.map(id=>`<td><span class="explorer-system-cell">${cellRank(p.scores[id].rank)}<span class="explorer-score">${['skill','placements'].includes(id)?String(Math.round(p.scores[id].rawScore)):Number(p.scores[id].rawScore).toFixed(1)}</span>${deltaMarkup(id,p.id)}</span></td>`).join('')}<td class="explorer-diagnostic"><button type="button" class="rank-open" data-diagnostic="${esc(p.id)}" aria-label="${tr('Diagnostic for ','Diagnóstico de ')+esc(p.tag)}">›</button></td></tr>`;}
+  function playerRow(p,active,only){return `<tr data-player="${esc(p.id)}" role="button" tabindex="0" aria-label="${tr('Open diagnostic for ','Abrir diagnóstico de ')+esc(p.tag)}"${p.overallRank<=12?' class="rank-top-twelve"':''}><td>${cellRank(p.overallRank)}</td><td><span class="rank-player"><span class="rank-avatar">${esc(Array.from(p.tag)[0]||'?')}${(icon=>icon.src?`<img src="${esc(icon.src)}" alt=""${icon.name?` title="${esc(icon.name)}"`:''} loading="lazy" onload="this.classList.add('is-loaded')" ${icon.fallback?`data-fallback="${esc(icon.fallback)}" `:''}onerror="if(this.dataset.fallback){this.src=this.dataset.fallback;delete this.dataset.fallback;}else{this.remove()}">`:'')(playerIcon(p.id))}</span><b>${esc(p.tag)}</b></span></td>${only?'':`<td class="explorer-overall" data-col="overall">${p.overall.toFixed(1)}</td>`}${active.map(id=>`<td data-col="${id}"><span class="explorer-system-cell">${cellRank(p.scores[id].rank)}<span class="explorer-score">${['skill','placements'].includes(id)?String(Math.round(p.scores[id].rawScore)):Number(p.scores[id].rawScore).toFixed(1)}</span>${deltaMarkup(id,p.id)}</span></td>`).join('')}<td class="explorer-diagnostic"><button type="button" class="rank-open" data-diagnostic="${esc(p.id)}" aria-label="${tr('Diagnostic for ','Diagnóstico de ')+esc(p.tag)}">›</button></td></tr>`;}
   function deltaFor(system,playerId){return state.movementResults.get(system)?.changes?.get(String(playerId))||null;}
   function deltaMarkup(system,playerId){
     if(!movementSystems.includes(system))return `<span class="explorer-delta" aria-hidden="true"></span>`;
@@ -311,6 +311,50 @@
     const selectors={formula:`[data-formula="${CSS.escape(key.id)}"]`,solo:`[data-solo="${CSS.escape(key.id)}"]`,enable:`[data-enable="${CSS.escape(key.id)}"]`,weight:`[data-weight="${CSS.escape(key.id)}"]`,rebalance:'[data-rebalance]',preset:`[data-preset="${CSS.escape(key.id)}"]`,sort:`[data-sort="${CSS.escape(key.id)}"]`,diagnostic:`[data-diagnostic="${CSS.escape(key.id)}"]`,player:`tr[data-player="${CSS.escape(key.id)}"]`,details:`[data-card-details="${CSS.escape(key.id)}"] summary`,stepper:`[data-stepper="${CSS.escape(key.id)}"] button[data-step="${CSS.escape(key.step)}"]`};
     document.querySelector(selectors[key.type])?.focus({preventScroll:true});
   }
+  // Phones: filters, eligibility, the correlation note and the systems panel
+  // live in a bottom sheet so the ranking is the first thing on screen.
+  function explorerSheetParts(){
+    const sheet=document.querySelector('.explorer-sheet');
+    if(sheet)return sheet;
+    const scrim=document.createElement('div');scrim.className='explorer-sheet-scrim';scrim.hidden=true;scrim.onclick=closeExplorerSheet;
+    const el=document.createElement('div');el.className='explorer-sheet';el.hidden=true;el.setAttribute('role','dialog');el.setAttribute('aria-modal','true');el.setAttribute('aria-label',tr('Customize ranking','Personalizar ranking'));
+    el.innerHTML=`<div class="explorer-sheet-handle" aria-hidden="true"></div><div class="explorer-sheet-head"><h2>${tr('Customize ranking','Personalizar ranking')}</h2><button type="button" data-close-explorer-sheet>${tr('Done','Listo')}</button></div><div class="explorer-sheet-body"></div>`;
+    el.querySelector('[data-close-explorer-sheet]').onclick=closeExplorerSheet;
+    document.addEventListener('keydown',e=>{if(e.key==='Escape'&&state.sheetOpen)closeExplorerSheet();});
+    document.body.append(scrim,el);
+    return el;
+  }
+  function fillExplorerSheet(host){
+    const body=explorerSheetParts().querySelector('.explorer-sheet-body');
+    const controls=document.querySelector('.ranking-controls-panel'),eligible=document.querySelector('#explorer-eligible');
+    if(controls&&controls.parentElement!==body)body.append(controls);
+    if(eligible&&eligible.parentElement!==body)body.append(eligible);
+    body.querySelectorAll('.explorer-config,.explorer-overlap').forEach(el=>el.remove());
+    const overlap=host?.querySelector('.explorer-overlap'),config=host?.querySelector('.explorer-config');
+    if(overlap)body.append(overlap);
+    if(config){config.open=true;state.configOpen=true;body.append(config);}
+  }
+  function openExplorerSheet(){
+    const host=document.querySelector('#rankings-content');if(!host)return;
+    state.sheetOpen=true;
+    const sheet=explorerSheetParts();
+    fillExplorerSheet(host);
+    sheet.hidden=false;sheet.previousElementSibling.hidden=false;
+    document.body.classList.add('mobile-scroll-locked');
+    sheet.querySelector('[data-close-explorer-sheet]')?.focus({preventScroll:true});
+  }
+  function closeExplorerSheet(){
+    const sheet=document.querySelector('.explorer-sheet');if(!sheet||!state.sheetOpen)return;
+    state.sheetOpen=false;
+    const status=document.querySelector('#ranking-status'),body=sheet.querySelector('.explorer-sheet-body');
+    const controls=body.querySelector('.ranking-controls-panel'),eligible=body.querySelector('#explorer-eligible');
+    if(status&&controls)status.before(controls);
+    if(status&&eligible)status.before(eligible);
+    sheet.hidden=true;sheet.previousElementSibling.hidden=true;
+    document.body.classList.remove('mobile-scroll-locked');
+    render();
+    document.querySelector('.explorer-customize')?.focus({preventScroll:true});
+  }
   function render() {
     const focusKey=focusedControlKey()||state.lastFocusKey;
     updateExplorerThemeContrast();
@@ -344,20 +388,27 @@
     const presets=`<div class="explorer-presets"><button class="quiet-button" data-preset="default">${tr('Default','Predeterminado')}</button><button class="quiet-button" data-preset="skill">${tr('Skill only','Solo Skill')}</button><button class="quiet-button" data-preset="results">${tr('Results-focused','Enfocado en resultados')}</button><button class="quiet-button" data-preset="reset">${tr('Reset','Restablecer')}</button></div>`;
     const configHeader=`<summary class="explorer-config-summary"><span><span class="eyebrow mono">${tr('Ranking systems','Sistemas de ranking')}</span><span class="explorer-config-title">${tr('Choose systems & weights','Elegir sistemas y pesos')}</span></span><span class="explorer-config-chevron" aria-hidden="true"></span></summary>`;
     const header=`<div class="explorer-table-head"><div><span class="eyebrow mono">${tr('Live ranking · ','Ranking en vivo · ')}${active.length} ${tr('systems','sistemas')}</span><h2>${esc(gameName)} · ${esc(dateRange)}</h2></div><button class="create-ranking-btn" data-create-pr>${tr('Create PR from this ranking','Crear PR desde este ranking')}</button></div>`;
-    const sysHeads=active.map(id=>`<th scope="col" style="--system-hue:${meta[id].hue}"><button data-sort="${id}">${meta[id].name}<i aria-hidden="true"></i></button></th>`).join('');
+    const sysHeads=active.map(id=>`<th scope="col" data-col="${id}" style="--system-hue:${meta[id].hue}"><button data-sort="${id}">${meta[id].name}<i aria-hidden="true"></i></button></th>`).join('');
     const only=active.length===1;
+    const mobileCols=[...(only?[]:['overall']),...active];
+    if(!mobileCols.includes(state.mobileCol))state.mobileCol=mobileCols[0];
+    const colPicker=`<div class="explorer-col-picker" role="group" aria-label="${tr('Column to show','Columna a mostrar')}">${mobileCols.map(id=>`<button type="button" data-mobile-col="${id}" aria-pressed="${state.mobileCol===id}"${id==='overall'?'':` style="--system-hue:${meta[id].hue}"`}>${id==='overall'?'Overall':meta[id].name}</button>`).join('')}</div>`;
     const body=tableRows.map(p=>playerRow(p,active,only)).join('');
     const guideTile=`<article class="explorer-guide-tile"><div class="explorer-guide-eyebrow mono">${tr('GUIDE','GUÍA')}</div><h3>${tr('How these rankings work','Cómo funcionan estos rankings')}</h3><p>${tr('Plain-language guide to each system, with a worked example.','Guía en lenguaje simple de cada sistema, con un ejemplo resuelto.')}</p><button type="button" aria-haspopup="dialog" data-open-ranking-guide>${tr('Open guide','Abrir guía')}</button></article>`;
     const config=`<details class="panel glass explorer-config" ${state.configOpen?'open':''}>${configHeader}<div class="explorer-config-body"><div class="explorer-config-head"><span class="eyebrow mono">${tr('Adjust systems and weights','Ajusta sistemas y pesos')}</span>${presets}</div><div class="explorer-weightbar" role="img" aria-label="${tr('System weights total 100 percent','Pesos de sistemas: 100 por ciento')}">${active.map(id=>`<span style="width:${state.weights[id]}%;background:${meta[id].hue}" title="${meta[id].name} ${Math.round(state.weights[id])}%"></span>`).join('')}</div><div class="explorer-weight-legend">${active.map(id=>`<span style="--system-hue:${meta[id].hue}"><i style="background:${meta[id].hue}"></i>${meta[id].name} ${Math.round(state.weights[id])}%</span>`).join('')}<strong>TOTAL ${Math.round(totalWeight())}%</strong></div><div class="explorer-card-grid">${cards}${guideTile}</div></div></details>`;
     const overlap=overlapHint();
-    const tableCard=`<section class="panel glass explorer-ranking">${header}<p class="explorer-swipe-hint mono muted">${tr('swipe for systems →','desliza para ver sistemas →')}</p><div class="explorer-table-frame"><div class="explorer-table-scroll"><table class="system-table"><thead><tr><th scope="col"><button data-sort="overall">${tr('Rank','Puesto')}</button></th><th scope="col"><button data-sort="player">${tr('Player','Jugador')}</button></th>${only?'':`<th scope="col" class="explorer-overall"><button data-sort="overall">Overall</button></th>`}${sysHeads}<th scope="col" class="explorer-diagnostic"><span class="sr-only">${tr('Diagnostic','Diagnóstico')}</span></th></tr></thead><tbody>${body}</tbody></table></div></div><div class="infinite-scroll-sentinel mono muted">${tr('Showing ','Mostrando ')}${tableRows.length} ${tr('of ','de ')}${data.length}</div></section>`;
-    host.innerHTML=`<section class="explorer-workspace">${config}${overlap}${tableCard}</section>`;
+    const tableCard=`<section class="panel glass explorer-ranking">${header}<p class="explorer-swipe-hint mono muted">${tr('swipe for systems →','desliza para ver sistemas →')}</p>${colPicker}<div class="explorer-table-frame"><div class="explorer-table-scroll"><table class="system-table" data-mobile-col="${state.mobileCol}"><thead><tr><th scope="col"><button data-sort="overall">${tr('Rank','Puesto')}</button></th><th scope="col"><button data-sort="player">${tr('Player','Jugador')}</button></th>${only?'':`<th scope="col" class="explorer-overall" data-col="overall"><button data-sort="overall">Overall</button></th>`}${sysHeads}<th scope="col" class="explorer-diagnostic"><span class="sr-only">${tr('Diagnostic','Diagnóstico')}</span></th></tr></thead><tbody>${body}</tbody></table></div></div><div class="infinite-scroll-sentinel mono muted">${tr('Showing ','Mostrando ')}${tableRows.length} ${tr('of ','de ')}${data.length}</div></section>`;
+    const chevron='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg>';
+    const mobileBar=`<div class="explorer-mobile-bar"><button type="button" data-open-explorer-sheet><span>${esc(gameName)}</span>${chevron}</button><button type="button" data-open-explorer-sheet><span>${esc(dateRange)}</span>${chevron}</button><button type="button" class="explorer-customize" data-open-explorer-sheet aria-haspopup="dialog"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h9M17 6h3M4 12h3M11 12h9M4 18h11M19 18h1"/><circle cx="15" cy="6" r="2"/><circle cx="9" cy="12" r="2"/><circle cx="17" cy="18" r="2"/></svg>${tr('Customize','Personalizar')}</button></div><p class="explorer-mobile-meta">${state.result?.eligible||0} ${tr('of','de')} ${state.result?.players||0} ${tr('players eligible','jugadores elegibles')} · ${active.length} ${tr('systems','sistemas')}</p>`;
+    host.innerHTML=`<section class="explorer-workspace">${mobileBar}${config}${overlap}${tableCard}</section>`;
     root.RankingExplorerGuide?.update({minEvents:state.minEvents,N:state.bestN,M:state.minEntrants,K:state.qualityWinsK,weights:{skill:defaults.skill,placements:defaults.placements,qw:defaults.quality_wins,consistency:defaults.consistency},thresholds:state.consistencyThresholds,game:state.data?.metadata?.gameSlug||'',trueskillNote:state.guideTrueSkillNote});
     syncFormulaPortal(host);
     updatePresetLabels(host);
     observeTableFit(host);
     if(state.migrated||state.migratedSof)host.querySelector('.explorer-workspace')?.insertAdjacentHTML('afterbegin',`<div class="explorer-migration-note"><span>${state.migratedSof?tr('Strength of Field was retired. Its weight was redistributed.','Strength of Field fue retirado. Su peso se redistribuyó.'):tr('Migrated from Glicko-2: saved ranking weights now assign that share to Skill.','Migrado desde Glicko-2: los pesos guardados ahora asignan esa parte a Skill.')}</span><button type="button" data-dismiss-migration aria-label="${tr('Dismiss migration notice','Cerrar aviso de migración')}" title="${tr('Dismiss','Cerrar')}">×</button></div>`);
     bind(host, data.length);
+    host.querySelectorAll('[data-open-explorer-sheet]').forEach(el=>el.onclick=openExplorerSheet);
+    if(state.sheetOpen)fillExplorerSheet(host);
     restoreFocusedControl(focusKey);
     if(state.eventHistory){const ev=state.eventHistory.impact.event||{},name=ev.name||state.eventHistory.slug;host.querySelector('.explorer-workspace')?.insertAdjacentHTML('afterbegin',`<div class="explorer-migration-note" role="status"><span>${tr('Ranking as it stood right after ','Ranking tal como quedó después de ')}<b>${esc(name)}</b>${ev.date?` (${esc(ev.date)})`:''}. ${tr('Movement compares it with ','El movimiento lo compara con ')}${esc(state.eventHistory.impact.baseline?.name||'')}.</span></div>`);}
     requestMovement();
@@ -384,6 +435,7 @@
     host.querySelectorAll('[data-diagnostic]').forEach(el=>el.onclick=()=>openDiagnostic(el.dataset.diagnostic,el.closest('tr[data-player]')||el));
     host.querySelector('[data-dismiss-migration]')?.addEventListener('click',()=>{state.migrated=false;host.querySelector('.explorer-migration-note')?.remove();});
     bindPlayerRows(host);
+    host.querySelectorAll('[data-mobile-col]').forEach(el=>{if(el.tagName!=='BUTTON')return;el.onclick=()=>{state.mobileCol=el.dataset.mobileCol;host.querySelector('.system-table')?.setAttribute('data-mobile-col',state.mobileCol);host.querySelectorAll('button[data-mobile-col]').forEach(b=>b.setAttribute('aria-pressed',String(b===el)));};});
     const tableScroller=host.querySelector('.explorer-table-scroll'),swipeHint=host.querySelector('.explorer-swipe-hint');
     tableScroller?.addEventListener('scroll',()=>{
       const moreRight=tableScroller.scrollLeft+tableScroller.clientWidth<tableScroller.scrollWidth-1;

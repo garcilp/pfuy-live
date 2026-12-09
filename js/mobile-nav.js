@@ -120,11 +120,23 @@
       { name: 'Rankings', i18nKey: 'nav.rankings', url: 'rankings.html', active: isRankings },
     ];
 
+    const icons = {
+      Home: '<path d="M3 10.5 12 3l9 7.5"/><path d="M5 9v11h5v-6h4v6h5V9"/>',
+      Players: '<circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c0-3.6 2.9-6 6.5-6s6.5 2.4 6.5 6"/><path d="M15.5 4.8a3.5 3.5 0 0 1 0 6.4"/><path d="M18 14.4c2.1.8 3.5 2.8 3.5 5.6"/>',
+      Characters: '<circle cx="12" cy="12" r="9"/><circle cx="9" cy="10" r="1" fill="currentColor"/><circle cx="15" cy="10" r="1" fill="currentColor"/><path d="M8.5 14.5c1.9 2 5.1 2 7 0"/>',
+      Events: '<rect x="3.5" y="5" width="17" height="15.5" rx="2.5"/><path d="M3.5 10h17M8 3v4M16 3v4"/>',
+      Rankings: '<path d="M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5a3.5 3.5 0 0 1-3.5 3.5"/><path d="M12 14v3M8.5 20.5h7M9.5 17.5h5v3h-5z"/>'
+    };
+
     items.forEach(item => {
       const a = document.createElement('a');
       a.href = item.url;
-      a.textContent = t(item.i18nKey, item.name);
-      a.setAttribute('data-i18n', item.i18nKey);
+      a.innerHTML = `<span class="mbb-icon" aria-hidden="true"><svg viewBox="0 0 24 24">${icons[item.name]}</svg></span>`;
+      const label = document.createElement('span');
+      label.className = 'mbb-label';
+      label.textContent = t(item.i18nKey, item.name);
+      label.setAttribute('data-i18n', item.i18nKey);
+      a.appendChild(label);
       if (item.active) {
         a.className = 'active';
         a.setAttribute('aria-current', 'page');
@@ -133,10 +145,97 @@
     });
 
     document.body.appendChild(bottomBar);
+    setupTopBarAutoHide();
+    watchCarousels();
 
     // No JS offset: a plain fixed bottom keeps the bar in one spot. Syncing it
     // to visualViewport made it float higher while the browser's address bar
     // was showing, then snap down once scrolling hid the bar.
+  }
+
+  // App-style top bar: it stays pinned, slides away while scrolling down to
+  // read, and comes back on any scroll up.
+  function setupTopBarAutoHide() {
+    const topbar = document.querySelector('.topbar');
+    if (!topbar || !window.matchMedia) return;
+    const mq = window.matchMedia('(max-width: 640px)');
+    let lastY = window.scrollY;
+    let ticking = false;
+    const update = () => {
+      ticking = false;
+      const y = Math.max(0, window.scrollY);
+      const delta = y - lastY;
+      if (!mq.matches || y < 80 || document.body.classList.contains('mobile-scroll-locked')) {
+        topbar.classList.remove('is-scrolled-away');
+      } else if (delta > 6) {
+        topbar.classList.add('is-scrolled-away');
+      } else if (delta < -6) {
+        topbar.classList.remove('is-scrolled-away');
+      }
+      topbar.classList.toggle('is-elevated', y > 4);
+      if (Math.abs(delta) > 6 || y < 80) lastY = y;
+      markStuckBands(mq.matches);
+    };
+    window.addEventListener('scroll', () => {
+      if (!ticking) { ticking = true; window.requestAnimationFrame(update); }
+    }, { passive: true });
+    window.addEventListener('resize', () => markStuckBands(mq.matches), { passive: true });
+    topbar.addEventListener('transitionend', () => markStuckBands(mq.matches));
+    update();
+  }
+
+  // Sticky bands (section tabs, search rows, year headers) are see-through in
+  // the page and become solid chrome once pinned under the top bar.
+  const STICKY_BANDS = '.ranking-section-tabs, .directory-controls, .event-tabs, .page #tabs.tabs, .events-year';
+  function markStuckBands(isPhone) {
+    document.querySelectorAll(STICKY_BANDS).forEach(el => {
+      let stuck = false;
+      if (isPhone && window.scrollY > 0) {
+        const cs = getComputedStyle(el);
+        if (cs.position === 'sticky') {
+          const top = parseFloat(cs.top) || 0;
+          stuck = Math.abs(el.getBoundingClientRect().top - top) < 1.5;
+        }
+      }
+      el.classList.toggle('is-stuck', stuck);
+    });
+  }
+
+  // Swipeable card rows on phones (Home results/vault, Characters stat cards)
+  // get page dots that follow the scroll position.
+  const CAROUSELS = '.home .home-result-list, .browse-angles';
+  function setupCarouselDots() {
+    if (!window.matchMedia || !window.matchMedia('(max-width: 640px)').matches) return;
+    document.querySelectorAll(CAROUSELS).forEach(list => {
+      const cards = Array.from(list.children).filter(el => el.offsetWidth > 0);
+      let dots = list.nextElementSibling;
+      if (!dots || !dots.classList.contains('carousel-dots')) {
+        dots = document.createElement('div');
+        dots.className = 'carousel-dots';
+        dots.setAttribute('aria-hidden', 'true');
+        list.after(dots);
+        list.addEventListener('scroll', () => paintDots(list, dots), { passive: true });
+      }
+      if (dots.childElementCount !== cards.length) dots.innerHTML = cards.map(() => '<i></i>').join('');
+      dots.hidden = cards.length < 2;
+      paintDots(list, dots);
+    });
+  }
+  function paintDots(list, dots) {
+    const max = list.scrollWidth - list.clientWidth;
+    const count = dots.childElementCount;
+    if (!count) return;
+    const index = max > 0 ? Math.round((list.scrollLeft / max) * (count - 1)) : 0;
+    Array.from(dots.children).forEach((dot, i) => dot.classList.toggle('is-active', i === index));
+  }
+  let carouselTimer = null;
+  function watchCarousels() {
+    setupCarouselDots();
+    if (!('MutationObserver' in window)) return;
+    new MutationObserver(() => {
+      clearTimeout(carouselTimer);
+      carouselTimer = setTimeout(setupCarouselDots, 120);
+    }).observe(document.body, { childList: true, subtree: true });
   }
 
   function setupMenuSheet() {

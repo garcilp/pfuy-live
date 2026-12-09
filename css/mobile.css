@@ -7,7 +7,13 @@
   .mobile-top-actions,
   .mobile-bottom-bar,
   .mobile-menu-sheet,
-  .mobile-search-drawer {
+  .mobile-search-drawer,
+  .explorer-col-picker,
+  .explorer-mobile-bar,
+  .explorer-mobile-meta,
+  .explorer-sheet,
+  .explorer-sheet-scrim,
+  .carousel-dots {
     display: none !important;
   }
 }
@@ -1573,4 +1579,893 @@
     border-color: var(--accent) !important;
     background: color-mix(in srgb, var(--accent) 14%, transparent) !important;
   }
+}
+
+/* ==========================================================================
+   Mobile app shell (Dec 2026 redesign)
+   Phones get app chrome instead of a shrunken desktop: a flush top app bar
+   that steps aside while reading, a docked tab bar with icons, tighter type
+   and a list-style Ranking Explorer. Colours come from each theme's opaque
+   surface tokens, so all six themes follow without per-theme rules.
+   ========================================================================== */
+@media (max-width: 640px) {
+  :root {
+    --app-bar-h: 52px;
+    --tab-bar-h: 58px;
+    --mobile-bottom-bar-height: calc(var(--tab-bar-h) + env(safe-area-inset-bottom, 0px));
+    --app-chrome-bg: var(--surface-sheet);
+    --app-chrome-line: var(--border-1);
+  }
+
+  body {
+    padding-bottom: calc(var(--tab-bar-h) + 20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  body.ranked-systems main {
+    padding-bottom: calc(var(--tab-bar-h) + 20px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+
+  /* Top app bar: full width, flush with the screen edge, no floating pill. */
+  .topbar,
+  body.ranked-systems .topbar {
+    position: sticky !important;
+    top: 0 !important;
+    width: 100% !important;
+    height: calc(var(--app-bar-h) + env(safe-area-inset-top, 0px)) !important;
+    min-height: 0 !important;
+    max-height: none !important;
+    margin: 0 0 12px !important;
+    padding: env(safe-area-inset-top, 0px) 8px 0 16px !important;
+    border: 0 !important;
+    border-bottom: 1px solid transparent !important;
+    border-radius: 0 !important;
+    background: var(--app-chrome-bg) !important;
+    backdrop-filter: blur(18px) saturate(160%) !important;
+    -webkit-backdrop-filter: blur(18px) saturate(160%) !important;
+    box-shadow: none !important;
+    transition: transform .22s ease, border-color .2s ease !important;
+    z-index: 900 !important;
+  }
+  .topbar::before,
+  .topbar::after { display: none !important; }
+  .topbar.is-elevated { border-bottom-color: var(--app-chrome-line) !important; }
+  .topbar.is-scrolled-away,
+  body.ranked-systems .topbar.is-scrolled-away { transform: translateY(-100%); }
+
+  .topbar .brand { gap: 9px !important; min-height: 40px !important; }
+  .topbar .brand img,
+  .topbar .brand-logo {
+    width: 28px !important;
+    height: 28px !important;
+    border-radius: 8px !important;
+  }
+  .topbar .brand span,
+  .topbar .brand-name { font-size: 16px !important; }
+
+  .mobile-top-actions { gap: 2px !important; }
+  .mobile-action-btn {
+    width: 44px !important;
+    height: 44px !important;
+    background: transparent !important;
+    border: 0 !important;
+    border-radius: 12px !important;
+  }
+  .mobile-action-btn:active {
+    background: color-mix(in srgb, var(--text) 10%, transparent) !important;
+    transform: none !important;
+  }
+  .mobile-action-btn svg { width: 22px !important; height: 22px !important; }
+
+  /* Tab bar: docked to the bottom edge, icon over label, safe-area aware. */
+  .mobile-bottom-bar {
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    height: var(--mobile-bottom-bar-height) !important;
+    max-width: none !important;
+    padding: 0 4px env(safe-area-inset-bottom, 0px) !important;
+    gap: 0 !important;
+    border: 0 !important;
+    border-top: 1px solid var(--app-chrome-line) !important;
+    border-radius: 0 !important;
+    background: var(--app-chrome-bg) !important;
+    box-shadow: none !important;
+  }
+  .mobile-bottom-bar a {
+    flex-direction: column !important;
+    gap: 3px !important;
+    min-height: var(--tab-bar-h) !important;
+    height: var(--tab-bar-h) !important;
+    padding: 0 2px !important;
+    border-radius: 0 !important;
+    background: transparent !important;
+    font-size: 11px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0 !important;
+    color: var(--muted) !important;
+  }
+  .mobile-bottom-bar .mbb-icon {
+    display: grid;
+    place-items: center;
+    width: 52px;
+    height: 28px;
+    border-radius: 999px;
+    transition: background .15s ease;
+  }
+  .mobile-bottom-bar .mbb-icon svg {
+    width: 22px;
+    height: 22px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+  .mobile-bottom-bar .mbb-label {
+    max-width: 100%;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.1;
+  }
+  .mobile-bottom-bar a.active,
+  .mobile-bottom-bar a[aria-current="page"] {
+    background: transparent !important;
+    color: var(--text) !important;
+    font-weight: 700 !important;
+  }
+  .mobile-bottom-bar a.active .mbb-icon,
+  .mobile-bottom-bar a[aria-current="page"] .mbb-icon {
+    background: color-mix(in srgb, var(--accent) 22%, transparent);
+    color: var(--accent);
+  }
+  .mobile-bottom-bar a:active .mbb-icon {
+    background: color-mix(in srgb, var(--text) 10%, transparent);
+  }
+
+  /* Type and spacing: phone-sized headings and less padding inside cards. */
+  .home .hero { padding: 22px 18px !important; border-radius: 20px !important; }
+  .home .hero h1.display { font-size: 30px !important; line-height: 1.08 !important; }
+  .home .hero .lead { font-size: 15px !important; line-height: 1.45 !important; }
+  main h1:not(.display) { font-size: 30px !important; line-height: 1.1 !important; }
+
+  /* Ranking Explorer: a ranked list that shows one column at a time. */
+  .explorer-swipe-hint { display: none !important; }
+  .explorer-ranking { padding: 16px 0 0 !important; border-radius: 20px !important; overflow: hidden; }
+  .explorer-ranking .explorer-table-head { padding: 0 16px !important; gap: 12px !important; }
+  .explorer-ranking .explorer-table-head h2 { font-size: 22px !important; }
+  .explorer-col-picker {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 14px 16px 10px;
+  }
+  .explorer-col-picker::-webkit-scrollbar { display: none; }
+  .explorer-col-picker button {
+    flex: none;
+    min-height: 34px;
+    padding: 0 14px;
+    border-radius: 999px;
+    border: 1px solid var(--ui-control-border);
+    background: transparent;
+    color: var(--muted);
+    font: 600 13px/1 inherit;
+    font-family: inherit;
+  }
+  .explorer-col-picker button::before {
+    content: "";
+    display: inline-block;
+    width: 7px;
+    height: 7px;
+    margin-inline-end: 7px;
+    border-radius: 50%;
+    background: var(--system-hue, var(--accent));
+    vertical-align: 1px;
+  }
+  .explorer-col-picker button[aria-pressed="true"] {
+    color: var(--on-accent);
+    background: var(--accent);
+    border-color: var(--accent);
+  }
+  .explorer-col-picker button[aria-pressed="true"]::before { background: currentColor; }
+
+  .explorer-ranking .explorer-table-frame,
+  .explorer-ranking .explorer-table-scroll {
+    overflow: visible !important;
+    background: none !important;
+    -webkit-mask-image: none !important;
+    mask-image: none !important;
+  }
+  .explorer-ranking .explorer-table-frame::before,
+  .explorer-ranking .explorer-table-frame::after,
+  .explorer-ranking .explorer-table-scroll::before,
+  .explorer-ranking .explorer-table-scroll::after { display: none !important; }
+  .explorer-table-scroll .system-table {
+    width: 100% !important;
+    min-width: 0 !important;
+    table-layout: fixed !important;
+  }
+  .explorer-table-scroll .system-table [data-col] { display: none !important; }
+  .explorer-table-scroll .system-table[data-mobile-col="overall"] [data-col="overall"],
+  .explorer-table-scroll .system-table[data-mobile-col="skill"] [data-col="skill"],
+  .explorer-table-scroll .system-table[data-mobile-col="placements"] [data-col="placements"],
+  .explorer-table-scroll .system-table[data-mobile-col="quality_wins"] [data-col="quality_wins"],
+  .explorer-table-scroll .system-table[data-mobile-col="consistency"] [data-col="consistency"],
+  .explorer-table-scroll .system-table[data-mobile-col="overperformance"] [data-col="overperformance"] {
+    display: table-cell !important;
+  }
+  .explorer-table-scroll .system-table th,
+  .explorer-table-scroll .system-table td {
+    position: static !important;
+    height: 50px !important;
+    padding: 0 6px !important;
+    background: none !important;
+    box-shadow: none !important;
+    border-bottom: 1px solid var(--ui-divider) !important;
+  }
+  .explorer-table-scroll .system-table thead th {
+    height: 34px !important;
+    font-size: 10.5px !important;
+    letter-spacing: .08em !important;
+    color: var(--muted) !important;
+  }
+  .explorer-table-scroll .system-table th button { min-height: 34px !important; }
+  .explorer-table-scroll .system-table thead th:first-child button { font-size: 0 !important; }
+  .explorer-table-scroll .system-table thead th:first-child button::before { content: "#"; font-size: 10.5px; }
+  .explorer-table-scroll .system-table tr > :first-child {
+    width: 52px !important;
+    min-width: 0 !important;
+    padding-inline-start: 14px !important;
+  }
+  .explorer-table-scroll .system-table tr > :nth-child(2) { width: auto !important; min-width: 0 !important; }
+  .explorer-table-scroll .system-table [data-col] {
+    width: 112px !important;
+    min-width: 0 !important;
+    text-align: end !important;
+  }
+  .explorer-table-scroll .system-table [data-col="overall"] { width: 76px !important; }
+  .explorer-table-scroll .system-table tr > :last-child {
+    width: 30px !important;
+    min-width: 0 !important;
+    padding-inline-end: 10px !important;
+    color: var(--muted);
+  }
+  .explorer-table-scroll .system-table tbody tr { background: none !important; }
+  .explorer-table-scroll .system-table tbody tr:active { background: color-mix(in srgb, var(--text) 6%, transparent) !important; }
+
+  /* Rank: plain bold number; medal colours only for the podium. */
+  .explorer-table-scroll .explorer-rank-pill {
+    min-width: 0 !important;
+    height: auto !important;
+    padding: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    font: 700 15px/1 'JetBrains Mono', monospace !important;
+    color: var(--muted) !important;
+  }
+  .explorer-table-scroll td:first-child .explorer-rank-pill { color: var(--text) !important; }
+  .explorer-table-scroll td .explorer-rank-pill.medal-1 { color: var(--gold) !important; }
+  .explorer-table-scroll td .explorer-rank-pill.medal-2 { color: var(--silver) !important; }
+  .explorer-table-scroll td .explorer-rank-pill.medal-3 { color: var(--bronze) !important; }
+  .explorer-table-scroll .rank-player { gap: 10px !important; min-width: 0; }
+  .explorer-table-scroll .system-table td:nth-child(2) .rank-player { width: 100%; }
+  .explorer-table-scroll .system-table td:nth-child(2) .rank-player b,
+  .explorer-table-scroll .rank-player b {
+    max-width: none !important;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+    font-size: 15px !important;
+  }
+  .explorer-table-scroll .rank-avatar { width: 30px !important; height: 30px !important; flex: none; }
+  .explorer-table-scroll td.explorer-overall { font: 700 16px/1 'JetBrains Mono', monospace !important; color: var(--accent) !important; }
+  .explorer-table-scroll .explorer-system-cell {
+    display: inline-flex !important;
+    align-items: baseline;
+    justify-content: flex-end;
+    gap: 6px !important;
+    width: 100%;
+  }
+  .explorer-table-scroll .explorer-system-cell .explorer-rank-pill { font-size: 12px !important; color: var(--muted) !important; }
+  .explorer-table-scroll .explorer-score { font-size: 15px !important; font-weight: 700; }
+  .explorer-table-scroll .explorer-delta { font-size: 11px !important; min-width: 0 !important; }
+}
+
+/* ==========================================================================
+   Mobile app shell: player profile and event pages (Dec 2026 redesign)
+   Phone-only, like the block above. Section tabs become a sticky strip that
+   sits under the app bar (or at the very top while the bar is tucked away).
+   ========================================================================== */
+@media (max-width: 640px) {
+  :root { --sticky-top: var(--app-bar-h); }
+  body:has(.topbar.is-scrolled-away) { --sticky-top: 0px; }
+
+  /* ---------- Player profile ---------- */
+  .page:has(#profile) {
+    display: block !important;
+    padding: 0 16px 24px !important;
+  }
+  .page:has(#profile) > .side { display: contents !important; }
+
+  #profile.profile {
+    position: relative;
+    overflow: hidden;
+    min-height: 0 !important;
+    padding: 18px 18px 16px !important;
+    border: 1px solid var(--glass-border);
+    border-radius: 20px;
+    background: var(--glass-fill);
+  }
+  #profile .ini.show {
+    top: 50% !important;
+    transform: translateY(-50%);
+    right: 12px !important;
+    height: auto !important;
+    font-size: 96px !important;
+    line-height: 1 !important;
+    opacity: .5;
+  }
+  #profile h1 { font-size: 30px !important; line-height: 1.1 !important; margin: 0 0 4px !important; }
+  #profile .profile-compare-links { margin-top: 12px !important; }
+
+  /* Overview / Characters / each game: one sticky, swipeable strip. */
+  .page:has(#profile) #tabs.tabs {
+    position: sticky;
+    top: var(--sticky-top);
+    z-index: 50;
+    display: flex !important;
+    flex-direction: row !important;
+    gap: 6px !important;
+    overflow-x: auto;
+    scrollbar-width: none;
+    margin: 8px -16px 14px !important;
+    padding: 10px 16px !important;
+    background: var(--app-chrome-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    border-bottom: 1px solid transparent;
+    transition: top .22s ease;
+  }
+  .page:has(#profile) #tabs.tabs::-webkit-scrollbar { display: none; }
+  .page:has(#profile) #tabs .tab {
+    flex: none !important;
+    width: auto !important;
+    min-height: 38px !important;
+    padding: 0 14px !important;
+    gap: 6px !important;
+    border: 1px solid var(--ui-control-border) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    font-size: 14px !important;
+    white-space: nowrap;
+  }
+  .page:has(#profile) #tabs .tab::before,
+  .page:has(#profile) #tabs .tab::after { display: none !important; }
+  .page:has(#profile) #tabs .tab .c {
+    margin: 0 !important;
+    font-size: 11px !important;
+    color: var(--muted);
+  }
+  .page:has(#profile) #tabs .tab.on {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--on-accent) !important;
+  }
+  .page:has(#profile) #tabs .tab.on .c { color: inherit; opacity: .75; }
+
+  .page:has(#profile) > main.content {
+    padding: 0 !important;
+    gap: 14px !important;
+  }
+
+  /* Stats: a 2×2 grid of compact tiles instead of a tall single column. */
+  .page:has(#profile) .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
+    gap: 10px !important;
+  }
+  .page:has(#profile) .tiles .tile {
+    min-height: 0 !important;
+    padding: 14px !important;
+    gap: 2px !important;
+    border-radius: 16px !important;
+  }
+  .page:has(#profile) .tiles .tile .label { font-size: 10px !important; letter-spacing: .08em; }
+  .page:has(#profile) .tiles .tile .val { font-size: 24px !important; line-height: 1.15 !important; }
+  .page:has(#profile) .tiles .tile .sub {
+    font-size: 12px !important;
+    line-height: 1.3 !important;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  .page:has(#profile) .tiles .tile-opponent { padding-inline-end: 30px !important; }
+  .page:has(#profile) .tiles .tile-opponent .val { font-size: 20px !important; }
+  .page:has(#profile) .tiles .character-feature-tile { min-height: 96px !important; padding: 0 !important; }
+
+  /* Games played: shorter cards, art kept on the right. */
+  .page:has(#profile) h2.sec { font-size: 20px !important; margin: 6px 0 0 !important; }
+  .page:has(#profile) .cards { gap: 10px !important; }
+  .page:has(#profile) .cards .card {
+    min-height: 0 !important;
+    padding: 14px 16px !important;
+    border-radius: 16px !important;
+    gap: 2px !important;
+  }
+  .page:has(#profile) .cards .card b { font-size: 18px !important; }
+  .page:has(#profile) .cards .card .rec { font-size: 26px !important; line-height: 1.15 !important; }
+
+  /* Panels: less inner padding so lists use the screen width. */
+  .page:has(#profile) main .panel {
+    padding: 16px !important;
+    border-radius: 18px !important;
+  }
+  .page:has(#profile) main .panel h2 { font-size: 19px !important; }
+  .page:has(#profile) .row2 { gap: 14px !important; }
+  .page:has(#profile) .chart-header {
+    flex-wrap: wrap !important;
+    gap: 8px !important;
+  }
+  .page:has(#profile) .chart-controls { margin-inline-start: auto; }
+  .page:has(#profile) .profile-results-table .result-entry > .tr { padding: 12px 2px !important; }
+
+  /* ---------- Event page ---------- */
+  #main.directory.page-single:has(.event-header-panel) { padding: 0 16px 24px !important; }
+  .event-header-panel {
+    margin-bottom: 0 !important;
+    padding: 16px !important;
+    border-radius: 20px !important;
+  }
+  .event-header-top { gap: 12px !important; }
+  .event-tournament-logo-frame {
+    flex-basis: 48px !important;
+    width: 48px !important;
+    height: 48px !important;
+    overflow: hidden;
+    font-size: 0;
+    color: transparent;
+    background: var(--ui-control-fill);
+  }
+  .event-tournament-logo { font-size: 0; color: transparent; }
+  .event-header-info { flex-basis: calc(100% - 64px) !important; }
+  .event-header-info h1 { font-size: 24px !important; line-height: 1.12 !important; }
+  .event-header-actions .action-button { min-height: 40px !important; }
+
+  /* Results / Ranking impact / VODs: sticky segmented control. */
+  .event-tabs {
+    position: sticky;
+    top: var(--sticky-top);
+    z-index: 50;
+    display: flex !important;
+    gap: 4px !important;
+    margin: 10px -16px 16px !important;
+    padding: 8px 16px !important;
+    overflow: visible !important;
+    background: var(--app-chrome-bg);
+    backdrop-filter: blur(18px) saturate(160%);
+    -webkit-backdrop-filter: blur(18px) saturate(160%);
+    transition: top .22s ease;
+  }
+  .event-tabs button {
+    flex: 1 1 auto !important;
+    min-width: 0 !important;
+    min-height: 40px !important;
+    padding: 0 6px !important;
+    gap: 6px !important;
+    border: 1px solid var(--ui-control-border) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    box-shadow: none !important;
+    color: var(--text) !important;
+  }
+  .event-tabs button[aria-selected="true"],
+  .event-tabs button.active,
+  .event-tabs button.on {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--on-accent) !important;
+  }
+  .event-tabs button[aria-selected="true"] .event-tab-count,
+  .event-tabs button.active .event-tab-count { background: color-mix(in srgb, var(--on-accent) 18%, transparent) !important; color: inherit !important; }
+
+  .event-section-head h2 { font-size: 20px !important; }
+  .impact-tabs { margin-inline: -16px !important; padding-inline: 16px !important; scrollbar-width: none; }
+  .impact-tabs::-webkit-scrollbar { display: none; }
+
+  /* Podium: 1st, 2nd and 3rd stay side by side; names get a little more room. */
+  .bracket-card { padding: 14px !important; border-radius: 18px !important; }
+  .event-podium-card { padding: 9px 8px 8px !important; }
+  .standings-list .standing-row { padding: 10px 6px !important; }
+
+  /* VODs: one per row, wide enough for both names. */
+  .event-vod-list { grid-template-columns: minmax(0, 1fr) !important; gap: 8px !important; }
+  .event-vod-card {
+    aspect-ratio: auto !important;
+    height: 92px !important;
+    padding: 10px 14px !important;
+    border-radius: 14px !important;
+    box-shadow: none !important;
+  }
+  .event-vod-card-head { flex-direction: row !important; justify-content: center; gap: 8px !important; }
+  .event-vod-round, .event-vod-game { width: auto !important; }
+  .event-vod-identity { bottom: 10px !important; width: calc(50% - 26px) !important; }
+  .event-vod-identity.player-one { left: 14px !important; }
+  .event-vod-identity.player-two { right: 14px !important; }
+  .event-vod-match b { font-size: 16px !important; overflow: hidden !important; text-overflow: ellipsis !important; max-width: 100% !important; }
+  .event-vod-character { object-position: center 25% !important; }
+}
+
+/* ==========================================================================
+   Mobile app shell: Rankings and the Players / Events directories
+   Sticky bands (section tabs, search rows, year headers) are see-through
+   while they sit in the page and turn into solid app chrome, joined to the
+   top bar, once they pin (mobile-nav.js sets .is-stuck).
+   ========================================================================== */
+@media (max-width: 640px) {
+  .ranking-section-tabs,
+  .directory-controls,
+  .event-tabs,
+  .page:has(#profile) #tabs.tabs,
+  .events-year {
+    background: transparent !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+    border-bottom: 1px solid transparent !important;
+    transition: background-color .15s ease, border-color .15s ease, top .22s ease !important;
+  }
+  .ranking-section-tabs.is-stuck,
+  .directory-controls.is-stuck,
+  .event-tabs.is-stuck,
+  .page:has(#profile) #tabs.tabs.is-stuck,
+  .events-year.is-stuck {
+    background: var(--app-chrome-bg) !important;
+    border-bottom-color: var(--app-chrome-line) !important;
+  }
+  body:has(.is-stuck) .topbar { border-bottom-color: transparent !important; }
+
+  /* ---------- Rankings: section switcher flush under the top bar ---------- */
+  body:has(#section-tabs) .topbar { margin-bottom: 0 !important; }
+  main.directory:has(#section-tabs) { padding-top: 0 !important; }
+  main.directory:has(#section-tabs) > .directory-head { display: none !important; }
+  .ranking-section-tabs {
+    position: sticky !important;
+    top: var(--sticky-top) !important;
+    z-index: 60 !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none;
+    gap: 4px !important;
+    margin: 0 -16px 12px !important;
+    padding: 8px 16px !important;
+    border: 0 !important;
+    border-radius: 0 !important;
+  }
+  .ranking-section-tabs::-webkit-scrollbar { display: none; }
+  .ranking-section-tabs .ranking-section-tab {
+    flex: 1 0 auto !important;
+    padding: 0 12px !important;
+    min-height: 38px !important;
+    border: 1px solid var(--ui-control-border) !important;
+    border-radius: 999px !important;
+    background: transparent !important;
+    font-size: 13px !important;
+    white-space: nowrap !important;
+  }
+  .ranking-section-tabs .ranking-section-tab.active {
+    background: var(--accent) !important;
+    border-color: var(--accent) !important;
+    color: var(--on-accent) !important;
+  }
+
+  /* ---------- Rankings archive ---------- */
+  .archive-head {
+    padding: 0 !important;
+    margin: 0 0 4px !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    gap: 12px !important;
+    min-width: 0;
+  }
+  .archive-head::before,
+  .archive-head::after { display: none !important; }
+  .archive-head .lead,
+  .archive-head select.archive-game { display: none !important; }
+  .archive-head h2.display { font-size: 24px !important; align-self: center; }
+  .archive-head .create-ranking-btn { min-height: 36px !important; align-self: center; }
+  .archive-head .switch {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    gap: 6px;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    scrollbar-width: none;
+    padding: 0 !important;
+    margin: 0 !important;
+    background: none !important;
+    border: 0 !important;
+    box-shadow: none !important;
+    box-sizing: border-box;
+  }
+  .archive-head .switch::-webkit-scrollbar { display: none; }
+  .archive-head .switch::before { display: none !important; }
+  .archive-head .switch a {
+    flex: none;
+    padding: 8px 14px;
+    border: 1px solid var(--ui-control-border);
+    border-radius: 999px;
+    font-size: 13px;
+    color: var(--text);
+    white-space: nowrap;
+  }
+  .archive-head .switch a.on {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .archive-head + .list-col { gap: 8px !important; }
+  #list .yr { margin: 6px 0 0; padding: 6px 0 8px !important; }
+  #list .rk .card {
+    position: relative;
+    grid-template-columns: 40px minmax(0, 1fr) !important;
+    gap: 6px 12px !important;
+    padding: 14px 40px 14px 14px !important;
+    border-radius: 16px !important;
+    box-shadow: none !important;
+  }
+  #list .rk .card::after {
+    content: "";
+    position: absolute;
+    right: 18px;
+    top: 50%;
+    width: 8px;
+    height: 8px;
+    border-top: 2px solid var(--muted);
+    border-right: 2px solid var(--muted);
+    transform: translateY(-50%) rotate(45deg);
+  }
+  #list .rk .card:active { background: color-mix(in srgb, var(--text) 8%, var(--glass-fill)) !important; }
+  #list .rk .hub-icon-col { grid-row: 1 / span 2; align-self: center; }
+  #list .rk .hub-icon-col,
+  #list .rk .hub-icon { width: 40px !important; height: 40px !important; }
+  #list .rk .row-identity { display: block !important; grid-column: 2; }
+  #list .rk .name { font-size: 16px !important; line-height: 1.25; }
+  #list .rk .row-identity .status {
+    display: inline-block;
+    margin-inline-start: 6px;
+    padding: 1px 7px;
+    font-size: 10px;
+    vertical-align: 2px;
+    white-space: nowrap;
+  }
+  #list .rk .row-details { grid-column: 2 !important; gap: 8px !important; }
+  #list .rk .row-details .chip { padding: 2px 8px !important; font-size: 11px !important; }
+  #list .rk .row-details .period { font-size: 11px !important; }
+  #list .rk .row-summary { grid-column: 1 / -1 !important; margin: 2px 0 0 !important; }
+  #list .rk .top-three {
+    flex-wrap: nowrap !important;
+    gap: 10px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    overflow: hidden;
+    white-space: nowrap;
+    font-size: 12px;
+  }
+  #list .rk .players-count,
+  #list .rk .view-link { display: none !important; }
+
+  /* ---------- Ranking Explorer: one toolbar, everything else in a sheet ---------- */
+  body.ranked-systems .ranking-controls-panel,
+  body.ranked-systems #explorer-eligible,
+  body.ranked-systems #rankings-content > .explorer-workspace > .explorer-config,
+  body.ranked-systems #rankings-content .explorer-overlap { display: none !important; }
+  .explorer-mobile-bar {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    margin: 0 0 6px;
+  }
+  .explorer-mobile-bar button {
+    flex: 0 1 auto;
+    min-width: 0;
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    min-height: 38px;
+    max-width: 46vw;
+    padding: 0 12px;
+    border: 1px solid var(--ui-control-border);
+    border-radius: 999px;
+    background: var(--ui-control-fill);
+    color: var(--text);
+    font: 600 13px 'Space Grotesk', sans-serif;
+    white-space: nowrap;
+  }
+  .explorer-mobile-bar button span { overflow: hidden; text-overflow: ellipsis; }
+  .explorer-mobile-bar svg { width: 14px; height: 14px; flex: none; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; }
+  .explorer-mobile-bar .explorer-customize {
+    flex: none;
+    margin-inline-start: auto;
+    background: var(--accent);
+    border-color: var(--accent);
+    color: var(--on-accent);
+  }
+  .explorer-mobile-meta { margin: 0 0 12px; font: 11px/1.4 'JetBrains Mono', monospace; color: var(--muted); }
+
+  .explorer-sheet-scrim {
+    position: fixed;
+    inset: 0;
+    z-index: 10000;
+    background: rgba(0, 0, 0, .55);
+  }
+  .explorer-sheet {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    z-index: 10001;
+    max-height: 86dvh;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    padding: 8px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    border-top: 1px solid var(--border-1);
+    border-radius: 22px 22px 0 0;
+    background: var(--surface-sheet);
+    animation: diagSlideUp .18s ease-out;
+  }
+  .explorer-sheet[hidden], .explorer-sheet-scrim[hidden] { display: none; }
+  .explorer-sheet-handle { width: 40px; height: 5px; margin: 2px auto 10px; border-radius: 99px; background: color-mix(in srgb, var(--text) 25%, transparent); }
+  .explorer-sheet-head { display: flex; align-items: center; justify-content: space-between; margin: 0 0 12px; }
+  .explorer-sheet-head h2 { margin: 0; font-size: 20px; }
+  .explorer-sheet-head button { min-height: 40px; padding: 0 4px; border: 0; background: none; color: var(--accent); font: 700 15px 'Space Grotesk', sans-serif; }
+  body.ranked-systems .explorer-sheet .ranking-controls-panel,
+  body.ranked-systems .explorer-sheet .explorer-config {
+    display: block !important;
+    margin: 0 0 14px !important;
+    padding: 0 !important;
+    border: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  .explorer-sheet .ranking-controls-panel::before,
+  .explorer-sheet .explorer-config::before { display: none !important; }
+  body.ranked-systems .explorer-sheet #explorer-eligible { display: block !important; margin: 0 0 14px; }
+  body.ranked-systems .explorer-sheet .explorer-overlap { display: block !important; margin: 0 0 14px; }
+
+  /* ---------- Players and Events directories ---------- */
+  main.directory > .directory-head:has(.directory-controls) { display: contents !important; }
+  main.directory > .directory-head:has(.directory-controls) > div:first-child .eyebrow,
+  main.directory > .directory-head:has(.directory-controls) > div:first-child p.muted { display: none !important; }
+  main.directory > .directory-head:has(.directory-controls) h1 { font-size: 28px !important; margin: 4px 0 4px !important; }
+  .directory-controls {
+    position: sticky !important;
+    top: var(--sticky-top) !important;
+    z-index: 60 !important;
+    display: grid !important;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 8px !important;
+    width: auto !important;
+    max-width: none !important;
+    margin: 0 -16px !important;
+    padding: 8px 16px 10px !important;
+  }
+  .directory-controls .search { height: 46px !important; border-radius: 999px !important; }
+  .directory-controls .directory-filters-toggle {
+    width: 46px !important;
+    height: 46px !important;
+    min-height: 46px !important;
+    padding: 0 !important;
+    justify-content: center !important;
+    border-radius: 999px !important;
+  }
+  .directory-controls .directory-filters-toggle > span:not(.directory-filter-count) { display: none !important; }
+  .directory-controls .directory-filters-toggle svg { width: 20px !important; height: 20px !important; }
+  .directory-controls > :not(.search):not(.directory-filters-toggle) { grid-column: 1 / -1; }
+  .directory-controls .tiermaker-entry-row { justify-content: flex-start !important; gap: 6px !important; }
+  .directory-controls .tiermaker-entry-row > * { padding: 6px 12px !important; font-size: 12px !important; }
+  main.directory .directory-status { margin: 8px 0 4px !important; }
+
+  #player-list,
+  #event-list { gap: 0 !important; }
+  #player-list .player-card,
+  #event-list .event-card {
+    min-height: 60px !important;
+    margin: 0 !important;
+    padding: 8px 2px !important;
+    border: 0 !important;
+    border-bottom: 1px solid var(--ui-divider) !important;
+    border-radius: 0 !important;
+    background: none !important;
+    box-shadow: none !important;
+  }
+  #player-list .player-card::before,
+  #event-list .event-card::before { display: none !important; }
+  #player-list .player-card:active,
+  #event-list .event-card:active { background: color-mix(in srgb, var(--text) 6%, transparent) !important; }
+  #player-list .player-card .player-tag-row b { font-size: 16px !important; }
+  #event-list .event-card b { font-size: 15px !important; }
+  #event-list .events-year {
+    position: sticky;
+    top: calc(var(--sticky-top) + 64px);
+    z-index: 20;
+    margin: 0 -16px !important;
+    padding: 12px 16px 8px !important;
+    font-size: 18px !important;
+  }
+}
+
+/* ==========================================================================
+   Mobile app shell: Home and Characters (Dec 2026 redesign)
+   Home: compact hero, one-row stat strip, swipeable Recent results and
+   From the vault. Characters: filters pinned flush under the top bar, one-line
+   stats, swipeable stat cards, 3-column roster. Phone-width rules only.
+   ========================================================================== */
+@media (max-width:640px){
+/* ---------- Home ---------- */
+.home .hero{padding:20px 18px 16px !important}
+.home .hero .hero-content{display:flex !important;flex-direction:column !important;gap:6px !important;margin:0 !important}
+.home .hero .eyebrow{font-size:10px !important;margin:0 !important;line-height:1.2 !important}
+.home .hero h1.display{font-size:27px !important;margin:2px 0 0 !important;line-height:1.08 !important}
+.home .hero .lead{font-size:14px !important;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;margin:0 0 12px !important;line-height:1.4 !important}
+.home .hero .search{height:52px !important;margin-top:0 !important}
+.home .hero{gap:0 !important;row-gap:0 !important}
+#stats.tiles{display:grid !important;grid-template-columns:repeat(4,minmax(0,1fr)) !important;gap:0 !important;border:1px solid var(--glass-border);border-radius:18px;background:var(--glass-fill);overflow:hidden}
+#stats .tile{min-height:0 !important;padding:12px 4px !important;border:0 !important;border-radius:0 !important;background:none !important;box-shadow:none !important;text-align:center;align-items:center;gap:2px !important}
+#stats .tile + .tile{border-left:1px solid var(--ui-divider) !important}
+#stats .tile::before{display:none !important}
+#stats .tile .val{font-size:21px !important;order:1}
+#stats .tile .label{font-size:9px !important;letter-spacing:.06em;order:2;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+#stats .tile .sub{display:none !important}
+.home .cols, .home .col{gap:14px !important}
+.home .panel{padding:16px !important;border-radius:18px !important}
+.home .panel .head h2{font-size:19px !important}
+.home .home-result-list{display:flex !important;flex-direction:row !important;gap:10px !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px !important;padding:4px 16px 6px !important;scrollbar-width:none}
+.home .home-result-list::-webkit-scrollbar{display:none}
+.home .home-result-row{flex:0 0 78% !important;scroll-snap-align:start;display:flex !important;flex-direction:column !important;gap:10px !important;padding:14px !important;border:1px solid var(--glass-border) !important;border-radius:16px !important;background:color-mix(in srgb,var(--text) 5%,transparent) !important;min-height:128px}
+.home .home-result-row > .mono.muted{font-size:11px}
+.home .home-history-mobile-meta{display:none !important}
+.home .home-result-title{font-size:16px !important;line-height:1.25 !important}
+.home .home-result-games{display:flex !important;flex-direction:column;gap:6px !important;margin-top:auto}
+.home .home-result-game{display:flex !important;justify-content:space-between;align-items:center;gap:8px}
+.home .home-result-game-main{display:inline-flex !important;flex-direction:row !important;align-items:center;gap:8px !important;min-width:0}
+.home .home-result-game small{white-space:nowrap;font-size:11px}
+.home .home-history-panel .home-history-footer{margin-top:10px !important}
+.home #history-sub-text{font-size:12px}
+.home #top-players > *{padding-block:8px !important}
+.home .communities-panel{padding:16px !important}
+.carousel-dots{display:flex;justify-content:center;gap:5px;margin-top:8px}
+.carousel-dots i{width:6px;height:6px;border-radius:50%;background:color-mix(in srgb,var(--text) 25%,transparent);transition:width .15s ease,background .15s ease}
+.carousel-dots i.is-active{background:var(--accent);width:16px;border-radius:99px}
+/* ---------- Characters ---------- */
+.browse-hero{padding:4px 0 0 !important}
+.browse-hero h1{font-size:28px !important}
+.characters-browse > *{min-width:0 !important;max-width:100%}
+.browse-hero > div{min-width:0}
+.browse-stats{display:block !important;white-space:normal !important;min-width:0;margin-top:4px !important;font:12px 'JetBrains Mono',monospace;color:var(--muted)}
+.browse-stats span{display:inline-block !important;white-space:pre !important;padding:0 !important;border:0 !important;background:none !important;font:inherit !important;color:inherit !important}
+.browse-stats span:not(:last-child)::after{content:" · "}
+body:has(.characters-browse) .topbar{margin-bottom:0 !important}
+main.characters-page{padding-top:0 !important}
+.characters-browse{gap:18px !important}
+.browse-filters{order:-1;max-width:none !important;width:calc(100% + 32px) !important;box-sizing:border-box;position:sticky;top:var(--sticky-top);z-index:50;margin:0 -16px !important;padding:8px 16px 12px !important;background:var(--app-chrome-bg);border-bottom:1px solid var(--app-chrome-line);gap:8px !important}
+body:has(.characters-browse) .topbar{border-bottom-color:transparent !important}
+.browse-filters #browse-search{height:44px !important;border-radius:999px !important}
+.browse-angles{max-width:none !important;width:calc(100% + 32px) !important;box-sizing:border-box;align-items:stretch !important;display:flex !important;flex-direction:row !important;gap:10px !important;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:16px;margin:0 -16px !important;padding:0 16px 4px !important;scrollbar-width:none}
+.browse-angles::-webkit-scrollbar{display:none}
+
+.browse-angles::after{content:'';flex:0 0 6px}
+.browse-angles > .browse-panel{margin-top:0 !important;flex:0 0 82% !important;scroll-snap-align:start;padding:16px !important;border-radius:18px !important;min-height:0 !important}
+.browse-angles .browse-metric-row:nth-of-type(n+6){display:none !important}
+.browse-angles .browse-metric-row{min-height:38px !important;padding:0 !important}
+.browse-roster-grid{grid-template-columns:repeat(3,minmax(0,1fr)) !important;gap:8px !important}
+.browse-roster-grid .browse-tile{min-height:0 !important;padding:12px 6px 10px !important;border-radius:14px !important;gap:4px !important}
+.browse-roster-grid .browse-tile img{width:44px !important;height:44px !important}
+.browse-roster-grid .browse-tile strong{font-size:13px !important;line-height:1.15;text-align:center}
+.browse-roster-grid .browse-tile small{font-size:10px !important}
+.browse-section-head h2{font-size:21px !important}
 }
