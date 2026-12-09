@@ -3078,7 +3078,9 @@ body.ranked-systems .topbar { position: sticky !important; top: 0; z-index: 100;
 .explorer-table-head .eyebrow { color:var(--text); }
 .explorer-table-scroll { position:relative; min-width:0; max-width:100%; overflow-x:auto; overflow-y:visible; }
 .explorer-table-scroll.is-fit { overflow-x:clip; overflow-y:visible; }
-.explorer-table-scroll.is-overflowing.has-more-right::after { content:""; position:absolute; z-index:6; top:0; right:0; bottom:0; width:24px; pointer-events:none; background:linear-gradient(to right,transparent,var(--bg) 85%); }
+/* The right-edge fade lives on the non-scrolling frame; on the scroller itself it scrolled away with the rows and left a dark band over the table. */
+.explorer-table-frame { position:relative; min-width:0; max-width:100%; }
+.explorer-table-frame.has-more-right::after { content:""; position:absolute; z-index:7; top:0; right:0; bottom:0; width:20px; pointer-events:none; background:linear-gradient(to right,transparent,color-mix(in srgb,var(--bg) 80%,transparent)); }
 .explorer-table-scroll .system-table { width:max-content; min-width:100%; table-layout:auto; }
 .explorer-table-scroll .system-table thead { position:static; top:auto; }
 .explorer-table-scroll.is-fit .system-table thead { position:sticky; top:calc(var(--rank-nav-height,64px) + 12px); z-index:6; background:var(--surface-header); }
@@ -3162,6 +3164,8 @@ body.ranked-systems .topbar { position: sticky !important; top: 0; z-index: 100;
   .explorer-table-scroll .system-table td:nth-child(2) .rank-player b { max-width:74px; }
   .explorer-table-scroll .system-table td.explorer-overall .explorer-delta { display:none; }
   .explorer-swipe-hint { position:static; z-index:auto; box-sizing:border-box; display:block; width:100%; height:24px; line-height:24px; margin:0; padding:0 20px; font-size:11px; }
+  .explorer-swipe-hint { transition:opacity .2s ease; }
+  .explorer-swipe-hint.is-dismissed { opacity:0; }
   .explorer-weight-legend strong { margin-inline-start:0; }
 }
 @media(max-width:360px) {
@@ -3176,6 +3180,24 @@ body.ranked-systems .topbar { position: sticky !important; top: 0; z-index: 100;
   .explorer-table-scroll { scroll-padding-left:164px; }
   .explorer-table-scroll .system-table th:nth-child(n+4),.explorer-table-scroll .system-table td:nth-child(n+4) { scroll-snap-align:start; }
   .explorer-table-scroll .system-table th.explorer-diagnostic,.explorer-table-scroll .system-table td.explorer-diagnostic { display:none !important; }
+  /* Phones: pin Rank, Player and Overall so the score stays in view while swiping through systems. */
+  .explorer-table-scroll { scroll-padding-left:208px; }
+  .explorer-table-scroll .system-table td:first-child,.explorer-table-scroll .system-table th:first-child { width:42px; min-width:42px; max-width:42px; }
+  .explorer-table-scroll .system-table td:nth-child(2),.explorer-table-scroll .system-table th:nth-child(2) { left:42px; width:108px; min-width:108px; max-width:108px; padding-inline:4px; }
+  .explorer-table-scroll .system-table td:nth-child(2) .rank-player { gap:6px; }
+  .explorer-table-scroll .system-table td:nth-child(2) .rank-player b { max-width:70px; }
+  .explorer-table-scroll .system-table td.explorer-overall,.explorer-table-scroll .system-table th.explorer-overall { position:sticky; left:150px; z-index:4; width:58px; min-width:58px; max-width:58px; padding-inline:6px; background:color-mix(in srgb,var(--bg) 96%,white 4%); }
+  .explorer-table-scroll .system-table th.explorer-overall { z-index:5; letter-spacing:.04em; }
+  .explorer-ranking .system-table th.explorer-overall button::after { display:none; }
+  .explorer-ranking tbody td.explorer-overall { font-size:16px !important; }
+  .explorer-table-scroll .system-table td:nth-child(2),.explorer-table-scroll .system-table th:nth-child(2),
+  .explorer-table-scroll.is-scrolled .system-table td:nth-child(2),.explorer-table-scroll.is-scrolled .system-table th:nth-child(2) { border-right:0; box-shadow:none; }
+  .explorer-table-scroll.is-scrolled .system-table td.explorer-overall,.explorer-table-scroll.is-scrolled .system-table th.explorer-overall { border-right:1px solid color-mix(in srgb, var(--text) 14%, transparent); box-shadow:8px 0 12px -10px rgba(0,0,0,.6); }
+  .explorer-table-scroll .system-table th:nth-child(n+4),.explorer-table-scroll .system-table td:nth-child(n+4) { padding-inline:8px; }
+  .explorer-system-cell { grid-template-columns:40px 50px 30px; gap:4px; }
+  .explorer-score { width:50px; }
+  .explorer-delta { width:30px; }
+  .explorer-table-scroll .system-table td:first-child .explorer-rank-pill { min-width:36px; padding-inline:4px; }
   .explorer-ranking tbody tr[role="button"]:focus-visible { outline:2px solid var(--accent); outline-offset:-2px; }
 }
 

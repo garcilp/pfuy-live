@@ -7,24 +7,24 @@
 (function () {
   'use strict';
 
-  let bottomBarViewportCleanup = null;
-
   function initMobileChrome() {
     // Only initialize once
     if (document.getElementById('mobile-bottom-nav')) return;
 
-    // Detect current path / page
-    const pathname = window.location.pathname.toLowerCase();
-    const isHome = pathname.endsWith('index.html') || pathname === '/' || pathname === '';
-    const isPlayers = pathname.includes('players.html');
-    const isEvents = pathname.includes('events.html');
-    const isRankings = pathname.includes('rankings.html') || pathname.includes('ranking.html') || pathname.includes('ranking-creator.html');
+    // Detect current page. The live site serves pretty URLs (/rankings, not
+    // /rankings.html), so match on the last path segment without its extension.
+    const page = (window.location.pathname.toLowerCase().split('/').pop() || 'index').replace(/\.html$/, '');
+    const isHome = page === 'index' || page === '';
+    const isPlayers = page === 'players' || page === 'player' || page === 'head-to-head';
+    const isEvents = page === 'events' || page === 'event';
+    const isRankings = page === 'rankings' || page === 'ranking' || page === 'ranking-creator';
+    const isCharacters = page === 'characters';
 
     // 1. Setup Top Bar Actions (Search + Menu)
     setupTopBar(isHome);
 
     // 2. Setup Bottom Floating Bar
-    setupBottomBar(isHome, isPlayers, isEvents, isRankings, pathname.endsWith('/characters.html'));
+    setupBottomBar(isHome, isPlayers, isEvents, isRankings, isCharacters);
 
     // 3. Setup Sheet Menu Modal
     setupMenuSheet();
@@ -134,32 +134,9 @@
 
     document.body.appendChild(bottomBar);
 
-    const visualViewport = window.visualViewport;
-    if (visualViewport) {
-      let frameId = 0;
-      const syncToVisualViewport = () => {
-        if (frameId) return;
-        frameId = window.requestAnimationFrame(() => {
-          frameId = 0;
-          const visualBottom = visualViewport.offsetTop + visualViewport.height;
-          const layoutHeight = window.innerHeight;
-          const bottomOffset = Math.max(0, Math.round(layoutHeight - visualBottom));
-          bottomBar.style.setProperty('--mobile-visual-bottom-offset', `${bottomOffset}px`);
-        });
-      };
-
-      visualViewport.addEventListener('resize', syncToVisualViewport);
-      visualViewport.addEventListener('scroll', syncToVisualViewport);
-      window.addEventListener('resize', syncToVisualViewport);
-      syncToVisualViewport();
-      bottomBarViewportCleanup = () => {
-        visualViewport.removeEventListener('resize', syncToVisualViewport);
-        visualViewport.removeEventListener('scroll', syncToVisualViewport);
-        window.removeEventListener('resize', syncToVisualViewport);
-        if (frameId) window.cancelAnimationFrame(frameId);
-        bottomBarViewportCleanup = null;
-      };
-    }
+    // No JS offset: a plain fixed bottom keeps the bar in one spot. Syncing it
+    // to visualViewport made it float higher while the browser's address bar
+    // was showing, then snap down once scrolling hid the bar.
   }
 
   function setupMenuSheet() {
@@ -515,7 +492,6 @@
   function teardownMobileChrome() {
     document.body.classList.remove('mobile-scroll-locked');
     document.removeEventListener('keydown', handleDocumentKeyDown);
-    if (bottomBarViewportCleanup) bottomBarViewportCleanup();
 
     const topActions = document.querySelectorAll('.mobile-top-actions');
     topActions.forEach(el => el.remove());

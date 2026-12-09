@@ -265,7 +265,9 @@
       const fits=table.scrollWidth<=wrapper.clientWidth+1;
       wrapper.classList.toggle('is-fit',fits);
       wrapper.classList.toggle('is-overflowing',!fits);
-      wrapper.classList.toggle('has-more-right',!fits&&wrapper.scrollLeft+wrapper.clientWidth<wrapper.scrollWidth-1);
+      const moreRight=!fits&&wrapper.scrollLeft+wrapper.clientWidth<wrapper.scrollWidth-1;
+      wrapper.classList.toggle('has-more-right',moreRight);
+      wrapper.parentElement?.classList.toggle('has-more-right',moreRight);
       wrapper.classList.toggle('is-scrolled',wrapper.scrollLeft>0);
     };
     update();
@@ -348,7 +350,7 @@
     const guideTile=`<article class="explorer-guide-tile"><div class="explorer-guide-eyebrow mono">${tr('GUIDE','GUÍA')}</div><h3>${tr('How these rankings work','Cómo funcionan estos rankings')}</h3><p>${tr('Plain-language guide to each system, with a worked example.','Guía en lenguaje simple de cada sistema, con un ejemplo resuelto.')}</p><button type="button" aria-haspopup="dialog" data-open-ranking-guide>${tr('Open guide','Abrir guía')}</button></article>`;
     const config=`<details class="panel glass explorer-config" ${state.configOpen?'open':''}>${configHeader}<div class="explorer-config-body"><div class="explorer-config-head"><span class="eyebrow mono">${tr('Adjust systems and weights','Ajusta sistemas y pesos')}</span>${presets}</div><div class="explorer-weightbar" role="img" aria-label="${tr('System weights total 100 percent','Pesos de sistemas: 100 por ciento')}">${active.map(id=>`<span style="width:${state.weights[id]}%;background:${meta[id].hue}" title="${meta[id].name} ${Math.round(state.weights[id])}%"></span>`).join('')}</div><div class="explorer-weight-legend">${active.map(id=>`<span style="--system-hue:${meta[id].hue}"><i style="background:${meta[id].hue}"></i>${meta[id].name} ${Math.round(state.weights[id])}%</span>`).join('')}<strong>TOTAL ${Math.round(totalWeight())}%</strong></div><div class="explorer-card-grid">${cards}${guideTile}</div></div></details>`;
     const overlap=overlapHint();
-    const tableCard=`<section class="panel glass explorer-ranking">${header}<p class="explorer-swipe-hint mono muted">${tr('swipe for systems →','desliza para ver sistemas →')}</p><div class="explorer-table-scroll"><table class="system-table"><thead><tr><th scope="col"><button data-sort="overall">${tr('Rank','Puesto')}</button></th><th scope="col"><button data-sort="player">${tr('Player','Jugador')}</button></th>${only?'':`<th scope="col" class="explorer-overall"><button data-sort="overall">Overall</button></th>`}${sysHeads}<th scope="col" class="explorer-diagnostic"><span class="sr-only">${tr('Diagnostic','Diagnóstico')}</span></th></tr></thead><tbody>${body}</tbody></table></div><div class="infinite-scroll-sentinel mono muted">${tr('Showing ','Mostrando ')}${tableRows.length} ${tr('of ','de ')}${data.length}</div></section>`;
+    const tableCard=`<section class="panel glass explorer-ranking">${header}<p class="explorer-swipe-hint mono muted">${tr('swipe for systems →','desliza para ver sistemas →')}</p><div class="explorer-table-frame"><div class="explorer-table-scroll"><table class="system-table"><thead><tr><th scope="col"><button data-sort="overall">${tr('Rank','Puesto')}</button></th><th scope="col"><button data-sort="player">${tr('Player','Jugador')}</button></th>${only?'':`<th scope="col" class="explorer-overall"><button data-sort="overall">Overall</button></th>`}${sysHeads}<th scope="col" class="explorer-diagnostic"><span class="sr-only">${tr('Diagnostic','Diagnóstico')}</span></th></tr></thead><tbody>${body}</tbody></table></div></div><div class="infinite-scroll-sentinel mono muted">${tr('Showing ','Mostrando ')}${tableRows.length} ${tr('of ','de ')}${data.length}</div></section>`;
     host.innerHTML=`<section class="explorer-workspace">${config}${overlap}${tableCard}</section>`;
     root.RankingExplorerGuide?.update({minEvents:state.minEvents,N:state.bestN,M:state.minEntrants,K:state.qualityWinsK,weights:{skill:defaults.skill,placements:defaults.placements,qw:defaults.quality_wins,consistency:defaults.consistency},thresholds:state.consistencyThresholds,game:state.data?.metadata?.gameSlug||'',trueskillNote:state.guideTrueSkillNote});
     syncFormulaPortal(host);
@@ -384,9 +386,12 @@
     bindPlayerRows(host);
     const tableScroller=host.querySelector('.explorer-table-scroll'),swipeHint=host.querySelector('.explorer-swipe-hint');
     tableScroller?.addEventListener('scroll',()=>{
-      tableScroller.classList.toggle('has-more-right',tableScroller.scrollLeft+tableScroller.clientWidth<tableScroller.scrollWidth-1);
+      const moreRight=tableScroller.scrollLeft+tableScroller.clientWidth<tableScroller.scrollWidth-1;
+      tableScroller.classList.toggle('has-more-right',moreRight);
+      tableScroller.parentElement?.classList.toggle('has-more-right',moreRight);
       tableScroller.classList.toggle('is-scrolled',tableScroller.scrollLeft>0);
-      if(tableScroller.scrollLeft>0)swipeHint?.remove();
+      // Fade the hint out in place: removing it shifted the whole table up mid-swipe.
+      if(tableScroller.scrollLeft>0)swipeHint?.classList.add('is-dismissed');
     },{passive:true});
     host.querySelector('[data-create-pr]')?.addEventListener('click',()=>{const p=new URLSearchParams(location.search);p.set('fromExplorer','1');p.set('source','pr');try{sessionStorage.setItem('platfighters_pr_snapshot',JSON.stringify({game:{slug:document.querySelector('#game-filter')?.value||'ultimate'},players:rows().map(x=>({playerId:x.id,tag:x.tag,points:Math.round(x.overall*100)/100}))}));sessionStorage.setItem('platfighters_explorer_config',JSON.stringify({systems:order.filter(id=>state.enabled[id]),weights:state.weights,settings:{bestN:state.bestN,minEntrants:state.minEntrants,qualityWinsK:state.qualityWinsK,minEvents:state.minEvents,rebalance:state.rebalance},filters:{game:document.querySelector('#game-filter')?.value,start:document.querySelector('#start-date-input')?.value,end:document.querySelector('#end-date-input')?.value,player:document.querySelector('#player-search')?.value}}));}catch{}location.href=`ranking-creator.html?${p}`;});
     const sentinel=host.querySelector('.infinite-scroll-sentinel');
