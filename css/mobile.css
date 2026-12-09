@@ -1592,16 +1592,24 @@
   :root {
     --app-bar-h: 52px;
     --tab-bar-h: 58px;
-    --mobile-bottom-bar-height: calc(var(--tab-bar-h) + env(safe-area-inset-bottom, 0px));
+    --mobile-bottom-bar-height: calc(var(--tab-bar-h) + var(--safe-bottom));
     --app-chrome-bg: var(--surface-sheet);
     --app-chrome-line: var(--border-1);
+    /* Bottom safe area used by the docked tab bar. Firefox for Android
+       reports a changing safe-area-inset-bottom while its toolbar slides in
+       and out, which made the tab bar grow and shrink at the top of the page.
+       Android keeps the system navigation outside the page, so Firefox gets 0. */
+    --safe-bottom: env(safe-area-inset-bottom, 0px);
+  }
+  @supports (-moz-appearance: none) {
+    :root { --safe-bottom: 0px; }
   }
 
   body {
-    padding-bottom: calc(var(--tab-bar-h) + 20px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(var(--tab-bar-h) + 20px + var(--safe-bottom)) !important;
   }
   body.ranked-systems main {
-    padding-bottom: calc(var(--tab-bar-h) + 20px + env(safe-area-inset-bottom, 0px)) !important;
+    padding-bottom: calc(var(--tab-bar-h) + 20px + var(--safe-bottom)) !important;
   }
 
   /* Top app bar: full width, flush with the screen edge, no floating pill. */
@@ -1662,7 +1670,7 @@
     bottom: 0 !important;
     height: var(--mobile-bottom-bar-height) !important;
     max-width: none !important;
-    padding: 0 4px env(safe-area-inset-bottom, 0px) !important;
+    padding: 0 4px var(--safe-bottom) !important;
     gap: 0 !important;
     border: 0 !important;
     border-top: 1px solid var(--app-chrome-line) !important;
@@ -2312,7 +2320,7 @@
     max-height: 86dvh;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 8px 16px calc(24px + env(safe-area-inset-bottom, 0px));
+    padding: 8px 16px calc(24px + var(--safe-bottom));
     border-top: 1px solid var(--border-1);
     border-radius: 22px 22px 0 0;
     background: var(--surface-sheet);
