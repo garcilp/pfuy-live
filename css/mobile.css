@@ -2511,6 +2511,7 @@ body:has(.characters-browse) .topbar{border-bottom-color:transparent !important}
     color: var(--text-muted, #94a3b8);
   }
   .app-ios-help { color: var(--text); }
+  .app-error { color: var(--text); border-left: 3px solid var(--gold, #F5C542); padding-left: 10px; }
 
   .app-switch {
     position: relative;

@@ -28,6 +28,7 @@
     subscribed: false,
     busy: false,
     helpOpen: false,
+    error: '',
   };
 
   // ------------------------------------------------------------ helpers
@@ -177,23 +178,60 @@
     }
   }
 
+  // Each step that can fail explains itself under the switch instead of the
+  // switch quietly falling back to Off.
+  function failure(key, fallback, detail) {
+    const error = new Error(detail || key);
+    error.userMessage = t(key, fallback);
+    return error;
+  }
+
+  async function isBrave() {
+    try {
+      return Boolean(navigator.brave && await navigator.brave.isBrave());
+    } catch (error) {
+      return false;
+    }
+  }
+
   async function subscribe() {
     const permission = await Notification.requestPermission();
-    if (permission !== 'granted') return;
+    if (permission === 'denied') return; // the row shows the "blocked" help
+    if (permission !== 'granted') {
+      throw failure('app.errNotAllowed', 'Notifications weren’t allowed. Tap again and choose Allow. In Chrome, also check for a bell icon in the address bar.');
+    }
     const registration = state.registration || await navigator.serviceWorker.ready;
     let sub = await registration.pushManager.getSubscription();
     if (!sub) {
-      sub = await registration.pushManager.subscribe({
-        userVisibleOnly: true,
-        applicationServerKey: urlBase64ToUint8Array(state.config.vapidPublicKey),
-      });
+      try {
+        // Some privacy-focused browsers never answer, so give up after 15 seconds.
+        sub = await Promise.race([
+          registration.pushManager.subscribe({
+            userVisibleOnly: true,
+            applicationServerKey: urlBase64ToUint8Array(state.config.vapidPublicKey),
+          }),
+          new Promise((resolve, reject) => setTimeout(() => reject(new Error('push subscribe timed out')), 15000)),
+        ]);
+      } catch (error) {
+        if (await isBrave()) {
+          throw failure('app.errBrave', 'Brave blocks alerts by default. Go to Settings → Privacy and security, turn on “Use Google services for push messaging”, then try again.', error.message);
+        }
+        throw failure('app.errPushService', 'This browser couldn’t sign up for alerts. Some privacy-focused browsers block them. Try Chrome or Firefox.', error.message);
+      }
     }
-    const res = await fetch(apiUrl('/subscribe'), {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ subscription: sub.toJSON(), lang: currentLang(), topics: subscriberTopics() }),
-    });
-    if (!res.ok) throw new Error('subscribe failed: ' + res.status);
+    let res;
+    try {
+      res = await fetch(apiUrl('/subscribe'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subscription: sub.toJSON(), lang: currentLang(), topics: subscriberTopics() }),
+      });
+    } catch (error) {
+      throw failure('app.errServer', 'Couldn’t reach the alerts server. Check your connection and try again.', error.message);
+    }
+    if (!res.ok) {
+      throw failure('app.errServer', 'Couldn’t reach the alerts server. Check your connection and try again.', 'subscribe answered ' + res.status);
+    }
     state.subscribed = true;
   }
 
@@ -214,12 +252,14 @@
   async function toggleNotifications() {
     if (state.busy) return;
     state.busy = true;
+    state.error = '';
     render();
     try {
       if (state.subscribed) await unsubscribe();
       else await subscribe();
     } catch (error) {
       console.warn('[pfuy-app] notifications:', error);
+      state.error = error.userMessage || t('app.errServer', 'Couldn’t reach the alerts server. Check your connection and try again.');
     } finally {
       state.busy = false;
       render();
@@ -271,6 +311,9 @@
           <span>${t('app.notifications', 'Event alerts')}</span>
           <span class="row-right"><span class="app-switch ${on ? 'is-on' : ''}" aria-hidden="true"></span><span class="mobile-tag-pill">${notificationStatus()}</span></span>
         </button>`;
+      if (state.error && !denied) {
+        html += `<p class="app-note app-error" role="alert">${state.error}</p>`;
+      }
       if (denied) {
         html += `<p class="app-note">${t('app.blockedHelp', 'Notifications are blocked for this site. Allow them in your browser settings to turn alerts on.')}</p>`;
       }
