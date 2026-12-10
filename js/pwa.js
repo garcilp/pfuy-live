@@ -27,7 +27,7 @@
     config: null,
     subscribed: false,
     busy: false,
-    iosHelpOpen: false,
+    helpOpen: false,
   };
 
   // ------------------------------------------------------------ helpers
@@ -70,9 +70,18 @@
     return window.matchMedia ? window.matchMedia(PHONE_QUERY).matches : window.innerWidth <= 640;
   }
 
+  // Always offer installing outside the installed app. Browsers without a
+  // native prompt (Firefox, Samsung Internet, iPhone) get manual steps instead.
   function canInstall() {
-    if (isStandalone()) return false;
-    return Boolean(state.deferredPrompt) || isIOS();
+    return !isStandalone();
+  }
+
+  function installHelp() {
+    const ua = navigator.userAgent || '';
+    if (isIOS()) return t('app.iosHelp', 'Tap the Share button, then “Add to Home Screen”.');
+    if (/Firefox\//.test(ua)) return t('app.firefoxHelp', 'Open the browser menu (⋮) and tap “Add to Home screen” or “Install”.');
+    if (/SamsungBrowser/.test(ua)) return t('app.samsungHelp', 'Open the browser menu (☰), tap “Add page to”, then “Home screen”.');
+    return t('app.genericHelp', 'Open the browser menu (⋮) and tap “Install app” or “Add to Home screen”.');
   }
 
   function pushSupported() {
@@ -122,11 +131,10 @@
       render();
       return;
     }
-    if (isIOS()) {
-      state.iosHelpOpen = !state.iosHelpOpen;
-      render();
-      if (!document.querySelector('#mobile-app-section .app-ios-help')) showIosHelpInHint();
-    }
+    // No native prompt in this browser: show the manual steps.
+    state.helpOpen = !state.helpOpen;
+    render();
+    if (!document.querySelector('#mobile-app-section .app-ios-help')) showHelpInHint();
   }
 
   // --------------------------------------------------------------- push
@@ -229,8 +237,8 @@
           <span>${t('app.install', 'Install app')}</span>
           <span class="row-right"><span class="mobile-tag-pill">${t('app.free', 'Free')}</span></span>
         </button>`;
-      if (isIOS() && state.iosHelpOpen) {
-        html += `<p class="app-ios-help">${t('app.iosHelp', 'Tap the Share button, then “Add to Home Screen”.')}</p>`;
+      if (state.helpOpen && !state.deferredPrompt) {
+        html += `<p class="app-ios-help">${installHelp()}</p>`;
       }
       if (showIosPushNote) {
         html += `<p class="app-note">${t('app.iosPushNote', 'Alerts work once the app is on your home screen.')}</p>`;
@@ -266,12 +274,12 @@
     if (chip) chip.remove();
   }
 
-  function showIosHelpInHint() {
+  function showHelpInHint() {
     const chip = document.getElementById('app-install-hint');
     if (!chip) return;
     clearTimeout(hintTimer);
     const label = chip.querySelector('.app-hint-label');
-    if (label) label.textContent = t('app.iosHelp', 'Tap the Share button, then “Add to Home Screen”.');
+    if (label) label.textContent = installHelp();
   }
 
   function maybeShowHint() {
@@ -337,7 +345,8 @@
     if (pushConfigured()) await refreshSubscription();
     render();
     // iOS never fires beforeinstallprompt, so offer the hint from here.
-    if (isIOS()) setTimeout(maybeShowHint, 4000);
+    // Browsers without beforeinstallprompt (iPhone, Firefox, Samsung) get the hint from here.
+    setTimeout(maybeShowHint, 4000);
   }
 
   window.pfuyApp = {

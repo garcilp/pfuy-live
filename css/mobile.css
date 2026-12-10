@@ -2437,6 +2437,12 @@
 .home .home-result-list::-webkit-scrollbar{display:none}
 .home .home-result-row{flex:0 0 78% !important;scroll-snap-align:start;display:flex !important;flex-direction:column !important;gap:10px !important;padding:14px !important;border:1px solid var(--glass-border) !important;border-radius:16px !important;background:color-mix(in srgb,var(--text) 5%,transparent) !important;min-height:128px}
 .home .home-result-row > .mono.muted{font-size:11px}
+/* Recent results cards: fill the card width like the vault cards (the desktop grid's
+   align-items:center otherwise shrinks and centers the title and game lines). */
+.home .home-result-row{align-items:stretch !important}
+.home .home-result-tournament,.home .home-result-games,.home .home-result-game{width:100%;min-width:0}
+.home .home-result-game > small{margin-left:auto}
+.home .home-result-title{overflow-wrap:anywhere}
 .home .home-history-mobile-meta{display:none !important}
 .home .home-result-title{font-size:16px !important;line-height:1.25 !important}
 .home .home-result-games{display:flex !important;flex-direction:column;gap:6px !important;margin-top:auto}
