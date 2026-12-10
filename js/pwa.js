@@ -103,6 +103,25 @@
     return Uint8Array.from(raw, (c) => c.charCodeAt(0));
   }
 
+  // Open the site once with ?alerts-test-device=1 to mark this device for the
+  // admin page's "Send test to me" button (=0 clears it).
+  const TEST_FLAG = 'pfuy-alerts-test-device';
+  (function readTestFlag() {
+    try {
+      const value = new URLSearchParams(location.search).get('alerts-test-device');
+      if (value === '1') localStorage.setItem(TEST_FLAG, '1');
+      if (value === '0') localStorage.removeItem(TEST_FLAG);
+    } catch (error) { /* ignore */ }
+  })();
+
+  function subscriberTopics() {
+    try {
+      return localStorage.getItem(TEST_FLAG) === '1' ? ['all', 'test'] : ['all'];
+    } catch (error) {
+      return ['all'];
+    }
+  }
+
   function currentLang() {
     return (window.i18n && window.i18n.getLang) ? window.i18n.getLang() : 'en';
   }
@@ -172,7 +191,7 @@
     const res = await fetch(apiUrl('/subscribe'), {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ subscription: sub.toJSON(), lang: currentLang(), topics: ['all'] }),
+      body: JSON.stringify({ subscription: sub.toJSON(), lang: currentLang(), topics: subscriberTopics() }),
     });
     if (!res.ok) throw new Error('subscribe failed: ' + res.status);
     state.subscribed = true;
@@ -342,7 +361,10 @@
       return;
     }
     await loadConfig();
-    if (pushConfigured()) await refreshSubscription();
+    if (pushConfigured()) {
+      await refreshSubscription();
+      if (new URLSearchParams(location.search).has('alerts-test-device')) syncLanguage();
+    }
     render();
     // iOS never fires beforeinstallprompt, so offer the hint from here.
     // Browsers without beforeinstallprompt (iPhone, Firefox, Samsung) get the hint from here.
@@ -356,7 +378,27 @@
     _state: state,
   };
 
-  if (window.i18n && window.i18n.onChange) window.i18n.onChange(render);
+  // Keep the subscriber's language in step with the site language, so alerts
+  // arrive in whichever language they switched to.
+  async function syncLanguage() {
+    if (!state.subscribed || !pushConfigured() || !state.registration) return;
+    try {
+      const sub = await state.registration.pushManager.getSubscription();
+      if (!sub) return;
+      await fetch(apiUrl('/subscribe'), {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ subscription: sub.toJSON(), lang: currentLang(), topics: subscriberTopics() }),
+      });
+    } catch (error) { /* offline: next change will retry */ }
+  }
+
+  if (window.i18n && window.i18n.onChange) {
+    window.i18n.onChange(() => {
+      render();
+      syncLanguage();
+    });
+  }
 
   if (document.readyState === 'complete') boot();
   else window.addEventListener('load', boot);
