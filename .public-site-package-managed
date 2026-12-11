@@ -1,6 +1,7 @@
 Managed by scripts/package_public_site.py
 Output: build\public-site
 Files:
+.assetsignore
 assets/app/apple-touch-icon.png
 assets/app/badge-96.png
 assets/app/icon-192.png
@@ -3964,9 +3965,6 @@ data/tiermaker/rivals-of-aether.json
 data/tiermaker/ultimate.json
 event.html
 events.html
-functions/event.js
-functions/player.js
-functions/ranking.js
 head-to-head.html
 index.html
 js/app.js
@@ -4015,7 +4013,6 @@ ranking-creator.html
 ranking.html
 rankings.html
 robots.txt
-share-functions/rewrite.js
 share/event/azradimba-rivalimba.jpg
 share/event/cacatua-weekly-26.jpg
 share/event/cacatua-weekly-27.jpg
@@ -4884,3 +4881,6 @@ share/ranking/roa-power-ranking-2025.jpg
 share/ranking/ult-power-ranking-2026-1.jpg
 sitemap.xml
 sw.js
+worker/index.js
+worker/share-preview.js
+wrangler.jsonc

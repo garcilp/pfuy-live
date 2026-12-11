@@ -1,0 +1,16 @@
+// Cloudflare config for the live site (the pfuy-live Worker). Packaged into
+// the site root by scripts/package_public_site.py. Every file is served as a
+// static asset; only the three pages below run site-worker/index.js first, to
+// put each player's, event's or ranking's own link preview into the page.
+// No "routes" key on purpose: domains set up in the Cloudflare dashboard stay.
+{
+  "$schema": "https://unpkg.com/wrangler/config-schema.json",
+  "name": "pfuy-live",
+  "main": "worker/index.js",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": ".",
+    "binding": "ASSETS",
+    "run_worker_first": ["/player", "/event", "/ranking"]
+  }
+}

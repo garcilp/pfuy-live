@@ -1,5 +1,4 @@
-// Shared by functions/player.js, functions/event.js and functions/ranking.js
-// (Cloudflare Pages Functions). Chat apps and search engines read <meta> tags
+// Used by site-worker/index.js (the live site's Worker). Chat apps and search engines read <meta> tags
 // without running JavaScript, so this puts each player's, tournament's or
 // ranking's own title, description, canonical URL and preview card into the
 // page as it is served. The data comes from data/share/<kind>/<key>.json,
@@ -33,18 +32,18 @@ class AppendTags {
   }
 }
 
-export async function withSharePreview(context, kind, param) {
-  const response = await context.next();
+// `response` is the page as the static assets would serve it.
+export async function withSharePreview(request, env, response, kind, param) {
   const contentType = response.headers.get('content-type') || '';
   if (!response.ok || !contentType.includes('text/html')) return response;
 
-  const url = new URL(context.request.url);
+  const url = new URL(request.url);
   const key = url.searchParams.get(param) || '';
   if (!SAFE_KEY.test(key)) return response;
 
   let meta;
   try {
-    const metaResponse = await context.env.ASSETS.fetch(new URL(`/data/share/${kind}/${encodeURIComponent(key)}.json`, url.origin));
+    const metaResponse = await env.ASSETS.fetch(new URL(`/data/share/${kind}/${encodeURIComponent(key)}.json`, url.origin));
     if (!metaResponse.ok) return response;
     meta = await metaResponse.json();
   } catch (error) {
