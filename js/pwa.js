@@ -394,8 +394,41 @@
     render();
   });
 
+  // ------------------------------------------------------ offline notice
+
+  // A small pill while the device is offline, so people know they're looking
+  // at saved pages. It says "Back online" for a moment when the connection returns.
+  let offlineTimer = null;
+  function showConnectionPill(online) {
+    let pill = document.getElementById('app-offline-pill');
+    if (!pill) {
+      pill = document.createElement('div');
+      pill.id = 'app-offline-pill';
+      pill.className = 'app-offline-pill';
+      pill.setAttribute('role', 'status');
+      pill.setAttribute('aria-live', 'polite');
+      document.body.appendChild(pill);
+    }
+    clearTimeout(offlineTimer);
+    pill.classList.toggle('is-online', online);
+    pill.textContent = online
+      ? t('app.backOnline', 'Back online')
+      : t('app.offline', "You're offline. Showing saved pages.");
+    pill.hidden = false;
+    if (online) offlineTimer = setTimeout(() => { pill.hidden = true; }, 2500);
+  }
+
+  function watchConnection() {
+    if (navigator.onLine === false) showConnectionPill(false);
+    window.addEventListener('offline', () => showConnectionPill(false));
+    window.addEventListener('online', () => {
+      if (document.getElementById('app-offline-pill')?.hidden === false) showConnectionPill(true);
+    });
+  }
+
   async function boot() {
     recordVisitDay();
+    watchConnection();
     if (!('serviceWorker' in navigator)) return;
     try {
       state.registration = await navigator.serviceWorker.register('sw.js', { scope: './' });

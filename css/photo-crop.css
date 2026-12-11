@@ -1,0 +1,99 @@
+/* Shared zoom/crop box for player pictures (js/photo-crop.js).
+   Loaded by ranking-creator.html and admin.html. The dialog chrome below
+   mirrors .player-select-modal from creator.css so it looks the same on
+   pages that do not load creator.css. */
+.crop-modal{position:fixed;inset:0;margin:auto;padding:24px;border-radius:var(--radius-lg);color:var(--text);background:var(--bg);border:1px solid var(--glass-border);box-shadow:0 24px 64px var(--glass-shadow)}
+.crop-modal::backdrop{background:rgba(0,0,0,.7);backdrop-filter:var(--glass-filter);-webkit-backdrop-filter:var(--glass-filter)}
+.crop-modal .modal-header{display:flex;align-items:flex-start;justify-content:space-between;gap:16px;padding-bottom:16px;border-bottom:1px solid var(--line);margin-bottom:16px}
+.crop-modal .modal-header h2{font-size:22px;margin:0}
+.crop-modal .modal-header .sub{font-size:13px;color:var(--muted);margin-top:4px}
+.crop-modal .x{flex:0 0 40px;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;padding:0;color:var(--muted);font-size:18px;cursor:pointer;border-radius:var(--radius-pill)}
+.crop-modal .x:hover{color:var(--text);background:var(--faint)}
+.crop-modal .btn{min-height:48px;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;color:var(--text);font:500 15px 'Space Grotesk',sans-serif;cursor:pointer;border-radius:var(--radius-pill);text-decoration:none;transition:all 150ms ease}
+@media (max-width:768px){.crop-modal{padding:18px}}
+
+/* Crop & Zoom Modal */
+.crop-modal {
+  max-width: 440px;
+  width: 90vw;
+}
+
+.crop-modal-body {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 18px;
+  margin: 16px 0;
+}
+
+.crop-viewport {
+  width: 240px;
+  height: 293px;
+  position: relative;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  border: 2px dashed var(--glass-border);
+  background: var(--glass-shadow);
+  cursor: grab;
+  user-select: none;
+  touch-action: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.crop-viewport:active {
+  cursor: grabbing;
+}
+
+#cropCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+.crop-controls {
+  width: 100%;
+  max-width: 280px;
+}
+
+.crop-control-group {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.crop-control-group label {
+  font: 11px 'JetBrains Mono', monospace;
+  color: var(--muted);
+  letter-spacing: 0.05em;
+  flex: 0 0 40px;
+}
+
+.crop-zoom-slider {
+  flex: 1;
+  accent-color: var(--sky);
+  cursor: pointer;
+  height: 6px;
+  border-radius: var(--radius-sm);
+  background: var(--glass-fill);
+}
+
+.crop-modal-footer {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.crop-apply-btn {
+  background: var(--sky);
+  color: var(--on-accent);
+  font-weight: 700;
+  border: 1px solid var(--sky);
+}
+
+.crop-apply-btn:hover {
+  background: var(--accent);
+  color: var(--on-accent);
+}

@@ -108,7 +108,13 @@
       if (params.get('phase')) phaseSelect.value = params.get('phase');
       await update();
     } catch (error) {
-      setStatus(error.message || 'Could not load player data.');
+      if (window.pfuyLoadError && content) {
+        setStatus('');
+        content.hidden = false;
+        window.pfuyLoadError.show(content, error, { detail: isEs() ? undefined : error.message });
+      } else {
+        setStatus(error.message || 'Could not load player data.');
+      }
     }
   }
 

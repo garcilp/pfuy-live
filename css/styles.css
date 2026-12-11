@@ -3253,3 +3253,7 @@ html.embedded-diagnostic, .embedded-diagnostic body { background: transparent; }
 .events-year{grid-column:1/-1;display:flex;align-items:baseline;gap:var(--space-3);margin:var(--space-6) 0 var(--space-1);font-size:var(--fs-lg)}
 .events-year:first-child{margin-top:0}
 .events-year small{font-size:var(--fs-xs);font-weight:400}
+/* Friendly load-error panel (js/load-error.js) */
+.load-error{align-items:flex-start;text-align:left}
+.load-error-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px 18px;margin-top:6px}
+.home-load-error{margin-bottom:16px}

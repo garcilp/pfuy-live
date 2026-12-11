@@ -539,7 +539,8 @@ async function renderHistoricalRankings() {
         historicalRankingsData = await res.json();
       }
     } catch (e) {
-      rankingsContent.innerHTML = '<div class="empty glass">Could not load historical rankings data.</div>';
+      if (window.pfuyLoadError) window.pfuyLoadError.show(rankingsContent, e);
+      else rankingsContent.innerHTML = '<div class="empty glass">Could not load historical rankings data.</div>';
       return;
     }
   }
@@ -816,6 +817,12 @@ async function loadData() {
 
     if (data && data.error) {
       currentData = null;
+      if (window.pfuyLoadError) {
+        const failure = new Error(data.error);
+        rankingStatus.textContent = '';
+        window.pfuyLoadError.show(rankingsContent, failure, { detail: data.error });
+        return;
+      }
       rankingStatus.textContent = `Error: ${data.error}`;
       rankingsContent.innerHTML = `<div class="panel glass empty-state"><h2>Calculation Error</h2><p class="muted">${esc(data.error)}</p></div>`;
       return;
@@ -835,6 +842,11 @@ async function loadData() {
     render();
   } catch (err) {
     if (err.name === 'AbortError') {
+      return;
+    }
+    if (window.pfuyLoadError) {
+      rankingStatus.textContent = '';
+      window.pfuyLoadError.show(rankingsContent, err, { detail: err.message });
       return;
     }
     rankingStatus.textContent = `Error: ${err.message}`;

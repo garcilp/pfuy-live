@@ -607,7 +607,7 @@
   }
   window.matchMedia?.('(max-width: 700px)').addEventListener?.('change',()=>{if(state.data)render();});
   document.querySelector('#diag-tabs')?.addEventListener('click',event=>{const tab=event.target.closest('.diag-tab');if(!tab||!diagnosticPlayer)return;event.stopImmediatePropagation();renderDiagnosticView(tab.id.replace('diag-tab-',''));},true);
-  function mount() {updateModeLabel();urlState();load().catch(error=>{const host=document.querySelector('#rankings-content');if(host)host.innerHTML=`<div class="panel glass empty-state">${esc(error.message)}</div>`;});}
+  function mount() {updateModeLabel();urlState();load().catch(error=>{const host=document.querySelector('#rankings-content');if(!host)return;if(root.pfuyLoadError)root.pfuyLoadError.show(host,error,{detail:error.message});else host.innerHTML=`<div class="panel glass empty-state">${esc(error.message)}</div>`;});}
   root.RankingExplorer={mount,render,order,meta,openDiagnostic,playerIcon};
   const previousDiagnostic=root.openDiagnosticModal;
   root.openDiagnosticModal=function(playerId,opener){if(document.body.classList.contains('ranked-systems'))return openDiagnostic(playerId,opener);return previousDiagnostic?.(playerId);};

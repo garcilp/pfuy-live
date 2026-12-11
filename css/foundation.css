@@ -231,3 +231,10 @@ button, input, select, textarea { font-family: inherit; letter-spacing: inherit;
     gap: var(--space-2) var(--space-3);
   }
 }
+
+/* Offline notice (js/pwa.js) */
+.app-offline-pill{position:fixed;left:0;right:0;bottom:20px;width:max-content;max-width:calc(100vw - 32px);margin:0 auto;z-index:9997;padding:8px 16px;border-radius:999px;background:var(--app-chrome-bg,var(--surface-sheet,var(--panel)));-webkit-backdrop-filter:blur(18px) saturate(160%);backdrop-filter:blur(18px) saturate(160%);border:1px solid var(--app-chrome-line,color-mix(in srgb,var(--text) 15%,transparent));box-shadow:0 8px 24px rgba(0,0,0,.3);color:var(--text);font:600 var(--fs-sm,14px) 'Space Grotesk',system-ui,sans-serif;text-align:center;pointer-events:none}
+.app-offline-pill[hidden]{display:none}
+.app-offline-pill::before{content:'';display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#e0a030;vertical-align:1px}
+.app-offline-pill.is-online::before{background:#3cb371}
+@media (max-width:640px){.app-offline-pill{bottom:calc(var(--mobile-bottom-bar-height,60px) + 10px)}}

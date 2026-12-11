@@ -83,15 +83,21 @@ async function getTournamentDetail(slug) {
 async function initHome() {
   try {
     // Players and events come from the shared loader, so Home, Events and the menu count the same data.
+    let loadFailure = null;
+    const remember = error => { loadFailure = loadFailure || error; return null; };
     const [events, players, socialsRes] = await Promise.all([
-      window.SiteData.loadEvents().catch(() => null),
-      window.SiteData.loadPlayers().catch(() => null),
-      fetch('data/community_socials.json', { cache: 'no-store' })
+      window.SiteData.loadEvents().catch(remember),
+      window.SiteData.loadPlayers().catch(remember),
+      fetch('data/community_socials.json', { cache: 'no-store' }).catch(() => null)
     ]);
 
+    if (!events && !players) {
+      showHomeLoadError(loadFailure);
+      return;
+    }
     if (events) eventsIndex = events;
     if (players) playerDirectory = players;
-    if (socialsRes.ok) communitySocials = await socialsRes.json();
+    if (socialsRes?.ok) communitySocials = await socialsRes.json();
 
     renderStats();
     renderUpcomingEvents();
@@ -103,7 +109,18 @@ async function initHome() {
     setupSearch();
   } catch (err) {
     console.error('Error loading homepage data:', err);
+    if (window.pfuyLoadError?.isNetworkError(err)) showHomeLoadError(err);
   }
+}
+
+// Show one friendly panel at the top of Home when its data can't be reached.
+function showHomeLoadError(error) {
+  const main = document.querySelector('main.home');
+  if (!main || !window.pfuyLoadError || main.querySelector('[data-load-error]')) return;
+  const holder = document.createElement('div');
+  holder.className = 'home-load-error';
+  main.prepend(holder);
+  window.pfuyLoadError.show(holder, error);
 }
 
 // 1. Stats strip

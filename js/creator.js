@@ -669,15 +669,6 @@ document.addEventListener('click', e => {
     closeEventModal();
     window.scrollTo({ top: savedScrollY, behavior: 'instant' });
   }
-  if (e.target.id === 'closeCropModalBtn' || e.target.closest('#closeCropModalBtn') || e.target.id === 'cancelCropBtn') {
-    e.preventDefault();
-    closeCropModal();
-  }
-  if (e.target === $('#crop-modal')) closeCropModal();
-  if (e.target.id === 'applyCropBtn') {
-    e.preventDefault();
-    confirmCrop();
-  }
   if (e.target.id === 'addBlankResultBtn') {
     e.preventDefault();
     const p = draft.players[sel];
@@ -718,69 +709,6 @@ document.addEventListener('click', e => {
     }
   }
 });
-
-document.addEventListener('mousedown', e => {
-  const viewport = e.target.closest('#cropViewport');
-  if (viewport) {
-    e.preventDefault();
-    cropIsDragging = true;
-    cropDragStartX = e.clientX;
-    cropDragStartY = e.clientY;
-    cropDragStartOffsetX = cropOffsetX;
-    cropDragStartOffsetY = cropOffsetY;
-  }
-});
-
-document.addEventListener('mousemove', e => {
-  if (cropIsDragging && cropImageObj) {
-    cropOffsetX = cropDragStartOffsetX + (e.clientX - cropDragStartX);
-    cropOffsetY = cropDragStartOffsetY + (e.clientY - cropDragStartY);
-    clampCropOffsets();
-    drawCropCanvas();
-  }
-});
-
-document.addEventListener('mouseup', () => {
-  cropIsDragging = false;
-});
-
-document.addEventListener('touchstart', e => {
-  const viewport = e.target.closest('#cropViewport');
-  if (viewport && e.touches[0]) {
-    cropIsDragging = true;
-    cropDragStartX = e.touches[0].clientX;
-    cropDragStartY = e.touches[0].clientY;
-    cropDragStartOffsetX = cropOffsetX;
-    cropDragStartOffsetY = cropOffsetY;
-  }
-}, { passive: true });
-
-document.addEventListener('touchmove', e => {
-  if (cropIsDragging && cropImageObj && e.touches[0]) {
-    cropOffsetX = cropDragStartOffsetX + (e.touches[0].clientX - cropDragStartX);
-    cropOffsetY = cropDragStartOffsetY + (e.touches[0].clientY - cropDragStartY);
-    clampCropOffsets();
-    drawCropCanvas();
-  }
-}, { passive: true });
-
-document.addEventListener('touchend', () => {
-  cropIsDragging = false;
-});
-
-document.addEventListener('wheel', e => {
-  const viewport = e.target.closest('#cropViewport');
-  if (viewport && cropImageObj) {
-    e.preventDefault();
-    const slider = $('#cropZoomSlider');
-    if (slider) {
-      const delta = e.deltaY > 0 ? -0.08 : 0.08;
-      const nextVal = Math.min(3, Math.max(1, parseFloat(slider.value) + delta));
-      slider.value = nextVal;
-      onCropZoom(nextVal);
-    }
-  }
-}, { passive: false });
 
 let highlightedMainsIndex = -1;
 
@@ -1412,10 +1340,7 @@ function onInput(e) {
     renderPlayerModalList();
     return;
   }
-  if (t.id === 'cropZoomSlider') {
-    onCropZoom(parseFloat(t.value));
-    return;
-  }
+  if (t.id === 'cropZoomSlider') return; // handled by js/photo-crop.js
   if (d.bind) {
     const k = d.bind, v = t.value;
     if (k === 'game') {
@@ -1558,145 +1483,6 @@ function onClick(e) {
   dirty = true; refresh();
 }
 
-let cropModalFile = null;
-let cropImageObj = null;
-let cropScale = 1;
-let cropBaseScale = 1;
-let cropOffsetX = 0;
-let cropOffsetY = 0;
-let cropIsDragging = false;
-let cropDragStartX = 0;
-let cropDragStartY = 0;
-let cropDragStartOffsetX = 0;
-let cropDragStartOffsetY = 0;
-
-function openCropModal(file) {
-  cropModalFile = file;
-  const modal = $('#crop-modal');
-  if (!modal) {
-    handlePhotoUpload(file);
-    return;
-  }
-
-  const reader = new FileReader();
-  reader.onload = (e) => {
-    cropImageObj = new Image();
-    cropImageObj.onload = () => {
-      setupCropCanvas();
-      if (typeof modal.showModal === 'function') {
-        modal.showModal();
-      } else {
-        modal.setAttribute('open', '');
-      }
-    };
-    cropImageObj.src = e.target.result;
-  };
-  reader.readAsDataURL(file);
-}
-
-function closeCropModal() {
-  const modal = $('#crop-modal');
-  if (!modal) return;
-  if (typeof modal.close === 'function') {
-    modal.close();
-  } else {
-    modal.removeAttribute('open');
-  }
-  cropModalFile = null;
-  cropImageObj = null;
-  cropIsDragging = false;
-}
-
-function setupCropCanvas() {
-  const canvas = $('#cropCanvas');
-  const slider = $('#cropZoomSlider');
-  if (!canvas || !cropImageObj) return;
-
-  canvas.width = 240;
-  canvas.height = 293;
-
-  cropBaseScale = Math.max(canvas.width / cropImageObj.width, canvas.height / cropImageObj.height);
-  cropScale = cropBaseScale;
-  if (slider) slider.value = 1;
-
-  cropOffsetX = (canvas.width - cropImageObj.width * cropScale) / 2;
-  cropOffsetY = (canvas.height - cropImageObj.height * cropScale) / 2;
-
-  drawCropCanvas();
-}
-
-function drawCropCanvas() {
-  const canvas = $('#cropCanvas');
-  if (!canvas || !cropImageObj) return;
-  const ctx = canvas.getContext('2d');
-  ctx.clearRect(0, 0, canvas.width, canvas.height);
-  ctx.drawImage(
-    cropImageObj,
-    cropOffsetX,
-    cropOffsetY,
-    cropImageObj.width * cropScale,
-    cropImageObj.height * cropScale
-  );
-}
-
-function onCropZoom(newZoom) {
-  const canvas = $('#cropCanvas');
-  if (!canvas || !cropImageObj) return;
-  const oldScale = cropScale;
-  const newScale = cropBaseScale * newZoom;
-  const cx = canvas.width / 2;
-  const cy = canvas.height / 2;
-
-  cropOffsetX = cx - (cx - cropOffsetX) * (newScale / oldScale);
-  cropOffsetY = cy - (cy - cropOffsetY) * (newScale / oldScale);
-  cropScale = newScale;
-
-  clampCropOffsets();
-  drawCropCanvas();
-}
-
-function clampCropOffsets() {
-  const canvas = $('#cropCanvas');
-  if (!canvas || !cropImageObj) return;
-  const minX = canvas.width - cropImageObj.width * cropScale;
-  const minY = canvas.height - cropImageObj.height * cropScale;
-  cropOffsetX = Math.min(0, Math.max(minX, cropOffsetX));
-  cropOffsetY = Math.min(0, Math.max(minY, cropOffsetY));
-}
-
-function confirmCrop() {
-  const canvas = $('#cropCanvas');
-  if (!canvas || !cropImageObj) {
-    if (cropModalFile) handlePhotoUpload(cropModalFile);
-    closeCropModal();
-    return;
-  }
-
-  const exportCanvas = document.createElement('canvas');
-  exportCanvas.width = 360;
-  exportCanvas.height = 440;
-  const exportCtx = exportCanvas.getContext('2d');
-
-  const exportRatio = exportCanvas.width / canvas.width;
-  exportCtx.drawImage(
-    cropImageObj,
-    cropOffsetX * exportRatio,
-    cropOffsetY * exportRatio,
-    cropImageObj.width * cropScale * exportRatio,
-    cropImageObj.height * cropScale * exportRatio
-  );
-
-  exportCanvas.toBlob((blob) => {
-    if (blob) {
-      const croppedFile = new File([blob], 'player-portrait.png', { type: 'image/png' });
-      handlePhotoUpload(croppedFile);
-    } else if (cropModalFile) {
-      handlePhotoUpload(cropModalFile);
-    }
-    closeCropModal();
-  }, 'image/png');
-}
-
 async function handleImageBoxUpload(file) {
   if (!file) return;
   const isEs = (window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
@@ -1802,7 +1588,7 @@ async function handlePhotoUpload(file) {
 
 function onChange(e) {
   if (e.target.id === 'photoFile' && e.target.files[0]) {
-    openCropModal(e.target.files[0]);
+    window.PhotoCrop.open(e.target.files[0], handlePhotoUpload);
     e.target.value = '';
   }
   if (e.target.id === 'imageBoxFileInput' && e.target.files[0]) {

@@ -154,13 +154,20 @@ function loadRanking() {
   // 3. Official historical ranking from data/rankings/<id>.json
   if (/^[a-z0-9-]+$/.test(id)) {
     fetch(`data/rankings/${id}.json`)
-      .then(r => r.ok ? r.json() : Promise.reject())
+      .then(r => r.ok ? r.json() : Promise.reject(new Error(`HTTP ${r.status}`)))
       .then(async r => {
         r._isCommunity = false;
         await preparePlayerPortraits(r);
         render(r);
       })
-      .catch(() => {
+      .catch(error => {
+        if (window.pfuyLoadError?.isNetworkError(error)) {
+          const isEs = window.i18n?.getLang() === 'es';
+          window.pfuyLoadError.show($('#col'), error, {
+            extraHtml: `<a class="link" href="rankings.html?section=historical">${isEs ? 'Ver todos los rankings' : 'Back to all rankings'}</a>`,
+          });
+          return;
+        }
         $('#col').innerHTML = '<div class="empty glass">Ranking not found. <a href="rankings.html?section=historical">Back to all rankings</a></div>';
       });
   } else {

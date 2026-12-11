@@ -5,10 +5,12 @@ try {
   const response = await fetch('data/character-rankings.json');
   if (!response.ok) throw new Error(response.statusText);
   characterBoards = await response.json();
-} catch {
+} catch (error) {
   const view = document.querySelector('#view');
-  if (view) view.textContent = window.i18n?.getLang() === 'es'
+  const title = window.i18n?.getLang() === 'es'
     ? 'No se pudieron cargar los rankings de personajes.' : 'Character rankings could not be loaded.';
+  if (view && window.pfuyLoadError) window.pfuyLoadError.show(view, error, {title});
+  else if (view) view.textContent = title;
   window.dispatchEvent(new CustomEvent('characters-leaderboard-ready', {detail:{error:true}}));
   return;
 }

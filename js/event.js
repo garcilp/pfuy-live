@@ -124,6 +124,15 @@ async function loadEvent() {
     renderEvent(currentEvent);
     initializeRankingImpact(detailSlug);
   } catch (error) {
+    if (window.pfuyLoadError) {
+      const isEs = window.i18n?.getLang() === 'es';
+      window.pfuyLoadError.show(main, error, {
+        title: isEs ? 'Torneo no disponible' : 'Event unavailable',
+        detail: isEs ? undefined : error.message,
+        extraHtml: `<a class="link" href="events.html">${isEs ? 'Volver a los torneos' : 'Return to Event Directory'}</a>`,
+      });
+      return;
+    }
     main.innerHTML = `<div class="panel glass empty-state"><h2>Event unavailable</h2><p class="muted">${esc(error.message)}</p><p style="margin-top:12px"><a href="events.html" class="action-button">Return to Event Directory</a></p></div>`;
   }
 }

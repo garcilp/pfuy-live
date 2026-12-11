@@ -161,6 +161,7 @@ async function loadProfile() {
           throw new Error(`No profile is available for start.gg player ID ${profileId}.`);
         }
       } catch (e) {
+        if (window.pfuyLoadError?.isNetworkError(e)) throw e;
         throw new Error(`No profile is available for start.gg player ID ${profileId}.`);
       }
     }
@@ -182,6 +183,18 @@ Promise.all([
   render();
   addEventListener('hashchange', () => { resultPage = 1; selectedBestPlacement = null; selectedBestFinishKey = null; render(); });
 }).catch(error => {
+  if (window.pfuyLoadError) {
+    const isEs = window.i18n?.getLang() === 'es';
+    // Hide the empty profile card so the message stands alone.
+    const side = document.querySelector('aside.side');
+    if (side) side.hidden = true;
+    window.pfuyLoadError.show($('#main'), error, {
+      title: isEs ? 'Perfil no disponible' : 'Profile unavailable',
+      detail: isEs ? undefined : error.message,
+      extraHtml: `<a class="link" href="players.html">${isEs ? 'Ver todos los jugadores' : 'Browse all players'}</a>`,
+    });
+    return;
+  }
   $('#main').innerHTML = `<div class="panel glass"><h2>Profile unavailable</h2><p class="muted">${esc(error.message)}</p></div>`;
 });
 
