@@ -46,11 +46,6 @@
           "wins": 0
         },
         {
-          "opponent": "Pritah",
-          "sets": 2,
-          "wins": 0
-        },
-        {
           "opponent": "Freakazoiid",
           "sets": 2,
           "wins": 0
@@ -62,11 +57,6 @@
         },
         {
           "opponent": "Trim",
-          "sets": 2,
-          "wins": 0
-        },
-        {
-          "opponent": "L'Ongels",
           "sets": 2,
           "wins": 0
         },
@@ -146,14 +136,14 @@
           "wins": 0
         },
         {
+          "opponent": "Pritah",
+          "sets": 1,
+          "wins": 0
+        },
+        {
           "opponent": "RokeKo",
           "sets": 1,
           "wins": 1
-        },
-        {
-          "opponent": "Poseidón",
-          "sets": 1,
-          "wins": 0
         },
         {
           "opponent": "Pos3idóN",
@@ -226,6 +216,11 @@
           "wins": 0
         },
         {
+          "opponent": "L'Ongels",
+          "sets": 1,
+          "wins": 0
+        },
+        {
           "opponent": "Lukita1891",
           "sets": 1,
           "wins": 1
@@ -233,7 +228,7 @@
       ],
       "events": 7,
       "wins": 19,
-      "losses": 35,
+      "losses": 32,
       "upsets": 2,
       "bestPlace": 25,
       "bestEvent": "4 times",
@@ -1143,25 +1138,9 @@
               "isUpset": false,
               "startedAt": 1687626432,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "61911611",
-              "eventKey": "tournament/ultimate-smashdown-14/event/ultimate-singles",
-              "event": "Ultimate Smashdown #14 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Round 3",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 33,
-              "opponentSeed": 17,
-              "isUpset": false,
-              "startedAt": 1687626432,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "61911611",
+              "opponentPlayerId": "330721",
               "bracketType": "ROUND_ROBIN",
               "games": [
                 {
@@ -1216,25 +1195,7 @@
               "event": "Ultimate Smashdown #14 · Ultimate Singles",
               "phase": "Pools",
               "round": "Round 1",
-              "opponent": "Poseidón",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 33,
-              "opponentSeed": 16,
-              "isUpset": false,
-              "startedAt": 1687626796,
-              "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "61911605",
-              "eventKey": "tournament/ultimate-smashdown-14/event/ultimate-singles",
-              "event": "Ultimate Smashdown #14 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Round 1",
               "opponent": "Pos3idóN",
-              "opponentPlayerId": "1360085",
               "score": "0–2",
               "outcome": "loss",
               "opponentExcluded": false,
@@ -1244,6 +1205,8 @@
               "startedAt": 1687626796,
               "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "61911605",
+              "opponentPlayerId": "1360085",
               "bracketType": "ROUND_ROBIN",
               "games": [
                 {
@@ -2085,25 +2048,9 @@
               "isUpset": false,
               "startedAt": 1665857776,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "53029773",
-              "eventKey": "tournament/ultimate-smashdown-11/event/ultimate-smashdown-11-singles",
-              "event": "Ultimate Smashdown #11 · Ultimate Smashdown #11 - Singles",
-              "phase": "Pools",
-              "round": "Round 3",
-              "opponent": "L'Ongels",
-              "opponentPlayerId": "1504677",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 46,
-              "opponentSeed": 15,
-              "isUpset": false,
-              "startedAt": 1665857776,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "53029773",
+              "opponentPlayerId": "1504677",
               "bracketType": "ROUND_ROBIN",
               "games": [
                 {

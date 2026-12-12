@@ -644,8 +644,18 @@
           "wins": 0
         },
         {
-          "opponent": "BLAZAM",
-          "sets": 2,
+          "opponent": "Aminas",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "kalarse",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Trim",
+          "sets": 1,
           "wins": 0
         },
         {
@@ -654,7 +664,7 @@
           "wins": 0
         },
         {
-          "opponent": "RandomX",
+          "opponent": "BLAZAM",
           "sets": 1,
           "wins": 0
         },
@@ -669,41 +679,31 @@
           "wins": 1
         },
         {
-          "opponent": "Trim",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "kalarse",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Aminas",
+          "opponent": "RandomX",
           "sets": 1,
           "wins": 0
         }
       ],
       "events": 3,
       "wins": 1,
-      "losses": 10,
+      "losses": 9,
       "upsets": 1,
       "bestPlace": 17,
       "bestEvent": "Montevideo Melee Monthly 2019 #1 · Ultimate Singles",
-      "avgPlace": 25.0,
+      "avgPlace": 25,
       "avgSeed": 29,
       "characters": [
         {
           "name": "Donkey Kong",
-          "usage": 40.0
+          "usage": 40
         },
         {
           "name": "Wario",
-          "usage": 40.0
+          "usage": 40
         },
         {
           "name": "Bowser",
-          "usage": 20.0
+          "usage": 20
         }
       ],
       "notableWins": [],
@@ -830,25 +830,9 @@
               "isUpset": false,
               "startedAt": 1569707117,
               "phaseOrder": 2,
-              "roundOrder": -4
-            },
-            {
-              "setId": "23506373",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-9/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #9 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 2",
-              "opponent": "BLAZAM",
-              "opponentPlayerId": "1000149",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 50,
-              "opponentSeed": 25,
-              "isUpset": false,
-              "startedAt": 1569707117,
-              "phaseOrder": 2,
               "roundOrder": -4,
+              "setId": "23506373",
+              "opponentPlayerId": "1000149",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             }

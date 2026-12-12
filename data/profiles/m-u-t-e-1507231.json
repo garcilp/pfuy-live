@@ -23,11 +23,11 @@
       "headToHead": [
         {
           "opponent": "Pritah",
-          "sets": 2,
+          "sets": 1,
           "wins": 0
         },
         {
-          "opponent": "francokiwi",
+          "opponent": "SFAN",
           "sets": 1,
           "wins": 0
         },
@@ -37,18 +37,18 @@
           "wins": 0
         },
         {
-          "opponent": "SFAN",
+          "opponent": "francokiwi",
           "sets": 1,
           "wins": 0
         }
       ],
       "events": 1,
       "wins": 0,
-      "losses": 5,
+      "losses": 4,
       "upsets": 0,
       "bestPlace": 17,
       "bestEvent": "Montevideo Melee Monthly 2019 #10 · Melee Singles",
-      "avgPlace": 17.0,
+      "avgPlace": 17,
       "avgSeed": 23,
       "characters": [],
       "notableWins": [],
@@ -75,25 +75,9 @@
               "isUpset": false,
               "startedAt": 1572107776,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "24213109",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-10/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #10 · Melee Singles",
-              "phase": "Melee Round Robin",
-              "round": "Round 2",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 23,
-              "opponentSeed": 7,
-              "isUpset": false,
-              "startedAt": 1572107776,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "24213109",
+              "opponentPlayerId": "330721",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -179,9 +163,9 @@
       "name": "Ultimate",
       "headToHead": [
         {
-          "opponent": "RIGONARDO",
+          "opponent": "Link",
           "sets": 1,
-          "wins": 0
+          "wins": 1
         },
         {
           "opponent": "Casipeta",
@@ -189,22 +173,7 @@
           "wins": 0
         },
         {
-          "opponent": "Poseidón",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Pos3idóN",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Link",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "KiGoRoMoUs",
+          "opponent": "RIGONARDO",
           "sets": 1,
           "wins": 0
         },
@@ -212,15 +181,25 @@
           "opponent": "Alberti",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "KiGoRoMoUs",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Poseidón",
+          "sets": 1,
+          "wins": 0
         }
       ],
       "events": 1,
       "wins": 1,
-      "losses": 6,
+      "losses": 5,
       "upsets": 0,
       "bestPlace": 33,
       "bestEvent": "Montevideo Melee Monthly 2019 #10 · Ultimate Singles",
-      "avgPlace": 33.0,
+      "avgPlace": 33,
       "avgSeed": 30,
       "characters": [],
       "notableWins": [],
@@ -278,25 +257,7 @@
               "event": "Montevideo Melee Monthly 2019 #10 · Ultimate Singles",
               "phase": "Pools",
               "round": "Round 1",
-              "opponent": "Poseidón",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 29,
-              "opponentSeed": 20,
-              "isUpset": false,
-              "startedAt": 1572115957,
-              "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "24221405",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-10/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #10 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Round 1",
               "opponent": "Pos3idóN",
-              "opponentPlayerId": "1360085",
               "score": "0–2",
               "outcome": "loss",
               "opponentExcluded": false,
@@ -306,6 +267,8 @@
               "startedAt": 1572115957,
               "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "24221405",
+              "opponentPlayerId": "1360085",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },

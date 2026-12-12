@@ -28,22 +28,27 @@
           "wins": 0
         },
         {
-          "opponent": "Pritah",
-          "sets": 2,
-          "wins": 0
+          "opponent": "Pencil",
+          "sets": 1,
+          "wins": 1
         },
         {
           "opponent": "Rockletz",
-          "sets": 2,
-          "wins": 0
-        },
-        {
-          "opponent": "kalarse",
           "sets": 1,
           "wins": 0
         },
         {
-          "opponent": "Pladson",
+          "opponent": "Aminas",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Iguana",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Pritah",
           "sets": 1,
           "wins": 0
         },
@@ -53,36 +58,31 @@
           "wins": 0
         },
         {
-          "opponent": "Pencil",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Iguana",
+          "opponent": "Pladson",
           "sets": 1,
           "wins": 0
         },
         {
-          "opponent": "Aminas",
+          "opponent": "kalarse",
           "sets": 1,
           "wins": 0
         }
       ],
       "events": 4,
       "wins": 1,
-      "losses": 11,
+      "losses": 9,
       "upsets": 0,
       "bestPlace": 9,
       "bestEvent": "2 times",
-      "avgPlace": 11.0,
+      "avgPlace": 11,
       "avgSeed": 8,
       "characters": [
         {
-          "name": "Kirby",
+          "name": "Roy",
           "usage": 42.3
         },
         {
-          "name": "Roy",
+          "name": "Kirby",
           "usage": 42.3
         },
         {
@@ -330,25 +330,9 @@
               "isUpset": false,
               "startedAt": 1558814311,
               "phaseOrder": 2,
-              "roundOrder": 1
-            },
-            {
-              "setId": "20700231",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-5/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #5 · Melee Singles",
-              "phase": "Melee Singles Bracket",
-              "round": "Winners Round 1",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–3",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 11,
-              "opponentSeed": 6,
-              "isUpset": false,
-              "startedAt": 1558814311,
-              "phaseOrder": 2,
               "roundOrder": 1,
+              "setId": "20700231",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -452,25 +436,9 @@
               "isUpset": false,
               "startedAt": 1556391369,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "20052698",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-4/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #4 · Melee Singles",
-              "phase": "Melee Round Robin",
-              "round": "Round 2",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 1,
-              "opponentSeed": 9,
-              "isUpset": false,
-              "startedAt": 1556391369,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "20052698",
+              "opponentPlayerId": "958669",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -615,7 +583,7 @@
       "headToHead": [
         {
           "opponent": "Pritah",
-          "sets": 2,
+          "sets": 1,
           "wins": 0
         },
         {
@@ -626,20 +594,20 @@
       ],
       "events": 1,
       "wins": 0,
-      "losses": 3,
+      "losses": 2,
       "upsets": 0,
       "bestPlace": 13,
       "bestEvent": "Rivalote de Otoño '25 · Rivals 2 - Singles",
-      "avgPlace": 13.0,
+      "avgPlace": 13,
       "avgSeed": 15,
       "characters": [
         {
           "name": "Fleet",
-          "usage": 75.0
+          "usage": 75
         },
         {
           "name": "Loxodont",
-          "usage": 25.0
+          "usage": 25
         }
       ],
       "notableWins": [],
@@ -707,25 +675,9 @@
               "isUpset": false,
               "startedAt": 1746382617,
               "phaseOrder": 1,
-              "roundOrder": -3
-            },
-            {
-              "setId": "88656033",
-              "eventKey": "tournament/rivalote-de-oto-o-25/event/rivals-2-singles",
-              "event": "Rivalote de Otoño '25 · Rivals 2 - Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 1",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 15,
-              "opponentSeed": 7,
-              "isUpset": false,
-              "startedAt": 1746382617,
-              "phaseOrder": 1,
               "roundOrder": -3,
+              "setId": "88656033",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -770,21 +722,6 @@
       "name": "Ultimate",
       "headToHead": [
         {
-          "opponent": "Rockletz",
-          "sets": 18,
-          "wins": 6
-        },
-        {
-          "opponent": "Pritah",
-          "sets": 17,
-          "wins": 3
-        },
-        {
-          "opponent": "Casipeta",
-          "sets": 16,
-          "wins": 6
-        },
-        {
           "opponent": "Vodokex",
           "sets": 13,
           "wins": 9
@@ -793,6 +730,11 @@
           "opponent": "ENEMA",
           "sets": 12,
           "wins": 3
+        },
+        {
+          "opponent": "Pritah",
+          "sets": 10,
+          "wins": 2
         },
         {
           "opponent": "Trim",
@@ -808,6 +750,16 @@
           "opponent": "RIGONARDO",
           "sets": 9,
           "wins": 0
+        },
+        {
+          "opponent": "Rockletz",
+          "sets": 9,
+          "wins": 3
+        },
+        {
+          "opponent": "Casipeta",
+          "sets": 9,
+          "wins": 4
         },
         {
           "opponent": "Darkflame",
@@ -940,19 +892,9 @@
           "wins": 4
         },
         {
-          "opponent": "Zoro",
-          "sets": 4,
-          "wins": 2
-        },
-        {
           "opponent": "Sol!d",
           "sets": 4,
           "wins": 2
-        },
-        {
-          "opponent": "Garox",
-          "sets": 4,
-          "wins": 4
         },
         {
           "opponent": "Mazino",
@@ -963,11 +905,6 @@
           "opponent": "Thithi",
           "sets": 4,
           "wins": 4
-        },
-        {
-          "opponent": "F-ASIAN",
-          "sets": 4,
-          "wins": 0
         },
         {
           "opponent": "DIO",
@@ -996,6 +933,16 @@
         },
         {
           "opponent": "Vikinga",
+          "sets": 3,
+          "wins": 3
+        },
+        {
+          "opponent": "Zoro",
+          "sets": 3,
+          "wins": 1
+        },
+        {
+          "opponent": "Garox",
           "sets": 3,
           "wins": 3
         },
@@ -1095,6 +1042,11 @@
           "wins": 2
         },
         {
+          "opponent": "F-ASIAN",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "Basija",
           "sets": 2,
           "wins": 1
@@ -1111,11 +1063,6 @@
         },
         {
           "opponent": "Drumsetto",
-          "sets": 2,
-          "wins": 2
-        },
-        {
-          "opponent": "BLAZAM",
           "sets": 2,
           "wins": 2
         },
@@ -1143,11 +1090,6 @@
           "opponent": "Dingo",
           "sets": 2,
           "wins": 1
-        },
-        {
-          "opponent": "wyseba",
-          "sets": 2,
-          "wins": 2
         },
         {
           "opponent": "Cryos",
@@ -1325,6 +1267,11 @@
           "wins": 1
         },
         {
+          "opponent": "BLAZAM",
+          "sets": 1,
+          "wins": 1
+        },
+        {
           "opponent": "tangalanga",
           "sets": 1,
           "wins": 1
@@ -1393,12 +1340,17 @@
           "opponent": "Stefano Graziani",
           "sets": 1,
           "wins": 1
+        },
+        {
+          "opponent": "wyseba",
+          "sets": 1,
+          "wins": 1
         }
       ],
       "events": 57,
-      "wins": 209,
-      "losses": 188,
-      "upsets": 41,
+      "wins": 199,
+      "losses": 169,
+      "upsets": 38,
       "bestPlace": 5,
       "bestEvent": "Montevideo Smash Ultimate - Enero · Ultimate 1v1",
       "avgPlace": 15.4,
@@ -1432,7 +1384,7 @@
           "round": "Losers Round 4",
           "event": "Montevideo Smash Ultimate - Enero · Ultimate 1v1",
           "date": "2019-01-12",
-          "count": 2
+          "count": 1
         },
         {
           "opponent": "Vodokex",
@@ -2214,25 +2166,9 @@
               "isUpset": false,
               "startedAt": 1763230353,
               "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "96321074",
-              "eventKey": "tournament/ultimate-smashdown-35/event/ultimate-singles",
-              "event": "Ultimate Smashdown #35 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Winners Round 1",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 23,
-              "opponentSeed": 42,
-              "isUpset": false,
-              "startedAt": 1763230353,
-              "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "96321074",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -2749,25 +2685,9 @@
               "isUpset": false,
               "startedAt": 1758997058,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "94386579",
-              "eventKey": "tournament/ultimate-smashdown-33/event/ultimate-singles",
-              "event": "Ultimate Smashdown #33 · Ultimate Singles",
-              "phase": "Bracket A",
-              "round": "Winners Round 2",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 16,
-              "opponentSeed": 1,
-              "isUpset": false,
-              "startedAt": 1758997058,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "94386579",
+              "opponentPlayerId": "958669",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -3185,25 +3105,9 @@
               "isUpset": false,
               "startedAt": 1750528691,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "90513211",
-              "eventKey": "tournament/ultimate-smashdown-30/event/ultimate-singles",
-              "event": "Ultimate Smashdown #30 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Winners Semi-Final",
-              "opponent": "Casipeta",
-              "opponentPlayerId": "1244662",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 18,
-              "opponentSeed": 2,
-              "isUpset": false,
-              "startedAt": 1750528691,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "90513211",
+              "opponentPlayerId": "1244662",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -5619,25 +5523,9 @@
               "isUpset": false,
               "startedAt": 1716053757,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "74819709",
-              "eventKey": "tournament/ultimate-smashdown-22/event/ultimate-singles",
-              "event": "Ultimate Smashdown #22 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Winners Semi-Final",
-              "opponent": "Casipeta",
-              "opponentPlayerId": "1244662",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 15,
-              "opponentSeed": 2,
-              "isUpset": false,
-              "startedAt": 1716053757,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "74819709",
+              "opponentPlayerId": "1244662",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -6111,25 +5999,9 @@
               "isUpset": false,
               "startedAt": 1710610638,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "72118331",
-              "eventKey": "tournament/ultimate-smashdown-20/event/ultimate-singles",
-              "event": "Ultimate Smashdown #20 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Winners Semi-Final",
-              "opponent": "Casipeta",
-              "opponentPlayerId": "1244662",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 18,
-              "opponentSeed": 2,
-              "isUpset": false,
-              "startedAt": 1710610638,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "72118331",
+              "opponentPlayerId": "1244662",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -6771,25 +6643,9 @@
               "isUpset": false,
               "startedAt": 1682186944,
               "phaseOrder": 1,
-              "roundOrder": 4
-            },
-            {
-              "setId": "59612041",
-              "eventKey": "tournament/ultimate-smashdown-13/event/singles",
-              "event": "Ultimate Smashdown #13 · Singles",
-              "phase": "Pools",
-              "round": "Round 4",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 19,
-              "opponentSeed": 3,
-              "isUpset": false,
-              "startedAt": 1682186944,
-              "phaseOrder": 1,
               "roundOrder": 4,
+              "setId": "59612041",
+              "opponentPlayerId": "958669",
               "bracketType": "ROUND_ROBIN",
               "games": [
                 {
@@ -7389,25 +7245,9 @@
               "isUpset": false,
               "startedAt": 1668883221,
               "phaseOrder": 1,
-              "roundOrder": 5
-            },
-            {
-              "setId": "54339642",
-              "eventKey": "tournament/ultimate-smashdown-12/event/ultimate-smashdown-12-singles",
-              "event": "Ultimate Smashdown #12 · Ultimate Smashdown #12 - Singles",
-              "phase": "Pools",
-              "round": "Round 5",
-              "opponent": "Casipeta",
-              "opponentPlayerId": "1244662",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 26,
-              "opponentSeed": 3,
-              "isUpset": false,
-              "startedAt": 1668883221,
-              "phaseOrder": 1,
               "roundOrder": 5,
+              "setId": "54339642",
+              "opponentPlayerId": "1244662",
               "bracketType": "ROUND_ROBIN",
               "games": [
                 {
@@ -7438,25 +7278,9 @@
               "isUpset": false,
               "startedAt": 1668886041,
               "phaseOrder": 2,
-              "roundOrder": 1
-            },
-            {
-              "setId": "54350573",
-              "eventKey": "tournament/ultimate-smashdown-12/event/ultimate-smashdown-12-singles",
-              "event": "Ultimate Smashdown #12 · Ultimate Smashdown #12 - Singles",
-              "phase": "Bracket A",
-              "round": "Winners Round 1",
-              "opponent": "Garox",
-              "opponentPlayerId": "1359106",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 26,
-              "opponentSeed": 40,
-              "isUpset": false,
-              "startedAt": 1668886041,
-              "phaseOrder": 2,
               "roundOrder": 1,
+              "setId": "54350573",
+              "opponentPlayerId": "1359106",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -7741,25 +7565,9 @@
               "isUpset": false,
               "startedAt": 1663434376,
               "phaseOrder": 1,
-              "roundOrder": 4
-            },
-            {
-              "setId": "51974312",
-              "eventKey": "tournament/ultimate-smashdown-10/event/ultimate-smashdown-10-singles",
-              "event": "Ultimate Smashdown #10 · Ultimate Smashdown #10 - Singles",
-              "phase": "Pools",
-              "round": "Round 4",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 21,
-              "opponentSeed": 3,
-              "isUpset": false,
-              "startedAt": 1663434376,
-              "phaseOrder": 1,
               "roundOrder": 4,
+              "setId": "51974312",
+              "opponentPlayerId": "958669",
               "bracketType": "ROUND_ROBIN",
               "games": [
                 {
@@ -9193,25 +9001,9 @@
               "isUpset": false,
               "startedAt": 1655573274,
               "phaseOrder": 1,
-              "roundOrder": 4
-            },
-            {
-              "setId": "48557140",
-              "eventKey": "tournament/ultimate-smashdown-7/event/ultimate-smashdown-7-singles",
-              "event": "Ultimate Smashdown #7 · Ultimate Smashdown #7 - Singles",
-              "phase": "Pools",
-              "round": "Round 4",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 22,
-              "opponentSeed": 2,
-              "isUpset": false,
-              "startedAt": 1655573274,
-              "phaseOrder": 1,
               "roundOrder": 4,
+              "setId": "48557140",
+              "opponentPlayerId": "958669",
               "bracketType": "ROUND_ROBIN",
               "games": [
                 {
@@ -10014,25 +9806,9 @@
               "isUpset": false,
               "startedAt": 1650744598,
               "phaseOrder": 2,
-              "roundOrder": 2
-            },
-            {
-              "setId": "46636914",
-              "eventKey": "tournament/ultimate-smashdown-5/event/singles",
-              "event": "Ultimate Smashdown #5 · Singles",
-              "phase": "Bracket A",
-              "round": "Winners Round 2",
-              "opponent": "F-ASIAN",
-              "opponentPlayerId": "1261542",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": true,
-              "ownSeed": 18,
-              "opponentSeed": 1,
-              "isUpset": false,
-              "startedAt": 1650744598,
-              "phaseOrder": 2,
               "roundOrder": 2,
+              "setId": "46636914",
+              "opponentPlayerId": "1261542",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -10344,25 +10120,9 @@
               "isUpset": false,
               "startedAt": 1647116980,
               "phaseOrder": 5,
-              "roundOrder": 2
-            },
-            {
-              "setId": "45314512",
-              "eventKey": "tournament/ultimate-smashdown-4/event/singles-1",
-              "event": "Ultimate Smashdown #4 · Singles",
-              "phase": "Bracket A",
-              "round": "Winners Round 2",
-              "opponent": "F-ASIAN",
-              "opponentPlayerId": "1261542",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": true,
-              "ownSeed": 21,
-              "opponentSeed": 11,
-              "isUpset": false,
-              "startedAt": 1647116980,
-              "phaseOrder": 5,
               "roundOrder": 2,
+              "setId": "45314512",
+              "opponentPlayerId": "1261542",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -10739,25 +10499,9 @@
               "isUpset": false,
               "startedAt": 1639339547,
               "phaseOrder": 1,
-              "roundOrder": -7
-            },
-            {
-              "setId": "43119870",
-              "eventKey": "tournament/mashito-cup/event/mashito-cup",
-              "event": "Mashito Cup",
-              "phase": "Bracket",
-              "round": "Losers Round 4",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 23,
-              "opponentSeed": 18,
-              "isUpset": false,
-              "startedAt": 1639339547,
-              "phaseOrder": 1,
               "roundOrder": -7,
+              "setId": "43119870",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -11793,25 +11537,9 @@
               "isUpset": false,
               "startedAt": 1603576717,
               "phaseOrder": 2,
-              "roundOrder": -4
-            },
-            {
-              "setId": "32996826",
-              "eventKey": "tournament/ultimate-smashdown-2-1/event/singles",
-              "event": "Ultimate Smashdown #2 · Singles",
-              "phase": "Fase Final: Top 16",
-              "round": "Losers Round 2",
-              "opponent": "Casipeta",
-              "opponentPlayerId": "1244662",
-              "score": "1–3",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 15,
-              "opponentSeed": 3,
-              "isUpset": false,
-              "startedAt": 1603576717,
-              "phaseOrder": 2,
               "roundOrder": -4,
+              "setId": "32996826",
+              "opponentPlayerId": "1244662",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [],
               "vods": [
@@ -12083,25 +11811,9 @@
               "isUpset": false,
               "startedAt": 1578775548,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "25713540",
-              "eventKey": "tournament/nsu-evochacra/event/nsu-evochacra-super-smash-bros-ultimate-singles",
-              "event": "NSU - EVOCHACRA · NSU / EVOCHACRA SSBU - SINGLES",
-              "phase": "Pools",
-              "round": "Round 2",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 20,
-              "opponentSeed": 29,
-              "isUpset": false,
-              "startedAt": 1578775548,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "25713540",
+              "opponentPlayerId": "958669",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -12147,25 +11859,9 @@
               "isUpset": true,
               "startedAt": 1578785568,
               "phaseOrder": 2,
-              "roundOrder": -4
-            },
-            {
-              "setId": "25721883",
-              "eventKey": "tournament/nsu-evochacra/event/nsu-evochacra-super-smash-bros-ultimate-singles",
-              "event": "NSU - EVOCHACRA · NSU / EVOCHACRA SSBU - SINGLES",
-              "phase": "Bracket",
-              "round": "Losers Round 2",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 29,
-              "opponentSeed": 20,
-              "isUpset": true,
-              "startedAt": 1578785568,
-              "phaseOrder": 2,
               "roundOrder": -4,
+              "setId": "25721883",
+              "opponentPlayerId": "958669",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },
@@ -12572,25 +12268,9 @@
               "isUpset": false,
               "startedAt": 1572119890,
               "phaseOrder": 2,
-              "roundOrder": 3
-            },
-            {
-              "setId": "24213707",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-10/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #10 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Winners Round 3",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 12,
-              "opponentSeed": 6,
-              "isUpset": false,
-              "startedAt": 1572119890,
-              "phaseOrder": 2,
               "roundOrder": 3,
+              "setId": "24213707",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },
@@ -12859,25 +12539,9 @@
               "isUpset": false,
               "startedAt": 1569711025,
               "phaseOrder": 2,
-              "roundOrder": -7
-            },
-            {
-              "setId": "23506401",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-9/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #9 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 5",
-              "opponent": "BLAZAM",
-              "opponentPlayerId": "1000149",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 16,
-              "opponentSeed": 25,
-              "isUpset": false,
-              "startedAt": 1569711025,
-              "phaseOrder": 2,
               "roundOrder": -7,
+              "setId": "23506401",
+              "opponentPlayerId": "1000149",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },
@@ -12895,25 +12559,9 @@
               "isUpset": false,
               "startedAt": 1569715478,
               "phaseOrder": 2,
-              "roundOrder": -8
-            },
-            {
-              "setId": "23506405",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-9/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #9 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 6",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 16,
-              "opponentSeed": 28,
-              "isUpset": false,
-              "startedAt": 1569715478,
-              "phaseOrder": 2,
               "roundOrder": -8,
+              "setId": "23506405",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             }
@@ -12953,25 +12601,9 @@
               "isUpset": false,
               "startedAt": 1567275650,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "22832813",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-8/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #8 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Round 2",
-              "opponent": "Casipeta",
-              "opponentPlayerId": "1244662",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 11,
-              "opponentSeed": 22,
-              "isUpset": false,
-              "startedAt": 1567275650,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "22832813",
+              "opponentPlayerId": "1244662",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -13134,25 +12766,9 @@
               "isUpset": false,
               "startedAt": 1567287486,
               "phaseOrder": 2,
-              "roundOrder": -6
-            },
-            {
-              "setId": "22841278",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-8/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #8 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 3",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 14,
-              "opponentSeed": 13,
-              "isUpset": false,
-              "startedAt": 1567287486,
-              "phaseOrder": 2,
               "roundOrder": -6,
+              "setId": "22841278",
+              "opponentPlayerId": "958669",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -13314,25 +12930,9 @@
               "isUpset": true,
               "startedAt": 1565553223,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "22412871",
-              "eventKey": "tournament/pato-s-invitational/event/ultimate-singles",
-              "event": "Pato's Invitational · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Round 2",
-              "opponent": "Casipeta",
-              "opponentPlayerId": "1244662",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 19,
-              "opponentSeed": 10,
-              "isUpset": true,
-              "startedAt": 1565553223,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "22412871",
+              "opponentPlayerId": "1244662",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -13389,25 +12989,9 @@
               "isUpset": false,
               "startedAt": 1565559208,
               "phaseOrder": 2,
-              "roundOrder": 3
-            },
-            {
-              "setId": "22416327",
-              "eventKey": "tournament/pato-s-invitational/event/ultimate-singles",
-              "event": "Pato's Invitational · Ultimate Singles",
-              "phase": "Braacket",
-              "round": "Winners Round 3",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 10,
-              "opponentSeed": 7,
-              "isUpset": false,
-              "startedAt": 1565559208,
-              "phaseOrder": 2,
               "roundOrder": 3,
+              "setId": "22416327",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -13483,25 +13067,9 @@
               "isUpset": false,
               "startedAt": 1565560861,
               "phaseOrder": 2,
-              "roundOrder": -7
-            },
-            {
-              "setId": "22416454",
-              "eventKey": "tournament/pato-s-invitational/event/ultimate-singles",
-              "event": "Pato's Invitational · Ultimate Singles",
-              "phase": "Braacket",
-              "round": "Losers Round 4",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 10,
-              "opponentSeed": 15,
-              "isUpset": false,
-              "startedAt": 1565560861,
-              "phaseOrder": 2,
               "roundOrder": -7,
+              "setId": "22416454",
+              "opponentPlayerId": "958669",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -13754,25 +13322,9 @@
               "isUpset": false,
               "startedAt": 1561836199,
               "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "21421725",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-6/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #6 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Winners Round 1",
-              "opponent": "Zoro",
-              "opponentPlayerId": "1448875",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 10,
-              "opponentSeed": 23,
-              "isUpset": false,
-              "startedAt": 1561836199,
-              "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "21421725",
+              "opponentPlayerId": "1448875",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -14721,25 +14273,9 @@
               "isUpset": false,
               "startedAt": 1548529796,
               "phaseOrder": 1,
-              "roundOrder": -4
-            },
-            {
-              "setId": "18207115",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-1/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #1 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 2",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 2,
-              "opponentSeed": 12,
-              "isUpset": false,
-              "startedAt": 1548529796,
-              "phaseOrder": 1,
               "roundOrder": -4,
+              "setId": "18207115",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -14844,25 +14380,9 @@
               "isUpset": false,
               "startedAt": 1547334688,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "17952848",
-              "eventKey": "tournament/montevideo-smash-ultimate-enero/event/ultimate-1v1",
-              "event": "Montevideo Smash Ultimate - Enero · Ultimate 1v1",
-              "phase": "Bracket",
-              "round": "Losers Round 3",
-              "opponent": "Rockletz",
-              "opponentPlayerId": "958669",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 7,
-              "opponentSeed": 35,
-              "isUpset": false,
-              "startedAt": 1547334688,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "17952848",
+              "opponentPlayerId": "958669",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },
@@ -14872,24 +14392,6 @@
               "phase": "Bracket",
               "round": "Losers Round 4",
               "opponent": "Pritah",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 7,
-              "opponentSeed": 1,
-              "isUpset": true,
-              "startedAt": 1547336645,
-              "phaseOrder": 1,
-              "roundOrder": -7
-            },
-            {
-              "setId": "17952853",
-              "eventKey": "tournament/montevideo-smash-ultimate-enero/event/ultimate-1v1",
-              "event": "Montevideo Smash Ultimate - Enero · Ultimate 1v1",
-              "phase": "Bracket",
-              "round": "Losers Round 4",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
               "score": "2–1",
               "outcome": "win",
               "opponentExcluded": false,
@@ -14899,6 +14401,8 @@
               "startedAt": 1547336645,
               "phaseOrder": 1,
               "roundOrder": -7,
+              "setId": "17952853",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },
@@ -14916,25 +14420,9 @@
               "isUpset": false,
               "startedAt": 1547337791,
               "phaseOrder": 1,
-              "roundOrder": -8
-            },
-            {
-              "setId": "17952857",
-              "eventKey": "tournament/montevideo-smash-ultimate-enero/event/ultimate-1v1",
-              "event": "Montevideo Smash Ultimate - Enero · Ultimate 1v1",
-              "phase": "Bracket",
-              "round": "Losers Round 5",
-              "opponent": "wyseba",
-              "opponentPlayerId": "1017446",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 7,
-              "opponentSeed": 29,
-              "isUpset": false,
-              "startedAt": 1547337791,
-              "phaseOrder": 1,
               "roundOrder": -8,
+              "setId": "17952857",
+              "opponentPlayerId": "1017446",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },

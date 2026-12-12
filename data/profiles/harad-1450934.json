@@ -31,9 +31,9 @@
           "wins": 1
         },
         {
-          "opponent": "BugSmasher",
+          "opponent": "Poseidón",
           "sets": 2,
-          "wins": 0
+          "wins": 1
         },
         {
           "opponent": "Fraps",
@@ -41,9 +41,9 @@
           "wins": 2
         },
         {
-          "opponent": "Hora",
+          "opponent": "BugSmasher",
           "sets": 2,
-          "wins": 2
+          "wins": 0
         },
         {
           "opponent": "Alberti",
@@ -51,29 +51,14 @@
           "wins": 0
         },
         {
-          "opponent": "Poseidón",
+          "opponent": "Hora",
           "sets": 2,
-          "wins": 1
+          "wins": 2
         },
         {
-          "opponent": "Pos3idóN",
-          "sets": 2,
-          "wins": 1
-        },
-        {
-          "opponent": "elcusquerman",
+          "opponent": "Rockletz",
           "sets": 1,
           "wins": 0
-        },
-        {
-          "opponent": "Salieri",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Vodokex",
-          "sets": 1,
-          "wins": 1
         },
         {
           "opponent": "FaaQ",
@@ -86,62 +71,17 @@
           "wins": 1
         },
         {
-          "opponent": "Rockletz",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Fanca",
+          "opponent": "Salieri",
           "sets": 1,
           "wins": 1
         },
         {
-          "opponent": "Pety",
+          "opponent": "Vodokex",
           "sets": 1,
           "wins": 1
         },
         {
-          "opponent": "JosuéJN",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "RIGONARDO",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Sigma",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Mitsu",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "DIO",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Martins",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Smeag",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Codigoseptimo",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "RandomX",
+          "opponent": "elcusquerman",
           "sets": 1,
           "wins": 0
         },
@@ -151,7 +91,12 @@
           "wins": 1
         },
         {
-          "opponent": "Zoro",
+          "opponent": "RandomX",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Trim",
           "sets": 1,
           "wins": 0
         },
@@ -161,15 +106,65 @@
           "wins": 1
         },
         {
-          "opponent": "Trim",
+          "opponent": "Zoro",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Martins",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Codigoseptimo",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "DIO",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Smeag",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Mitsu",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Sigma",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "JosuéJN",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Pety",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "RIGONARDO",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Fanca",
+          "sets": 1,
+          "wins": 1
         }
       ],
       "events": 5,
-      "wins": 18,
-      "losses": 20,
-      "upsets": 9,
+      "wins": 17,
+      "losses": 19,
+      "upsets": 8,
       "bestPlace": 13,
       "bestEvent": "Ultimate Smashdown #27 · Ultimate Singles",
       "avgPlace": 25.8,
@@ -177,7 +172,7 @@
       "characters": [
         {
           "name": "Ness",
-          "usage": 100.0
+          "usage": 100
         }
       ],
       "notableWins": [],
@@ -1028,25 +1023,7 @@
               "event": "Montevideo Melee Monthly 2019 #11 · Ultimate Singles",
               "phase": "Pools",
               "round": "Round 1",
-              "opponent": "Poseidón",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 55,
-              "opponentSeed": 18,
-              "isUpset": true,
-              "startedAt": 1575142502,
-              "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "24991254",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-11/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #11 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Round 1",
               "opponent": "Pos3idóN",
-              "opponentPlayerId": "1360085",
               "score": "2–0",
               "outcome": "win",
               "opponentExcluded": false,
@@ -1056,6 +1033,8 @@
               "startedAt": 1575142502,
               "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "24991254",
+              "opponentPlayerId": "1360085",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -1124,25 +1103,7 @@
               "event": "Montevideo Melee Monthly 2019 #11 · Ultimate Singles",
               "phase": "Bracket",
               "round": "Losers Round 2",
-              "opponent": "Poseidón",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 18,
-              "opponentSeed": 31,
-              "isUpset": false,
-              "startedAt": 1575150465,
-              "phaseOrder": 2,
-              "roundOrder": -4
-            },
-            {
-              "setId": "24992232",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-11/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #11 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 2",
               "opponent": "Pos3idóN",
-              "opponentPlayerId": "1360085",
               "score": "0–2",
               "outcome": "loss",
               "opponentExcluded": false,
@@ -1152,6 +1113,8 @@
               "startedAt": 1575150465,
               "phaseOrder": 2,
               "roundOrder": -4,
+              "setId": "24992232",
+              "opponentPlayerId": "1360085",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             }

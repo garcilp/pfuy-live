@@ -26,41 +26,6 @@
           "wins": 0
         },
         {
-          "opponent": "S1R",
-          "sets": 2,
-          "wins": 0
-        },
-        {
-          "opponent": "Pato",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Calvo",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Rockletz",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "GAB",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Hora",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Fronk",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "Roboflecto",
           "sets": 1,
           "wins": 0
@@ -71,9 +36,14 @@
           "wins": 1
         },
         {
-          "opponent": "aalz",
+          "opponent": "Fronk",
           "sets": 1,
-          "wins": 1
+          "wins": 0
+        },
+        {
+          "opponent": "S1R",
+          "sets": 1,
+          "wins": 0
         },
         {
           "opponent": "Poseidón",
@@ -81,23 +51,48 @@
           "wins": 0
         },
         {
-          "opponent": "Pos3idóN",
+          "opponent": "Hora",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "aalz",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Rockletz",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Calvo",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "GAB",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Pato",
+          "sets": 1,
+          "wins": 1
         }
       ],
       "events": 2,
       "wins": 4,
-      "losses": 11,
+      "losses": 9,
       "upsets": 3,
       "bestPlace": 25,
       "bestEvent": "Montevideo Melee Monthly 2019 #8 · Ultimate Singles",
-      "avgPlace": 29.0,
+      "avgPlace": 29,
       "avgSeed": 49,
       "characters": [
         {
           "name": "Link",
-          "usage": 100.0
+          "usage": 100
         }
       ],
       "notableWins": [],
@@ -370,25 +365,7 @@
               "event": "Montevideo Melee Monthly 2019 #8 · Ultimate Singles",
               "phase": "Bracket",
               "round": "Winners Round 2",
-              "opponent": "Poseidón",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 28,
-              "opponentSeed": 7,
-              "isUpset": false,
-              "startedAt": 1567285190,
-              "phaseOrder": 2,
-              "roundOrder": 2
-            },
-            {
-              "setId": "22841146",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-8/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #8 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Winners Round 2",
               "opponent": "Pos3idóN",
-              "opponentPlayerId": "1360085",
               "score": "1–2",
               "outcome": "loss",
               "opponentExcluded": false,
@@ -398,6 +375,8 @@
               "startedAt": 1567285190,
               "phaseOrder": 2,
               "roundOrder": 2,
+              "setId": "22841146",
+              "opponentPlayerId": "1360085",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -434,25 +413,9 @@
               "isUpset": false,
               "startedAt": 1567285278,
               "phaseOrder": 2,
-              "roundOrder": -5
-            },
-            {
-              "setId": "22841267",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-8/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #8 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 2",
-              "opponent": "S1R",
-              "opponentPlayerId": "45954",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 28,
-              "opponentSeed": 9,
-              "isUpset": false,
-              "startedAt": 1567285278,
-              "phaseOrder": 2,
               "roundOrder": -5,
+              "setId": "22841267",
+              "opponentPlayerId": "45954",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {

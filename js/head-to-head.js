@@ -6,8 +6,9 @@
   const one = $('#player-one');
   const oneWrap = $('#player-one-wrap');
   const gameSelect = $('#h2h-game');
-  const periodSelect = $('#h2h-period');
+  const periodBar = $('#cmp-periodbar');
   const phaseSelect = $('#h2h-phase');
+  const phaseWrap = phaseSelect.closest('label');
   const status = $('#h2h-status');
   const content = $('#h2h-content');
   const heading = $('#h2h-title');
@@ -19,7 +20,29 @@
   let current = null;
   let originId = '';
   const selectableOrigin = new URLSearchParams(location.search).get('source') === 'players';
-  let initialPeriod = params.get('period') || '';
+  // One period for the whole page: a preset (all time, a year, the last 6 months) or a custom range.
+  const period = { preset: 'all', from: '', to: '' };
+  const todayIso = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  const monthsAgo = months => { const d = new Date(); d.setMonth(d.getMonth() - months); return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`; };
+  function setPreset(preset) {
+    period.preset = preset;
+    if (/^\d{4}$/.test(preset)) { period.from = `${preset}-01-01`; period.to = `${preset}-12-31`; }
+    else if (preset === '6m') { period.from = monthsAgo(6); period.to = ''; }
+    else { period.from = ''; period.to = ''; }
+  }
+  (() => {
+    const from = params.get('from') || '', to = params.get('to') || '', legacy = params.get('period') || '';
+    if (from || to) Object.assign(period, { preset: 'custom', from, to });
+    else if (/^\d{4}$/.test(legacy) || legacy === '6m') setPreset(legacy);
+  })();
+  function periodLabelText() {
+    if (period.preset === 'all') return text('All time', 'Todo el historial');
+    if (period.preset === '6m') return text('Last 6 months', 'Últimos 6 meses');
+    if (/^\d{4}$/.test(period.preset)) return period.preset;
+    const fmt = date => date ? new Date(`${date}T00:00:00`).toLocaleDateString(isEs() ? 'es-UY' : 'en-US', { month: 'short', day: 'numeric', year: 'numeric' }) : '';
+    if (period.from && period.to) return `${fmt(period.from)} – ${fmt(period.to)}`;
+    return period.from ? `${text('From', 'Desde')} ${fmt(period.from)}` : `${text('Through', 'Hasta')} ${fmt(period.to)}`;
+  }
   const isEs = () => window.i18n?.getLang?.() === 'es';
   const text = (en, es) => isEs() ? es : en;
   const setWord = count => Number(count) === 1 ? 'set' : 'sets';
@@ -39,7 +62,8 @@
     if (selectableOrigin) next.set('source', 'players');
     if (two.value) next.set('p2', two.value);
     if (gameSelect.value) next.set('game', gameSelect.value);
-    if (periodSelect.value && periodSelect.value !== 'all') next.set('period', periodSelect.value);
+    if (period.preset === 'custom') { if (period.from) next.set('from', period.from); if (period.to) next.set('to', period.to); }
+    else if (period.preset !== 'all') next.set('period', period.preset);
     if (phaseSelect.value && phaseSelect.value !== 'all') next.set('phase', phaseSelect.value);
     history.replaceState(null, '', `${location.pathname}${next.size ? `?${next}` : ''}`);
   };
@@ -91,7 +115,6 @@
           two.disabled = !originId;
           two.value = '';
           gameSelect.value = '';
-          initialPeriod = '';
           update();
         });
       }
@@ -156,14 +179,38 @@
     return { ...selected.game, id: selected.id, primaryGameId: selected.id, sharedSets: selected.sets };
   }
 
-  function updatePeriods(sets) {
-    const years = [...new Set(sets.map(set => String(set.date || '').slice(0, 4)).filter(year => /^\d{4}$/.test(year)))].sort().reverse();
-    const wanted = initialPeriod || periodSelect.value || 'all';
-    periodSelect.innerHTML = `<option value="all">${text('All history', 'Todo el historial')}</option>` + years.map(year => `<option value="${year}">${year}</option>`).join('');
-    periodSelect.disabled = years.length === 0;
-    periodSelect.value = years.includes(wanted) ? wanted : 'all';
-    initialPeriod = '';
+  // Years either player competed in the selected game(s), newest first, for the period presets.
+  function activeYears(p1, p2, gameIds) {
+    const years = new Set();
+    for (const profile of [p1, p2]) for (const game of profile?.games || []) {
+      if (!gameIds.has(String(game.id || game.slug))) continue;
+      for (const result of game.results || []) { const year = String(result.date || '').slice(0, 4); if (/^\d{4}$/.test(year)) years.add(year); }
+    }
+    return [...years].sort().reverse();
   }
+
+  function renderPeriodBar(years) {
+    if (!periodBar) return;
+    const presets = [['all', text('All time', 'Todo el historial')], ...years.slice(0, 3).map(year => [year, year]), ['6m', text('Last 6 months', 'Últimos 6 meses')]];
+    if (/^\d{4}$/.test(period.preset) && !presets.some(([id]) => id === period.preset)) presets.splice(1, 0, [period.preset, period.preset]);
+    periodBar.hidden = false;
+    periodBar.innerHTML = `<span class="cmp-period-label">${text('Period', 'Período')}</span><div class="cmp-presets" role="group" aria-label="${text('Period', 'Período')}">${presets.map(([id, label]) => `<button type="button" class="ui-chip ${period.preset === id ? 'is-active' : ''}" aria-pressed="${period.preset === id}" data-period="${esc(id)}">${esc(label)}</button>`).join('')}</div><div class="cmp-dates"><label><span>${text('From', 'Desde')}</span><input type="date" data-period-from value="${esc(period.from)}" max="${esc(todayIso())}"></label><span class="cmp-dates-dash" aria-hidden="true">–</span><label><span>${text('To', 'Hasta')}</span><input type="date" data-period-to value="${esc(period.to)}"></label></div>`;
+  }
+
+  periodBar?.addEventListener('click', event => {
+    const button = event.target.closest('[data-period]');
+    if (!button) return;
+    setPreset(button.dataset.period);
+    update();
+  });
+  periodBar?.addEventListener('change', event => {
+    if (!event.target.matches('[data-period-from], [data-period-to]')) return;
+    period.preset = 'custom';
+    period.from = periodBar.querySelector('[data-period-from]').value;
+    period.to = periodBar.querySelector('[data-period-to]').value;
+    if (!period.from && !period.to) period.preset = 'all';
+    update();
+  });
 
   function updatePhases(sets) {
     const order = [
@@ -207,9 +254,9 @@
   }
 
   function applyFilters(sets) {
-    const year = periodSelect.value;
     const phase = phaseSelect.value;
-    return sets.filter(set => (!year || year === 'all' || String(set.date || '').startsWith(year)) && (phase === 'all' || phaseClass(set) === phase));
+    const date = set => String(set.date || '');
+    return sets.filter(set => (!period.from || date(set) >= period.from) && (!period.to || date(set) <= period.to) && (phase === 'all' || phaseClass(set) === phase));
   }
 
   function gameResults(set) {
@@ -491,9 +538,11 @@
       : text('Export as PNG', 'Exportar como PNG');
   }
 
-  function heroHtml(p1, p2, stats, gameId) {
+  function heroHtml(p1, p2, stats, gameId, sets = []) {
     const lead = leadLabel(p1, p2, stats);
-    return `<section class="h2h-hero glass" style="--p1-color:var(--player-a);--p2-color:var(--player-b)"><div class="h2h-player p1">${portrait(p1, gameId) ? `<img class="h2h-player-art" src="${esc(portrait(p1, gameId))}" alt="" onerror="this.remove()">` : ''}<div class="h2h-identity">${p1.player.sponsor ? `<span class="h2h-sponsor">${esc(p1.player.sponsor)}</span>` : ''}<h2 class="h2h-tag">${esc(p1.player.tag)}</h2></div></div><div class="h2h-record"><div class="h2h-record-kicker">${text('Set record', 'Historial de sets')}</div><div class="h2h-score"><span class="p1">${stats.p1Sets}</span><span class="dash">–</span><span class="p2">${stats.p2Sets}</span></div><div class="h2h-game-score">(<span class="p1">${stats.p1Games}</span> - <span class="p2">${stats.p2Games}</span>)</div><div class="h2h-record-caption">${text('Played', 'Jugaron')} ${stats.p1Games + stats.p2Games} ${text('games across', 'games en')} ${stats.p1Sets + stats.p2Sets} ${setWord(stats.p1Sets + stats.p2Sets)}</div><div class="h2h-recordbar"><i style="width:${stats.p1Sets + stats.p2Sets ? 100 * stats.p1Sets / (stats.p1Sets + stats.p2Sets) : 50}%"></i><b></b></div><div class="h2h-lead">${esc(lead)}</div></div><div class="h2h-player p2">${portrait(p2, gameId) ? `<img class="h2h-player-art" src="${esc(portrait(p2, gameId))}" alt="" onerror="this.remove()">` : ''}<div class="h2h-identity">${p2.player.sponsor ? `<span class="h2h-sponsor">${esc(p2.player.sponsor)}</span>` : ''}<h2 class="h2h-tag">${esc(p2.player.tag)}</h2></div></div></section>`;
+    const recent = [...sets].sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')) || (Number(b.startedAt) || 0) - (Number(a.startedAt) || 0)).slice(0, 8).reverse();
+    const pips = recent.length ? `<div class="cmp-pips" aria-label="${esc(text('Last meetings, oldest to newest', 'Últimos enfrentamientos, del más antiguo al más reciente'))}">${recent.map(set => { const p1Won = set.outcome === 'win'; return `<span class="cmp-pip ${p1Won ? 'p1' : 'p2'}" title="${esc(`${p1Won ? p1.player.tag : p2.player.tag} · ${set.score || ''} · ${(set.event || '').split(' · ')[0]} · ${formatDate(set.date)}`)}"></span>`; }).join('')}<small>${text('LAST', 'ÚLTIMOS')} ${recent.length}</small></div>` : '';
+    return `<section class="h2h-hero glass" style="--p1-color:var(--player-a);--p2-color:var(--player-b)"><div class="h2h-player p1">${portrait(p1, gameId) ? `<img class="h2h-player-art" src="${esc(portrait(p1, gameId))}" alt="" onerror="this.remove()">` : ''}<div class="h2h-identity">${p1.player.sponsor ? `<span class="h2h-sponsor">${esc(p1.player.sponsor)}</span>` : ''}<h2 class="h2h-tag">${esc(p1.player.tag)}</h2></div></div><div class="h2h-record"><div class="h2h-record-kicker">${text('Set record', 'Historial de sets')}</div><div class="h2h-score"><span class="p1">${stats.p1Sets}</span><span class="dash">–</span><span class="p2">${stats.p2Sets}</span></div><div class="h2h-game-score">(<span class="p1">${stats.p1Games}</span> - <span class="p2">${stats.p2Games}</span>)</div><div class="h2h-record-caption">${text('Played', 'Jugaron')} ${stats.p1Games + stats.p2Games} ${text('games across', 'games en')} ${stats.p1Sets + stats.p2Sets} ${setWord(stats.p1Sets + stats.p2Sets)}</div><div class="h2h-recordbar"><i style="width:${stats.p1Sets + stats.p2Sets ? 100 * stats.p1Sets / (stats.p1Sets + stats.p2Sets) : 50}%"></i><b></b></div>${pips}<div class="h2h-lead">${esc(lead)}</div></div><div class="h2h-player p2">${portrait(p2, gameId) ? `<img class="h2h-player-art" src="${esc(portrait(p2, gameId))}" alt="" onerror="this.remove()">` : ''}<div class="h2h-identity">${p2.player.sponsor ? `<span class="h2h-sponsor">${esc(p2.player.sponsor)}</span>` : ''}<h2 class="h2h-tag">${esc(p2.player.tag)}</h2></div></div></section>`;
   }
 
   function attachChartEvents() {
@@ -518,25 +567,55 @@
     });
   }
 
+  const sectionTitle = (title, sub, extra = '') => `<div class="cmp-section-title"><h2>${title}</h2>${sub ? `<span>${sub}</span>` : ''}${extra}</div>`;
+  function sectionNav() {
+    const tabs = [['overview', text('Overview', 'Resumen'), ''], ['h2h', text('Head-to-head', 'Cara a cara'), 'H2H'], ['results', text('Wins & losses', 'Victorias y derrotas'), text('Results', 'Resultados')], ['events', text('Events', 'Eventos'), '']];
+    return `<nav class="cmp-tabs" aria-label="${text('Page sections', 'Secciones de la página')}">${tabs.map(([id, label, short], index) => `<a href="#cmp-${id}" data-cmp-tab="${id}" class="${index ? '' : 'is-active'}"${index ? '' : ' aria-current="true"'}>${short ? `<span class="long">${label}</span><span class="short">${short}</span>` : label}</a>`).join('')}</nav>`;
+  }
+
+  // Highlights the tab of the section being read and scrolls to a section when its tab is used.
+  let spyLock = 0;
+  function bindSectionNav() {
+    content.querySelectorAll('[data-cmp-tab]').forEach(link => link.addEventListener('click', event => {
+      event.preventDefault();
+      spyLock = Date.now();
+      markTab(link.dataset.cmpTab);
+      content.querySelector(`#cmp-${link.dataset.cmpTab}`)?.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth', block: 'start' });
+    }));
+  }
+  function markTab(id) {
+    content.querySelectorAll('[data-cmp-tab]').forEach(link => {
+      const on = link.dataset.cmpTab === id;
+      link.classList.toggle('is-active', on);
+      if (on) link.setAttribute('aria-current', 'true'); else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('scroll', () => {
+    const nav = content.querySelector('.cmp-tabs');
+    if (!nav || Date.now() - spyLock < 800) return;
+    const line = nav.getBoundingClientRect().bottom + 24;
+    let id = 'overview';
+    content.querySelectorAll('.cmp-section[data-section]').forEach(section => { if (section.getBoundingClientRect().top <= line) id = section.dataset.section; });
+    markTab(id);
+  }, { passive: true });
+  content.addEventListener('click', event => {
+    const jump = event.target.closest('[data-cmp-jump]');
+    if (!jump) return;
+    event.preventDefault();
+    spyLock = Date.now();
+    markTab(jump.dataset.cmpJump);
+    content.querySelector('#cmp-h2h-history')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  });
+
   function render(p1, p2, gameId, allSets, rankings, primaryGameId = gameId) {
-    updatePeriods(allSets);
+    const gameIds = new Set(gameId === 'all' ? allSets.map(set => String(set.gameId || '')) : [String(gameId)]);
+    renderPeriodBar(activeYears(p1, p2, gameIds));
     updatePhases(allSets);
     const sets = applyFilters(allSets);
-    if (!sets.length) {
-      current = { gameId, p1, p2, sets: [] };
-      if (exportButton) exportButton.disabled = true;
-      content.hidden = false;
-      content.innerHTML = `<div class="h2h-empty glass">${text('No data for this matchup and selection.', 'No hay datos para este enfrentamiento y selección.')}</div>`;
-      setStatus('');
-      compareUrl();
-      return;
-    }
     const stats = recordStats(sets);
-    const events = placements(p1, p2, gameId, sets);
-    content.hidden = false;
     const pairs = matchupRows(sets);
     const selectedGame = gameSelect.selectedOptions[0]?.textContent || text('All games', 'Todos los juegos');
-    const periodLabel = periodSelect.selectedOptions[0]?.textContent || text('All history', 'Todo el historial');
+    const periodLabel = periodLabelText();
     const phaseLabel = phaseSelect.selectedOptions[0]?.textContent || text('All phases', 'Todas las fases');
     current = {
       gameId, p1, p2, sets, stats, pairs, primaryGameId,
@@ -545,14 +624,36 @@
     };
     if (exportButton) {
       exportButton.textContent = exportLabel(stats);
-      exportButton.disabled = false;
+      exportButton.disabled = !sets.length;
     }
-    const rankingPanel = rankingHistoryHtml(rankings, p1, p2, false);
-    const setCountLabel = sets.length === 1 ? 'set registrado · perfiles combinados' : 'sets registrados · perfiles combinados';
-    content.innerHTML = `<div style="--p1-color:var(--player-a);--p2-color:var(--player-b)">${heroHtml(p1, p2, stats, primaryGameId)}<div class="h2h-section-title"><h2>${text('Rivalry at a glance', 'La rivalidad en resumen')}</h2><small>${sets.length} ${text('tracked tournament sets · merged player profiles', setCountLabel)}</small></div><div class="h2h-panels"><section class="h2h-panel h2h-stats-panel glass${pairs.length ? '' : ' h2h-stats-wide'}"><h3>${text('Matchup stats', 'Estadísticas del enfrentamiento')}</h3><div class="h2h-sub">${text('Only sets played against each other', 'Solo sets disputados entre ambos')} · ${sets.length} ${setWord(sets.length)}</div>${statTable(stats, p1, p2)}</section>${pairs.length ? `<section class="h2h-panel h2h-character-panel glass"><h3>${text('Character matchups', 'Enfrentamientos de personajes')}</h3><div class="h2h-sub">${text('Win rates by individual game', 'Porcentaje de victorias por juego')}</div>${matchupHtml(pairs, primaryGameId)}</section>` : ''}<section class="h2h-panel h2h-chart-panel glass${rankingPanel ? '' : ' h2h-chart-wide'}"><div class="h2h-section-title" style="margin:0"><h3>${text('Shared tournament placements', 'Posiciones en torneos compartidos')}</h3></div><div class="h2h-sub">${text('Compare their final placements at tournaments they both entered.', 'Compara sus posiciones finales en los torneos a los que ambos asistieron.')}</div>${placementsHtml(events, p1, p2)}</section>${rankingPanel}</div><div class="h2h-section-title h2h-history-heading"><h2>${text('Set history', 'Historial de sets')}</h2><small>${sets.length} ${text('meetings', 'enfrentamientos')}</small></div><section class="h2h-panel h2h-history-panel glass">${meetingsHtml(sets, p1)}</section></div>`;
+    content.hidden = false;
+    let h2hBody;
+    if (sets.length) {
+      const events = placements(p1, p2, gameId, sets);
+      const rankingPanel = rankingHistoryHtml(rankings, p1, p2, false);
+      const setCountLabel = sets.length === 1 ? 'set registrado · perfiles combinados' : 'sets registrados · perfiles combinados';
+      h2hBody = `<div class="h2h-section-title"><h2>${text('Rivalry at a glance', 'La rivalidad en resumen')}</h2><small>${sets.length} ${text('tracked tournament sets · merged player profiles', setCountLabel)}</small></div><div class="h2h-panels"><section class="h2h-panel h2h-stats-panel glass${pairs.length ? '' : ' h2h-stats-wide'}"><h3>${text('Matchup stats', 'Estadísticas del enfrentamiento')}</h3><div class="h2h-sub">${text('Only sets played against each other', 'Solo sets disputados entre ambos')} · ${sets.length} ${setWord(sets.length)}</div>${statTable(stats, p1, p2)}</section>${pairs.length ? `<section class="h2h-panel h2h-character-panel glass"><h3>${text('Character matchups', 'Enfrentamientos de personajes')}</h3><div class="h2h-sub">${text('Win rates by individual game', 'Porcentaje de victorias por juego')}</div>${matchupHtml(pairs, primaryGameId)}</section>` : ''}<section class="h2h-panel h2h-chart-panel glass${rankingPanel ? '' : ' h2h-chart-wide'}"><div class="h2h-section-title" style="margin:0"><h3>${text('Shared tournament placements', 'Posiciones en torneos compartidos')}</h3></div><div class="h2h-sub">${text('Compare their final placements at tournaments they both entered.', 'Compara sus posiciones finales en los torneos a los que ambos asistieron.')}</div>${placementsHtml(events, p1, p2)}</section>${rankingPanel}</div><div class="h2h-section-title h2h-history-heading" id="cmp-h2h-history"><h2>${text('Set history', 'Historial de sets')}</h2><small>${sets.length} ${text('meetings', 'enfrentamientos')}</small></div><section class="h2h-panel h2h-history-panel glass">${meetingsHtml(sets, p1)}</section>`;
+    } else {
+      h2hBody = `<div class="h2h-empty glass" id="cmp-h2h-history">${text('They have not played each other with these filters.', 'No se enfrentaron con estos filtros.')}</div>`;
+    }
+    const compareGameId = gameId === 'all' ? primaryGameId : gameId;
+    const compareGameName = gameSelect.querySelector(`option[value="${CSS.escape(String(compareGameId))}"]`)?.textContent || compareGameId;
+    content.innerHTML = `<div class="cmp-page" style="--p1-color:var(--player-a);--p2-color:var(--player-b)">${heroHtml(p1, p2, stats, primaryGameId, sets)}${sectionNav()}
+      <section class="cmp-section" data-section="overview" id="cmp-overview">${sectionTitle(text('Overview', 'Resumen'), text('Stats at a glance for the selected period', 'Estadísticas de un vistazo para el período elegido'))}<div data-cmp-slot="overview"></div></section>
+      <section class="cmp-section" data-section="h2h" id="cmp-h2h">${sectionTitle(text('Head-to-head', 'Cara a cara'), text('Only the sets they played against each other', 'Solo los sets que jugaron entre ellos'), '<span class="cmp-phase-slot"></span>')}${h2hBody}</section>
+      <section class="cmp-section" data-section="results" id="cmp-results">${sectionTitle(text('Wins & losses', 'Victorias y derrotas'), text('Who each player beat and lost to in the period', 'A quién le ganó y contra quién perdió cada uno en el período'))}<div data-cmp-slot="results"></div></section>
+      <section class="cmp-section" data-section="events" id="cmp-events">${sectionTitle(text('Events', 'Eventos'), text('Every event either player attended', 'Cada evento al que asistió alguno de los dos'))}<div data-cmp-slot="events"></div></section></div>`;
+    const phaseSlot = content.querySelector('.cmp-phase-slot');
+    if (phaseSlot) phaseSlot.append(phaseWrap);
+    bindSectionNav();
     setStatus('');
     attachChartEvents();
     compareUrl();
+    window.PlayerCompare?.render({
+      host: content, game: compareGameId, gameName: compareGameName, allGames: gameId === 'all',
+      a: canonical(originId), b: canonical(two.value), p1, p2, directory,
+      from: period.from, to: period.to, periodLabel
+    });
   }
 
   async function update() {
@@ -581,7 +682,7 @@
     if (!p1 || !p2) { content.hidden = true; setStatus(text('One or both player profiles could not be loaded.', 'No se pudo cargar uno o ambos perfiles.')); return; }
     heading.textContent = text(`Compare players to ${p1.player.tag}`, `Comparar jugadores con ${p1.player.tag}`);
     const selectedGame = populateGames(p1, p2);
-    if (!selectedGame) { content.hidden = false; content.innerHTML = `<div class="h2h-empty glass">${text('These players have no tracked sets in common.', 'Estos jugadores no tienen sets registrados en común.')}</div>`; updatePeriods([]); updatePhases([]); compareUrl(); setStatus(''); return; }
+    if (!selectedGame) { content.hidden = false; content.innerHTML = `<div class="h2h-empty glass">${text('These players have no tracked sets in common.', 'Estos jugadores no tienen sets registrados en común.')}</div>`; renderPeriodBar([]); updatePhases([]); compareUrl(); setStatus(''); return; }
     const gameId = selectedGame.id || selectedGame.slug;
     const sets = gameId === 'all'
       ? selectedGame.games.flatMap(item => item.sets.map(set => ({ ...set, gameId: item.id })))
@@ -590,7 +691,7 @@
     if (!sets.length) {
       content.hidden = false;
       content.innerHTML = `<div class="h2h-empty glass">${text('No tracked sets between these players in this selection.', 'No hay sets registrados entre estos jugadores en esta selección.')}</div>`;
-      updatePeriods([]);
+      renderPeriodBar([]);
       updatePhases([]);
       compareUrl();
       setStatus('');
@@ -599,8 +700,8 @@
     render(p1, p2, gameId, sets, rankingData?.rankings || [], selectedGame.primaryGameId || gameId);
   }
 
-  [two, gameSelect, periodSelect, phaseSelect].forEach(element => element.addEventListener('change', () => {
-    if (element === two) { periodSelect.value = 'all'; gameSelect.value = ''; params.delete('game'); }
+  [two, gameSelect, phaseSelect].forEach(element => element.addEventListener('change', () => {
+    if (element === two) { gameSelect.value = ''; params.delete('game'); }
     update();
   }));
   if (exportButton) exportButton.addEventListener('click', async () => {

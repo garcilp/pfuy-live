@@ -163,7 +163,17 @@
       "name": "Ultimate",
       "headToHead": [
         {
+          "opponent": "BugSmasher",
+          "sets": 2,
+          "wins": 0
+        },
+        {
           "opponent": "Pato",
+          "sets": 2,
+          "wins": 0
+        },
+        {
+          "opponent": "RIGONARDO",
           "sets": 2,
           "wins": 0
         },
@@ -173,22 +183,62 @@
           "wins": 1
         },
         {
-          "opponent": "RIGONARDO",
-          "sets": 2,
+          "opponent": "ZAPO",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Alberti",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "aalz",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "wyseba",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Rafa",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "GAB",
+          "sets": 1,
           "wins": 0
         },
         {
           "opponent": "L'Ongels",
-          "sets": 2,
+          "sets": 1,
           "wins": 0
         },
         {
-          "opponent": "BugSmasher",
-          "sets": 2,
+          "opponent": "Belipe",
+          "sets": 1,
           "wins": 0
         },
         {
-          "opponent": "RaBBiTTMax",
+          "opponent": "OmegaX",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "SirSunny",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "NachoDevi_25",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Aminas",
           "sets": 1,
           "wins": 0
         },
@@ -203,83 +253,33 @@
           "wins": 0
         },
         {
-          "opponent": "Drpoup",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "Misheon",
           "sets": 1,
           "wins": 1
         },
         {
-          "opponent": "OmegaX",
+          "opponent": "Drpoup",
           "sets": 1,
           "wins": 0
         },
         {
-          "opponent": "SirSunny",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Aminas",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "NachoDevi_25",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Belipe",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "GAB",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Rafa",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Alberti",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "ZAPO",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "wyseba",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "aalz",
+          "opponent": "RaBBiTTMax",
           "sets": 1,
           "wins": 0
         }
       ],
       "events": 5,
       "wins": 3,
-      "losses": 23,
+      "losses": 22,
       "upsets": 0,
       "bestPlace": 33,
       "bestEvent": "3 times",
-      "avgPlace": 41.0,
+      "avgPlace": 41,
       "avgSeed": 39,
       "characters": [
         {
           "name": "Pikachu",
-          "usage": 60.0
+          "usage": 60
         },
         {
           "name": "Mii Brawler",
@@ -291,7 +291,7 @@
         },
         {
           "name": "Other",
-          "usage": 10.0
+          "usage": 10
         }
       ],
       "notableWins": [],
@@ -895,25 +895,9 @@
               "isUpset": false,
               "startedAt": 1602965580,
               "phaseOrder": 1,
-              "roundOrder": 5
-            },
-            {
-              "setId": "32787517",
-              "eventKey": "tournament/ultimate-smashdown-2-1/event/singles",
-              "event": "Ultimate Smashdown #2 · Singles",
-              "phase": "Fase 1: Pools",
-              "round": "Round 5",
-              "opponent": "L'Ongels",
-              "opponentPlayerId": "1504677",
-              "score": "1–3",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 31,
-              "opponentSeed": 34,
-              "isUpset": false,
-              "startedAt": 1602965580,
-              "phaseOrder": 1,
               "roundOrder": 5,
+              "setId": "32787517",
+              "opponentPlayerId": "1504677",
               "bracketType": "ROUND_ROBIN",
               "games": [],
               "vods": [

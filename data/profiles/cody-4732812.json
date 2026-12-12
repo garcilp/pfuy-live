@@ -3695,16 +3695,6 @@
           "wins": 1
         },
         {
-          "opponent": "idiotRAT",
-          "sets": 2,
-          "wins": 0
-        },
-        {
-          "opponent": "Lucky",
-          "sets": 2,
-          "wins": 2
-        },
-        {
           "opponent": "SrPaz",
           "sets": 2,
           "wins": 1
@@ -3720,12 +3710,22 @@
           "wins": 0
         },
         {
+          "opponent": "idiotRAT",
+          "sets": 1,
+          "wins": 0
+        },
+        {
           "opponent": "Smeag",
           "sets": 1,
           "wins": 1
         },
         {
           "opponent": "El Pastoso",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Lucky",
           "sets": 1,
           "wins": 1
         },
@@ -3781,8 +3781,8 @@
         }
       ],
       "events": 9,
-      "wins": 11,
-      "losses": 18,
+      "wins": 10,
+      "losses": 17,
       "upsets": 7,
       "bestPlace": 4,
       "bestEvent": "Montevideo Melee Monthly 2026 #5 · Project +",
@@ -4218,25 +4218,9 @@
               "isUpset": false,
               "startedAt": 1774763476,
               "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "101010548",
-              "eventKey": "tournament/lury-s-birthday-invitacional/event/project",
-              "event": "Lury´s Birthday Invitacional · Project +",
-              "phase": "Bracket",
-              "round": "Winners Round 1",
-              "opponent": "idiotRAT",
-              "opponentPlayerId": "5294357",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 7,
-              "opponentSeed": 10,
-              "isUpset": false,
-              "startedAt": 1774763476,
-              "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "101010548",
+              "opponentPlayerId": "5294357",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -4416,25 +4400,9 @@
               "isUpset": false,
               "startedAt": 1772923095,
               "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "100176589",
-              "eventKey": "tournament/montevideo-melee-monthly-2026-2/event/project",
-              "event": "Montevideo Melee Monthly 2026 #2 · Project +",
-              "phase": "Bracket",
-              "round": "Winners Round 1",
-              "opponent": "Lucky",
-              "opponentPlayerId": "1555267",
-              "score": "3–2",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 15,
-              "opponentSeed": 18,
-              "isUpset": false,
-              "startedAt": 1772923095,
-              "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "100176589",
+              "opponentPlayerId": "1555267",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {

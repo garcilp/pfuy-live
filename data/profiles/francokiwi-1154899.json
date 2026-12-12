@@ -47,19 +47,9 @@
           "wins": 9
         },
         {
-          "opponent": "Pritah",
-          "sets": 16,
-          "wins": 14
-        },
-        {
           "opponent": "Sagat",
           "sets": 14,
           "wins": 2
-        },
-        {
-          "opponent": "S1R",
-          "sets": 14,
-          "wins": 4
         },
         {
           "opponent": "Pencil",
@@ -72,14 +62,14 @@
           "wins": 9
         },
         {
-          "opponent": "Pladson",
-          "sets": 9,
-          "wins": 7
-        },
-        {
           "opponent": "Smeag",
           "sets": 8,
           "wins": 6
+        },
+        {
+          "opponent": "Pritah",
+          "sets": 8,
+          "wins": 7
         },
         {
           "opponent": "Zeeka",
@@ -87,14 +77,19 @@
           "wins": 7
         },
         {
+          "opponent": "S1R",
+          "sets": 7,
+          "wins": 2
+        },
+        {
           "opponent": "Berry",
           "sets": 6,
           "wins": 6
         },
         {
-          "opponent": "Cody",
-          "sets": 4,
-          "wins": 2
+          "opponent": "Pladson",
+          "sets": 5,
+          "wins": 4
         },
         {
           "opponent": "Celi",
@@ -147,6 +142,11 @@
           "wins": 2
         },
         {
+          "opponent": "Cody",
+          "sets": 2,
+          "wins": 1
+        },
+        {
           "opponent": "Rockletz",
           "sets": 2,
           "wins": 0
@@ -165,11 +165,6 @@
           "opponent": "Syn",
           "sets": 2,
           "wins": 1
-        },
-        {
-          "opponent": "emesse",
-          "sets": 2,
-          "wins": 2
         },
         {
           "opponent": "Sigma",
@@ -297,6 +292,11 @@
           "wins": 0
         },
         {
+          "opponent": "emesse",
+          "sets": 1,
+          "wins": 1
+        },
+        {
           "opponent": "M.U.T.E.",
           "sets": 1,
           "wins": 1
@@ -323,9 +323,9 @@
         }
       ],
       "events": 54,
-      "wins": 167,
-      "losses": 131,
-      "upsets": 43,
+      "wins": 153,
+      "losses": 124,
+      "upsets": 38,
       "bestPlace": 1,
       "bestEvent": "CrossUp '23 · Melee Singles",
       "avgPlace": 4.7,
@@ -383,7 +383,7 @@
           "round": "Losers Quarter-Final",
           "event": "Montevideo Melee Monthly ¡Revival! 3/23 · Melee Singles",
           "date": "2023-02-05",
-          "count": 2
+          "count": 1
         },
         {
           "opponent": "kalarse",
@@ -839,25 +839,9 @@
               "isUpset": false,
               "startedAt": null,
               "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "preview_3511404_1_1",
-              "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/super-smash-bros-melee",
-              "event": "Montevideo Melee Monthly 2026 #11 · Super Smash Bros. Melee",
-              "phase": "Bracket",
-              "round": "Winners Round 1",
-              "opponent": "Pladson",
-              "opponentPlayerId": "330339",
-              "score": "",
-              "outcome": "unknown",
-              "opponentExcluded": false,
-              "ownSeed": 6,
-              "opponentSeed": 8,
-              "isUpset": false,
-              "startedAt": null,
-              "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "preview_3511404_1_1",
+              "opponentPlayerId": "330339",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             }
@@ -1489,25 +1473,9 @@
               "isUpset": false,
               "startedAt": 1777750276,
               "phaseOrder": 1,
-              "roundOrder": 1
-            },
-            {
-              "setId": "102418591",
-              "eventKey": "tournament/montevideo-melee-monthly-2026-4/event/super-smash-bros-melee",
-              "event": "Montevideo Melee Monthly 2026 #4 · Super Smash Bros. Melee",
-              "phase": "Bracket",
-              "round": "Winners Round 1",
-              "opponent": "Cody",
-              "opponentPlayerId": "4732812",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 6,
-              "opponentSeed": 11,
-              "isUpset": false,
-              "startedAt": 1777750276,
-              "phaseOrder": 1,
               "roundOrder": 1,
+              "setId": "102418591",
+              "opponentPlayerId": "4732812",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -2041,25 +2009,9 @@
               "isUpset": false,
               "startedAt": 1770493300,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "99080265",
-              "eventKey": "tournament/montevideo-melee-monthly-2026-1/event/super-smash-bros-melee",
-              "event": "Montevideo Melee Monthly 2026 #1 · Super Smash Bros. Melee",
-              "phase": "Bracket",
-              "round": "Winners Round 2",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 5,
-              "opponentSeed": 12,
-              "isUpset": false,
-              "startedAt": 1770493300,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "99080265",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -2314,25 +2266,9 @@
               "isUpset": false,
               "startedAt": 1762634109,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "96036696",
-              "eventKey": "tournament/montevideo-melee-monthly-2025-10-1/event/super-smash-bros-melee",
-              "event": "Montevideo Melee Monthly 2025 #10 · Super Smash Bros. Melee",
-              "phase": "Bracket",
-              "round": "Winners Round 2",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 5,
-              "opponentSeed": 12,
-              "isUpset": false,
-              "startedAt": 1762634109,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "96036696",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -2907,25 +2843,9 @@
               "isUpset": true,
               "startedAt": 1757803149,
               "phaseOrder": 1,
-              "roundOrder": -5
-            },
-            {
-              "setId": "93860716",
-              "eventKey": "tournament/montevideo-melee-monthly-2025-8/event/super-smash-bros-melee",
-              "event": "Montevideo Melee Monthly 2025 #8 · Super Smash Bros. Melee",
-              "phase": "Bracket",
-              "round": "Losers Round 2",
-              "opponent": "Pladson",
-              "opponentPlayerId": "330339",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 7,
-              "opponentSeed": 6,
-              "isUpset": true,
-              "startedAt": 1757803149,
-              "phaseOrder": 1,
               "roundOrder": -5,
+              "setId": "93860716",
+              "opponentPlayerId": "330339",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -4053,25 +3973,9 @@
               "isUpset": false,
               "startedAt": 1743889124,
               "phaseOrder": 1,
-              "roundOrder": -8
-            },
-            {
-              "setId": "87479294",
-              "eventKey": "tournament/montevideo-melee-monthly-2025-3/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2025 #3 · Melee Singles",
-              "phase": "Melee Singles",
-              "round": "Losers Final",
-              "opponent": "S1R",
-              "opponentPlayerId": "45954",
-              "score": "3–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 3,
-              "opponentSeed": 5,
-              "isUpset": false,
-              "startedAt": 1743889124,
-              "phaseOrder": 1,
               "roundOrder": -8,
+              "setId": "87479294",
+              "opponentPlayerId": "45954",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -4914,25 +4818,9 @@
               "isUpset": false,
               "startedAt": 1731187633,
               "phaseOrder": 1,
-              "roundOrder": -7
-            },
-            {
-              "setId": "82055052",
-              "eventKey": "tournament/montevideo-melee-monthly-2024-10/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2024 #10 · Melee Singles",
-              "phase": "Melee Singles",
-              "round": "Losers Round 4",
-              "opponent": "S1R",
-              "opponentPlayerId": "45954",
-              "score": "2–3",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 4,
-              "opponentSeed": 8,
-              "isUpset": false,
-              "startedAt": 1731187633,
-              "phaseOrder": 1,
               "roundOrder": -7,
+              "setId": "82055052",
+              "opponentPlayerId": "45954",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -6101,25 +5989,9 @@
               "isUpset": false,
               "startedAt": 1714852290,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "74293591",
-              "eventKey": "tournament/montevideo-melee-monthly-2024-4/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2024 #4 · Melee Singles",
-              "phase": "Melee Singles",
-              "round": "Winners Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 4,
-              "opponentSeed": 5,
-              "isUpset": false,
-              "startedAt": 1714852290,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "74293591",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -6486,25 +6358,9 @@
               "isUpset": false,
               "startedAt": 1712441153,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "73035468",
-              "eventKey": "tournament/montevideo-melee-monthly-2024-3/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2024 #3 · Melee Singles",
-              "phase": "Melee Singles",
-              "round": "Losers Quarter-Final",
-              "opponent": "Pladson",
-              "opponentPlayerId": "330339",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 3,
-              "opponentSeed": 8,
-              "isUpset": false,
-              "startedAt": 1712441153,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "73035468",
+              "opponentPlayerId": "330339",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -7188,25 +7044,9 @@
               "isUpset": false,
               "startedAt": 1702754693,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "68762816",
-              "eventKey": "tournament/crossup-23/event/melee-singles",
-              "event": "CrossUp '23 · Melee Singles",
-              "phase": "Bracket",
-              "round": "Winners Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 2,
-              "opponentSeed": 7,
-              "isUpset": false,
-              "startedAt": 1702754693,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "68762816",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },
@@ -7601,25 +7441,9 @@
               "isUpset": false,
               "startedAt": 1688245586,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "62190433",
-              "eventKey": "tournament/montevideo-melee-monthly-revival-6/event/melee-singles",
-              "event": "Montevideo Melee Monthly Revival #6 · Melee Singles",
-              "phase": "Bracket",
-              "round": "Losers Quarter-Final",
-              "opponent": "S1R",
-              "opponentPlayerId": "45954",
-              "score": "2–3",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 4,
-              "opponentSeed": 3,
-              "isUpset": false,
-              "startedAt": 1688245586,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "62190433",
+              "opponentPlayerId": "45954",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -7825,25 +7649,9 @@
               "isUpset": true,
               "startedAt": 1686431283,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "61374615",
-              "eventKey": "tournament/montevideo-melee-monthly-revival-5-1/event/melee-singles",
-              "event": "Montevideo Melee Monthly Revival #5 · Melee Singles",
-              "phase": "Bracket",
-              "round": "Losers Quarter-Final",
-              "opponent": "S1R",
-              "opponentPlayerId": "45954",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 4,
-              "opponentSeed": 3,
-              "isUpset": true,
-              "startedAt": 1686431283,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "61374615",
+              "opponentPlayerId": "45954",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -8386,25 +8194,9 @@
               "isUpset": true,
               "startedAt": 1675607222,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "56661400",
-              "eventKey": "tournament/montevideo-melee-monthly-revival-3-23/event/melee-singles",
-              "event": "Montevideo Melee Monthly ¡Revival! 3/23 · Melee Singles",
-              "phase": "Bracket",
-              "round": "Losers Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "3–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 3,
-              "opponentSeed": 1,
-              "isUpset": true,
-              "startedAt": 1675607222,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "56661400",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -9958,25 +9750,9 @@
               "isUpset": false,
               "startedAt": 1593286436,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "30203009",
-              "eventKey": "tournament/montevideo-melee-monthly-2020-6/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2020  #6 · Melee Singles",
-              "phase": "Pools",
-              "round": "Round 3",
-              "opponent": "S1R",
-              "opponentPlayerId": "45954",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 3,
-              "opponentSeed": 11,
-              "isUpset": false,
-              "startedAt": 1593286436,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "30203009",
+              "opponentPlayerId": "45954",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -10620,25 +10396,9 @@
               "isUpset": false,
               "startedAt": 1585433320,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "27669799",
-              "eventKey": "tournament/montevideo-melee-monthly-2020-3/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2020  #3 · Melee Singles",
-              "phase": "Pools",
-              "round": "Round 2",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 6,
-              "opponentSeed": 18,
-              "isUpset": false,
-              "startedAt": 1585433320,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "27669799",
+              "opponentPlayerId": "330721",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -10778,25 +10538,9 @@
               "isUpset": false,
               "startedAt": 1583001003,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "27022706",
-              "eventKey": "tournament/montevideo-melee-monthly-2020-2/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2020  #2 · Melee Singles",
-              "phase": "Melee Round Robin",
-              "round": "Round 2",
-              "opponent": "emesse",
-              "opponentPlayerId": "355770",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 5,
-              "opponentSeed": 8,
-              "isUpset": false,
-              "startedAt": 1583001003,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "27022706",
+              "opponentPlayerId": "355770",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -11278,25 +11022,9 @@
               "isUpset": true,
               "startedAt": 1575153600,
               "phaseOrder": 2,
-              "roundOrder": 2
-            },
-            {
-              "setId": "25001799",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-11/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #11 · Melee Singles",
-              "phase": "Melee Singles Bracket",
-              "round": "Winners Round 2",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 11,
-              "opponentSeed": 6,
-              "isUpset": true,
-              "startedAt": 1575153600,
-              "phaseOrder": 2,
               "roundOrder": 2,
+              "setId": "25001799",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },
@@ -11314,25 +11042,9 @@
               "isUpset": true,
               "startedAt": 1575155590,
               "phaseOrder": 2,
-              "roundOrder": 3
-            },
-            {
-              "setId": "25001803",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-11/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #11 · Melee Singles",
-              "phase": "Melee Singles Bracket",
-              "round": "Winners Quarter-Final",
-              "opponent": "Pladson",
-              "opponentPlayerId": "330339",
-              "score": "3–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 11,
-              "opponentSeed": 3,
-              "isUpset": true,
-              "startedAt": 1575155590,
-              "phaseOrder": 2,
               "roundOrder": 3,
+              "setId": "25001803",
+              "opponentPlayerId": "330339",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             },
@@ -11452,25 +11164,9 @@
               "isUpset": false,
               "startedAt": 1572111844,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "24213110",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-10/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #10 · Melee Singles",
-              "phase": "Melee Round Robin",
-              "round": "Round 3",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 9,
-              "opponentSeed": 7,
-              "isUpset": false,
-              "startedAt": 1572111844,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "24213110",
+              "opponentPlayerId": "330721",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -11749,25 +11445,9 @@
               "isUpset": false,
               "startedAt": 1740003396,
               "phaseOrder": 2,
-              "roundOrder": 2
-            },
-            {
-              "setId": "23507798",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-9/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #9 · Melee Singles",
-              "phase": "Melee Singles Bracket",
-              "round": "Winners Round 2",
-              "opponent": "S1R",
-              "opponentPlayerId": "45954",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 16,
-              "opponentSeed": 2,
-              "isUpset": false,
-              "startedAt": 1740003396,
-              "phaseOrder": 2,
               "roundOrder": 2,
+              "setId": "23507798",
+              "opponentPlayerId": "45954",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -11941,25 +11621,9 @@
               "isUpset": false,
               "startedAt": 1567281201,
               "phaseOrder": 1,
-              "roundOrder": 7
-            },
-            {
-              "setId": "22832317",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-8/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #8 · Melee Singles",
-              "phase": "Melee Round Robin",
-              "round": "Round 7",
-              "opponent": "Cody",
-              "opponentPlayerId": "4732812",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 23,
-              "opponentSeed": 18,
-              "isUpset": false,
-              "startedAt": 1567281201,
-              "phaseOrder": 1,
               "roundOrder": 7,
+              "setId": "22832317",
+              "opponentPlayerId": "4732812",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -12110,25 +11774,9 @@
               "isUpset": false,
               "startedAt": 1567294741,
               "phaseOrder": 2,
-              "roundOrder": -6
-            },
-            {
-              "setId": "22847632",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-8/event/melee-singles",
-              "event": "Montevideo Melee Monthly 2019 #8 · Melee Singles",
-              "phase": "Melee Singles Bracket",
-              "round": "Losers Round 4",
-              "opponent": "S1R",
-              "opponentPlayerId": "45954",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 18,
-              "opponentSeed": 1,
-              "isUpset": false,
-              "startedAt": 1567294741,
-              "phaseOrder": 2,
               "roundOrder": -6,
+              "setId": "22847632",
+              "opponentPlayerId": "45954",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -12336,11 +11984,6 @@
       "name": "Project+",
       "headToHead": [
         {
-          "opponent": "Pladson",
-          "sets": 6,
-          "wins": 0
-        },
-        {
           "opponent": "Pollo",
           "sets": 5,
           "wins": 1
@@ -12366,6 +12009,11 @@
           "wins": 0
         },
         {
+          "opponent": "Pladson",
+          "sets": 3,
+          "wins": 0
+        },
+        {
           "opponent": "Sol!d",
           "sets": 3,
           "wins": 1
@@ -12376,24 +12024,9 @@
           "wins": 2
         },
         {
-          "opponent": "Lucky",
-          "sets": 2,
-          "wins": 2
-        },
-        {
-          "opponent": "Cody",
-          "sets": 2,
-          "wins": 0
-        },
-        {
           "opponent": "Azrad",
           "sets": 2,
           "wins": 0
-        },
-        {
-          "opponent": "Pritah",
-          "sets": 2,
-          "wins": 2
         },
         {
           "opponent": "elcusquerman",
@@ -12412,6 +12045,16 @@
         },
         {
           "opponent": "Celi",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Lucky",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Cody",
           "sets": 1,
           "wins": 0
         },
@@ -12439,12 +12082,17 @@
           "opponent": "SrPaz",
           "sets": 1,
           "wins": 0
+        },
+        {
+          "opponent": "Pritah",
+          "sets": 1,
+          "wins": 1
         }
       ],
       "events": 15,
-      "wins": 14,
-      "losses": 31,
-      "upsets": 5,
+      "wins": 12,
+      "losses": 27,
+      "upsets": 4,
       "bestPlace": 4,
       "bestEvent": "Montevideo Melee Monthly 2025 #7 · Project +",
       "avgPlace": 8.9,
@@ -13066,25 +12714,9 @@
               "isUpset": false,
               "startedAt": 1788654614,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "107407818",
-              "eventKey": "tournament/montevideo-melee-monthly-2026-9/event/project",
-              "event": "Montevideo Melee Monthly 2026 #9 · Project +",
-              "phase": "Bracket",
-              "round": "Losers Quarter-Final",
-              "opponent": "Pladson",
-              "opponentPlayerId": "330339",
-              "score": "1–3",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 7,
-              "opponentSeed": 5,
-              "isUpset": false,
-              "startedAt": 1788654614,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "107407818",
+              "opponentPlayerId": "330339",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -13231,25 +12863,9 @@
               "isUpset": false,
               "startedAt": 1780790533,
               "phaseOrder": 1,
-              "roundOrder": -4
-            },
-            {
-              "setId": "103816030",
-              "eventKey": "tournament/montevideo-melee-monthly-2026-5/event/project",
-              "event": "Montevideo Melee Monthly 2026 #5 · Project +",
-              "phase": "Bracket",
-              "round": "Losers Round 2",
-              "opponent": "Lucky",
-              "opponentPlayerId": "1555267",
-              "score": "3–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 8,
-              "opponentSeed": 11,
-              "isUpset": false,
-              "startedAt": 1780790533,
-              "phaseOrder": 1,
               "roundOrder": -4,
+              "setId": "103816030",
+              "opponentPlayerId": "1555267",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -13292,25 +12908,9 @@
               "isUpset": false,
               "startedAt": 1780791245,
               "phaseOrder": 1,
-              "roundOrder": -5
-            },
-            {
-              "setId": "103816034",
-              "eventKey": "tournament/montevideo-melee-monthly-2026-5/event/project",
-              "event": "Montevideo Melee Monthly 2026 #5 · Project +",
-              "phase": "Bracket",
-              "round": "Losers Round 3",
-              "opponent": "Cody",
-              "opponentPlayerId": "4732812",
-              "score": "2–3",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 8,
-              "opponentSeed": 10,
-              "isUpset": false,
-              "startedAt": 1780791245,
-              "phaseOrder": 1,
               "roundOrder": -5,
+              "setId": "103816034",
+              "opponentPlayerId": "4732812",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -13932,25 +13532,9 @@
               "isUpset": false,
               "startedAt": 1760226366,
               "phaseOrder": 1,
-              "roundOrder": -3
-            },
-            {
-              "setId": "94947593",
-              "eventKey": "tournament/montevideo-melee-monthly-2025-9/event/project",
-              "event": "Montevideo Melee Monthly 2025 #9 · Project +",
-              "phase": "Bracket",
-              "round": "Losers Round 1",
-              "opponent": "Pladson",
-              "opponentPlayerId": "330339",
-              "score": "0–3",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 7,
-              "opponentSeed": 6,
-              "isUpset": false,
-              "startedAt": 1760226366,
-              "phaseOrder": 1,
               "roundOrder": -3,
+              "setId": "94947593",
+              "opponentPlayerId": "330339",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -14558,25 +14142,9 @@
               "isUpset": true,
               "startedAt": 1746313819,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "88612710",
-              "eventKey": "tournament/montevideo-melee-monthly-2025-4/event/project",
-              "event": "Montevideo Melee Monthly 2025 #4 · Project +",
-              "phase": "Bracket",
-              "round": "Winners Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 5,
-              "opponentSeed": 4,
-              "isUpset": true,
-              "startedAt": 1746313819,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "88612710",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -14613,25 +14181,9 @@
               "isUpset": false,
               "startedAt": 1746317500,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "88612713",
-              "eventKey": "tournament/montevideo-melee-monthly-2025-4/event/project",
-              "event": "Montevideo Melee Monthly 2025 #4 · Project +",
-              "phase": "Bracket",
-              "round": "Winners Semi-Final",
-              "opponent": "Pladson",
-              "opponentPlayerId": "330339",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 5,
-              "opponentSeed": 1,
-              "isUpset": false,
-              "startedAt": 1746317500,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "88612713",
+              "opponentPlayerId": "330339",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -15627,11 +15179,6 @@
           "wins": 9
         },
         {
-          "opponent": "Pritah",
-          "sets": 10,
-          "wins": 10
-        },
-        {
           "opponent": "Catwo",
           "sets": 10,
           "wins": 8
@@ -15639,6 +15186,11 @@
         {
           "opponent": "Rey Rata",
           "sets": 8,
+          "wins": 5
+        },
+        {
+          "opponent": "Pritah",
+          "sets": 5,
           "wins": 5
         },
         {
@@ -15657,52 +15209,7 @@
           "wins": 2
         },
         {
-          "opponent": "EmilioLoco28",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Iguana",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Deo",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Azrad",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "robin",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Vodokex",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Link",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Strawblessed",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "CiDE",
-          "sets": 1,
-          "wins": 1
-        },
-        {
-          "opponent": "Belipe",
+          "opponent": "Casipeta",
           "sets": 1,
           "wins": 1
         },
@@ -15712,7 +15219,52 @@
           "wins": 1
         },
         {
-          "opponent": "Casipeta",
+          "opponent": "Belipe",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "CiDE",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Strawblessed",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Link",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Vodokex",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "robin",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Azrad",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Deo",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Iguana",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "EmilioLoco28",
           "sets": 1,
           "wins": 1
         },
@@ -15723,9 +15275,9 @@
         }
       ],
       "events": 15,
-      "wins": 58,
+      "wins": 53,
       "losses": 23,
-      "upsets": 13,
+      "upsets": 11,
       "bestPlace": 1,
       "bestEvent": "4 times",
       "avgPlace": 2.4,
@@ -15787,7 +15339,7 @@
           "round": "Winners Quarter-Final",
           "event": "CrossUp '23 · Rivals Singles",
           "date": "2023-10-14",
-          "count": 4
+          "count": 2
         }
       ],
       "results": [
@@ -15885,25 +15437,9 @@
               "isUpset": false,
               "startedAt": 1762645060,
               "phaseOrder": 2,
-              "roundOrder": 4
-            },
-            {
-              "setId": "96047302",
-              "eventKey": "tournament/montevideo-melee-monthly-2025-10-1/event/rivals-singles",
-              "event": "Montevideo Melee Monthly 2025 #10 · Rivals Singles",
-              "phase": "Bracket",
-              "round": "Winners Semi-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "3–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 1,
-              "opponentSeed": 4,
-              "isUpset": false,
-              "startedAt": 1762645060,
-              "phaseOrder": 2,
               "roundOrder": 4,
+              "setId": "96047302",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -17686,25 +17222,9 @@
               "isUpset": false,
               "startedAt": 1726345161,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "79711767",
-              "eventKey": "tournament/rivalito-charrua-9/event/singles",
-              "event": "Rivalito Charrua #9 · Singles",
-              "phase": "Bracket",
-              "round": "Winners Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 2,
-              "opponentSeed": 7,
-              "isUpset": false,
-              "startedAt": 1726345161,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "79711767",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -18218,25 +17738,9 @@
               "isUpset": false,
               "startedAt": 1722113221,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "77666320",
-              "eventKey": "tournament/rivalito-charrua-8/event/singles",
-              "event": "Rivalito Charrua #8 · Singles",
-              "phase": "Bracket",
-              "round": "Winners Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 3,
-              "opponentSeed": 6,
-              "isUpset": false,
-              "startedAt": 1722113221,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "77666320",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -19437,25 +18941,9 @@
               "isUpset": true,
               "startedAt": 1697321969,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "66411156",
-              "eventKey": "tournament/crossup-23/event/rivals-singles",
-              "event": "CrossUp '23 · Rivals Singles",
-              "phase": "Bracket",
-              "round": "Winners Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 11,
-              "opponentSeed": 3,
-              "isUpset": true,
-              "startedAt": 1697321969,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "66411156",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -19580,25 +19068,9 @@
               "isUpset": true,
               "startedAt": 1697326646,
               "phaseOrder": 1,
-              "roundOrder": -9
-            },
-            {
-              "setId": "66411222",
-              "eventKey": "tournament/crossup-23/event/rivals-singles",
-              "event": "CrossUp '23 · Rivals Singles",
-              "phase": "Bracket",
-              "round": "Losers Semi-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 11,
-              "opponentSeed": 3,
-              "isUpset": true,
-              "startedAt": 1697326646,
-              "phaseOrder": 1,
               "roundOrder": -9,
+              "setId": "66411222",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -19690,87 +19162,7 @@
       "name": "Ultimate",
       "headToHead": [
         {
-          "opponent": "emesse",
-          "sets": 2,
-          "wins": 0
-        },
-        {
-          "opponent": "Pladson",
-          "sets": 2,
-          "wins": 0
-        },
-        {
-          "opponent": "Belipe",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Casipeta",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Sol!d",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "ToastyMan",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "DIO",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Lazerth",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Rockletz",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Dingo",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "aalz",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "wyseba",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Poseidón",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Pos3idóN",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "RIGONARDO",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Fanca",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "Mitsu",
+          "opponent": "Link",
           "sets": 1,
           "wins": 0
         },
@@ -19780,17 +19172,12 @@
           "wins": 0
         },
         {
-          "opponent": "Link",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "S",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "Trim",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Fronk",
           "sets": 1,
           "wins": 0
         },
@@ -19800,27 +19187,107 @@
           "wins": 0
         },
         {
-          "opponent": "Fronk",
+          "opponent": "S",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Pladson",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "emesse",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Fanca",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "RIGONARDO",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Mitsu",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "aalz",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Dingo",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Poseidón",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Lazerth",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "wyseba",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Rockletz",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Sol!d",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Casipeta",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "DIO",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "ToastyMan",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Belipe",
           "sets": 1,
           "wins": 0
         }
       ],
       "events": 4,
       "wins": 0,
-      "losses": 25,
+      "losses": 22,
       "upsets": 0,
       "bestPlace": 33,
       "bestEvent": "2 times",
-      "avgPlace": 41.0,
+      "avgPlace": 41,
       "avgSeed": 42,
       "characters": [
         {
           "name": "Ridley",
-          "usage": 50.0
+          "usage": 50
         },
         {
           "name": "Rosalina",
-          "usage": 50.0
+          "usage": 50
         }
       ],
       "notableWins": [],
@@ -20068,25 +19535,7 @@
               "event": "Montevideo Melee Monthly 2019 #10 · Ultimate Singles",
               "phase": "Bracket",
               "round": "Losers Round 1",
-              "opponent": "Poseidón",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 36,
-              "opponentSeed": 21,
-              "isUpset": false,
-              "startedAt": 1572118786,
-              "phaseOrder": 2,
-              "roundOrder": -4
-            },
-            {
-              "setId": "24213815",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-10/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #10 · Ultimate Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 1",
               "opponent": "Pos3idóN",
-              "opponentPlayerId": "1360085",
               "score": "1–2",
               "outcome": "loss",
               "opponentExcluded": false,
@@ -20096,6 +19545,8 @@
               "startedAt": 1572118786,
               "phaseOrder": 2,
               "roundOrder": -4,
+              "setId": "24213815",
+              "opponentPlayerId": "1360085",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": []
             }
@@ -20135,25 +19586,9 @@
               "isUpset": false,
               "startedAt": 1569696175,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "23498185",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-9/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #9 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Round 2",
-              "opponent": "emesse",
-              "opponentPlayerId": "355770",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 63,
-              "opponentSeed": 31,
-              "isUpset": false,
-              "startedAt": 1569696175,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "23498185",
+              "opponentPlayerId": "355770",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },
@@ -20171,25 +19606,9 @@
               "isUpset": false,
               "startedAt": 1569696628,
               "phaseOrder": 1,
-              "roundOrder": 3
-            },
-            {
-              "setId": "23498187",
-              "eventKey": "tournament/montevideo-melee-monthly-2019-9/event/ultimate-singles",
-              "event": "Montevideo Melee Monthly 2019 #9 · Ultimate Singles",
-              "phase": "Pools",
-              "round": "Round 3",
-              "opponent": "Pladson",
-              "opponentPlayerId": "330339",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 63,
-              "opponentSeed": 34,
-              "isUpset": false,
-              "startedAt": 1569696628,
-              "phaseOrder": 1,
               "roundOrder": 3,
+              "setId": "23498187",
+              "opponentPlayerId": "330339",
               "bracketType": "ROUND_ROBIN",
               "games": []
             },

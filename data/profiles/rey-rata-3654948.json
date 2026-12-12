@@ -1094,17 +1094,22 @@
       "name": "Rivals 2",
       "headToHead": [
         {
-          "opponent": "Mitsu",
-          "sets": 3,
-          "wins": 0
-        },
-        {
           "opponent": "Gerix",
           "sets": 3,
           "wins": 3
         },
         {
-          "opponent": "Catwo",
+          "opponent": "Mitsu",
+          "sets": 3,
+          "wins": 0
+        },
+        {
+          "opponent": "Deo",
+          "sets": 2,
+          "wins": 1
+        },
+        {
+          "opponent": "RandomX",
           "sets": 2,
           "wins": 0
         },
@@ -1119,44 +1124,24 @@
           "wins": 1
         },
         {
-          "opponent": "Deo",
-          "sets": 2,
-          "wins": 1
-        },
-        {
-          "opponent": "RandomX",
+          "opponent": "Catwo",
           "sets": 2,
           "wins": 0
-        },
-        {
-          "opponent": "Pritah",
-          "sets": 2,
-          "wins": 2
         },
         {
           "opponent": "Casipeta",
-          "sets": 2,
+          "sets": 1,
           "wins": 0
         },
         {
-          "opponent": "Freakazoiid",
+          "opponent": "Dieguix2004",
           "sets": 1,
           "wins": 1
         },
         {
-          "opponent": "Nario",
+          "opponent": "Pritah",
           "sets": 1,
           "wins": 1
-        },
-        {
-          "opponent": "ojo de oro",
-          "sets": 1,
-          "wins": 0
-        },
-        {
-          "opponent": "francokiwi",
-          "sets": 1,
-          "wins": 0
         },
         {
           "opponent": "Vodokex",
@@ -1164,14 +1149,29 @@
           "wins": 1
         },
         {
-          "opponent": "Dieguix2004",
+          "opponent": "francokiwi",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "ojo de oro",
+          "sets": 1,
+          "wins": 0
+        },
+        {
+          "opponent": "Nario",
+          "sets": 1,
+          "wins": 1
+        },
+        {
+          "opponent": "Freakazoiid",
           "sets": 1,
           "wins": 1
         }
       ],
       "events": 5,
-      "wins": 11,
-      "losses": 15,
+      "wins": 10,
+      "losses": 14,
       "upsets": 0,
       "bestPlace": 4,
       "bestEvent": "Rivalito Charrua #10 · Rivals 2 - Singles",
@@ -1956,25 +1956,9 @@
               "isUpset": false,
               "startedAt": 1742152832,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "86678153",
-              "eventKey": "tournament/rivalito-charrua-10/event/rivals-2-singles",
-              "event": "Rivalito Charrua #10 · Rivals 2 - Singles",
-              "phase": "Bracket",
-              "round": "Losers Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 5,
-              "opponentSeed": 6,
-              "isUpset": false,
-              "startedAt": 1742152832,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "86678153",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -2222,25 +2206,9 @@
               "isUpset": false,
               "startedAt": 1732390016,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "82657788",
-              "eventKey": "tournament/rivalote-primavera-24/event/rivals-2-singles",
-              "event": "Rivalote Primavera '24 · Rivals 2 - Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 3",
-              "opponent": "Casipeta",
-              "opponentPlayerId": "1244662",
-              "score": "0–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 10,
-              "opponentSeed": 9,
-              "isUpset": false,
-              "startedAt": 1732390016,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "82657788",
+              "opponentPlayerId": "1244662",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -2303,14 +2271,14 @@
           "wins": 3
         },
         {
-          "opponent": "Pritah",
-          "sets": 8,
-          "wins": 4
-        },
-        {
           "opponent": "Vodokex",
           "sets": 5,
           "wins": 5
+        },
+        {
+          "opponent": "Pritah",
+          "sets": 4,
+          "wins": 2
         },
         {
           "opponent": "Deo",
@@ -2323,29 +2291,14 @@
           "wins": 3
         },
         {
-          "opponent": "Gerix",
-          "sets": 3,
-          "wins": 3
-        },
-        {
           "opponent": "Marroll",
           "sets": 3,
           "wins": 0
         },
         {
-          "opponent": "Azrad",
-          "sets": 2,
-          "wins": 2
-        },
-        {
-          "opponent": "CiDE",
-          "sets": 2,
-          "wins": 0
-        },
-        {
-          "opponent": "BITS",
-          "sets": 2,
-          "wins": 2
+          "opponent": "Gerix",
+          "sets": 3,
+          "wins": 3
         },
         {
           "opponent": "Lucho",
@@ -2353,9 +2306,24 @@
           "wins": 2
         },
         {
-          "opponent": "robin",
+          "opponent": "BITS",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "Azrad",
+          "sets": 2,
+          "wins": 2
+        },
+        {
+          "opponent": "Mitsu",
           "sets": 1,
           "wins": 1
+        },
+        {
+          "opponent": "CiDE",
+          "sets": 1,
+          "wins": 0
         },
         {
           "opponent": "Nario",
@@ -2363,7 +2331,7 @@
           "wins": 1
         },
         {
-          "opponent": "Mitsu",
+          "opponent": "robin",
           "sets": 1,
           "wins": 1
         },
@@ -2374,8 +2342,8 @@
         }
       ],
       "events": 15,
-      "wins": 38,
-      "losses": 36,
+      "wins": 36,
+      "losses": 33,
       "upsets": 8,
       "bestPlace": 2,
       "bestEvent": "2 times",
@@ -2391,7 +2359,7 @@
           "usage": 10.7
         },
         {
-          "name": "Ranno",
+          "name": "Mollo",
           "usage": 10.2
         },
         {
@@ -3143,25 +3111,9 @@
               "isUpset": false,
               "startedAt": 1746395083,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "88663947",
-              "eventKey": "tournament/rivalote-de-oto-o-25/event/rivals-singles",
-              "event": "Rivalote de Otoño '25 · Rivals - Singles",
-              "phase": "Bracket",
-              "round": "Losers Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 4,
-              "opponentSeed": 6,
-              "isUpset": false,
-              "startedAt": 1746395083,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "88663947",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -3785,25 +3737,9 @@
               "isUpset": false,
               "startedAt": 1732400190,
               "phaseOrder": 1,
-              "roundOrder": -7
-            },
-            {
-              "setId": "82673079",
-              "eventKey": "tournament/rivalote-primavera-24/event/rivals-singles",
-              "event": "Rivalote Primavera '24 · Rivals - Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 4",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–1",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 6,
-              "opponentSeed": 7,
-              "isUpset": false,
-              "startedAt": 1732400190,
-              "phaseOrder": 1,
               "roundOrder": -7,
+              "setId": "82673079",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -3981,25 +3917,9 @@
               "isUpset": false,
               "startedAt": 1729983019,
               "phaseOrder": 1,
-              "roundOrder": -6
-            },
-            {
-              "setId": "81522291",
-              "eventKey": "tournament/crossup-24/event/rivals-singles",
-              "event": "CrossUp '24 · Rivals Singles",
-              "phase": "Bracket",
-              "round": "Losers Round 3",
-              "opponent": "CiDE",
-              "opponentPlayerId": "2494514",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 5,
-              "opponentSeed": 14,
-              "isUpset": false,
-              "startedAt": 1729983019,
-              "phaseOrder": 1,
               "roundOrder": -6,
+              "setId": "81522291",
+              "opponentPlayerId": "2494514",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -4555,25 +4475,9 @@
               "isUpset": false,
               "startedAt": 1718485448,
               "phaseOrder": 1,
-              "roundOrder": 2
-            },
-            {
-              "setId": "75992864",
-              "eventKey": "tournament/rivalito-charrua-7/event/singles",
-              "event": "Rivalito Charrua #7 · Singles",
-              "phase": "Bracket",
-              "round": "Winners Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "2–0",
-              "outcome": "win",
-              "opponentExcluded": false,
-              "ownSeed": 3,
-              "opponentSeed": 6,
-              "isUpset": false,
-              "startedAt": 1718485448,
-              "phaseOrder": 1,
               "roundOrder": 2,
+              "setId": "75992864",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
@@ -5710,25 +5614,9 @@
               "isUpset": false,
               "startedAt": 1697326040,
               "phaseOrder": 1,
-              "roundOrder": -8
-            },
-            {
-              "setId": "66411221",
-              "eventKey": "tournament/crossup-23/event/rivals-singles",
-              "event": "CrossUp '23 · Rivals Singles",
-              "phase": "Bracket",
-              "round": "Losers Quarter-Final",
-              "opponent": "Pritah",
-              "opponentPlayerId": "330721",
-              "score": "1–2",
-              "outcome": "loss",
-              "opponentExcluded": false,
-              "ownSeed": 20,
-              "opponentSeed": 3,
-              "isUpset": false,
-              "startedAt": 1697326040,
-              "phaseOrder": 1,
               "roundOrder": -8,
+              "setId": "66411221",
+              "opponentPlayerId": "330721",
               "bracketType": "DOUBLE_ELIMINATION",
               "games": [
                 {
