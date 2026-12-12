@@ -1,7 +1,7 @@
 // Player comparison: the Explorer-style sections of the Compare page (Overview, Wins & losses, Events).
 // head-to-head.js owns the page, the filters and the Head-to-head section; it calls
 // PlayerCompare.render() with both profiles, the selected game and the period after each change.
-// Numbers follow the Ranking Explorer: the same data, the same counted events and the same overall rank.
+// Numbers follow the Ranking Explorer: the same data, the same counted events and the same Skill (TrueSkill) rank.
 (function (root) {
   'use strict';
 
@@ -13,7 +13,7 @@
   let settingsPromise = null;
   let token = 0;
   let last = null;
-  const ui = { system: 'skill', eventFilter: 'all' };
+  const ui = { system: 'skill', eventFilter: 'all', winsBy: 'rank' };
 
   const lang = () => root.i18n?.getLang?.() === 'es' ? 'es' : 'en';
   const tr = (en, es) => lang() === 'es' ? es : en;
@@ -67,14 +67,15 @@
     return settingsPromise;
   }
 
-  // Overall rank for the period, exactly as the Explorer's default configuration computes it.
+  // Skill rank for the period, computed by the Explorer engine with its default settings.
   function explorerRanks(data, settings, start, end) {
     const engine = root.RankingExplorerEngine;
     const result = engine.calculate(data, { ...engine.DEFAULTS, startDate: start, endDate: end, consistencyThresholds: settings.consistencyThresholds || {} });
-    const rows = engine.leaderboard(result);
-    const rankOf = new Map(), overallOf = new Map();
-    for (const row of rows) { rankOf.set(String(row.id), row.overallRank); overallOf.set(String(row.id), row.overall); }
-    return { rankOf, overallOf, total: rows.length };
+    // Ranks use the Skill (TrueSkill) system alone, not the weighted overall.
+    const rows = engine.leaderboard(result, engine.DEFAULT_WEIGHTS, ['skill']);
+    const rankOf = new Map(), skillOf = new Map();
+    for (const row of rows) { rankOf.set(String(row.id), row.scores.skill.rank); skillOf.set(String(row.id), row.scores.skill.rawScore); }
+    return { rankOf, skillOf, total: rows.length };
   }
 
   // Each player's icon is the character they played most in the period (same rule as the Explorer).
@@ -109,7 +110,7 @@
         if (source.characterCounts && Object.keys(source.characterCounts).length) chars.set(source.eventKey, source.characterCounts);
       }
       if (result.characterCounts && !chars.has(result.eventKey)) chars.set(result.eventKey, result.characterCounts);
-      for (const set of result.sets || []) if (set.setId) setSeeds.set(String(set.setId), { own: Number(set.ownSeed) || 0, opp: Number(set.opponentSeed) || 0 });
+      for (const set of result.sets || []) if (set.setId) setSeeds.set(String(set.setId), { own: Number(set.ownEventSeed ?? set.ownSeed) || 0, opp: Number(set.opponentEventSeed ?? set.opponentSeed) || 0 });
     }
     return { seeds, chars, setSeeds };
   }
@@ -156,6 +157,18 @@
     const lossTier = r => myRank && r.oppRank && r.oppRank < myRank ? 2 : r.oppRank ? 0 : 1;
     const wins = group(sets.filter(s => s.won), (a, b) => (a.oppRank ? 0 : 1) - (b.oppRank ? 0 : 1) || (a.oppRank || 0) - (b.oppRank || 0) || newest(a, b));
     const losses = group(sets.filter(s => !s.won), (a, b) => lossTier(a) - lossTier(b) || (b.oppRank || 0) - (a.oppRank || 0) || newest(a, b));
+    // By seed: wins over the best seed they beat, losses by how far below their own seed the
+    // winner was (the biggest seed upsets first). Sets without seeds go last.
+    const oppSeed = m => m.seed?.opp || 0;
+    // Each opponent + seed combination is its own row (J as seed 2 and J as seed 3 are two rows).
+    const groupSeeded = (rows, keyOf) => {
+      const map = new Map();
+      for (const r of rows) { const k = `${r.opp}|${keyOf(r)}`; const g = map.get(k) || { opp: r.opp, oppRank: r.oppRank, count: 0, meetings: [], seedShown: oppSeed(r), ownSeedShown: r.seed?.own || 0 }; g.count++; g.meetings.push(r); map.set(k, g); }
+      return [...map.values()];
+    };
+    const seedOrLast = g => g.seedShown || Infinity, gapOf = g => g.seedShown && g.ownSeedShown ? g.seedShown - g.ownSeedShown : -Infinity;
+    const winsBySeed = groupSeeded(sets.filter(s => s.won), oppSeed).sort((a, b) => (seedOrLast(a) - seedOrLast(b)) || newest(a, b));
+    const lossesBySeed = groupSeeded(sets.filter(s => !s.won), r => `${oppSeed(r)}/${r.seed?.own || 0}`).sort((a, b) => (gapOf(b) - gapOf(a)) || (b.seedShown - a.seedShown) || newest(a, b));
     const setW = sets.filter(s => s.won).length, setL = sets.length - setW;
     const gameW = scored.reduce((n, s) => n + s.mine, 0), gameL = scored.reduce((n, s) => n + s.theirs, 0);
     const top10 = sets.filter(s => s.oppRank && s.oppRank <= 10), top10W = top10.filter(s => s.won).length;
@@ -177,7 +190,7 @@
       worstRate: pick((a, b) => rate(a) - rate(b) || (b.w + b.l) - (a.w + a.l), m => m.w + m.l >= 3)
     };
     return {
-      pid, myRank, events, sets, wins, losses, setW, setL, rate: sets.length ? Math.round(100 * setW / sets.length) : null,
+      pid, myRank, events, sets, wins, losses, winsBySeed, lossesBySeed, setW, setL, rate: sets.length ? Math.round(100 * setW / sets.length) : null,
       gameW, gameL, gameRate: gameW + gameL ? Math.round(100 * gameW / (gameW + gameL)) : null,
       first: places.filter(p => p === 1).length, top3: places.filter(p => p <= 3).length, top8: places.filter(p => p <= 8).length,
       best: places[0] || null, median: places.length ? places[Math.floor((places.length - 1) / 2)] : null,
@@ -192,11 +205,11 @@
     const pct = v => v == null ? '–' : `${v}%`;
     const ord = v => v ? ordinal(v) : '–';
     const ratio = (w, l) => w + l ? w / (w + l) : null;
-    const fmtScore = v => v == null ? '–' : Number(v).toLocaleString(locale(), { minimumFractionDigits: 1, maximumFractionDigits: 1 });
+    const fmtScore = v => v == null ? '–' : Number(v).toLocaleString(locale(), { maximumFractionDigits: 0 });
     const groups = [
       [tr('Ranking', 'Ranking'), [
-        [tr('Overall rank', 'Puesto general'), A.myRank ? `#${A.myRank}` : '–', B.myRank ? `#${B.myRank}` : '–', A.myRank || null, B.myRank || null, { lower: true, hint: template(tr('Ranking Explorer overall rank for this period, out of {n} ranked players.', 'Puesto general del Explorador de rankings en este período, entre {n} jugadores rankeados.'), { n: ctx.total }) }],
-        [tr('Explorer score', 'Puntaje del Explorador'), fmtScore(ctx.overallOf.get(A.pid)), fmtScore(ctx.overallOf.get(B.pid)), ctx.overallOf.get(A.pid) ?? null, ctx.overallOf.get(B.pid) ?? null, { hint: tr('Overall score out of 100 with the Explorer’s default weights.', 'Puntaje general sobre 100 con las ponderaciones por defecto del Explorador.') }]
+        [tr('Skill rank', 'Puesto en Habilidad'), A.myRank ? `#${A.myRank}` : '–', B.myRank ? `#${B.myRank}` : '–', A.myRank || null, B.myRank || null, { lower: true, hint: template(tr('Skill (TrueSkill) rank for this period, out of {n} ranked players.', 'Puesto en Habilidad (TrueSkill) en este período, entre {n} jugadores rankeados.'), { n: ctx.total }) }],
+        [tr('Skill rating', 'Rating de habilidad'), fmtScore(ctx.skillOf.get(A.pid)), fmtScore(ctx.skillOf.get(B.pid)), ctx.skillOf.get(A.pid) ?? null, ctx.skillOf.get(B.pid) ?? null, { hint: tr('Skill (TrueSkill) rating for this period, as in the Ranking Explorer.', 'Rating de Habilidad (TrueSkill) en este período, como en el Explorador de rankings.') }]
       ]],
       [tr('Results', 'Resultados'), [
         [tr('Events', 'Eventos'), A.events.length, B.events.length, A.events.length, B.events.length, {}],
@@ -209,7 +222,7 @@
       [tr('Sets', 'Sets'), [
         [tr('Set win rate', 'Sets ganados'), `${pct(A.rate)} <small>${A.setW}–${A.setL}</small>`, `${pct(B.rate)} <small>${B.setW}–${B.setL}</small>`, A.rate, B.rate, {}],
         [tr('Game win rate', 'Games ganados'), `${pct(A.gameRate)} <small>${A.gameW}–${A.gameL}</small>`, `${pct(B.gameRate)} <small>${B.gameW}–${B.gameL}</small>`, A.gameRate, B.gameRate, {}],
-        [tr('Vs top 10', 'Contra el top 10'), `${A.top10W}–${A.top10L}`, `${B.top10W}–${B.top10L}`, ratio(A.top10W, A.top10L), ratio(B.top10W, B.top10L), { zero: !(A.top10W + A.top10L + B.top10W + B.top10L), hint: tr('Sets against players in the overall top 10 for this period.', 'Sets contra jugadores del top 10 general de este período.') }],
+        [tr('Vs top 10', 'Contra el top 10'), `${A.top10W}–${A.top10L}`, `${B.top10W}–${B.top10L}`, ratio(A.top10W, A.top10L), ratio(B.top10W, B.top10L), { zero: !(A.top10W + A.top10L + B.top10W + B.top10L), hint: tr('Sets against players in the Skill top 10 for this period.', 'Sets contra jugadores del top 10 de Habilidad de este período.') }],
         [tr('Seed performance', 'Rendimiento vs. seed'), `${A.beat}<small>/${A.seeded}</small>`, `${B.beat}<small>/${B.seeded}</small>`, A.seeded ? A.beat / A.seeded : null, B.seeded ? B.beat / B.seeded : null, { zero: !(A.seeded + B.seeded), sub: [A.upsets, B.upsets], hint: tr('Events where they finished above the placing their seed projects. Below: wins over a higher seed.', 'Eventos en los que terminaron por encima del puesto que proyecta su seed. Debajo: victorias contra un seed más alto.') }]
       ]]
     ];
@@ -233,7 +246,7 @@
       const tag = pid => data.latestTags?.[pid] || (input.directory || []).find(e => String(e.playerId) === String(pid))?.tag || `Player ${pid}`;
       const opts = pid => ({ start: from, end, minEntrants: settings.minEntrants || root.RankingExplorerEngine.DEFAULTS.minEntrants, rankOf: ranks.rankOf, extras: profileExtras(pid === input.a ? input.p1 : input.p2, input.game) });
       const A = playerResults(data, input.a, opts(input.a)), B = playerResults(data, input.b, opts(input.b));
-      const ctx = { ...input, data, ranks, icons, tag, A, B, total: ranks.total, overallOf: ranks.overallOf };
+      const ctx = { ...input, data, ranks, icons, tag, A, B, total: ranks.total, skillOf: ranks.skillOf };
       fill(host, 'overview', overviewHtml(ctx));
       fill(host, 'results', resultsHtml(ctx));
       fill(host, 'events', eventsHtml(ctx));
@@ -274,7 +287,10 @@
       return `<div class="cmp-tape-row ${w > 0 ? 'lead-a' : w < 0 ? 'lead-b' : 'is-even'}"><b class="cmp-tape-val a">${a}${sub[0]}</b><span class="cmp-tape-bar a"><i style="--f:${fa.toFixed(3)}"></i></span><span class="cmp-tape-label">${esc(label)}${o.hint ? `<span class="cmp-help" tabindex="0" role="img" aria-label="${esc(o.hint)}" data-tip="${esc(o.hint)}">?</span>` : ''}</span><span class="cmp-tape-bar b"><i style="--f:${fb.toFixed(3)}"></i></span><b class="cmp-tape-val b">${b}${sub[1]}</b></div>`;
     };
     const body = groups.map(([title, rows]) => `<div class="cmp-tape-group"><div class="cmp-tape-group-title">${esc(title)}</div>${rows.map(row).join('')}</div>`).join('');
-    const edge = `<div class="cmp-edge" title="${esc(tr('Rows each player leads', 'Filas que lidera cada jugador'))}"><span class="p1">${esc(ctx.tag(A.pid))} <b>${la}</b></span><span class="cmp-edge-bar"><i class="p1" style="flex:${la || .001}"></i><i class="p2" style="flex:${lb || .001}"></i></span><span class="p2"><b>${lb}</b> ${esc(ctx.tag(B.pid))}</span></div>`;
+    const rowCount = groups.reduce((n, [, rows]) => n + rows.length, 0), even = Math.max(0, rowCount - la - lb);
+    const seg = (cls, n) => n ? `<i class="${cls}" style="flex:${n}"></i>` : '';
+    const edgeCaption = template(tr('Stats led · {n} rows', 'Estadísticas que lidera · {n} filas'), { n: rowCount }) + (even ? ` · ${template(tr('{n} even', '{n} empatadas'), { n: even })}` : '');
+    const edge = `<div class="cmp-edge cmp-tape-edge" title="${esc(tr('How many rows of the tale of the tape each player has the better value in. This is not their set record.', 'En cuántas filas de la tabla cada jugador tiene el mejor valor. No es su historial de sets.'))}"><div class="cmp-edge-top"><span class="p1"><b>${la}</b> ${esc(ctx.tag(A.pid))}</span><span class="cmp-edge-caption">${esc(edgeCaption)}</span><span class="p2">${esc(ctx.tag(B.pid))} <b>${lb}</b></span></div><span class="cmp-edge-bar">${seg('p1', la)}${seg('even', even)}${seg('p2', lb)}</span></div>`;
     return `<section class="cmp-card cmp-tape" aria-label="${esc(tr('Tale of the tape', 'Cara a cara en números'))}">${sectionHead(tr('Tale of the tape', 'Cara a cara en números'), `${ctx.periodLabel} · ${tr('the better value in each row is lit', 'se resalta el mejor valor de cada fila')}`, `<button type="button" class="ui-btn ui-btn--sm cmp-export" data-cmp-export>${esc(tr('Export PNG', 'Exportar PNG'))}</button>`)}${edge}<div class="cmp-tape-head"><span class="p1">${iconHtml(ctx, A.pid)}${esc(ctx.tag(A.pid))}</span><span class="p2">${esc(ctx.tag(B.pid))}${iconHtml(ctx, B.pid)}</span></div>${body}</section>`;
   }
 
@@ -306,9 +322,12 @@
     return `${note}<div class="cmp-grid-overview"><div class="cmp-stack">${tapeHtml(ctx)}${charactersHtml(ctx)}</div><div class="cmp-stack">${historyCardHtml(ctx)}${finishHtml(ctx)}</div></div>`;
   }
 
+  const seedChip = (seed, own) => seed ? `<span class="cmp-rank-chip is-seed" title="${esc(own ? template(tr('Winner seeded {s}, this player seeded {o}', 'Ganador con seed {s}, este jugador con seed {o}'), { s: seed, o: own }) : template(tr('Seeded {s} at that event', 'Seed {s} en ese evento'), { s: seed }))}">${esc(tr('seed', 'seed'))} ${seed}${own ? `<small>/${own}</small>` : ''}</span>` : `<span class="cmp-rank-chip is-unranked">${esc(tr('no seed', 'sin seed'))}</span>`;
   function resultRow(ctx, r, kind) {
-    const pop = r.meetings.map(m => `<li>${eventLink(m)}<span>${esc(roundName(m))}${roundName(m) ? ' · ' : ''}${esc(monthYear(m.date))}</span><b class="${m.won ? 'is-win' : 'is-loss'}">${m.mine >= 0 && m.theirs >= 0 ? `${m.mine}–${m.theirs}` : (m.won ? tr('W', 'V') : tr('L', 'D'))}</b></li>`).join('');
-    return `<li class="cmp-result ${kind}" tabindex="0">${iconHtml(ctx, r.opp)}<span class="cmp-result-name">${playerLink(ctx, r.opp)}</span>${rankChip(r.oppRank)}${r.count > 1 ? `<span class="cmp-times">×${r.count}</span>` : ''}<div class="cmp-pop" role="tooltip"><ul>${pop}</ul></div></li>`;
+    const bySeed = ui.winsBy === 'seed';
+    const seedNote = m => bySeed && m.seed?.opp ? template(tr('seed {s}', 'seed {s}'), { s: m.seed.opp }) : '';
+    const pop = r.meetings.map(m => `<li>${eventLink(m)}<span>${esc([roundName(m), monthYear(m.date), seedNote(m)].filter(Boolean).join(' · '))}</span><b class="${m.won ? 'is-win' : 'is-loss'}">${m.mine >= 0 && m.theirs >= 0 ? `${m.mine}–${m.theirs}` : (m.won ? tr('W', 'V') : tr('L', 'D'))}</b></li>`).join('');
+    return `<li class="cmp-result ${kind}" tabindex="0">${iconHtml(ctx, r.opp)}<span class="cmp-result-name">${playerLink(ctx, r.opp)}</span>${bySeed ? seedChip(r.seedShown, kind === 'is-loss' ? r.ownSeedShown : 0) : rankChip(r.oppRank)}${r.count > 1 ? `<span class="cmp-times">×${r.count}</span>` : ''}<div class="cmp-pop" role="tooltip"><ul>${pop}</ul></div></li>`;
   }
   function listBlock(ctx, title, rows, kind, empty, word) {
     if (!rows.length) return `<div class="cmp-list"><h4>${esc(title)}</h4><p class="cmp-empty">${esc(empty)}</p></div>`;
@@ -317,11 +336,11 @@
   }
   function resultsHtml(ctx) {
     const { A, B } = ctx;
-    const column = R => `<section class="cmp-card cmp-col ${sideOf(ctx, R.pid)}"><div class="cmp-col-head">${iconHtml(ctx, R.pid)}<strong>${esc(ctx.tag(R.pid))}</strong>${rankChip(R.myRank)}<span class="cmp-col-record">${R.setW}–${R.setL}</span></div><div class="cmp-col-lists">${listBlock(ctx, tr('Best wins', 'Mejores victorias'), R.wins, 'is-win', tr('No wins in this period.', 'Sin victorias en este período.'), lang() === 'es' ? plural(R.setW, 'victoria', 'victorias') : plural(R.setW, 'win', 'wins'))}${listBlock(ctx, tr('Costliest losses', 'Derrotas más costosas'), R.losses, 'is-loss', tr('No losses in this period.', 'Sin derrotas en este período.'), lang() === 'es' ? plural(R.setL, 'derrota', 'derrotas') : plural(R.setL, 'loss', 'losses'))}</div></section>`;
+    const column = R => `<section class="cmp-card cmp-col ${sideOf(ctx, R.pid)}"><div class="cmp-col-head">${iconHtml(ctx, R.pid)}<strong>${esc(ctx.tag(R.pid))}</strong>${rankChip(R.myRank)}<span class="cmp-col-record">${R.setW}–${R.setL}</span></div><div class="cmp-col-lists">${listBlock(ctx, tr('Best wins', 'Mejores victorias'), ui.winsBy === 'seed' ? R.winsBySeed : R.wins, 'is-win', tr('No wins in this period.', 'Sin victorias en este período.'), lang() === 'es' ? plural(R.setW, 'victoria', 'victorias') : plural(R.setW, 'win', 'wins'))}${listBlock(ctx, tr('Costliest losses', 'Derrotas más costosas'), ui.winsBy === 'seed' ? R.lossesBySeed : R.losses, 'is-loss', tr('No losses in this period.', 'Sin derrotas en este período.'), lang() === 'es' ? plural(R.setL, 'derrota', 'derrotas') : plural(R.setL, 'loss', 'losses'))}</div></section>`;
     const cell = (m, kind) => {
       if (!m) return '<span class="cmp-muted">–</span>';
-      const n = m.w + m.l, value = kind === 'w' ? `${m.w}×` : kind === 'l' ? `${m.l}×` : kind === 'p' ? `${n} ${plural(n, 'set', 'sets')}` : `${Math.round(100 * m.w / n)}%`;
-      return `<span class="cmp-mu-cell">${iconHtml(ctx, m.opp)}${playerLink(ctx, m.opp)}<b>${esc(value)}</b><small>${m.w}–${m.l}</small></span>`;
+      // The set record alone says it all (4–1 already reads as "beat them 4 times").
+      return `<span class="cmp-mu-cell">${iconHtml(ctx, m.opp)}${playerLink(ctx, m.opp)}<b>${m.w}–${m.l}</b></span>`;
     };
     const muRows = [[tr('Most beaten', 'Más veces vencido'), 'mostBeaten', 'w'], [tr('Most lost to', 'Más veces perdió contra'), 'mostLost', 'l'], [tr('Most played', 'Más enfrentado'), 'mostPlayed', 'p'], [tr('Best win rate', 'Mejor porcentaje'), 'bestRate', 'r', true], [tr('Worst win rate', 'Peor porcentaje'), 'worstRate', 'r', true]];
     const headRow = cls => `<div class="${cls}"><span></span><span class="p1">${esc(ctx.tag(A.pid))}</span><span class="p2">${esc(ctx.tag(B.pid))}</span></div>`;
@@ -331,7 +350,8 @@
     const rec = m => `<span class="cmp-rec ${m.w > m.l ? 'is-ahead' : m.w < m.l ? 'is-behind' : 'is-tied'}"><b>${m.w}–${m.l}</b><span class="cmp-rec-bar"><i style="width:${Math.round(100 * m.w / (m.w + m.l))}%"></i></span></span>`;
     const commonRows = common.map(pid => `<li class="cmp-common-row">${iconHtml(ctx, pid)}<span class="cmp-result-name">${playerLink(ctx, pid)}</span>${rankChip(rankOf(pid))}${rec(A.byOpp.get(pid))}${rec(B.byOpp.get(pid))}</li>`);
     const commonCard = `<section class="cmp-card">${sectionHead(tr('Common opponents', 'Rivales en común'), template(tr('{n} opponents both have played, best-ranked first', '{n} rivales que ambos enfrentaron, los mejor ubicados primero'), { n: common.length }))}${common.length ? `${headRow('cmp-common-head')}<ul class="cmp-common">${commonRows.slice(0, 8).join('')}</ul>${commonRows.length > 8 ? `<details class="cmp-more"><summary>${esc(template(tr('Show all {n} common opponents', 'Ver los {n} rivales en común'), { n: commonRows.length }))}</summary><ul class="cmp-common">${commonRows.slice(8).join('')}</ul></details>` : ''}` : `<p class="cmp-empty">${esc(tr('No opponents in common in this period.', 'No tienen rivales en común en este período.'))}</p>`}</section>`;
-    return `<div class="cmp-two cmp-cols">${column(A)}${column(B)}</div><div class="cmp-two">${mu}${commonCard}</div>`;
+    const toggle = `<div class="cmp-winsby"><span>${esc(tr('Rank wins and losses by', 'Ordenar victorias y derrotas por'))}</span><div class="cmp-chips" role="group" aria-label="${esc(tr('Rank wins and losses by', 'Ordenar victorias y derrotas por'))}">${[['rank', tr('Skill rank', 'Puesto en Habilidad')], ['seed', tr('Seed at the event', 'Seed en el evento')]].map(([id, label]) => `<button type="button" class="ui-chip ui-chip--sm ${ui.winsBy === id ? 'is-active' : ''}" data-cmp-winsby="${id}" aria-pressed="${ui.winsBy === id}">${esc(label)}</button>`).join('')}</div><small>${esc(ui.winsBy === 'seed' ? tr('Wins: best seed beaten. Losses: biggest seed upsets first (winner’s seed / own seed).', 'Victorias: mejor seed vencido. Derrotas: mayores sorpresas de seed primero (seed del ganador / seed propio).') : tr('Opponents’ Skill rank for the selected period.', 'Puesto en Habilidad de los rivales en el período elegido.'))}</small></div>`;
+    return `${toggle}<div class="cmp-two cmp-cols" data-cmp-cols>${column(A)}${column(B)}</div><div class="cmp-two">${mu}${commonCard}</div>`;
   }
 
   function eventsHtml(ctx) {
@@ -385,7 +405,7 @@
     host.querySelectorAll('.cmp-hero-rank').forEach(el => el.remove());
     [['.h2h-player.p1 .h2h-identity', ctx.A], ['.h2h-player.p2 .h2h-identity', ctx.B]].forEach(([selector, R]) => {
       const target = host.querySelector(selector);
-      if (target && R.myRank) target.insertAdjacentHTML('beforeend', `<span class="cmp-hero-rank" title="${esc(tr('Overall rank in this period', 'Puesto general en este período'))}">#${R.myRank} <small>${esc(tr('overall', 'general'))}</small></span>`);
+      if (target && R.myRank) target.insertAdjacentHTML('beforeend', `<span class="cmp-hero-rank" title="${esc(tr('Skill (TrueSkill) rank in this period', 'Puesto en Habilidad (TrueSkill) en este período'))}">#${R.myRank} <small>${esc(tr('skill', 'habilidad'))}</small></span>`);
     });
   }
 
@@ -448,7 +468,17 @@
     }));
     host.querySelector('[data-cmp-evmore]')?.addEventListener('click', () => { host.querySelector('.cmp-ev-list').dataset.expanded = '1'; applyEventFilter(host); });
     host.querySelector('[data-cmp-export]')?.addEventListener('click', () => exportTape(ctx));
+    bindWinsBy(host, ctx);
     applyEventFilter(host);
+  }
+
+  function bindWinsBy(host, ctx) {
+    host.querySelectorAll('[data-cmp-winsby]').forEach(button => button.addEventListener('click', () => {
+      if (ui.winsBy === button.dataset.cmpWinsby) return;
+      ui.winsBy = button.dataset.cmpWinsby;
+      fill(host, 'results', resultsHtml(ctx));
+      bindWinsBy(host, ctx);
+    }));
   }
 
   // ---- Tale of the tape as a PNG -------------------------------------------------------
