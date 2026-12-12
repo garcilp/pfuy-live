@@ -32,6 +32,9 @@ let resultPage = 1;
 let selectedBestPlacement = null;
 let selectedBestFinishKey = null;
 let isOpponentListOpen = false;
+let isUpsetListOpen = false;
+let upsetSort = 'magnitude';
+let upsetShowAll = false;
 
 async function loadEventsIndex() {
   try {
@@ -181,7 +184,7 @@ Promise.all([
   data = d;
   window.ProfileCharacters.setData(characterData);
   render();
-  addEventListener('hashchange', () => { resultPage = 1; selectedBestPlacement = null; selectedBestFinishKey = null; render(); });
+  addEventListener('hashchange', () => { resultPage = 1; selectedBestPlacement = null; selectedBestFinishKey = null; isUpsetListOpen = false; upsetShowAll = false; render(); });
 }).catch(error => {
   if (window.pfuyLoadError) {
     const isEs = window.i18n?.getLang() === 'es';
@@ -388,13 +391,15 @@ function render() {
     ? `<div class="tile glass character-feature-tile"><img src="assets/renders/${esc(sel.slug)}/full/${mainCharSlug}.webp" alt="${esc(mainCharName)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(sel.slug)}/full/other.webp'}else{this.remove()}"></div>`
     : '';
   const tiles = stats.map(([a, b, c]) => {
-    const tileClass = `tile glass${a === 'MOST-PLAYED OPPONENT' ? ' tile-opponent' : a === 'BEST PLACING' ? ' tile-best-placement' : a === 'ACTIVE FOR' ? ' tile-active-for' : a === 'CLOSEST UPSET' ? ' tile-upset-fallback' : ''}`;
+    const tileClass = `tile glass${a === 'MOST-PLAYED OPPONENT' ? ' tile-opponent' : a === 'BEST PLACING' ? ' tile-best-placement' : a === 'ACTIVE FOR' ? ' tile-active-for' : a === 'CLOSEST UPSET' ? ' tile-upset-fallback' : a === 'UPSET WINS' ? ' tile-upset-wins' : ''}`;
     const valHtml = a === 'CLOSEST UPSET' ? b : esc(b);
     const contents = `<span class="label">${esc(tr(`profile.stat.${slug(a)}`, a))}</span><span class="val">${valHtml}</span>${c ? `<span class="sub">${esc(c)}</span>` : ''}`;
     return a === 'MOST-PLAYED OPPONENT' && mostPlayedOpponent
       ? `<button class="${tileClass} opponent-tile-button" type="button" aria-expanded="${isOpponentListOpen}" aria-controls="opponent-history">${contents}<svg class="tile-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>`
       : a === 'BEST PLACING' && sel && bestPlace !== null
         ? `<button class="${tileClass} best-placement-tile-button" type="button" aria-expanded="${selectedBestPlacement === sel.id}" aria-controls="best-placement-history">${contents}</button>`
+      : a === 'UPSET WINS' && sel
+        ? `<button class="${tileClass} upset-tile-button" type="button" aria-expanded="${isUpsetListOpen}" aria-controls="upset-history">${contents}</button>`
       : `<div class="${tileClass}">${contents}</div>`;
   }).join('') + characterFeatureTile;
 
@@ -686,6 +691,69 @@ function render() {
     })()
     : '';
 
+  // Upset wins list: every set won against a better seed, sortable by upset factor or by date.
+  const upsetHistory = sel && isUpsetListOpen
+    ? (() => {
+      // Upset factor: how many double-elimination placement tiers (1, 2, 3, 4, 5, 7, 9, 13, 17, 25, 33...) separate the seeds.
+      const tierBounds = [1, 2, 3, 4];
+      tierBounds.push(5);
+      for (let step = 2; tierBounds.at(-1) < 4096; step *= 2) { tierBounds.push(tierBounds.at(-1) + step); tierBounds.push(tierBounds.at(-1) + step); }
+      const seedTier = seed => tierBounds.filter(bound => bound <= seed).length - 1;
+      const seededSet = set => Number(set.ownSeed) > 0 && Number(set.opponentSeed) > 0;
+      const isUpsetWin = set => set.isUpset ?? (set.outcome === 'win' && seededSet(set) && Number(set.ownSeed) > Number(set.opponentSeed));
+      const isUpsetLoss = set => set.outcome === 'loss' && seededSet(set) && Number(set.opponentSeed) > Number(set.ownSeed);
+      const collect = test => (sel.results || []).flatMap(result => (result.sets || []).filter(test).map(set => {
+        const own = Number(set.ownSeed), opp = Number(set.opponentSeed);
+        const [low, high] = own > opp ? [own, opp] : [opp, own];
+        return { set, result, own, opp, factor: seedTier(low) - seedTier(high), ratio: low / high };
+      }));
+      const upsetWins = collect(isUpsetWin), upsetLosses = collect(isUpsetLoss);
+      const byRecency = (a, b) => (b.result.date || '').localeCompare(a.result.date || '') || (Number(b.set.startedAt) || 0) - (Number(a.set.startedAt) || 0);
+      const sorter = upsetSort === 'recent' ? byRecency : (a, b) => b.factor - a.factor || b.ratio - a.ratio || byRecency(a, b);
+      upsetWins.sort(sorter);
+      upsetLosses.sort(sorter);
+      const limit = 8;
+      const ufLabel = tr('profile.upsetFactor', 'Upset factor');
+      const rowHtml = (lost, { set, result, own, opp, factor }) => {
+        const eventTitle = (result.event || '').split(' · ')[0];
+        const tSlug = getTournamentSlug(result);
+        const eventUrl = result.displaySeparately && result.eventKey
+          ? `event.html?tournament=${encodeURIComponent(tSlug)}&event=${encodeURIComponent(result.eventKey)}`
+          : `event.html?tournament=${encodeURIComponent(tSlug)}`;
+        const isPools = set.phase && /\bpools\b/i.test(set.phase);
+        const round = !isPools && set.round ? set.round : (set.phase && set.phase !== 'Phase not recorded' ? set.phase : '');
+        const seeds = lost
+          ? tr('profile.upsetLossSeeds', 'Seed {own} lost to {opp}', { own, opp })
+          : tr('profile.upsetSeeds', 'Seed {own} beat {opp}', { own, opp });
+        return `<div class="opponent-set-row upset-row">
+          <span class="opponent-set-context">
+            <b>${linkifyOpponent(set.opponent || tr('profile.unknownOpponent', 'Unknown'), set.opponentPlayerId)}</b>
+            <small><a class="event-link" href="${esc(eventUrl)}">${esc(eventTitle)}</a>${round ? ` · ${esc(round)}` : ''}</small>
+            <small class="upset-seed-line">${esc(fmt(result.date))} · ${esc(seeds)}</small>
+          </span>
+          <span class="upset-factor${lost ? ' loss' : ''}" title="${esc(`${ufLabel}: ${factor}`)}">${esc(tr('profile.upsetFactorShort', 'UF {n}', { n: factor }))}</span>
+          <span class="opponent-set-score upset-score">${esc(set.score || '—')}</span>
+        </div>`;
+      };
+      const column = (lost, list, title, empty) => `<section class="upset-column${lost ? ' upset-column-losses' : ''}">
+          <h3 class="rivalry-summary-count ${lost ? 'behind' : 'ahead'}"><i></i><b>${list.length}</b> ${esc(title)}</h3>
+          <div class="upset-list">${(upsetShowAll ? list : list.slice(0, limit)).map(item => rowHtml(lost, item)).join('') || `<p class="muted">${esc(empty)}</p>`}</div>
+        </section>`;
+      const chip = (value, label) => `<button class="rivalry-sort-chip upset-sort-chip${upsetSort === value ? ' active' : ''}" type="button" data-upset-sort="${value}" aria-pressed="${upsetSort === value}">${esc(label)}</button>`;
+      const longest = Math.max(upsetWins.length, upsetLosses.length);
+      const who = player.tag || player.name || '';
+      return `<div class="panel glass opponent-history upset-history" id="upset-history">
+        <div class="opponent-history-heading"><div><h2>${esc(tr('profile.upsetsTitle', 'Upsets · {game}', { game: sel.name }))}</h2><p class="rivalry-description">${esc(tr('profile.upsetsDescription', 'Sets {player} won against a better seed, and sets lost to a worse seed. UF (upset factor) counts the bracket placements between the two seeds.', { player: who }))}</p></div><button class="quiet-button close-upset-history" type="button">${esc(tr('profile.close', 'Close'))}</button></div>
+        <div class="rivalry-controls upset-controls"><div class="rivalry-sort" role="group" aria-label="${esc(tr('profile.sortUpsets', 'Sort upsets'))}">${chip('magnitude', tr('profile.upsetSortMagnitude', 'Biggest upset'))}${chip('recent', tr('profile.upsetSortRecent', 'Most recent'))}</div></div>
+        <div class="upset-columns">
+          ${column(false, upsetWins, tr('profile.upsetWinsHeading', 'Upset wins'), tr('profile.noUpsets', 'No upset wins recorded.'))}
+          ${column(true, upsetLosses, tr('profile.upsetLossesHeading', 'Times upset'), tr('profile.noUpsetLosses', 'No upset losses recorded.'))}
+        </div>
+        ${longest > limit ? `<button class="quiet-button upset-list-toggle" type="button" aria-expanded="${upsetShowAll}">${esc(upsetShowAll ? tr('profile.showFewer', 'Show fewer') : tr('profile.showAllUpsets', 'Show all'))}</button>` : ''}
+      </div>`;
+    })()
+    : '';
+
   const allRows = G.flatMap(g => (g.results || []).map(r => ({ ...r, game: g.name })))
     .sort((a, b) => (b.date || '').localeCompare(a.date || ''));
   const pageSize = sel ? 8 : 5;
@@ -746,7 +814,7 @@ function render() {
       </div>`;
     }).join('') : `<p class="muted">${esc(tr('profile.noResults', 'No event results recorded.'))}</p>`) +
     `</div>${rows.length < allRows.length ? `<button class="quiet-button load-more-results" type="button">${esc(tr('profile.showMoreEvents', 'Show more events'))}</button>` : ''}</div>`;
-  $('#main').innerHTML = `<div class="tiles">${tiles}</div>${middle}${bestPlacementHistory}${opponentHistory}${results}`;
+  $('#main').innerHTML = `<div class="tiles">${tiles}</div>${middle}${bestPlacementHistory}${upsetHistory}${opponentHistory}${results}`;
   fitStatValues();
   $('#main').querySelector('.load-more-results:not(.pr-history-toggle)')?.addEventListener('click', () => {
     resultPage += 1;
@@ -879,6 +947,27 @@ function render() {
     });
     updateRivalries();
   }
+  $('#main').querySelector('.upset-tile-button')?.addEventListener('click', () => {
+    isUpsetListOpen = !isUpsetListOpen;
+    upsetShowAll = false;
+    render();
+    if (isUpsetListOpen) $('#upset-history')?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+  });
+  $('#main').querySelector('.close-upset-history')?.addEventListener('click', () => {
+    isUpsetListOpen = false;
+    render();
+  });
+  $('#main').querySelectorAll('.upset-sort-chip').forEach(button => button.addEventListener('click', () => {
+    if (upsetSort === button.dataset.upsetSort) return;
+    upsetSort = button.dataset.upsetSort;
+    render();
+    $(`#main .upset-sort-chip[data-upset-sort="${upsetSort}"]`)?.focus({ preventScroll: true });
+  }));
+  $('#main').querySelector('.upset-list-toggle')?.addEventListener('click', () => {
+    upsetShowAll = !upsetShowAll;
+    render();
+    $('#main .upset-list-toggle')?.focus({ preventScroll: true });
+  });
   $('#main').querySelector('.best-placement-tile-button')?.addEventListener('click', () => {
     selectedBestPlacement = selectedBestPlacement === sel.id ? null : sel.id;
     selectedBestFinishKey = null;
