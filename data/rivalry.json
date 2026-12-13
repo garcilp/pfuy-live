@@ -1,49 +1,59 @@
 {
-  "weekOf": "2026-12-06",
+  "weekOf": "2026-12-13",
   "players": [
     {
-      "playerId": "2441157",
-      "tag": "Mint",
-      "slug": "mint-2441157",
-      "photo": "assets/players/2441157.png"
+      "playerId": "152484",
+      "tag": "kalarse",
+      "slug": "kalarse-152484",
+      "photo": "assets/renders/melee/portraits/peach.webp"
     },
     {
-      "playerId": "2684562",
-      "tag": "Vodokex",
-      "slug": "vodokex-2684562",
-      "photo": "assets/renders/ultimate/portraits/meta-knight.webp"
+      "playerId": "330721",
+      "tag": "Pritah",
+      "slug": "pritah-330721",
+      "photo": "assets/renders/melee/portraits/marth.webp"
     }
   ],
   "overall": {
     "score": [
-      3,
-      3
+      2,
+      5
     ],
-    "totalSets": 6,
-    "distinctGames": 2,
-    "lastEncounterDate": "2025-06-29"
+    "totalSets": 7,
+    "distinctGames": 3,
+    "lastEncounterDate": "2025-09-14"
   },
   "games": [
+    {
+      "gameId": "melee",
+      "gameName": "Melee",
+      "gameSlug": "melee",
+      "score": [
+        1,
+        4
+      ],
+      "sets": 5
+    },
+    {
+      "gameId": "pplus",
+      "gameName": "Project+",
+      "gameSlug": "project-plus",
+      "score": [
+        1,
+        0
+      ],
+      "sets": 1
+    },
     {
       "gameId": "ult",
       "gameName": "Ultimate",
       "gameSlug": "ultimate",
       "score": [
-        1,
-        3
+        0,
+        1
       ],
-      "sets": 4
-    },
-    {
-      "gameId": "roa",
-      "gameName": "Rivals of Aether",
-      "gameSlug": "rivals-of-aether",
-      "score": [
-        2,
-        0
-      ],
-      "sets": 2
+      "sets": 1
     }
   ],
-  "seed": 2561958075
+  "seed": 3158243483
 }
