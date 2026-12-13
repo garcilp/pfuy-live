@@ -6,6 +6,27 @@
     en: {
       // Global navigation & common
       'nav.home': 'Home',
+      'a11y.searchHome': 'Search players or tournaments',
+      'a11y.searchPlayers': 'Search players',
+      'a11y.searchEvents': 'Search events',
+      'a11y.filterByGame': 'Filter by game',
+      'a11y.filterPlayersByGame': 'Filter players by game',
+      'a11y.filterEventsByGame': 'Filter events by game',
+      'a11y.sortPlayers': 'Sort players',
+      'a11y.playerListDisplay': 'Player list display',
+      'a11y.eventListDisplay': 'Event list display',
+      'a11y.playerList': 'Player list',
+      'a11y.upcomingEvents': 'Upcoming events list',
+      'a11y.eventList': 'Event list',
+      'a11y.minEvents': 'Minimum events',
+      'a11y.gameSwitcher': 'Game switcher',
+      'a11y.closeGuide': 'Close guide',
+      'a11y.close': 'Close',
+      'h2h.player1': 'Player 1',
+      'h2h.choosePlayer1': 'Choose player 1',
+      'h2h.period': 'Period',
+      'diag.tab.summary': 'Summary',
+      'diag.tab.breakdown': 'Point breakdown',
       'nav.players': 'Players',
       'nav.events': 'Events',
       'nav.rankings': 'Rankings',
@@ -30,6 +51,7 @@
       'characters.close': 'Close',
       // Profile overview (stat tiles, game cards, results table)
       'profile.timesCount': '{n} times',
+      'profile.timesCount.one': '{n} time',
       'profile.noPlacement': 'No placement recorded',
       'profile.acrossGames.one': 'Across {n} game',
       'profile.acrossGames.other': 'Across {n} games',
@@ -90,11 +112,13 @@
       'profile.characters': 'Characters',
       'profile.charactersIntro': 'Every character {player} has played, ranked against the other players of that character.',
       'profile.charactersCount': '{n} characters',
+      'profile.charactersCount.one': '{n} character',
       'profile.mostPlayed': 'Most played',
       'profile.bestRank': 'Best rank',
       'profile.bestRankLabel': 'Best rank',
       'profile.bestRankOf': 'of {n}',
       'profile.bestRankTooltip': '{game} · Top {percent}% of {n} ranked players',
+      'profile.bestRankTooltip.one': '{game} · Top {percent}% of {n} ranked player',
       'profile.shareGames': 'Share of games by character',
       'profile.allGames': 'All games',
       'profile.rankOf': 'of',
@@ -126,6 +150,7 @@
       'profile.unknownOpponent': 'Unknown',
       'profile.watchVod': 'Watch VOD',
       'profile.vodsAvailable': '{n} VODs available',
+      'profile.vodsAvailable.one': '{n} VOD available',
       'profile.videoNumber': 'Video {n}',
       'profile.winRate': 'Win rate',
       'profile.expandCharacter': 'Expand {character} highlights',
@@ -136,6 +161,7 @@
       'profile.beat': 'Beat {opponent}',
       'profile.amateurBracket': 'Won an amateur bracket',
       'profile.amateurBrackets': 'Won {count} amateur brackets',
+      'profile.amateurBrackets.one': 'Won {count} amateur bracket',
       'profile.notableSet': 'Notable set',
       'profile.notableResult': 'Notable result',
       'characters.showMoreCharacters': 'Show more characters',
@@ -168,6 +194,7 @@
       'app.errServer': 'Couldn’t reach the alerts server. Check your connection and try again.',
       'app.blockedHelp': 'Notifications are blocked for this site. Allow them in your browser settings to turn alerts on.',
       'menu.hubPlayers': '{n} players',
+      'menu.hubPlayers.one': '{n} player',
       'menu.search': 'Search',
       'menu.searchPlaceholder': 'Search players, events...',
       'menu.noResults': 'No results found',
@@ -212,6 +239,7 @@
       'home.communities.label': 'Community hubs',
       'home.communities.title': 'One scene, many communities.',
       'home.communities.playersSingle': '{n} players',
+      'home.communities.playersSingle.one': '{n} player',
       'home.communities.playersGrouped': '{a} {gameA} · {b} {gameB} players',
       'home.communities.and': 'and',
       'home.communities.social.whatsapp': 'WhatsApp',
@@ -304,6 +332,7 @@
       'events.emptyInit.title': 'No events yet',
       'events.emptyInit.desc': 'Import tournament data to populate this directory.',
       'events.entrants': '{n} entrants',
+      'events.entrants.one': '{n} entrant',
       'events.status.upcoming': 'UPCOMING',
       'events.status.past': 'PAST',
 
@@ -468,6 +497,7 @@
       'rankings.empty.calcError': 'Calculation Error',
       'rankings.scroll.showing': 'Showing {count} of {total} players (scroll down to load more…)',
       'rankings.scroll.showingAll': 'Showing all {total} players',
+      'rankings.scroll.showingAll.one': 'Showing {total} player',
       'rankings.overview.title': 'Rankings Overview',
       'rankings.overview.desc': 'Side-by-side player ranks and scores across the systems available for the selected game. Each metric measures a different competitive dimension and raw values are presented on their native scales.',
       'rankings.overview.player': 'PLAYER',
@@ -475,6 +505,7 @@
       'rankings.overview.empty': 'No players match the filter.',
       'rankings.overview.showing': 'Showing {count} of {total} players (scroll down to load more…)',
       'rankings.overview.showingAll': 'Showing all {total} players',
+      'rankings.overview.showingAll.one': 'Showing {total} player',
       'rankings.pr.disabled': 'Disabled',
       'rankings.pr.weightSlider': '{name} weight slider',
       'rankings.pr.weightInput': '{name} weight input',
@@ -487,6 +518,7 @@
       'rankings.status.loading': 'Calculating rankings…',
       'rankings.status.error': 'Error: {error}',
       'rankings.status.playerCount': '{n} players ranked in {system}',
+      'rankings.status.playerCount.one': '{n} player ranked in {system}',
       'rankings.status.empty': 'No ranking data available.',
 
       // Historical Rankings View
@@ -499,6 +531,7 @@
       'historical.viewRanking': 'View Ranking →',
       'historical.empty': 'No rankings published for this selection yet.',
       'historical.playersCount': '{n} players',
+      'historical.playersCount.one': '{n} player',
       'historical.yearly': 'YEARLY',
       'historical.seasonal': 'SEASONAL',
       'historical.current': 'YEARLY',
@@ -508,13 +541,16 @@
       'ranking.notFound': 'Ranking not found.',
       'ranking.back': 'Back to all rankings',
       'ranking.rankedCount': '{n} players ranked',
+      'ranking.rankedCount.one': '{n} player ranked',
       'ranking.publishedBy': 'Published by {name}',
       'ranking.createdBy': 'Created by {name}',
       'ranking.customRanking': 'Custom Ranking',
       'ranking.notableWins': 'NOTABLE WINS',
       'ranking.notableResults': 'NOTABLE RESULTS',
       'ranking.times': '{n} times',
+      'ranking.times.one': '{n} time',
       'ranking.entrants': '{n} entrants',
+      'ranking.entrants.one': '{n} entrant',
 
       // Ranking Creator
       'creator.crumb.rankings': 'Rankings',
@@ -566,6 +602,7 @@
       'creator.beforePublish': 'Before publishing',
       'creator.check.details': 'Name, game and period',
       'creator.check.players': 'Placement and tag for all {n} players',
+      'creator.check.players.one': 'Placement and tag for {n} player',
       'creator.check.pics': 'Pictures',
       'creator.status.done': 'DONE',
       'creator.status.missing': 'MISSING',
@@ -573,6 +610,7 @@
       'creator.required': 'REQUIRED',
       'creator.optional': 'OPTIONAL',
       'creator.characters': '{n} characters',
+      'creator.characters.one': '{n} character',
       'creator.unsaved': 'Unsaved changes',
       'creator.savedAt': 'Saved at {time}',
       'creator.noChanges': 'No changes yet',
@@ -585,6 +623,7 @@
       'creator.modal.empty': 'No players found matching "{query}"',
       'creator.modal.alreadyAdded': 'Already added',
       'creator.modal.events': '{n} events',
+      'creator.modal.events.one': '{n} event',
       'creator.field.playerId': 'PLAYER ID',
 
       // Admin Interface
@@ -645,6 +684,7 @@
       'player.stat.oneEvent': '1 Event',
       'player.stat.months': '{n} month{s}',
       'player.stat.years': '{n} years',
+      'player.stat.years.one': '{n} year',
       'player.stat.since': 'Since {date}',
       'player.table.event': 'EVENT',
       'player.table.date': 'DATE',
@@ -657,6 +697,7 @@
       'player.table.result': 'RESULT',
       'player.table.sets': '{n} set{s}',
       'player.table.games': '· {n} games',
+      'player.table.games.one': '· {n} game',
       'events.noEvents': 'No events available',
       'events.noBracketStandings': 'No bracket standings available for this tournament.',
       'events.noStandings': 'No standings recorded.',
@@ -672,6 +713,7 @@
       'rankings.diag.breakdown': 'Representative Breakdown & Intermediate Values',
       'rankings.diag.events': 'Contributing Tournament Events ({n})',
       'rankings.diag.trace': 'Step-by-Step Match Trace ({n} sets recorded)',
+      'rankings.diag.trace.one': 'Step-by-Step Match Trace ({n} set recorded)',
       'rankings.diag.dateEvent': 'DATE & EVENT',
       'rankings.diag.fieldStrength': 'FIELD STRENGTH',
       'rankings.diag.eventPoints': 'EVENT POINTS',
@@ -809,6 +851,27 @@
     es: {
       // Navegación global y común
       'nav.home': 'Inicio',
+      'a11y.searchHome': 'Buscar jugadores o torneos',
+      'a11y.searchPlayers': 'Buscar jugadores',
+      'a11y.searchEvents': 'Buscar torneos',
+      'a11y.filterByGame': 'Filtrar por juego',
+      'a11y.filterPlayersByGame': 'Filtrar jugadores por juego',
+      'a11y.filterEventsByGame': 'Filtrar torneos por juego',
+      'a11y.sortPlayers': 'Ordenar jugadores',
+      'a11y.playerListDisplay': 'Vista de la lista de jugadores',
+      'a11y.eventListDisplay': 'Vista de la lista de torneos',
+      'a11y.playerList': 'Lista de jugadores',
+      'a11y.upcomingEvents': 'Lista de próximos torneos',
+      'a11y.eventList': 'Lista de torneos',
+      'a11y.minEvents': 'Mínimo de eventos',
+      'a11y.gameSwitcher': 'Selector de juego',
+      'a11y.closeGuide': 'Cerrar guía',
+      'a11y.close': 'Cerrar',
+      'h2h.player1': 'Jugador 1',
+      'h2h.choosePlayer1': 'Elegí el jugador 1',
+      'h2h.period': 'Período',
+      'diag.tab.summary': 'Resumen',
+      'diag.tab.breakdown': 'Desglose de puntos',
       'nav.players': 'Jugadores',
       'nav.events': 'Torneos',
       'nav.rankings': 'Rankings',
@@ -833,6 +896,7 @@
       'characters.close': 'Cerrar',
       // Profile overview (stat tiles, game cards, results table)
       'profile.timesCount': '{n} veces',
+      'profile.timesCount.one': '{n} vez',
       'profile.noPlacement': 'Sin posición registrada',
       'profile.acrossGames.one': 'En {n} juego',
       'profile.acrossGames.other': 'En {n} juegos',
@@ -893,11 +957,13 @@
       'profile.characters': 'Personajes',
       'profile.charactersIntro': 'Cada personaje que jugó {player}, ordenado frente a los demás jugadores de ese personaje.',
       'profile.charactersCount': '{n} personajes',
+      'profile.charactersCount.one': '{n} personaje',
       'profile.mostPlayed': 'Más jugado',
       'profile.bestRank': 'Mejor puesto',
       'profile.bestRankLabel': 'Mejor ranking',
       'profile.bestRankOf': 'de {n}',
       'profile.bestRankTooltip': '{game} · Top {percent}% de {n} jugadores clasificados',
+      'profile.bestRankTooltip.one': '{game} · Top {percent}% de {n} jugador clasificado',
       'profile.shareGames': 'Proporción de partidas por personaje',
       'profile.allGames': 'Todos los juegos',
       'profile.rankOf': 'de',
@@ -929,6 +995,7 @@
       'profile.unknownOpponent': 'Desconocido',
       'profile.watchVod': 'Ver VOD',
       'profile.vodsAvailable': '{n} VODs disponibles',
+      'profile.vodsAvailable.one': '{n} VOD disponible',
       'profile.videoNumber': 'Video {n}',
       'profile.winRate': 'Victorias',
       'profile.expandCharacter': 'Expandir destacados de {character}',
@@ -939,6 +1006,7 @@
       'profile.beat': 'Venció a {opponent}',
       'profile.amateurBracket': 'Ganó un cuadro amateur',
       'profile.amateurBrackets': 'Ganó {count} cuadros amateur',
+      'profile.amateurBrackets.one': 'Ganó {count} cuadro amateur',
       'profile.notableSet': 'Partida destacada',
       'profile.notableResult': 'Resultado destacado',
       'characters.showMoreCharacters': 'Mostrar más personajes',
@@ -971,6 +1039,7 @@
       'app.errServer': 'No se pudo conectar con el servidor de alertas. Revisá tu conexión y probá de nuevo.',
       'app.blockedHelp': 'Las notificaciones están bloqueadas para este sitio. Permitilas en la configuración del navegador para activar las alertas.',
       'menu.hubPlayers': '{n} jugadores',
+      'menu.hubPlayers.one': '{n} jugador',
       'menu.search': 'Buscar',
       'menu.searchPlaceholder': 'Buscar jugadores, torneos...',
       'menu.noResults': 'Sin resultados',
@@ -1015,7 +1084,8 @@
       'home.communities.label': 'Comunidades',
       'home.communities.title': 'Una escena, muchas comunidades.',
       'home.communities.playersSingle': '{n} jugadores',
-      'home.communities.playersGrouped': '{a} de {gameA} · {b} de {gameB} jugadores',
+      'home.communities.playersSingle.one': '{n} jugador',
+      'home.communities.playersGrouped': '{a} jugadores de {gameA} · {b} de {gameB}',
       'home.communities.and': 'y',
       'home.communities.social.whatsapp': 'WhatsApp',
       'home.communities.social.discord': 'Discord',
@@ -1107,6 +1177,7 @@
       'events.emptyInit.title': 'Aún no hay torneos',
       'events.emptyInit.desc': 'Importa datos de torneos para poblar este directorio.',
       'events.entrants': '{n} participantes',
+      'events.entrants.one': '{n} participante',
       'events.status.upcoming': 'PRÓXIMO',
       'events.status.past': 'PASADO',
 
@@ -1210,7 +1281,9 @@
       'rankings.move.new': 'NUEVO',
       'rankings.move.flat': 'Sin cambios',
       'rankings.move.rankUp': 'Subió {n} puestos',
+      'rankings.move.rankUp.one': 'Subió {n} puesto',
       'rankings.move.rankDown': 'Bajó {n} puestos',
+      'rankings.move.rankDown.one': 'Bajó {n} puesto',
       'rankings.move.scoreUp': 'El puntaje aumentó en {n}',
       'rankings.move.scoreDown': 'El puntaje bajó en {n}',
       'rankings.dates': 'Fechas',
@@ -1271,6 +1344,7 @@
       'rankings.empty.calcError': 'Error de Cálculo',
       'rankings.scroll.showing': 'Mostrando {count} de {total} jugadores (desplaza hacia abajo para cargar más…)',
       'rankings.scroll.showingAll': 'Mostrando los {total} jugadores',
+      'rankings.scroll.showingAll.one': 'Mostrando {total} jugador',
       'rankings.overview.title': 'Resumen de Rankings',
       'rankings.overview.desc': 'Puestos y puntajes comparados entre los sistemas disponibles para el juego seleccionado. Cada métrica evalúa una dimensión competitiva diferente en su escala nativa.',
       'rankings.overview.player': 'JUGADOR',
@@ -1278,6 +1352,7 @@
       'rankings.overview.empty': 'Ningún jugador coincide con el filtro.',
       'rankings.overview.showing': 'Mostrando {count} de {total} jugadores (desplaza hacia abajo para cargar más…)',
       'rankings.overview.showingAll': 'Mostrando los {total} jugadores',
+      'rankings.overview.showingAll.one': 'Mostrando {total} jugador',
       'rankings.pr.disabled': 'Desactivado',
       'rankings.pr.weightSlider': 'Control deslizante de peso de {name}',
       'rankings.pr.weightInput': 'Entrada de peso de {name}',
@@ -1290,6 +1365,7 @@
       'rankings.status.loading': 'Calculando rankings…',
       'rankings.status.error': 'Error: {error}',
       'rankings.status.playerCount': '{n} jugadores clasificados en {system}',
+      'rankings.status.playerCount.one': '{n} jugador clasificado en {system}',
       'rankings.status.empty': 'No hay datos de ranking disponibles.',
 
       // Histórico
@@ -1302,6 +1378,7 @@
       'historical.viewRanking': 'Ver Ranking →',
       'historical.empty': 'Aún no se han publicado rankings para esta selección.',
       'historical.playersCount': '{n} jugadores',
+      'historical.playersCount.one': '{n} jugador',
       'historical.yearly': 'ANUAL',
       'historical.seasonal': 'TEMPORADA',
       'historical.current': 'ANUAL',
@@ -1311,13 +1388,16 @@
       'ranking.notFound': 'Ranking no encontrado.',
       'ranking.back': 'Volver a todos los rankings',
       'ranking.rankedCount': '{n} jugadores rankeados',
+      'ranking.rankedCount.one': '{n} jugador rankeado',
       'ranking.publishedBy': 'Publicado por {name}',
       'ranking.createdBy': 'Creado por {name}',
       'ranking.customRanking': 'Ranking Personalizado',
       'ranking.notableWins': 'VICTORIAS DESTACADAS',
       'ranking.notableResults': 'RESULTADOS DESTACADOS',
       'ranking.times': '{n} veces',
+      'ranking.times.one': '{n} vez',
       'ranking.entrants': '{n} participantes',
+      'ranking.entrants.one': '{n} participante',
 
       // Creador de ranking
       'creator.crumb.rankings': 'Rankings',
@@ -1369,6 +1449,7 @@
       'creator.beforePublish': 'Antes de publicar',
       'creator.check.details': 'Nombre, juego y periodo',
       'creator.check.players': 'Puesto y tag para los {n} jugadores',
+      'creator.check.players.one': 'Puesto y tag para {n} jugador',
       'creator.check.pics': 'Imágenes',
       'creator.status.done': 'LISTO',
       'creator.status.missing': 'FALTA',
@@ -1376,6 +1457,7 @@
       'creator.required': 'REQUERIDO',
       'creator.optional': 'OPCIONAL',
       'creator.characters': '{n} caracteres',
+      'creator.characters.one': '{n} carácter',
       'creator.unsaved': 'Cambios sin guardar',
       'creator.savedAt': 'Guardado a las {time}',
       'creator.noChanges': 'Sin cambios aún',
@@ -1388,6 +1470,7 @@
       'creator.modal.empty': 'No se encontraron jugadores que coincidan con "{query}"',
       'creator.modal.alreadyAdded': 'Ya agregado',
       'creator.modal.events': '{n} eventos',
+      'creator.modal.events.one': '{n} evento',
       'creator.field.playerId': 'ID DE JUGADOR',
 
       // Administración
@@ -1448,6 +1531,7 @@
       'player.stat.oneEvent': '1 Torneo',
       'player.stat.months': '{n} mes{es}',
       'player.stat.years': '{n} años',
+      'player.stat.years.one': '{n} año',
       'player.stat.since': 'Desde {date}',
       'player.table.event': 'TORNEO',
       'player.table.date': 'FECHA',
@@ -1460,6 +1544,7 @@
       'player.table.result': 'ESTADO',
       'player.table.sets': '{n} set{s}',
       'player.table.games': '· {n} juegos',
+      'player.table.games.one': '· {n} juego',
       'events.noEvents': 'No hay torneos disponibles',
       'events.noBracketStandings': 'No hay posiciones de brackets registradas para este torneo.',
       'events.noStandings': 'No hay posiciones registradas.',
@@ -1475,6 +1560,7 @@
       'rankings.diag.breakdown': 'Desglose Representativo y Valores Intermedios',
       'rankings.diag.events': 'Torneos Contribuyentes ({n})',
       'rankings.diag.trace': 'Traza Paso a Paso de Partidas ({n} sets registrados)',
+      'rankings.diag.trace.one': 'Traza Paso a Paso de Partidas ({n} set registrado)',
       'rankings.diag.dateEvent': 'FECHA Y TORNEO',
       'rankings.diag.fieldStrength': 'FUERZA DE CAMPO',
       'rankings.diag.eventPoints': 'PUNTOS DE EVENTO',
@@ -1625,10 +1711,86 @@
 
   const listeners = [];
 
+  // Plural form ('one' or 'other') of a count in the current language.
+  // Accepts numbers or plain integer strings ("1"); anything else counts as 'other'.
+  function pluralForm(n, lang = currentLang) {
+    const text = String(n ?? '').trim();
+    const num = typeof n === 'number' ? n : (/^-?\d+$/.test(text) ? Number(text) : NaN);
+    if (!Number.isFinite(num)) return 'other';
+    try {
+      return new Intl.PluralRules(lang === 'es' ? 'es' : 'en').select(num) === 'one' ? 'one' : 'other';
+    } catch (e) {
+      return Math.abs(num) === 1 ? 'one' : 'other';
+    }
+  }
+
+  // Pick the word for a count: plural(n, 'set', 'sets', 'set', 'sets') -> "set" or "sets".
+  // Spanish forms default to the English ones when left out.
+  function pluralWord(n, enOne, enOther, esOne = enOne, esOther = enOther) {
+    const one = pluralForm(n) === 'one';
+    return currentLang === 'es' ? (one ? esOne : esOther) : (one ? enOne : enOther);
+  }
+
+  // Count plus word: countText(3, 'set', 'sets', 'set', 'sets') -> "3 sets". Numbers are localized.
+  function countText(n, enOne, enOther, esOne, esOther) {
+    const shown = typeof n === 'number' ? formatNumber(n) : n;
+    return `${shown} ${pluralWord(n, enOne, enOther, esOne, esOther)}`;
+  }
+
+  // Ordinal place: 1st / 2nd / 3rd in English, 1.º / 2.º in Spanish.
+  function ordinal(n) {
+    const num = Number(n);
+    if (!Number.isFinite(num) || num < 1) return '—';
+    if (currentLang === 'es') return `${num}.º`;
+    const mod100 = num % 100;
+    if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
+    return num + ({ 1: 'st', 2: 'nd', 3: 'rd' }[num % 10] || 'th');
+  }
+
+  // Bracket round labels from start.gg/parry.gg ("Winners Semi-Final", "Losers Round 3", "Round -2"), in the current language.
+  const ROUND_STAGES = [
+    [/^grand\s+finals?\s+reset$/i, 'Grand Final Reset', 'Reset de la Gran Final'],
+    [/^grand\s+finals?$/i, 'Grand Final', 'Gran Final'],
+    [/^(winners|losers)\s+finals?$/i, '{side} Final', 'Final de {side}'],
+    [/^(winners|losers)\s+semi-?\s?finals?$/i, '{side} Semi-Final', 'Semifinal de {side}'],
+    [/^(winners|losers)\s+quarter-?\s?finals?$/i, '{side} Quarter-Final', 'Cuartos de final de {side}'],
+    [/^(winners|losers)\s+round\s+(\d+)$/i, '{side} Round {n}', 'Ronda {n} de {side}'],
+    [/^pools?$/i, 'Pools', 'Pools'],
+    [/^bracket$/i, 'Bracket', 'Bracket']
+  ];
+  function roundName(value) {
+    const text = String(value || '').trim();
+    const es = currentLang === 'es';
+    const numbered = text.match(/^Round\s+(-?\d+)$/i);
+    if (numbered) {
+      const n = Number(numbered[1]);
+      if (n < 0) return es ? `Ronda ${-n} de perdedores` : `Losers Round ${-n}`;
+      return es ? `Ronda ${n}` : `Round ${n}`;
+    }
+    for (const [pattern, en, esText] of ROUND_STAGES) {
+      const match = text.match(pattern);
+      if (!match) continue;
+      const losers = /^losers$/i.test(match[1] || '');
+      const side = match[1] ? (es ? (losers ? 'perdedores' : 'ganadores') : (losers ? 'Losers' : 'Winners')) : '';
+      return (es ? esText : en).replace('{side}', side).replace('{n}', match[2] || '');
+    }
+    return text;
+  }
+
+  function lookup(key) {
+    return (translations[currentLang] && translations[currentLang][key]) ||
+           (translations.en && translations.en[key]);
+  }
+
+  // t(key, params) also handles plurals: when params carry a count (n, count or total, in that order)
+  // and a "key.one" string exists, a count of 1 uses it instead of "key".
   function t(key, params = {}) {
-    let str = (translations[currentLang] && translations[currentLang][key]) ||
-              (translations.en && translations.en[key]) ||
-              key;
+    let str;
+    if (params && typeof params === 'object') {
+      const countKey = ['n', 'count', 'total'].find(k => params[k] !== undefined && params[k] !== null);
+      if (countKey && pluralForm(params[countKey]) === 'one') str = lookup(`${key}.one`);
+    }
+    str = str || lookup(key) || lookup(`${key}.other`) || key;
     if (params && typeof params === 'object') {
       Object.keys(params).forEach(k => {
         str = str.replace(new RegExp(`\\{${k}\\}`, 'g'), params[k]);
@@ -1831,6 +1993,11 @@
     locale,
     formatDate,
     formatNumber,
-    formatPoints
+    formatPoints,
+    pluralForm,
+    plural: pluralWord,
+    countText,
+    ordinal,
+    roundName
   };
 })();

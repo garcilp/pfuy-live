@@ -135,7 +135,7 @@ function renderCard(event, isUpcoming = false, selectedGame = '') {
   const isEs = window.i18n?.getLang?.() === 'es';
   const total = event.totalEntrants;
   const entrantsLabel = !isUpcoming && total
-    ? (isEs ? `${total} participante${total === 1 ? '' : 's'}` : `${total} entrant${total === 1 ? '' : 's'}`)
+    ? window.i18n.countText(total, 'entrant', 'entrants', 'participante', 'participantes')
     : '';
   const gameDate = [event.games.map(game => game.name).join(' · '), window.i18n?.formatDate ? window.i18n.formatDate(event.date) : event.date, entrantsLabel].filter(Boolean).join(' · ');
   const onlineBadge = isUpcoming && event.online ? '<span class="online-badge"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M1 8.8a17 17 0 0 1 22 0M4.5 12.4a12 12 0 0 1 15 0M8.5 16a6.5 6.5 0 0 1 7 0M12 19h.01"/></svg><span>Online</span></span>' : '';
@@ -230,9 +230,7 @@ function render() {
 
   const totalShown = upcoming.length + past.length;
   const isEs = (window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
-  status.textContent = isEs
-    ? `${totalShown} torneo${totalShown === 1 ? '' : 's'}`
-    : `${totalShown} tournament${totalShown === 1 ? '' : 's'}`;
+  status.textContent = window.i18n.countText(totalShown, 'tournament', 'tournaments', 'torneo', 'torneos');
 
   if (upcomingSection && upcomingList) {
     if (upcoming.length) {
@@ -246,7 +244,7 @@ function render() {
 
   if (past.length) {
     // Past events are grouped under a heading per year (they are already sorted newest first).
-    const countLabel = n => isEs ? `${n} torneo${n === 1 ? '' : 's'}` : `${n} tournament${n === 1 ? '' : 's'}`;
+    const countLabel = n => window.i18n.countText(n, 'tournament', 'tournaments', 'torneo', 'torneos');
     const byYear = new Map();
     past.forEach(event => {
       const year = (event.date || '').slice(0, 4) || '—';

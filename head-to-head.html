@@ -39,12 +39,12 @@
 <main class="h2h-page page-single">
   <div class="h2h-heading"><div><div class="eyebrow mono" data-i18n="h2h.eyebrow">PLAYER DATA / HEAD-TO-HEAD</div><h1 id="h2h-title">Compare players</h1></div><button id="h2h-export" class="ui-btn h2h-export-btn" type="button" data-i18n="h2h.export" disabled>Export as PNG</button></div>
   <section class="h2h-controls glass" aria-label="Comparison controls">
-    <label id="player-one-wrap" hidden><span>Player 1</span><select id="player-one" class="game-filter glass" aria-label="Player 1"><option value="">Choose player 1</option></select></label>
-    <label><span data-i18n="h2h.player2">Opponent</span><select id="player-two" class="game-filter glass" aria-label="Opponent"><option value="" data-i18n="h2h.choosePlayer">Choose opponent</option></select></label>
-    <label><span data-i18n="h2h.game">Game</span><select id="h2h-game" class="game-filter glass" aria-label="Game" title="Game" disabled><option value="" data-i18n="h2h.chooseOpponentFirst">Choose opponent first</option></select></label>
+    <label id="player-one-wrap" hidden><span data-i18n="h2h.player1">Player 1</span><select id="player-one" class="game-filter glass" aria-label="Player 1" data-i18n-aria="h2h.player1"><option value="" data-i18n="h2h.choosePlayer1">Choose player 1</option></select></label>
+    <label><span data-i18n="h2h.player2">Opponent</span><select id="player-two" class="game-filter glass" aria-label="Opponent" data-i18n-aria="h2h.player2"><option value="" data-i18n="h2h.choosePlayer">Choose opponent</option></select></label>
+    <label><span data-i18n="h2h.game">Game</span><select id="h2h-game" class="game-filter glass" aria-label="Game" title="Game" data-i18n-aria="h2h.game" data-i18n-title="h2h.game" disabled><option value="" data-i18n="h2h.chooseOpponentFirst">Choose opponent first</option></select></label>
   </section>
-  <section id="cmp-periodbar" class="cmp-periodbar" aria-label="Period" hidden></section>
-  <div hidden><label class="cmp-phase"><span data-i18n="h2h.phase">Phase</span><select id="h2h-phase" class="game-filter glass" aria-label="Phase" title="Phase"><option value="all" data-i18n="h2h.filter.allPhases">All phases</option><option value="pools" data-i18n="h2h.filter.pools">Pools</option><option value="bracket" data-i18n="h2h.filter.bracket">Bracket</option><option value="top8" data-i18n="h2h.filter.top8">Top 8</option><option value="top3" data-i18n="h2h.filter.top3">Top 3</option></select></label></div>
+  <section id="cmp-periodbar" class="cmp-periodbar" aria-label="Period" data-i18n-aria="h2h.period" hidden></section>
+  <div hidden><label class="cmp-phase"><span data-i18n="h2h.phase">Phase</span><select id="h2h-phase" class="game-filter glass" aria-label="Phase" title="Phase" data-i18n-aria="h2h.phase" data-i18n-title="h2h.phase"><option value="all" data-i18n="h2h.filter.allPhases">All phases</option><option value="pools" data-i18n="h2h.filter.pools">Pools</option><option value="bracket" data-i18n="h2h.filter.bracket">Bracket</option><option value="top8" data-i18n="h2h.filter.top8">Top 8</option><option value="top3" data-i18n="h2h.filter.top3">Top 3</option></select></label></div>
   <div id="h2h-status" class="h2h-status mono muted" role="status" aria-live="polite"></div>
   <div id="h2h-content" hidden></div>
 </main>

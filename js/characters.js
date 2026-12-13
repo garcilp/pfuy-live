@@ -290,7 +290,7 @@ function rows(players, character, combined, acrossGames, mobile=false, limit=Inf
   if (record && Number(record[1])>0) {
    const [wins, total] = record;
    const rate = winRateValue(record);
-   const detail = tr(`${wins} wins in ${total} recorded games`, `${wins} victorias en ${total} partidas registradas`);
+   const detail = tr(`${wins} ${pluralWord(wins,'win','wins')} in ${total} recorded ${pluralWord(total,'game','games')}`, `${wins} ${pluralWord(wins,'','','victoria','victorias')} en ${total} ${pluralWord(total,'','','partida registrada','partidas registradas')}`);
    const small=total<MIN_GAMES_FOR_WINRATE;
    rateCell = `<span class="character-rate${small?' is-small-sample':''}" ${small?`title="${tx('smallSample','Small sample','Muestra pequeña')}: ${detail}"`:''}><span class="rate-value">${rate.toFixed(1)}%</span>${small?`<small class="small-sample-label">${tx('smallSample','Small sample','Muestra pequeña')}</small>`:''}<span class="rate-track" aria-hidden="true"><span style="width:${rate}%"></span></span></span>`;
   }
@@ -338,7 +338,7 @@ function detailView(game,char){
  const headers=[['rank',tr('Rank','Puesto'),'score'],['player',tr('Player','Jugador'),'player'],['score',tr('Score','Puntaje'),'score'],['games',tr('Games','Partidas'),'games'],['rate',tr('Win rate','% de victorias'),'rate'],['date',tr('Last played','Última partida'),'date']];
  const th=headers.map(([key,label,sort])=>{
   const active=sortKey===sort&&key!=='rank';
-  return `<th scope="col" data-sort-header="${key}" aria-sort="${active?(sortDirection===-1?'descending':'ascending'):'none'}"><button type="button" class="sort-heading${active?' is-active':''}" data-sort="${sort}">${label}${active?` <span aria-hidden="true">${sortDirection===-1?'↓':'↑'}</span>`:''}</button>${key==='score'?`<button class="score-help" type="button" aria-label="How score works" title="${info}">i</button>`:''}</th>${key==='rank'?`<th scope="col">${tr('Character','Personaje')}</th>`:''}`;
+  return `<th scope="col" data-sort-header="${key}" aria-sort="${active?(sortDirection===-1?'descending':'ascending'):'none'}"><button type="button" class="sort-heading${active?' is-active':''}" data-sort="${sort}">${label}${active?` <span aria-hidden="true">${sortDirection===-1?'↓':'↑'}</span>`:''}</button>${key==='score'?`<button class="score-help" type="button" aria-label="${tr('How score works','Cómo se calcula el puntaje')}" title="${info}">i</button>`:''}</th>${key==='rank'?`<th scope="col">${tr('Character','Personaje')}</th>`:''}`;
  }).join('')+`<th class="character-expand-heading" aria-label="${tr('Expand player highlights','Expandir destacados del jugador')}"></th>`;
  const mobileSort=`<label class="mobile-sort-label">${tx('sortBy','Sort by','Ordenar por')}<select id="mobile-sort"><option value="score">${tr('Score','Puntaje')}</option><option value="games">${tr('Games','Partidas')}</option><option value="rate">${tr('Win rate','% de victorias')}</option><option value="date">${tr('Last played','Última partida')}</option></select></label>`;
  const boardIntro=tx('winRateHelp','Win rate counts only games with a recorded pick and winner.','El porcentaje de victorias cuenta solo partidas con personaje y ganador registrados.');
@@ -437,7 +437,8 @@ function overview() {
  return `<section class="panel overview-panel"><p>${tx('pickIntro','Pick a character to see who plays it in tournaments, with scores and games played.','Elegí un personaje para ver quién lo usa en torneos, con puntajes y partidas jugadas.')}</p><h2>${tx('mostPlayed','Most played characters','Personajes más jugados')}</h2><ol class="most-played-list">${totals.map(item=>`<li><a href="#${item.key}/${item.game}"><strong>${nameOf(item.key)}</strong><span class="most-played-track"><i style="width:${Math.max(3,100*item.total/max)}%"></i></span><small>${item.total.toLocaleString()} ${tr('games','partidas')}</small></a></li>`).join('')}</ol></section>`;
 }
 const number = n => Number(n||0).toLocaleString('en-US');
-const plural = (n,enOne,enMany,esOne,esMany) => `${number(n)} ${window.i18n?.getLang()==='es'?(n===1?esOne:esMany):(n===1?enOne:enMany)}`;
+const pluralWord = (n,enOne,enMany,esOne,esMany) => window.i18n?.plural?window.i18n.plural(n,enOne,enMany,esOne,esMany):(window.i18n?.getLang()==='es'?(Number(n)===1?esOne:esMany):(Number(n)===1?enOne:enMany));
+const plural = (n,enOne,enMany,esOne,esMany) => `${number(n)} ${pluralWord(n,enOne,enMany,esOne,esMany)}`;
 const distinctPlayers = characterPlayerCount;
 function montevideoDayIndex(){
  const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Montevideo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());

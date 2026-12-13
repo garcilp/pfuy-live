@@ -201,7 +201,7 @@ async function render(r) {
   const mains = p => p.mains && p.mains.length ? `<div class="stocks">${p.mains.map(m => stock(r.game, m)).join('')}</div>` : '';
   const real = p => p.realName ? `<div class="muted" style="font-size:15px">${esc(p.realName)}</div>` : '';
   const win = w => `<div>${esc(w.opponent)} <span class="muted">· ${w.times > 1 ? (isEs ? w.times + ' veces' : w.times + ' times') : esc(w.tournament || '')}</span></div>`;
-  const res = x => `<div>${ord(x.placement)} · ${esc(x.event)} ${x.entrants ? '· ' + x.entrants + ' ' + (isEs ? 'participantes' : 'entrants') : ''}</div>`;
+  const res = x => `<div>${ord(x.placement)} · ${esc(x.event)} ${x.entrants ? '· ' + window.i18n.countText(x.entrants, 'entrant', 'entrants', 'participante', 'participantes') : ''}</div>`;
   const list = (label, items, fn) => items && items.length ? `<div class="list"><h3>${label}</h3>${items.map(fn).join('')}</div>` : '';
 
   const playerLink = (tag, pid, cls = '') => pid

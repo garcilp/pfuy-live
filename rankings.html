@@ -120,7 +120,7 @@
         </div>
       </label>
 
-      <div id="rank-min-events-control" class="ranking-control-group explorer-filter-control" aria-label="Minimum events"></div>
+      <div id="rank-min-events-control" class="ranking-control-group explorer-filter-control" aria-label="Minimum events" data-i18n-aria="a11y.minEvents"></div>
 
     </div>
   </section>
@@ -136,13 +136,13 @@
 <!-- Diagnostic / Player Detail Modal -->
 <dialog id="diagnostic-modal" class="diagnostic-modal" role="dialog" aria-modal="true" aria-labelledby="diag-player-tag">
   <div class="diag-drag-handle" aria-hidden="true"></div>
-  <button id="modal-close-btn" class="diag-close-btn" aria-label="Close">✕</button>
+  <button id="modal-close-btn" class="diag-close-btn" aria-label="Close" data-i18n-aria="a11y.close">✕</button>
   <div id="diag-header" class="diag-header">
     <!-- Populated dynamically: player head, chips, rank & score badges, decided sentence -->
   </div>
   <div id="diag-tabs" class="diag-tabs-bar" role="tablist" aria-label="Diagnostic views">
-    <button id="diag-tab-overview" class="diag-tab active" role="tab" aria-selected="true" aria-controls="diag-panel-overview" tabindex="0">Summary</button>
-    <button id="diag-tab-summary" class="diag-tab" role="tab" aria-selected="false" aria-controls="diag-panel-summary" tabindex="-1">Point breakdown</button>
+    <button id="diag-tab-overview" class="diag-tab active" role="tab" aria-selected="true" aria-controls="diag-panel-overview" tabindex="0" data-i18n="diag.tab.summary">Summary</button>
+    <button id="diag-tab-summary" class="diag-tab" role="tab" aria-selected="false" aria-controls="diag-panel-summary" tabindex="-1" data-i18n="diag.tab.breakdown">Point breakdown</button>
     <button id="diag-tab-sets" class="diag-tab" role="tab" aria-selected="false" aria-controls="diag-panel-sets" tabindex="-1">Sets</button>
     <button id="diag-tab-method" class="diag-tab" role="tab" aria-selected="false" aria-controls="diag-panel-method" tabindex="-1">Method</button>
   </div>
@@ -152,7 +152,7 @@
 </dialog>
 
 <dialog id="ranking-guide-dialog" class="ranking-guide-dialog glass" role="dialog" aria-modal="true" aria-labelledby="ranking-guide-title">
-  <button type="button" class="ranking-guide-close" aria-label="Close guide">×</button>
+  <button type="button" class="ranking-guide-close" aria-label="Close guide" data-i18n-aria="a11y.closeGuide">×</button>
   <button type="button" class="ranking-guide-language" aria-label="Switch guide language">ES</button>
   <div class="ranking-guide-layout">
     <nav class="ranking-guide-nav" aria-label="Guide sections"></nav>

@@ -660,7 +660,7 @@ async function renderHistoricalRankings() {
         <option value="all">${isEs ? 'Todos los juegos' : 'All games'}</option>
         ${games.map(game => `<option value="${esc(game.id)}"${selectedGame === game ? ' selected' : ''}>${esc(game.name)}</option>`).join('')}
       </select>
-      <nav id="switch" class="switch glass pill" aria-label="Game Switcher">
+      <nav id="switch" class="switch glass pill" aria-label="${esc(tr('a11y.gameSwitcher'))}">
         ${gameSwitches}
       </nav>
     </section>
@@ -1575,7 +1575,7 @@ function renderCustomPowerRankings() {
 
       ${totalFiltered > 0 ? `
         <div id="scroll-sentinel" class="infinite-scroll-sentinel mono muted">
-          ${visibleCount < totalFiltered ? ((window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es') ? `Mostrando ${visibleList.length} de ${totalFiltered} jugadores (desplaza hacia abajo para cargar más…)` : `Showing ${visibleList.length} of ${totalFiltered} players (scroll down to load more…)`) : ((window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es') ? `Mostrando los ${totalFiltered} jugadores` : `Showing all ${totalFiltered} players`)}
+          ${visibleCount < totalFiltered ? ((window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es') ? `Mostrando ${visibleList.length} de ${totalFiltered} jugadores (desplaza hacia abajo para cargar más…)` : `Showing ${visibleList.length} of ${totalFiltered} players (scroll down to load more…)`) : tr('rankings.overview.showingAll', { total: totalFiltered })}
         </div>
       ` : ''}
     </div>
@@ -2064,7 +2064,7 @@ function getAllTimeAchievementSummary(sets, events) {
     const highlightName = highlight?.name ? `, including ${esc(highlight.name)}` : '';
 
     if (titles.length > 1) {
-      const otherPodiums = nonTitlePodiums ? ` and ${nonTitlePodiums} other podium finishes` : '';
+      const otherPodiums = nonTitlePodiums ? ` and ${nonTitlePodiums} other podium ${nonTitlePodiums === 1 ? 'finish' : 'finishes'}` : '';
       return `${titles.length} event titles${otherPodiums} across ${eventCount} recorded events${highlightName}`;
     }
     if (titles.length === 1) {
@@ -2074,7 +2074,8 @@ function getAllTimeAchievementSummary(sets, events) {
     if (podiums.length > 1) {
       const best = Math.min(...placements.map(event => Number(event.placement)));
       const bestLabel = ({ 2: 'runner-up', 3: 'third-place' })[best] || `#${best}`;
-      return `${podiums.length} podium finishes, including ${podiums.filter(event => Number(event.placement) === best).length} ${bestLabel} finishes`;
+      const bestCount = podiums.filter(event => Number(event.placement) === best).length;
+      return `${podiums.length} podium finishes, including ${bestCount} ${bestLabel} ${bestCount === 1 ? 'finish' : 'finishes'}`;
     }
     const best = Math.min(...placements.map(event => Number(event.placement)));
     const bestEvent = placements.find(event => Number(event.placement) === best);
@@ -3176,7 +3177,7 @@ function renderDiagSummaryTab() {
   // 5. Footnote
   const footnoteHtml = `
     <div class="diag-footnote">
-      ${diagCopy(`Based on ${setsPlayedCount} sets across ${eventsCount} events`, `Basado en ${setsPlayedCount} partidas de ${eventsCount} torneos`)}
+      ${diagCopy(`Based on ${setsPlayedCount} ${window.i18n.plural(setsPlayedCount, 'set', 'sets')} across ${eventsCount} ${window.i18n.plural(eventsCount, 'event', 'events')}`, `Basado en ${setsPlayedCount} ${window.i18n.plural(setsPlayedCount, '', '', 'partida', 'partidas')} de ${eventsCount} ${window.i18n.plural(eventsCount, '', '', 'torneo', 'torneos')}`)}
     </div>
   `;
 
@@ -3584,7 +3585,7 @@ function renderDiagSetsTab() {
     ${showMoreBtnHtml}
 
     <div class="diag-footnote">
-      ${diagCopy(`Based on ${allSets.length} sets across ${diagState.allEvents.length} events`, `Basado en ${allSets.length} partidas de ${diagState.allEvents.length} torneos`)}
+      ${diagCopy(`Based on ${allSets.length} ${window.i18n.plural(allSets.length, 'set', 'sets')} across ${diagState.allEvents.length} ${window.i18n.plural(diagState.allEvents.length, 'event', 'events')}`, `Basado en ${allSets.length} ${window.i18n.plural(allSets.length, '', '', 'partida', 'partidas')} de ${diagState.allEvents.length} ${window.i18n.plural(diagState.allEvents.length, '', '', 'torneo', 'torneos')}`)}
     </div>
   `;
 }

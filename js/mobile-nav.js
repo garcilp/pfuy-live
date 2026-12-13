@@ -406,7 +406,7 @@
       const hubStats = new Map();
       const renderHubCounts = () => hubs.forEach(hub => {
         const countEl = document.querySelector(`[data-hub-count="${hub.slug}"]`);
-        if (countEl) countEl.textContent = t('menu.hubPlayers', '{n} players').replace('{n}', window.i18n?.formatNumber ? window.i18n.formatNumber(playersByGame[hub.slug] || 0) : (playersByGame[hub.slug] || 0));
+        if (countEl) countEl.textContent = window.i18n.countText(playersByGame[hub.slug] || 0, 'player', 'players', 'jugador', 'jugadores');
       });
       renderHubCounts();
       window.i18n?.onChange?.(renderHubCounts);

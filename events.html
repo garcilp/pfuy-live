@@ -56,19 +56,19 @@
   <section class="directory-head">
     <div><div class="eyebrow mono" data-i18n="events.eyebrow">START.GG TOURNAMENT DATA</div><h1 data-i18n="events.title">Events</h1><p class="muted" data-i18n="events.desc">Browse tournaments across the games we follow.</p></div>
     <div class="directory-controls">
-      <label class="search glass"><span aria-hidden="true">⌕</span><input id="event-search" type="search" placeholder="Search tournaments or events" data-i18n-placeholder="events.search.placeholder" autocomplete="off" aria-label="Search events"></label>
+      <label class="search glass"><span aria-hidden="true">⌕</span><input id="event-search" type="search" placeholder="Search tournaments or events" data-i18n-placeholder="events.search.placeholder" autocomplete="off" data-i18n-aria="a11y.searchEvents" aria-label="Search events"></label>
       <div class="directory-filter-row">
-        <label class="game-filter-wrap"><span class="sr-only">Filter by game</span><select id="game-filter" class="game-filter glass" aria-label="Filter events by game"><option value="" data-i18n="events.filter.allGames">All games</option></select></label>
-        <label class="game-filter-wrap"><span class="sr-only">Event list display</span><select id="event-view" class="game-filter glass" aria-label="Event list display"><option value="condensed" selected data-i18n="players.view.condensed">Condensed list</option><option value="cards" data-i18n="players.view.cards">Cards</option></select></label>
+        <label class="game-filter-wrap"><span class="sr-only" data-i18n="a11y.filterByGame">Filter by game</span><select id="game-filter" class="game-filter glass" aria-label="Filter events by game" data-i18n-aria="a11y.filterEventsByGame"><option value="" data-i18n="events.filter.allGames">All games</option></select></label>
+        <label class="game-filter-wrap"><span class="sr-only" data-i18n="a11y.eventListDisplay">Event list display</span><select id="event-view" class="game-filter glass" aria-label="Event list display" data-i18n-aria="a11y.eventListDisplay"><option value="condensed" selected data-i18n="players.view.condensed">Condensed list</option><option value="cards" data-i18n="players.view.cards">Cards</option></select></label>
       </div>
     </div>
   </section>
   <p id="directory-status" class="directory-status mono muted" aria-live="polite" data-i18n="events.loading">Loading events…</p>
   <section id="upcoming-events-section" class="panel glass upcoming-panel" style="display:none;">
     <h2 data-i18n="home.upcoming.title">Upcoming events</h2>
-    <div id="upcoming-event-list" class="event-list" aria-label="Upcoming events list"></div>
+    <div id="upcoming-event-list" class="event-list" aria-label="Upcoming events list" data-i18n-aria="a11y.upcomingEvents"></div>
   </section>
-  <section id="event-list" class="event-list" aria-label="Event list"></section>
+  <section id="event-list" class="event-list" aria-label="Event list" data-i18n-aria="a11y.eventList"></section>
 </main>
 <footer class="site-footer" data-site-footer><p class="site-footer__data" data-i18n="footer.source">Data from start.gg, parry.gg &amp; challonge</p></footer>
 <script src="js/events.js"></script>

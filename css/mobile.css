@@ -1433,6 +1433,7 @@
   .rivalry-meta { display: flex !important; grid-column: 1 / -1; grid-row: 3; align-self: center; justify-self: stretch; justify-content: flex-end; gap: 3px; color: var(--muted); font-size: 11px; white-space: nowrap; }
   .rivalry-last-met { font: var(--fs-xs) 'Space Grotesk',sans-serif !important; }
   .rivalry-last-met::before { content: 'Last met '; }
+  html[lang="es"] .rivalry-last-met::before { content: 'Último cruce '; }
   .rivalry-set-count { display: none !important; }
   .rivalry-compare { display: none !important; }
   .rivalry-mobile-link { position: absolute; inset: 0; z-index: 1; display: block; }

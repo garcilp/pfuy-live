@@ -1,7 +1,7 @@
 const $ = selector => document.querySelector(selector);
 const esc = value => String(value ?? '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
 const fmt = dateStr => dateStr ? new Date(`${dateStr}T00:00:00`).toLocaleDateString(lang() ? 'es-UY' : 'en-US', { year: 'numeric', month: 'long', day: 'numeric' }) : '';
-const ord = n => { const x = Number(n); return x + ((x % 100 >= 11 && x % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[x % 10] || 'th')); };
+const ord = n => { const x = Number(n); if (window.i18n?.ordinal) return window.i18n.ordinal(x); return x + ((x % 100 >= 11 && x % 100 <= 13) ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[x % 10] || 'th')); };
 const slug = new URLSearchParams(location.search).get('tournament');
 const selectedEventKey = new URLSearchParams(location.search).get('event');
 const main = $('#main');
@@ -201,7 +201,7 @@ function renderBracket(sub) {
   const rows = topRows.map(row).join('') + (restRows.length
     ? `<details class="standings-more"><summary class="ui-btn ui-btn--ghost ui-btn--sm">${esc(showAll)}</summary>${restRows.map(row).join('')}</details>`
     : '');
-  const entrantsLabel = lang() ? `${sub.entrants} participante${sub.entrants === 1 ? '' : 's'}` : `${sub.entrants} entrant${sub.entrants === 1 ? '' : 's'}`;
+  const entrantsLabel = window.i18n.countText(sub.entrants, 'entrant', 'entrants', 'participante', 'participantes');
   return `<section class="panel glass bracket-card"><header class="bracket-card-head"><div><h2>${esc(bracketTitle(sub))}</h2></div><span class="mono muted event-entrant-count">${esc(entrantsLabel)}</span></header>${podiumHtml}<div class="standings-list">${rows || (!podium.length ? emptyStandings(sub) : '')}</div></section>`;
 }
 

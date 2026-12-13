@@ -45,7 +45,7 @@
   }
   const isEs = () => window.i18n?.getLang?.() === 'es';
   const text = (en, es) => isEs() ? es : en;
-  const setWord = count => Number(count) === 1 ? 'set' : 'sets';
+  const setWord = count => window.i18n.plural(count, 'set', 'sets');
   const canonical = id => {
     let currentId = String(id || '');
     const seen = new Set();
@@ -68,7 +68,7 @@
     history.replaceState(null, '', `${location.pathname}${next.size ? `?${next}` : ''}`);
   };
   const setStatus = message => { status.textContent = message; };
-  const ord = n => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')}`;
+  const ord = n => (window.i18n?.ordinal ? window.i18n.ordinal(n) : `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ({ 1: 'st', 2: 'nd', 3: 'rd' }[n % 10] || 'th')}`);
   const scorePair = (score, outcome = 'win') => {
     const match = String(score || '').match(/^\s*(\d+)\s*[-–—:]\s*(\d+)\s*$/);
     if (match) return [Number(match[1]), Number(match[2])];
@@ -475,7 +475,7 @@
       const place = index === 0 ? 1 : Math.ceil(1 + index * (maxPlace - 1) / (Math.min(maxPlace, 5) - 1));
       return `<line class="grid" x1="${left}" x2="${width - right}" y1="${y(place)}" y2="${y(place)}"/><text x="0" y="${y(place) + 3}">${ord(place)}</text>`;
     }).join('');
-    return `<div class="h2h-section-title"><span></span><div class="h2h-legend"><span>${esc(p1.player.tag)}</span><span class="p2">${esc(p2.player.tag)}</span></div></div><svg class="h2h-placement-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="Shared tournament placements">${lines}<polyline class="p1line" points="${polyline('p1')}"/><polyline class="p2line" points="${polyline('p2')}"/>${points}<text x="${left}" y="${height - 7}">${esc(events[0].p1?.date || events[0].p2?.date || '')}</text><text x="${width - right - 40}" y="${height - 7}">${esc(events[events.length - 1].p1?.date || events[events.length - 1].p2?.date || '')}</text></svg><div class="h2h-chart-tooltip" hidden></div>`;
+    return `<div class="h2h-section-title"><span></span><div class="h2h-legend"><span>${esc(p1.player.tag)}</span><span class="p2">${esc(p2.player.tag)}</span></div></div><svg class="h2h-placement-chart" viewBox="0 0 ${width} ${height}" role="img" aria-label="${esc(text('Shared tournament placements', 'Posiciones en torneos compartidos'))}">${lines}<polyline class="p1line" points="${polyline('p1')}"/><polyline class="p2line" points="${polyline('p2')}"/>${points}<text x="${left}" y="${height - 7}">${esc(events[0].p1?.date || events[0].p2?.date || '')}</text><text x="${width - right - 40}" y="${height - 7}">${esc(events[events.length - 1].p1?.date || events[events.length - 1].p2?.date || '')}</text></svg><div class="h2h-chart-tooltip" hidden></div>`;
   }
 
   function meetingsHtml(sets, p1) {
@@ -497,7 +497,7 @@
         || (normalize(set.round) === 'grand final reset' ? grandFinalVods.get(set.eventKey) : null);
       const round = normalize(set.round);
       const phase = normalize(set.phase);
-      const roundLabel = phase.includes('pool') || round.includes('pool') ? 'Pools' : set.round || '—';
+      const roundLabel = phase.includes('pool') || round.includes('pool') ? 'Pools' : (set.round ? window.i18n.roundName(set.round) : '—');
       const isAmateurBracket = /\b(amateur bracket|categoria b|bracket b|singles b)\b/.test(phase);
       const bracketLabel = text('Amateur Bracket', 'Categoria B');
       return `<tr class="${p1Won ? 'winner1' : 'winner2'}"><td><div class="mono muted">${esc(formatDate(set.date))}</div><strong>${esc((set.event || '').split(' · ')[0])}</strong></td><td class="h2h-game-name">${esc(setGameName(set, p1))}</td><td class="h2h-round">${isAmateurBracket ? `<span class="h2h-bracket-label">${bracketLabel}</span>` : ''}${esc(roundLabel)}</td><td><div class="h2h-game-picks">${gameHtml}</div></td><td class="h2h-vod">${vod ? `<a href="${esc(vod)}" target="_blank" rel="noopener" aria-label="${text('Watch set VOD', 'Ver VOD de la serie')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>` : '—'}</td></tr>`;
@@ -631,8 +631,7 @@
     if (sets.length) {
       const events = placements(p1, p2, gameId, sets);
       const rankingPanel = rankingHistoryHtml(rankings, p1, p2, false);
-      const setCountLabel = sets.length === 1 ? 'set registrado · perfiles combinados' : 'sets registrados · perfiles combinados';
-      h2hBody = `<div class="h2h-section-title"><h2>${text('Rivalry at a glance', 'La rivalidad en resumen')}</h2><small>${sets.length} ${text('tracked tournament sets · merged player profiles', setCountLabel)}</small></div><div class="h2h-panels"><section class="h2h-panel h2h-stats-panel glass${pairs.length ? '' : ' h2h-stats-wide'}"><h3>${text('Matchup stats', 'Estadísticas del enfrentamiento')}</h3><div class="h2h-sub">${text('Only sets played against each other', 'Solo sets disputados entre ambos')} · ${sets.length} ${setWord(sets.length)}</div>${statTable(stats, p1, p2)}</section>${pairs.length ? `<section class="h2h-panel h2h-character-panel glass"><h3>${text('Character matchups', 'Enfrentamientos de personajes')}</h3><div class="h2h-sub">${text('Win rates by individual game', 'Porcentaje de victorias por juego')}</div>${matchupHtml(pairs, primaryGameId)}</section>` : ''}<section class="h2h-panel h2h-chart-panel glass${rankingPanel ? '' : ' h2h-chart-wide'}"><div class="h2h-section-title" style="margin:0"><h3>${text('Shared tournament placements', 'Posiciones en torneos compartidos')}</h3></div><div class="h2h-sub">${text('Compare their final placements at tournaments they both entered.', 'Compara sus posiciones finales en los torneos a los que ambos asistieron.')}</div>${placementsHtml(events, p1, p2)}</section>${rankingPanel}</div><div class="h2h-section-title h2h-history-heading" id="cmp-h2h-history"><h2>${text('Set history', 'Historial de sets')}</h2><small>${sets.length} ${text('meetings', 'enfrentamientos')}</small></div><section class="h2h-panel h2h-history-panel glass">${meetingsHtml(sets, p1)}</section>`;
+      h2hBody = `<div class="h2h-section-title"><h2>${text('Rivalry at a glance', 'La rivalidad en resumen')}</h2><small>${sets.length} ${window.i18n.plural(sets.length, 'tracked tournament set', 'tracked tournament sets', 'set registrado', 'sets registrados')} · ${text('merged player profiles', 'perfiles combinados')}</small></div><div class="h2h-panels"><section class="h2h-panel h2h-stats-panel glass${pairs.length ? '' : ' h2h-stats-wide'}"><h3>${text('Matchup stats', 'Estadísticas del enfrentamiento')}</h3><div class="h2h-sub">${text('Only sets played against each other', 'Solo sets disputados entre ambos')} · ${sets.length} ${setWord(sets.length)}</div>${statTable(stats, p1, p2)}</section>${pairs.length ? `<section class="h2h-panel h2h-character-panel glass"><h3>${text('Character matchups', 'Enfrentamientos de personajes')}</h3><div class="h2h-sub">${text('Win rates by individual game', 'Porcentaje de victorias por juego')}</div>${matchupHtml(pairs, primaryGameId)}</section>` : ''}<section class="h2h-panel h2h-chart-panel glass${rankingPanel ? '' : ' h2h-chart-wide'}"><div class="h2h-section-title" style="margin:0"><h3>${text('Shared tournament placements', 'Posiciones en torneos compartidos')}</h3></div><div class="h2h-sub">${text('Compare their final placements at tournaments they both entered.', 'Compara sus posiciones finales en los torneos a los que ambos asistieron.')}</div>${placementsHtml(events, p1, p2)}</section>${rankingPanel}</div><div class="h2h-section-title h2h-history-heading" id="cmp-h2h-history"><h2>${text('Set history', 'Historial de sets')}</h2><small>${window.i18n.countText(sets.length, 'meeting', 'meetings', 'enfrentamiento', 'enfrentamientos')}</small></div><section class="h2h-panel h2h-history-panel glass">${meetingsHtml(sets, p1)}</section>`;
     } else {
       h2hBody = `<div class="h2h-empty glass" id="cmp-h2h-history">${text('They have not played each other with these filters.', 'No se enfrentaron con estos filtros.')}</div>`;
     }

@@ -55,8 +55,13 @@
     return PLACEMENT_COLORS.sky;
   }
 
+  const isEs = () => global.i18n?.getLang?.() === 'es';
+  const lx = (en, es) => (isEs() ? es : en);
+  const locale = () => (isEs() ? 'es-UY' : 'en-US');
+
   function getOrdinal(n) {
     if (!Number.isFinite(Number(n)) || Number(n) < 1) return '—';
+    if (global.i18n?.ordinal) return global.i18n.ordinal(n);
     const num = Number(n);
     const mod100 = num % 100;
     if (mod100 >= 11 && mod100 <= 13) return `${num}th`;
@@ -83,7 +88,7 @@
     const sDate = parse(start);
     const eDate = parse(end);
     if (!sDate && !eDate) return '';
-    const fmtMonthDay = d => d.toLocaleDateString('en-US', { month: 'short', day: 'numeric' });
+    const fmtMonthDay = d => d.toLocaleDateString(locale(), { month: 'short', day: 'numeric' });
     const sYear = sDate ? sDate.getFullYear() : null;
     const eYear = eDate ? eDate.getFullYear() : null;
 
@@ -94,7 +99,7 @@
       return `${fmtMonthDay(sDate)}, ${sYear} – ${fmtMonthDay(eDate)}, ${eYear}`;
     }
     const single = sDate || eDate;
-    return single.toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' });
+    return single.toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' });
   }
 
   // Central cache of all official rankings indexed
@@ -388,7 +393,7 @@
     const titleStr = r.title || r.name || 'Power Rankings';
     const gameName = r.game?.name || 'Smash';
     const periodDates = formatDateRange(r.period?.start || r.start, r.period?.end || r.end);
-    const pointsStr = (p.points !== undefined && p.points !== null) ? `${Number(p.points).toLocaleString()} pts` : '';
+    const pointsStr = (p.points !== undefined && p.points !== null) ? `${Number(p.points).toLocaleString(locale())} pts` : '';
     const rankingUrl = `ranking.html?id=${encodeURIComponent(r.id)}`;
 
     return `
@@ -405,12 +410,12 @@
         ${pointsStr ? `
         <div class="pr-card-body">
           <div class="pr-card-stat">
-            <span class="pr-card-stat-label">Total Points</span>
+            <span class="pr-card-stat-label">${lx('Total Points', 'Puntaje total')}</span>
             <span class="pr-card-stat-val mono">${escapeHtml(pointsStr)}</span>
           </div>
         </div>` : ''}
         <div class="pr-card-footer">
-          <span class="pr-card-link-text">Read ranking <span class="arr" aria-hidden="true">→</span></span>
+          <span class="pr-card-link-text">${lx('Read ranking', 'Ver ranking')} <span class="arr" aria-hidden="true">→</span></span>
         </div>
       </div>
     `;
@@ -431,7 +436,7 @@
     const extraClass = options.className || '';
 
     return `
-      <a class="pr-badge pr-badge-lg tier-${tier.key} glass ${extraClass}" href="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)} Ranking: ${escapeHtml(ordStr)} place" tabindex="0">
+      <a class="pr-badge pr-badge-lg tier-${tier.key} glass ${extraClass}" href="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)} Ranking: ${escapeHtml(lx(`${ordStr} place`, `${ordStr} puesto`))}" tabindex="0">
         <div class="pr-badge-hex-wrap">
           ${renderHexagonSvg(tier, 76, 4)}
           <span class="pr-badge-ord">${escapeHtml(ordStr)}</span>
@@ -470,7 +475,7 @@
 
     if (isAnchor) {
       return `
-        <a class="pr-badge pr-badge-compact tier-${tier.key} glass ${extraClass}" href="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(ordStr)} place" tabindex="0">
+        <a class="pr-badge pr-badge-compact tier-${tier.key} glass ${extraClass}" href="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(lx(`${ordStr} place`, `${ordStr} puesto`))}" tabindex="0">
           <div class="pr-badge-hex-wrap">
             ${renderHexagonSvg(tier, 48, 3)}
             <span class="pr-badge-ord${numDigitsClass}">${escapeHtml(displayNumStr)}</span>
@@ -485,7 +490,7 @@
     }
 
     return `
-      <${tag} class="pr-badge pr-badge-compact tier-${tier.key} glass ${extraClass}" data-ranking-url="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(ordStr)} place" tabindex="0" onclick="event.stopPropagation(); window.location.href='${escapeHtml(rankingUrl)}'">
+      <${tag} class="pr-badge pr-badge-compact tier-${tier.key} glass ${extraClass}" data-ranking-url="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(lx(`${ordStr} place`, `${ordStr} puesto`))}" tabindex="0" onclick="event.stopPropagation(); window.location.href='${escapeHtml(rankingUrl)}'">
         <div class="pr-badge-hex-wrap">
           ${renderHexagonSvg(tier, 48, 3)}
           <span class="pr-badge-ord${numDigitsClass}">${escapeHtml(displayNumStr)}</span>
@@ -540,8 +545,8 @@
       const periodStr = r._periodFormatted || (r.period?.start || r.start || '2025').slice(0, 4);
       const rankingUrl = `ranking.html?id=${encodeURIComponent(r.id)}`;
       const datesStr = formatDateRange(r.period?.start || r.start, r.period?.end || r.end);
-      const pointsDisplay = (p.points !== undefined && p.points !== null) ? `${Number(p.points).toLocaleString()} pts` : '—';
-      const entrants = r.players ? `${r.players.length} ranked` : '';
+      const pointsDisplay = (p.points !== undefined && p.points !== null) ? `${Number(p.points).toLocaleString(locale())} pts` : '—';
+      const entrants = r.players ? `${r.players.length} ${lx('ranked', r.players.length === 1 ? 'rankeado' : 'rankeados')}` : '';
 
       return `
         <div class="pr-table-row tier-${tier.key}">
@@ -568,7 +573,7 @@
             ${escapeHtml(pointsDisplay)}
           </div>
           <div class="pr-table-action-cell">
-            <a class="pr-table-view-btn" href="${escapeHtml(rankingUrl)}">Read ranking →</a>
+            <a class="pr-table-view-btn" href="${escapeHtml(rankingUrl)}">${lx('Read ranking', 'Ver ranking')} →</a>
           </div>
         </div>
       `;
@@ -578,7 +583,7 @@
       <div class="panel glass pr-rankings-panel">
         <div class="pr-panel-head">
           <h2>Power Rankings</h2>
-          <span class="muted mono">${entries.length} official ranking${entries.length === 1 ? '' : 's'}</span>
+          <span class="muted mono">${escapeHtml(global.i18n ? global.i18n.countText(entries.length, 'official ranking', 'official rankings', 'ranking oficial', 'rankings oficiales') : `${entries.length} official rankings`)}</span>
         </div>
         <div class="pr-rankings-table">
           ${rowsHtml}

@@ -364,7 +364,7 @@ async function renderRecentResults() {
       const winnerHtml = game.winnerId
         ? `<a class="home-result-winner" href="player.html?player=${encodeURIComponent(game.winnerId)}">${esc(game.winner)}</a>`
         : `<span class="home-result-winner">—</span>`;
-      const entrants = game.entrants ? `${esc(game.entrants)} ${window.i18n?.getLang?.() === 'es' ? 'participantes' : 'entrants'}` : '—';
+      const entrants = game.entrants ? esc(window.i18n.countText(game.entrants, 'entrant', 'entrants', 'participante', 'participantes')) : '—';
       return renderHomeGameLine(game.game, winnerHtml, `<small>${entrants}</small>`);
     }).join('');
     return `<article class="home-result-row"><div class="home-result-tournament"><a class="home-result-title" href="${esc(tournamentUrl)}">${esc(tournament.tournament)}</a><small>${fmt(tournament.date)}</small></div><div class="home-result-games">${gameRows}</div></article>`;
@@ -780,7 +780,7 @@ async function renderRivalry() {
         </div>
       </div>
       <p class="muted sm" style="text-align:center;margin:6px 0 10px;">
-        ${totalSets} ${isEs ? 'sets en' : 'sets across'} ${distinctGames} ${distinctGames === 1 ? (isEs ? 'juego' : 'game') : (isEs ? 'juegos' : 'games')}
+        ${window.i18n.countText(totalSets, 'set', 'sets')} ${isEs ? 'en' : 'across'} ${window.i18n.countText(distinctGames, 'game', 'games', 'juego', 'juegos')}
         ${lastEncounterFmt ? ` · ${isEs ? 'Último encuentro' : 'Last match'}: ${esc(lastEncounterFmt)}` : ''}
       </p>
       ${gamesList.map(g => {
@@ -788,7 +788,7 @@ async function renderRivalry() {
         return `
           <div class="rg">
             <span>${esc(g.gameName || g.gameId || 'Game')}</span>
-            <span class="mono muted">${gScore[0]}–${gScore[1]} (${g.sets} sets)</span>
+            <span class="mono muted">${gScore[0]}–${gScore[1]} (${window.i18n.countText(g.sets, 'set', 'sets')})</span>
           </div>
         `;
       }).join('')}
@@ -917,7 +917,7 @@ function setupSearch() {
               <span class="search-item-title">${p.sponsor ? `<span class="mono muted">[${esc(p.sponsor)}]</span> ` : ''}${esc(p.tag)}</span>
               <span class="search-item-sub">${esc(gamesStr)}</span>
             </span>
-            <span class="search-item-tag">${(p.games || []).length} game${(p.games || []).length === 1 ? '' : 's'}</span>
+            <span class="search-item-tag">${window.i18n.countText((p.games || []).length, 'game', 'games', 'juego', 'juegos')}</span>
           </a>
         `;
       });

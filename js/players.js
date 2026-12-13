@@ -181,9 +181,7 @@ function render() {
   const visibleList = shown.slice(0, visibleCount);
 
   if (totalFiltered <= visibleCount) {
-    status.textContent = isEs
-      ? `${totalFiltered} jugador${totalFiltered === 1 ? '' : 'es'}`
-      : `${totalFiltered} player${totalFiltered === 1 ? '' : 's'}`;
+    status.textContent = window.i18n.countText(totalFiltered, 'player', 'players', 'jugador', 'jugadores');
   } else {
     status.textContent = isEs
       ? `Mostrando ${visibleList.length} de ${totalFiltered} jugadores`
@@ -207,9 +205,7 @@ function render() {
       ? [p.city, p.country || 'Uruguay'].filter(Boolean).join(', ')
       : (p.location || '');
     const events = getPlayerEventCount(entry, selectedGame);
-    const eventLabel = isEs
-      ? (events === 1 ? 'TORNEO' : 'TORNEOS')
-      : (events === 1 ? 'EVENT' : 'EVENTS');
+    const eventLabel = window.i18n.plural(events, 'EVENT', 'EVENTS', 'TORNEO', 'TORNEOS');
     const mostPlayedGame = [...games].sort((a, b) => (Number(b.events) || 0) - (Number(a.events) || 0))[0];
     const selectedGameData = selectedGame
       ? games.find(game => (game.slug || game.id) === selectedGame)
@@ -278,9 +274,11 @@ function render() {
     ? (isEs
       ? `Mostrando ${visibleList.length} de ${totalFiltered} jugadores (desplaza hacia abajo para cargar más…)`
       : `Showing ${visibleList.length} of ${totalFiltered} players (scroll down to load more…)`)
-    : (isEs
-      ? `Mostrando los ${totalFiltered} jugadores`
-      : `Showing all ${totalFiltered} players`);
+    : totalFiltered === 1
+      ? (isEs ? 'Mostrando 1 jugador' : 'Showing 1 player')
+      : (isEs
+        ? `Mostrando los ${totalFiltered} jugadores`
+        : `Showing all ${totalFiltered} players`);
 
   sentinel.textContent = sentinelText;
   setupInfiniteScroll(totalFiltered);

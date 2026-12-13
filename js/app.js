@@ -15,10 +15,13 @@ const tr = (key, fallback, params) => {
   if (value && value !== key) return value;
   return params ? String(fallback).replace(/\{(\w+)\}/g, (m, k) => (k in params ? params[k] : m)) : fallback;
 };
-const plural = (n, base, params = {}) => {
-  const form = new Intl.PluralRules(window.i18n?.getLang() === 'es' ? 'es-UY' : 'en-US').select(Number(n)) === 'one' ? 'one' : 'other';
-  return tr(`${base}.${form}`, '', { n, ...params });
-};
+const plural = (n, base, params = {}) => tr(`${base}.${window.i18n.pluralForm(n)}`, '', { n, ...params });
+// Inline English/Spanish text for strings that have no i18n key.
+const lx = (en, es) => (window.i18n?.getLang?.() === 'es' ? es : en);
+// Count-aware word: pl(n, 'opponent', 'opponents', 'rival', 'rivales').
+const pl = (n, enOne, enOther, esOne, esOther) => window.i18n.plural(n, enOne, enOther, esOne, esOther);
+// Bracket round label in the current language.
+const roundLabel = value => window.i18n?.roundName ? window.i18n.roundName(value) : String(value || '');
 const locale = () => window.i18n?.getLang() === 'es' ? 'es-UY' : 'en-US';
 const fmt = d => d ? new Date(`${d}T00:00:00`).toLocaleDateString(locale(), { month: 'short', day: 'numeric', year: 'numeric' }) : '—';
 const fmtMonthYear = d => d ? new Date(d.includes('T') ? d : `${d}T00:00:00`).toLocaleDateString(locale(), { month: 'long', year: 'numeric' }) : '';
@@ -275,7 +278,7 @@ function render() {
   const characterRows = window.ProfileCharacters.rowsFor(player.playerId || player.startggPlayerId || profileId || '');
   $('#tabs').innerHTML = [{ id: 'overview', label: overviewLabel, count: '' },
     ...(characterRows.length ? [{ id: 'characters', label: isEs ? 'Personajes' : 'Characters', count: '' }] : []),
-    ...mostRecentlyPlayedFirst.map(g => ({ id: g.id, label: g.name, count: isEs ? `${g.events} torneo${g.events === 1 ? '' : 's'}` : `${g.events} event${g.events === 1 ? '' : 's'}` }))]
+    ...mostRecentlyPlayedFirst.map(g => ({ id: g.id, label: g.name, count: plural(g.events, 'profile.eventsCount') }))]
     .map(t => `<a class="tab${t.id === id ? ' on' : ''}" href="#${encodeURIComponent(t.id)}"><span class="lbl">${esc(t.label)}</span><span class="c">${esc(t.count)}</span></a>`).join('');
 
   if (id === 'characters' && characterRows.length) {
@@ -465,11 +468,11 @@ function render() {
         let pointsHtml = '';
         if (item.points !== undefined && item.points !== null && !isNaN(Number(item.points))) {
           const formattedPoints = Number(item.points).toLocaleString('en-US');
-          pointsHtml = `<span class="pr-history-points">${esc(formattedPoints)} pts</span>`;
+          pointsHtml = `<span class="pr-history-points">${esc(formattedPoints)} ${lx('pts', 'pts')}</span>`;
         }
 
         const linkTitle = item.name || 'Power Rankings';
-        const linkHtml = `<a class="pr-history-link" href="ranking.html?id=${encodeURIComponent(item.id)}" aria-label="Read ranking: ${esc(linkTitle)}">Read ranking</a>`;
+        const linkHtml = `<a class="pr-history-link" href="ranking.html?id=${encodeURIComponent(item.id)}" aria-label="${esc(lx('Read ranking', 'Ver ranking'))}: ${esc(linkTitle)}">${lx('Read ranking', 'Ver ranking')}</a>`;
 
         const isHidden = hasMoreThanThree && idx >= 3;
         const hiddenAttr = isHidden ? ' hidden' : '';
@@ -485,7 +488,7 @@ function render() {
 
       prHistoryHtml = `
         <div class="panel glass pr-history-box" id="pr-history-box">
-          <h2>Power rankings</h2>
+          <h2>${lx('Power rankings', 'Power rankings')}</h2>
           <div class="pr-history-rows" id="pr-history-extra-rows">
             ${rowsHtml}
           </div>
@@ -525,9 +528,9 @@ function render() {
       }).join('') + `</div>`;
   } else {
     middle = prHistoryHtml + `<div class="row2">
-      <div class="panel glass"><h2>Character usage</h2>${(sel.characters || []).map(c =>
-        `<div class="usage"><div class="usage-row"><span class="stock-icon"><span>${esc(c.name[0])}</span><img src="assets/renders/${esc(sel.slug)}/stocks/${slug(c.name)}.webp" alt="" onload="this.previousElementSibling.remove()" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(sel.slug)}/stocks/other.webp'}else{this.parentElement.remove()}"></span><span>${esc(c.name)}</span><span class="mono usage-percent">${Number(c.usage).toFixed(1)}%</span></div><div class="bar"><i style="width:${Number(c.usage) || 0}%"></i></div></div>`).join('') || '<p class="muted">No character selections recorded.</p>'}</div>
-      <div class="panel glass"><h2>Notable wins</h2>${notableWins.map(x => {
+      <div class="panel glass"><h2>${lx('Character usage', 'Uso de personajes')}</h2>${(sel.characters || []).map(c =>
+        `<div class="usage"><div class="usage-row"><span class="stock-icon"><span>${esc(c.name[0])}</span><img src="assets/renders/${esc(sel.slug)}/stocks/${slug(c.name)}.webp" alt="" onload="this.previousElementSibling.remove()" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(sel.slug)}/stocks/other.webp'}else{this.parentElement.remove()}"></span><span>${esc(c.name)}</span><span class="mono usage-percent">${Number(c.usage).toFixed(1)}%</span></div><div class="bar"><i style="width:${Number(c.usage) || 0}%"></i></div></div>`).join('') || `<p class="muted">${lx('No character selections recorded.', 'No hay personajes registrados.')}</p>`}</div>
+      <div class="panel glass"><h2>${lx('Notable wins', 'Victorias destacadas')}</h2>${notableWins.map(x => {
         const tournamentName = ((x.event || x.detail?.split(' · ').slice(1).join(' · ') || '').split(' · ')[0]);
         let dateStr = x.date;
         if (!dateStr && sel?.results) {
@@ -538,28 +541,28 @@ function render() {
         const count = Number(x.count) || 1;
         const tourneyAndDate = `${esc(tournamentName)}${dateFmt ? ` <span aria-hidden="true">·</span> ${esc(dateFmt)}` : ''}`;
         const metaHtml = count > 1
-          ? `${count} times <span aria-hidden="true">·</span> Latest: ${tourneyAndDate}`
+          ? `${count} ${pl(count, 'time', 'times', 'vez', 'veces')} <span aria-hidden="true">·</span> ${lx('Latest', 'Última')}: ${tourneyAndDate}`
           : tourneyAndDate;
         return `<div class="win"><span class="win-main"><b class="win-opponent">${linkifyOpponent(x.opponent, x.opponentPlayerId)}</b><small class="win-meta">${metaHtml}</small></span><span class="mono muted win-detail">${esc(x.score || x.detail?.split(' · ')[0] || '—')}</span></div>`;
-      }).join('') || '<p class="muted">No notable wins recorded.</p>'}</div>
+      }).join('') || `<p class="muted">${lx('No notable wins recorded.', 'No hay victorias destacadas registradas.')}</p>`}</div>
     </div>
     <div class="panel glass">
       <div class="chart-header">
-        <div class="profile-history-tabs" role="tablist" aria-label="Ranking history chart">
-          ${[['placement','Placement'],['points','Points'],['rank','Rank']].map(([key,label]) => `<button type="button" role="tab" id="profile-history-tab-${key}" aria-selected="${historyTab===key}" tabindex="${historyTab===key?'0':'-1'}" class="profile-history-tab${historyTab===key?' active':''}" data-history-tab="${key}">${label}</button>`).join('')}
+        <div class="profile-history-tabs" role="tablist" aria-label="${lx('Ranking history chart', 'Gráfico del historial de ranking')}">
+          ${[['placement',lx('Placement', 'Puestos')],['points',lx('Points', 'Puntos')],['rank',lx('Rank', 'Posición')]].map(([key,label]) => `<button type="button" role="tab" id="profile-history-tab-${key}" aria-selected="${historyTab===key}" tabindex="${historyTab===key?'0':'-1'}" class="profile-history-tab${historyTab===key?' active':''}" data-history-tab="${key}">${label}</button>`).join('')}
         </div>
         <div class="chart-controls">
-          <button class="quiet-button chart-zoom-in" type="button" title="Zoom In">+</button>
-          <button class="quiet-button chart-zoom-out" type="button" title="Zoom Out">−</button>
-          <button class="quiet-button chart-zoom-reset" type="button" title="Reset Zoom">Reset</button>
+          <button class="quiet-button chart-zoom-in" type="button" title="${lx('Zoom in', 'Acercar')}">+</button>
+          <button class="quiet-button chart-zoom-out" type="button" title="${lx('Zoom out', 'Alejar')}">−</button>
+          <button class="quiet-button chart-zoom-reset" type="button" title="${lx('Reset zoom', 'Restablecer zoom')}">${lx('Reset', 'Restablecer')}</button>
         </div>
       </div>
-      <h2 class="profile-history-title" id="profile-history-title">${historyTab === 'points' ? 'Points history' : historyTab === 'rank' ? 'Rank position' : 'Placement history'}</h2>
+      <h2 class="profile-history-title" id="profile-history-title">${historyTab === 'points' ? lx('Points history', 'Historial de puntos') : historyTab === 'rank' ? lx('Rank position', 'Posición en el ranking') : lx('Placement history', 'Historial de puestos')}</h2>
       <div id="profile-history" data-tab="${historyTab}" data-game="${esc(sel.slug || sel.id)}" data-player="${esc(player.playerId || player.startggPlayerId || profileId || '')}" data-system="${esc(hashState.system)}" data-mode="${esc(hashState.mode)}" data-start="${esc(hashState.start)}" data-end="${esc(hashState.end)}">
         ${historyTab !== 'placement' ? profileHistoryFilters(hashState) : ''}
         <div class="profile-history-stats" hidden></div>
-        <div class="profile-history-chart">${historyTab === 'placement' ? chart(sel) : '<p class="muted">Loading ranking history…</p>'}</div>
-        <div class="profile-history-legend">${historyTab === 'placement' ? 'Gold dot: 1st place' : ''}</div>
+        <div class="profile-history-chart">${historyTab === 'placement' ? chart(sel) : `<p class="muted">${lx('Loading ranking history…', 'Cargando historial de ranking…')}</p>`}</div>
+        <div class="profile-history-legend">${historyTab === 'placement' ? lx('Gold dot: 1st place', 'Punto dorado: 1.er puesto') : ''}</div>
       </div>
     </div>`;
   }
@@ -605,18 +608,18 @@ function render() {
               <span class="rivalry-games">${[...o.gameSets].sort((a, b) => b.sets - a.sets).map(({ game: g }) => `<span>${esc(({ 'rivals-2':'R2', 'rivals-of-aether':'RoA', ultimate:'Ulti', 'project-plus':'P+' }[g.slug] || g.name))}</span>`).join('')}</span>
               <span class="rivalry-meta"><span class="mono rivalry-set-count">${o.sets}</span><span class="rivalry-last-met">${o.lastMet ? esc(fmt(o.lastMet)) : '—'}</span></span>
             </div>
-            <a class="rivalry-compare" href="head-to-head.html?p1=${encodeURIComponent(player.playerId || player.startggPlayerId || profileId || '')}${opponentId ? `&p2=${encodeURIComponent(opponentId)}` : ''}">Compare →</a>
-            <a class="rivalry-mobile-link" href="head-to-head.html?p1=${encodeURIComponent(player.playerId || player.startggPlayerId || profileId || '')}${opponentId ? `&p2=${encodeURIComponent(opponentId)}` : ''}" aria-label="View ${esc(o.name)} rivalry"></a>
+            <a class="rivalry-compare" href="head-to-head.html?p1=${encodeURIComponent(player.playerId || player.startggPlayerId || profileId || '')}${opponentId ? `&p2=${encodeURIComponent(opponentId)}` : ''}">${lx('Compare', 'Comparar')} →</a>
+            <a class="rivalry-mobile-link" href="head-to-head.html?p1=${encodeURIComponent(player.playerId || player.startggPlayerId || profileId || '')}${opponentId ? `&p2=${encodeURIComponent(opponentId)}` : ''}" aria-label="${esc(lx(`View ${o.name} rivalry`, `Ver rivalidad con ${o.name}`))}"></a>
           </div>
         </div>`;
       }).join('');
 
       return `<div class="panel glass opponent-history" id="opponent-history">
-        <div class="opponent-history-heading"><div><h2>${sel ? `Opponents · ${esc(sel.name)}` : 'Rivalries'}</h2><p class="rivalry-description">The opponents ${esc(player.tag || player.name || 'this player')} has played the most, across all games.</p><div class="rivalry-summary"><span class="rivalry-summary-label">VS ${allOpponentStats.length} OPPONENTS</span><button class="rivalry-summary-count ahead" type="button" data-result-filter="ahead" aria-pressed="false"><i></i><b>${h2hSummary.ahead}</b> ahead</button><button class="rivalry-summary-count even" type="button" data-result-filter="even" aria-pressed="false"><i></i><b>${h2hSummary.even}</b> even</button><button class="rivalry-summary-count behind" type="button" data-result-filter="behind" aria-pressed="false"><i></i><b>${h2hSummary.behind}</b> behind</button></div></div><button class="quiet-button rivalry-close close-opponent-history" type="button" aria-label="Close Rivalries" title="Close">×</button></div>
-        <div class="rivalry-controls"><div class="rivalry-sort"><button class="rivalry-sort-chip active" data-sort="sets" type="button">Most played</button><button class="rivalry-sort-chip" data-sort="best" type="button">Best record</button><button class="rivalry-sort-chip" data-sort="worst" type="button">Worst record</button></div><details class="rivalry-game-picker"><summary class="rivalry-game-trigger">All games</summary><div class="rivalry-game-menu" role="group" aria-label="Filter opponents by game"><button class="rivalry-game-option selected" type="button" data-game-value="all" aria-pressed="true">All games</button>${rivalryGames.map(game => `<button class="rivalry-game-option" type="button" data-game-value="${esc(game.id || game.slug)}" aria-pressed="false">${esc(game.name)}</button>`).join('')}</div></details><select class="rivalry-game-select" aria-label="Filter opponents by game" hidden><option value="all">All games</option>${rivalryGames.map(game => `<option value="${esc(game.id || game.slug)}">${esc(game.name)}</option>`).join('')}</select><a class="rivalry-primary" href="head-to-head.html?p1=${encodeURIComponent(player.playerId || player.startggPlayerId || profileId || '')}">See all</a></div>
-        <div class="rivalry-table-head"><span>OPPONENT</span><span>RECORD</span><span>GAMES</span><span>SETS</span><span>LAST MET</span><span></span></div>
-        <div class="most-played-list">${topOpponentRows || '<p class="muted">No set data available.</p>'}</div>
-        <a class="rivalry-all" href="head-to-head.html?p1=${encodeURIComponent(player.playerId || player.startggPlayerId || profileId || '')}">All ${allOpponentStats.length} opponents →</a>
+        <div class="opponent-history-heading"><div><h2>${sel ? `${lx('Opponents', 'Rivales')} · ${esc(sel.name)}` : lx('Rivalries', 'Rivalidades')}</h2><p class="rivalry-description">${esc(lx(`The opponents ${player.tag || player.name || 'this player'} has played the most, across all games.`, `Los rivales que más enfrentó ${player.tag || player.name || 'este jugador'}, en todos los juegos.`))}</p><div class="rivalry-summary"><span class="rivalry-summary-label">VS ${allOpponentStats.length} ${pl(allOpponentStats.length, 'OPPONENT', 'OPPONENTS', 'RIVAL', 'RIVALES')}</span><button class="rivalry-summary-count ahead" type="button" data-result-filter="ahead" aria-pressed="false"><i></i><b>${h2hSummary.ahead}</b> ${lx('ahead', 'a favor')}</button><button class="rivalry-summary-count even" type="button" data-result-filter="even" aria-pressed="false"><i></i><b>${h2hSummary.even}</b> ${lx('even', 'parejos')}</button><button class="rivalry-summary-count behind" type="button" data-result-filter="behind" aria-pressed="false"><i></i><b>${h2hSummary.behind}</b> ${lx('behind', 'en contra')}</button></div></div><button class="quiet-button rivalry-close close-opponent-history" type="button" aria-label="${lx('Close rivalries', 'Cerrar rivalidades')}" title="${lx('Close', 'Cerrar')}">×</button></div>
+        <div class="rivalry-controls"><div class="rivalry-sort"><button class="rivalry-sort-chip active" data-sort="sets" type="button">${lx('Most played', 'Más jugados')}</button><button class="rivalry-sort-chip" data-sort="best" type="button">${lx('Best record', 'Mejor récord')}</button><button class="rivalry-sort-chip" data-sort="worst" type="button">${lx('Worst record', 'Peor récord')}</button></div><details class="rivalry-game-picker"><summary class="rivalry-game-trigger">${lx('All games', 'Todos los juegos')}</summary><div class="rivalry-game-menu" role="group" aria-label="${lx('Filter opponents by game', 'Filtrar rivales por juego')}"><button class="rivalry-game-option selected" type="button" data-game-value="all" aria-pressed="true">${lx('All games', 'Todos los juegos')}</button>${rivalryGames.map(game => `<button class="rivalry-game-option" type="button" data-game-value="${esc(game.id || game.slug)}" aria-pressed="false">${esc(game.name)}</button>`).join('')}</div></details><select class="rivalry-game-select" aria-label="${lx('Filter opponents by game', 'Filtrar rivales por juego')}" hidden><option value="all">${lx('All games', 'Todos los juegos')}</option>${rivalryGames.map(game => `<option value="${esc(game.id || game.slug)}">${esc(game.name)}</option>`).join('')}</select><a class="rivalry-primary" href="head-to-head.html?p1=${encodeURIComponent(player.playerId || player.startggPlayerId || profileId || '')}">${lx('See all', 'Ver todos')}</a></div>
+        <div class="rivalry-table-head"><span>${lx('OPPONENT', 'RIVAL')}</span><span>${lx('RECORD', 'RÉCORD')}</span><span>${lx('GAMES', 'JUEGOS')}</span><span>SETS</span><span>${lx('LAST MET', 'ÚLTIMO CRUCE')}</span><span></span></div>
+        <div class="most-played-list">${topOpponentRows || `<p class="muted">${lx('No set data available.', 'No hay datos de sets.')}</p>`}</div>
+        <a class="rivalry-all" href="head-to-head.html?p1=${encodeURIComponent(player.playerId || player.startggPlayerId || profileId || '')}">${allOpponentStats.length === 1 ? lx('1 opponent', '1 rival') : lx(`All ${allOpponentStats.length} opponents`, `Los ${allOpponentStats.length} rivales`)} →</a>
       </div>`;
     })()
     : '';
@@ -647,31 +650,31 @@ function render() {
           const setRows = sets.length ? sets.map(set => {
             const outcome = ['win', 'loss'].includes(set.outcome) ? set.outcome : 'unknown';
             const isPools = set.phase && /\bpools\b/i.test(set.phase);
-            const roundHtml = (!isPools && set.round) ? `<small>${esc(set.round)}</small>` : '';
+            const roundHtml = (!isPools && set.round) ? `<small>${esc(roundLabel(set.round))}</small>` : '';
 
             let vodHtml = '<span class="set-vod"></span>';
             const ytIconSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>`;
             if (set.vods && set.vods.length > 0) {
               if (set.vods.length === 1) {
                 const v = set.vods[0];
-                vodHtml = `<span class="set-vod"><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="set-vod-yt-link" title="${esc(v.title || 'Watch VOD')}" aria-label="${esc(v.title || 'Watch VOD')}">${ytIconSvg}</a></span>`;
+                vodHtml = `<span class="set-vod"><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer" class="set-vod-yt-link" title="${esc(v.title || tr('profile.watchVod', 'Watch VOD'))}" aria-label="${esc(v.title || tr('profile.watchVod', 'Watch VOD'))}">${ytIconSvg}</a></span>`;
               } else {
                 const vodItems = set.vods.map((v, vIdx) => `<li><a href="${esc(v.url)}" target="_blank" rel="noopener noreferrer">${v.title ? esc(v.title) : `Video ${vIdx + 1}`} ↗</a></li>`).join('');
-                vodHtml = `<span class="set-vod"><span class="set-vod-multi"><button type="button" class="set-vod-yt-link" title="${set.vods.length} VODs available" aria-label="${set.vods.length} VODs available" style="cursor:pointer; border:0;" onclick="const m=this.nextElementSibling; const isOpen=m.style.display==='block'; document.querySelectorAll('.vod-multi-menu').forEach(el=>el.style.display='none'); if(!isOpen) m.style.display='block'; event.stopPropagation();">${ytIconSvg}</button><ul class="vod-multi-menu">${vodItems}</ul></span></span>`;
+                vodHtml = `<span class="set-vod"><span class="set-vod-multi"><button type="button" class="set-vod-yt-link" title="${esc(tr('profile.vodsAvailable', '{n} VODs available', { n: set.vods.length }))}" aria-label="${esc(tr('profile.vodsAvailable', '{n} VODs available', { n: set.vods.length }))}" style="cursor:pointer; border:0;" onclick="const m=this.nextElementSibling; const isOpen=m.style.display==='block'; document.querySelectorAll('.vod-multi-menu').forEach(el=>el.style.display='none'); if(!isOpen) m.style.display='block'; event.stopPropagation();">${ytIconSvg}</button><ul class="vod-multi-menu">${vodItems}</ul></span></span>`;
               }
             }
 
             return `<div class="set-row">
-              <span class="set-phase"><b>${esc(set.phase || 'Phase not recorded')}</b>${roundHtml}</span>
-              <span class="set-opponent">${linkifyOpponent(set.opponent || 'Unknown', set.opponentPlayerId)}</span>
+              <span class="set-phase"><b>${esc(set.phase && set.phase !== 'Phase not recorded' ? roundLabel(set.phase) : tr('profile.setBracket', 'Bracket'))}</b>${roundHtml}</span>
+              <span class="set-opponent">${linkifyOpponent(set.opponent || tr('profile.unknownOpponent', 'Unknown'), set.opponentPlayerId)}</span>
               <span class="set-score">${esc(set.score || '—')}</span>
-              <span class="set-result ${outcome}">${outcome === 'unknown' ? 'RESULT UNKNOWN' : outcome.toUpperCase()}</span>
+              <span class="set-result ${outcome}">${outcome === 'unknown' ? lx('RESULT UNKNOWN', 'RESULTADO DESCONOCIDO') : outcome === 'win' ? lx('WIN', 'VICTORIA') : lx('LOSS', 'DERROTA')}</span>
               ${vodHtml}
             </div>`;
-          }).join('') : '<p class="set-empty muted">No set details were recorded for this event.</p>';
+          }).join('') : `<p class="set-empty muted">${esc(tr('profile.noSetDetails', 'No set details were recorded for this event.'))}</p>`;
 
           expandedSetsHtml = `<div class="best-finish-sets-expanded set-details">
-            <div class="set-head"><span>PHASE</span><span>OPPONENT</span><span>SCORE</span><span>RESULT</span><span>VODS</span></div>
+            <div class="set-head"><span>${lx('PHASE', 'FASE')}</span><span>${lx('OPPONENT', 'RIVAL')}</span><span>${lx('SCORE', 'MARCADOR')}</span><span>${lx('RESULT', 'RESULTADO')}</span><span>VODS</span></div>
             ${setRows}
           </div>`;
         }
@@ -680,7 +683,7 @@ function render() {
           <div class="opponent-set-row best-finish-row${isExpanded ? ' active' : ''}" tabindex="0" role="button" aria-expanded="${isExpanded}" data-finish-key="${esc(finishKey)}">
             <span class="opponent-set-context">
               <b><a class="event-link opponent-link" href="${esc(eventUrl)}">${esc(eventTitle)}</a></b>
-              <small>${fmt(result.date)}${result.entrants ? ` · ${result.entrants} entrants` : ''}</small>
+              <small>${fmt(result.date)}${result.entrants ? ` · ${window.i18n.countText(result.entrants, 'entrant', 'entrants', 'participante', 'participantes')}` : ''}</small>
             </span>
             <span class="opponent-set-score ${result.place <= 3 ? `top3 p${result.place}` : ''}">${ord(result.place)}</span>
           </div>
@@ -688,7 +691,7 @@ function render() {
         </div>`;
       }).join('');
 
-      return `<div class="panel glass opponent-history" id="best-placement-history"><div class="opponent-history-heading"><h2>Best finishes</h2><button class="quiet-button close-best-placement-history" type="button">Close</button></div>${itemsHtml || '<p class="muted">No tournaments recorded for this placement.</p>'}</div>`;
+      return `<div class="panel glass opponent-history" id="best-placement-history"><div class="opponent-history-heading"><h2>${lx('Best finishes', 'Mejores resultados')}</h2><button class="quiet-button close-best-placement-history" type="button">${lx('Close', 'Cerrar')}</button></div>${itemsHtml || `<p class="muted">${lx('No tournaments recorded for this placement.', 'No hay torneos registrados con este puesto.')}</p>`}</div>`;
     })()
     : '';
 
@@ -730,7 +733,7 @@ function render() {
         return `<div class="opponent-set-row upset-row">
           <span class="opponent-set-context">
             <b>${linkifyOpponent(set.opponent || tr('profile.unknownOpponent', 'Unknown'), set.opponentPlayerId)}</b>
-            <small><a class="event-link" href="${esc(eventUrl)}">${esc(eventTitle)}</a>${round ? ` · ${esc(round)}` : ''}</small>
+            <small><a class="event-link" href="${esc(eventUrl)}">${esc(eventTitle)}</a>${round ? ` · ${esc(roundLabel(round))}` : ''}</small>
             <small class="upset-seed-line">${esc(fmt(result.date))} · ${esc(seeds)}</small>
           </span>
           <span class="upset-factor${lost ? ' loss' : ''}" title="${esc(`${ufLabel}: ${factor}`)}">${esc(tr('profile.upsetFactorShort', 'UF {n}', { n: factor }))}</span>
@@ -770,7 +773,7 @@ function render() {
         const outcome = ['win', 'loss'].includes(set.outcome) ? set.outcome : 'unknown';
         const phase = set.phase && set.phase !== 'Phase not recorded' ? set.phase : window.i18n?.t?.('profile.setBracket') || 'Bracket';
         const isPools = set.phase && /\bpools\b/i.test(set.phase);
-        const roundHtml = (!isPools && set.round) ? `<small>${esc(set.round)}</small>` : '';
+        const roundHtml = (!isPools && set.round) ? `<small>${esc(roundLabel(set.round))}</small>` : '';
 
         let vodHtml = hasVods ? '<span class="set-vod"></span>' : '';
         const ytIconSvg = `<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg>`;
@@ -798,14 +801,14 @@ function render() {
         }
 
         return `<div class="set-row">
-          <span class="set-phase"><b>${esc(phase)}</b>${roundHtml}</span>
+          <span class="set-phase"><b>${esc(roundLabel(phase))}</b>${roundHtml}</span>
           <span class="set-opponent">${linkifyOpponent(set.opponent || window.i18n?.t?.('profile.unknownOpponent') || 'Unknown', set.opponentPlayerId)}</span>
           <span class="set-score">${esc(recentSetScore(set))}</span>
           <span class="set-result ${outcome}">${window.i18n?.t?.(`profile.result.${outcome}`) || (outcome === 'unknown' ? 'RESULT UNKNOWN' : outcome.toUpperCase())}</span>
           ${vodHtml}
         </div>`;
       }).join('') : `<p class="set-empty muted">${esc(tr('profile.noSetDetails', 'No set details were recorded for this event.'))}</p>`;
-      const setCount=window.i18n?.t?.(`profile.sets.${new Intl.PluralRules(locale()).select(sets.length)}`,{n:sets.length}) || `${sets.length} sets`;
+      const setCount=plural(sets.length, 'profile.sets');
       const rowContent=`<span class="result-event">${esc((r.event || '').split(' · ')[0])}${sel ? '' : `<small>${esc(r.game)}</small>`}</span><span class="result-date">${fmt(r.date)}</span><span class="result-seed" data-label="${esc(tr('profile.seed', 'Seed'))}">${esc(r.seed ?? '—')}</span><span class="result-place ${r.place <= 3 ? `top3 p${r.place}` : ''}">${ord(r.place)}</span><span class="result-entrants" data-label="${esc(tr('profile.entrantsLabel', 'Entrants'))}">${esc(r.entrants ?? '—')}<small class="expand-hint">${setCount}</small></span>`;
       return `<div class="result-entry">
         ${sets.length ? `<button class="tr result-toggle" type="button" aria-expanded="false" aria-controls="${detailsId}">${rowContent}<svg class="result-chevron" viewBox="0 0 16 16" aria-hidden="true"><path d="m3 6 5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5"/></svg></button>` : `<div class="tr result-toggle">${rowContent}<span></span></div>`}
@@ -890,7 +893,7 @@ function render() {
         rivalryList.appendChild(wrapper);
       });
       const summary = $('#main .rivalry-summary');
-      summary.querySelector('.rivalry-summary-label').textContent = `VS ${matchingCount} OPPONENTS`;
+      summary.querySelector('.rivalry-summary-label').textContent = `VS ${matchingCount} ${pl(matchingCount, 'OPPONENT', 'OPPONENTS', 'RIVAL', 'RIVALES')}`;
       summary.querySelector('.ahead b').textContent = summaryCounts.ahead;
       summary.querySelector('.even b').textContent = summaryCounts.even;
       summary.querySelector('.behind b').textContent = summaryCounts.behind;
@@ -898,7 +901,7 @@ function render() {
         button.setAttribute('aria-pressed', String(button.dataset.resultFilter === resultFilter));
       });
       const allButton = $('#main .rivalry-all');
-      if (allButton) allButton.textContent = `All ${matchingCount} opponents →`;
+      if (allButton) allButton.textContent = `${matchingCount === 1 ? lx('1 opponent', '1 rival') : lx(`All ${matchingCount} opponents`, `Los ${matchingCount} rivales`)} →`;
       rows.filter(row => !row.closest('.opponent-row-wrap')?.hidden).forEach(async row => {
         const opponentId = row.dataset.playerId;
         const selectedGameEntry = selectedGame === 'all' ? null : row.dataset.gameMap.split(',').map(pair => pair.split(':')).find(([id]) => id === selectedGame);
@@ -1042,12 +1045,12 @@ function writeProfileHash(tab, fields = {}) {
 }
 
 function profileHistoryFilters(state) {
-  const systems = [['skill','Skill'],['placements','Placements'],['quality_wins','Quality Wins'],['overperformance','Overperformance'],['consistency','Consistency']];
+  const systems = [['skill',lx('Skill', 'Habilidad')],['placements',lx('Placements', 'Puestos')],['quality_wins','Quality Wins'],['overperformance',lx('Overperformance', 'Sobre rendimiento')],['consistency',lx('Consistency', 'Consistencia')]];
   return `<div class="profile-history-filters">
-    <label>Ranking system<select data-history-filter="system">${systems.map(([v,n]) => `<option value="${v}"${state.system===v?' selected':''}>${n}</option>`).join('')}</select></label>
-    <label>Calculation period<select data-history-filter="mode"><option value="historical"${state.mode==='historical'?' selected':''}>All-time progression</option><option value="period_only"${state.mode==='period_only'?' selected':''}>Selected-period results</option></select></label>
-    <label>Start date<input type="date" data-history-filter="start" value="${esc(state.start)}"></label><label>End date<input type="date" data-history-filter="end" value="${esc(state.end)}"></label>
-  </div><div class="profile-history-presets" role="group" aria-label="Ranking date presets"><button type="button" data-history-preset="all">All time</button><button type="button" data-history-preset="2023">2023</button><button type="button" data-history-preset="2024">2024</button><button type="button" data-history-preset="2025">2025</button><button type="button" data-history-preset="2026">2026</button><button type="button" data-history-preset="2026.1">2026.1</button><button type="button" data-history-preset="2026.2">2026.2</button></div>`;
+    <label>${lx('Ranking system', 'Sistema de ranking')}<select data-history-filter="system">${systems.map(([v,n]) => `<option value="${v}"${state.system===v?' selected':''}>${n}</option>`).join('')}</select></label>
+    <label>${lx('Calculation period', 'Período de cálculo')}<select data-history-filter="mode"><option value="historical"${state.mode==='historical'?' selected':''}>${lx('All-time progression', 'Progresión histórica')}</option><option value="period_only"${state.mode==='period_only'?' selected':''}>${lx('Selected-period results', 'Resultados del período elegido')}</option></select></label>
+    <label>${lx('Start date', 'Fecha de inicio')}<input type="date" data-history-filter="start" value="${esc(state.start)}"></label><label>${lx('End date', 'Fecha final')}<input type="date" data-history-filter="end" value="${esc(state.end)}"></label>
+  </div><div class="profile-history-presets" role="group" aria-label="${lx('Ranking date presets', 'Períodos predefinidos')}"><button type="button" data-history-preset="all">${lx('All time', 'Histórico')}</button><button type="button" data-history-preset="2023">2023</button><button type="button" data-history-preset="2024">2024</button><button type="button" data-history-preset="2025">2025</button><button type="button" data-history-preset="2026">2026</button><button type="button" data-history-preset="2026.1">2026.1</button><button type="button" data-history-preset="2026.2">2026.2</button></div>`;
 }
 
 if (window.i18n && window.i18n.onChange) {
@@ -1200,7 +1203,7 @@ function setupInteractiveChart() {
       const date = point.dataset.date;
       const place = point.dataset.place;
       const entrants = point.dataset.entrants;
-      tooltip.innerHTML = `<b>${esc(tourney)}</b><small>${fmt(date)}</small><div class="chart-place ${place <= 3 ? `top3 p${place}` : ''}">${ord(place)}${entrants ? ` of ${esc(entrants)}` : ''}</div>`;
+      tooltip.innerHTML = `<b>${esc(tourney)}</b><small>${fmt(date)}</small><div class="chart-place ${place <= 3 ? `top3 p${place}` : ''}">${ord(place)}${entrants ? ` ${lx('of', 'de')} ${esc(entrants)}` : ''}</div>`;
       tooltip.hidden = false;
 
       const rect = point.getBoundingClientRect();
@@ -1261,7 +1264,7 @@ function setupProfileHistory() {
   let snapshots = [];
   const refresh = async () => {
     const chartHost = root.querySelector('.profile-history-chart');
-    chartHost.innerHTML = '<p class="muted">Loading ranking history…</p>';
+    chartHost.innerHTML = `<p class="muted">${lx('Loading ranking history…', 'Cargando historial de ranking…')}</p>`;
     try {
       snapshots = await window.ProfileRankingHistory.load(root.dataset.game, root.dataset.player, currentState());
       drawProfileRankingChart(root, snapshots, tab, currentState());
@@ -1341,7 +1344,7 @@ function drawProfileRankingChart(root, points, tab, filters, zoom = 1, pan = 0, 
   const all = [...points];
   if (all.length < 2) {
     stats.hidden = true;
-    chartHost.innerHTML = '<div class="profile-history-empty">No ranked events in this range</div>';
+    chartHost.innerHTML = `<div class="profile-history-empty">${lx('No ranked events in this range', 'No hay eventos rankeados en este rango')}</div>`;
     return;
   }
   const take = Math.max(2, Math.ceil(all.length / zoom));
@@ -1381,18 +1384,18 @@ function drawProfileRankingChart(root, points, tab, filters, zoom = 1, pan = 0, 
   const peak = coords.find(c => c.value === peakValue);
   const dateLabel = date => new Date(`${date}T00:00:00`).toLocaleDateString(locale(), { month: 'short', year: 'numeric' });
   const marks = coords.map(c => `<g class="profile-history-point" data-point-index="${c.index}" aria-label="${esc(c.point.eventName)} · ${fmt(c.point.date)}"><circle class="profile-history-dot" cx="${c.x}" cy="${c.y}" r="2.25"/></g>`).join('');
-  const peakMark = peak ? `<circle class="profile-history-peak" cx="${peak.x}" cy="${peak.y}" r="7"/><text class="profile-history-peak-label" x="${peak.x}" y="${Math.max(13,peak.y-12)}" text-anchor="middle">Peak</text>` : '';
+  const peakMark = peak ? `<circle class="profile-history-peak" cx="${peak.x}" cy="${peak.y}" r="7"/><text class="profile-history-peak-label" x="${peak.x}" y="${Math.max(13,peak.y-12)}" text-anchor="middle">${lx('Peak', 'Pico')}</text>` : '';
   const current = all.at(-1), first = all[0];
   const improvement = isPoints ? current.points - first.points : first.rank - current.rank;
-  const changeLabel = improvement > 0 ? 'Improved' : improvement < 0 ? 'Dropped' : 'No change';
+  const changeLabel = improvement > 0 ? lx('Improved', 'Mejoró') : improvement < 0 ? lx('Dropped', 'Bajó') : lx('No change', 'Sin cambios');
   const bestDate = all.find(p => (isPoints ? p.points : p.rank) === peakValue)?.date;
-  const deltaText = isPoints ? `${improvement >= 0 ? '+' : '−'}${Math.abs(improvement).toLocaleString('en-US')} pts` : `${improvement >= 0 ? '+' : '−'}${Math.abs(improvement)} places`;
+  const deltaText = isPoints ? `${improvement >= 0 ? '+' : '−'}${Math.abs(improvement).toLocaleString('en-US')} pts` : `${improvement >= 0 ? '+' : '−'}${Math.abs(improvement)} ${pl(Math.abs(improvement), 'place', 'places', 'puesto', 'puestos')}`;
   stats.hidden = false;
-  stats.innerHTML = `<span>Current <b>${isPoints ? current.points.toLocaleString('en-US') : `#${current.rank}`}</b><small>${fmt(current.date)}</small></span><span>${isPoints?'Peak points':'Best rank'} <b class="gold">${isPoints?peakValue.toLocaleString('en-US'):`#${peakValue}`}</b><small>${fmt(bestDate)}</small></span><span class="${improvement>0?'improved':improvement<0?'dropped':''}">Change in range <b>${deltaText}</b><small>${changeLabel}${improvement ? ' since ' + fmt(first.date) : ''}</small></span>`;
+  stats.innerHTML = `<span>${lx('Current', 'Actual')} <b>${isPoints ? current.points.toLocaleString('en-US') : `#${current.rank}`}</b><small>${fmt(current.date)}</small></span><span>${isPoints?lx('Peak points', 'Puntaje máximo'):lx('Best rank', 'Mejor posición')} <b class="gold">${isPoints?peakValue.toLocaleString('en-US'):`#${peakValue}`}</b><small>${fmt(bestDate)}</small></span><span class="${improvement>0?'improved':improvement<0?'dropped':''}">${lx('Change in range', 'Cambio en el rango')} <b>${deltaText}</b><small>${changeLabel}${improvement ? ` ${lx('since', 'desde')} ` + fmt(first.date) : ''}</small></span>`;
   const tooltip = `<div class="profile-history-tooltip" hidden></div>`;
-  chartHost.innerHTML = `<div class="chart-svg-wrap"><svg class="profile-ranking-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isPoints?'Player ranking points':'Player rank position'} history"><g>${yLabels}</g>${fill}${yearLines.join('')}<polyline points="${line}" class="profile-history-line"/>${peakMark}${marks}<line class="profile-history-crosshair" x1="0" x2="0" y1="${T}" y2="${T+CH}" hidden/><text x="${L}" y="${H-10}">${esc(dateLabel(all[0].date))}</text><text x="${W-R}" y="${H-10}" text-anchor="end">${esc(dateLabel(all.at(-1).date))}</text></svg>${tooltip}</div>`;
+  chartHost.innerHTML = `<div class="chart-svg-wrap"><svg class="profile-ranking-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${isPoints?lx('Player ranking points history', 'Historial de puntos del jugador'):lx('Player rank position history', 'Historial de posición del jugador')}"><g>${yLabels}</g>${fill}${yearLines.join('')}<polyline points="${line}" class="profile-history-line"/>${peakMark}${marks}<line class="profile-history-crosshair" x1="0" x2="0" y1="${T}" y2="${T+CH}" hidden/><text x="${L}" y="${H-10}">${esc(dateLabel(all[0].date))}</text><text x="${W-R}" y="${H-10}" text-anchor="end">${esc(dateLabel(all.at(-1).date))}</text></svg>${tooltip}</div>`;
   const legend = root.querySelector('.profile-history-legend');
-  legend.innerHTML = `Each point is one ranking event <span>Gold ring: peak</span>${filters.system==='skill'?'<span>Skill includes monthly rebalancing</span>':''}`;
+  legend.innerHTML = `${lx('Each point is one ranking event', 'Cada punto es un evento del ranking')} <span>${lx('Gold ring: peak', 'Anillo dorado: pico')}</span>${filters.system==='skill'?`<span>${lx('Skill includes monthly rebalancing', 'Habilidad incluye el reajuste mensual')}</span>`:''}`;
   const svg = chartHost.querySelector('svg');
   const crosshair = svg.querySelector('.profile-history-crosshair');
   const tip = chartHost.querySelector('.profile-history-tooltip');
@@ -1449,7 +1452,7 @@ addEventListener('resize', () => { fitPlayerName(); fitStatValues(); });
 
 function chart(g) {
   const rs = [...(g.results || [])].filter(r => r.place != null && Number.isFinite(Number(r.place)) && Number(r.place) > 0 && r.date).sort((a, b) => a.date.localeCompare(b.date));
-  if (!rs.length) return '<p class="muted">No placement history recorded.</p>';
+  if (!rs.length) return `<p class="muted">${lx('No placement history recorded.', 'No hay historial de puestos.')}</p>`;
   const maxP = Math.max(4, ...rs.map(r => Number(r.place)));
   const W = 640, H = 230, L = 64, R = 16, T = 24, B = 42, CW = W - L - R, CH = H - T - B;
   const pts = rs.map((r, i) => {
@@ -1504,7 +1507,7 @@ function chart(g) {
     const tSlug = getTournamentSlug(p.result);
     const eventUrl = `event.html?tournament=${encodeURIComponent(tSlug)}`;
     const placeCls = p.result.place <= 3 ? ` p${p.result.place}` : '';
-    return `<a class="chart-point${placeCls}" href="${esc(eventUrl)}" aria-label="${esc(tourneyName)}: ${ord(p.result.place)} of ${esc(p.result.entrants || 'unknown')} (${fmt(p.result.date)})" data-base-x="${p.x}" data-tourney="${esc(tourneyName)}" data-date="${esc(p.result.date)}" data-place="${esc(p.result.place)}" data-entrants="${esc(p.result.entrants || '')}">
+    return `<a class="chart-point${placeCls}" href="${esc(eventUrl)}" aria-label="${esc(tourneyName)}: ${ord(p.result.place)} ${lx('of', 'de')} ${esc(p.result.entrants || lx('unknown', 'desconocido'))} (${fmt(p.result.date)})" data-base-x="${p.x}" data-tourney="${esc(tourneyName)}" data-date="${esc(p.result.date)}" data-place="${esc(p.result.place)}" data-entrants="${esc(p.result.entrants || '')}">
       <circle class="hit-area" cx="${p.x}" cy="${p.y}" r="14" fill="transparent" pointer-events="all" />
       <circle class="dot" cx="${p.x}" cy="${p.y}" r="2.25" />
     </a>`;
@@ -1513,7 +1516,7 @@ function chart(g) {
   const dateLabel = date => new Date(`${date}T00:00:00`).toLocaleDateString(locale(), { month: 'short', year: 'numeric' });
   return `<div class="chart-container">
     <div class="chart-svg-wrap">
-      <svg class="profile-ranking-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Player placement history">
+      <svg class="profile-ranking-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="${lx('Player placement history', 'Historial de puestos del jugador')}">
         <defs>
           <clipPath id="chart-clip">
             <rect x="${L}" y="${T}" width="${CW}" height="${CH}" />

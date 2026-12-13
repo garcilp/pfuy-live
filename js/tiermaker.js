@@ -456,7 +456,7 @@
     const key = playerKey(player._game || activeGame, player.id);
     el.dataset.playerId = key;
     el.dataset.isInternational = player.is_international ? 'true' : 'false';
-    el.title = `${player.tag} (${player.event_count || 0} events)`;
+    el.title = `${player.tag} (${window.i18n.countText(player.event_count || 0, 'event', 'events', 'torneo', 'torneos')})`;
 
     const img = document.createElement('img');
     img.src = `assets/players/tiermaker/${player._game || activeGame}/${player.id}.webp`;

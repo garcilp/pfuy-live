@@ -228,7 +228,7 @@ function renderPlayerModalList() {
     const sponsorBadge = p.sponsor ? `<span class="player-select-sponsor">${esc(p.sponsor)}</span>` : '';
     const metaParts = [`ID: ${esc(p.playerId)}`];
     if (p.location) metaParts.push(esc(p.location));
-    if (p.events) metaParts.push(isEs ? `${p.events} eventos` : `${p.events} events`);
+    if (p.events) metaParts.push(window.i18n.countText(p.events, 'event', 'events', 'evento', 'eventos'));
     const metaStr = metaParts.join(' · ');
 
     const actionBadge = isAdded
@@ -543,7 +543,7 @@ function renderEventModalList() {
   listEl.innerHTML = playerEventResults.map((r, idx) => {
     const place = r.place ?? r.placement ?? '?';
     const tournamentName = extractTournamentName(r.event || r.eventName || r.tournament, r.eventKey);
-    const entrants = r.entrants ? (isEs ? `${r.entrants} participantes` : `${r.entrants} entrants`) : '';
+    const entrants = r.entrants ? window.i18n.countText(r.entrants, 'entrant', 'entrants', 'participante', 'participantes') : '';
     const date = r.date || '';
     const meta = [entrants, date].filter(Boolean).join(' · ');
 
@@ -1263,8 +1263,8 @@ function renderSide() {
   const mainsCount = ps.filter(p => Array.isArray(p.mains) && p.mains.length > 0).length;
   const isAdminCreation = isAdmin && requestedMode === 'admin';
   const checkPlayersText = isEs
-    ? `Puesto y tag para los ${ps.length} jugadores`
-    : `Placement and tag for all ${ps.length} players`;
+    ? (ps.length === 1 ? 'Puesto y tag para 1 jugador' : `Puesto y tag para los ${ps.length} jugadores`)
+    : (ps.length === 1 ? 'Placement and tag for 1 player' : `Placement and tag for all ${ps.length} players`);
   const checkDetailsText = isEs ? 'Nombre, juego y periodo' : 'Name, game and period';
   const checkPicsText = isAdminCreation
     ? (isEs ? 'Imágenes (opcional)' : 'Pictures (optional)')
@@ -1363,7 +1363,7 @@ function onInput(e) {
     } else {
       draft[k] = v;
     }
-    if (k === 'intro') $('#introCount').textContent = `${v.length} characters`;
+    if (k === 'intro') $('#introCount').textContent = `${v.length} ${window.i18n.plural(v.length, 'character', 'characters')}`;
   } else if (d.imgBind) {
     draft.imageBox = draft.imageBox || { url: '', placement: 'after_intro', caption: '' };
     draft.imageBox[d.imgBind] = t.value;
@@ -1383,7 +1383,7 @@ function onInput(e) {
         });
       }
     }
-    if (d.pbind === 'text') $('#textCount').textContent = `${t.value.length} characters`;
+    if (d.pbind === 'text') $('#textCount').textContent = `${t.value.length} ${window.i18n.plural(t.value.length, 'character', 'characters')}`;
     if (d.pbind === 'tag') {
       $('.nm').textContent = t.value || 'New player';
       if (draft.players) {

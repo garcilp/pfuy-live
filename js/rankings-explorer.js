@@ -241,7 +241,7 @@
     if(!diff||diff.isNew)return `<span class="explorer-delta" data-system="${system}" aria-hidden="true"></span>`;
     if(diff.suppressed)return `<span class="explorer-delta" data-system="${system}" data-direction="suppressed" aria-label="${tr('delta unavailable','cambio no disponible')}" title="${tr('delta unavailable','cambio no disponible')}">–</span>`;
     const rank=Number(diff.rank)||0, direction=rank>0?'up':rank<0?'down':'flat';
-    const label=direction==='flat'?'no change':`${direction} ${Math.abs(rank)}`;
+    const label=direction==='flat'?tr('no change','sin cambios'):direction==='up'?tr(`up ${Math.abs(rank)}`,`subió ${Math.abs(rank)}`):tr(`down ${Math.abs(rank)}`,`bajó ${Math.abs(rank)}`);
     const symbol=direction==='up'?`▲${rank}`:direction==='down'?`▼${Math.abs(rank)}`:'–';
     return `<span class="explorer-delta" data-system="${system}" data-direction="${direction}" aria-label="${label}" title="${label}">${symbol}</span>`;
   }
@@ -480,7 +480,7 @@
       if(!diff||diff.isNew)return;
       if(diff.suppressed){slot.textContent='–';slot.dataset.direction='suppressed';slot.setAttribute('aria-label',tr('delta unavailable','cambio no disponible'));slot.title=tr('delta unavailable','cambio no disponible');slot.removeAttribute('aria-hidden');return;}
       const rank=Number(diff.rank)||0,direction=rank>0?'up':rank<0?'down':'flat';
-      const label=direction==='flat'?'no change':`${direction} ${Math.abs(rank)}`;
+      const label=direction==='flat'?tr('no change','sin cambios'):direction==='up'?tr(`up ${Math.abs(rank)}`,`subió ${Math.abs(rank)}`):tr(`down ${Math.abs(rank)}`,`bajó ${Math.abs(rank)}`);
       slot.textContent=direction==='up'?`▲${rank}`:direction==='down'?`▼${Math.abs(rank)}`:'–';
       slot.dataset.direction=direction;slot.setAttribute('aria-label',label);slot.title=label;slot.removeAttribute('aria-hidden');
     });
