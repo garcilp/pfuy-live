@@ -99,7 +99,7 @@
       "events": 2,
       "wins": 5,
       "losses": 11,
-      "upsets": 3,
+      "upsets": 4,
       "bestPlace": 13,
       "bestEvent": "Ultimate Smashdown #5 · Singles",
       "avgPlace": 21.0,
@@ -110,7 +110,20 @@
           "usage": 100.0
         }
       ],
-      "notableWins": [],
+      "notableWins": [
+        {
+          "opponent": "Fronk",
+          "seed": 13,
+          "ownSeed": 44,
+          "upsetFactor": 3.3846153846153846,
+          "score": "2–1",
+          "phase": "Bracket A",
+          "round": "Losers Round 2",
+          "event": "Ultimate Smashdown #5 · Singles",
+          "date": "2022-04-23",
+          "count": 1
+        }
+      ],
       "results": [
         {
           "event": "Ultimate Smashdown #5 · Singles",
@@ -267,7 +280,7 @@
               "opponentSeed": 25,
               "ownEventSeed": 44,
               "opponentEventSeed": 25,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1650744499,
               "phaseOrder": 2,
               "roundOrder": -3,

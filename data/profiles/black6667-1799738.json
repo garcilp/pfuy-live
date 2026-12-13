@@ -69,13 +69,38 @@
       "events": 1,
       "wins": 8,
       "losses": 2,
-      "upsets": 5,
+      "upsets": 6,
       "bestPlace": 3,
       "bestEvent": "Montevideo Melee Monthly 2020  #4 · Melee Singles",
       "avgPlace": 3.0,
       "avgSeed": 12,
       "characters": [],
-      "notableWins": [],
+      "notableWins": [
+        {
+          "opponent": "aalz",
+          "seed": 3,
+          "ownSeed": 12,
+          "upsetFactor": 4.0,
+          "score": "3–1",
+          "phase": "Singles Bracket",
+          "round": "Winners Quarter-Final",
+          "event": "Montevideo Melee Monthly 2020  #4 · Melee Singles",
+          "date": "2020-04-25",
+          "count": 1
+        },
+        {
+          "opponent": "Abu Dabi",
+          "seed": 6,
+          "ownSeed": 12,
+          "upsetFactor": 2.0,
+          "score": "3–0",
+          "phase": "Singles Bracket",
+          "round": "Losers Quarter-Final",
+          "event": "Montevideo Melee Monthly 2020  #4 · Melee Singles",
+          "date": "2020-04-25",
+          "count": 1
+        }
+      ],
       "results": [
         {
           "event": "Montevideo Melee Monthly 2020  #4 · Melee Singles",
@@ -233,7 +258,7 @@
               "opponentSeed": 6,
               "ownEventSeed": 12,
               "opponentEventSeed": 3,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1587962445,
               "phaseOrder": 2,
               "roundOrder": 2,

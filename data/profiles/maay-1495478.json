@@ -74,7 +74,7 @@
       "events": 2,
       "wins": 5,
       "losses": 5,
-      "upsets": 2,
+      "upsets": 5,
       "bestPlace": 5,
       "bestEvent": "Montevideo Melee Monthly 2021  #4 · Melee Singles",
       "avgPlace": 7.0,
@@ -267,7 +267,7 @@
               "opponentSeed": 19,
               "ownEventSeed": 24,
               "opponentEventSeed": 22,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1575152813,
               "phaseOrder": 2,
               "roundOrder": 1,
@@ -311,7 +311,7 @@
               "opponentSeed": 20,
               "ownEventSeed": 24,
               "opponentEventSeed": 21,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1575155333,
               "phaseOrder": 2,
               "roundOrder": -6,
@@ -333,7 +333,7 @@
               "opponentSeed": 21,
               "ownEventSeed": 24,
               "opponentEventSeed": 20,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1575155756,
               "phaseOrder": 2,
               "roundOrder": -7,
@@ -588,7 +588,20 @@
           "usage": 100.0
         }
       ],
-      "notableWins": [],
+      "notableWins": [
+        {
+          "opponent": "Pulga",
+          "seed": 11,
+          "ownSeed": 37,
+          "upsetFactor": 3.3636363636363638,
+          "score": "2–0",
+          "phase": "Bracket A",
+          "round": "Losers Round 2",
+          "event": "Ultimate Smashdown #7 · Ultimate Smashdown #7 - Singles",
+          "date": "2022-06-18",
+          "count": 1
+        }
+      ],
       "results": [
         {
           "event": "Copa del Rey 2 · Ultimate Singles",

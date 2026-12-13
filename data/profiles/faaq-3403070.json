@@ -364,7 +364,7 @@
       "events": 25,
       "wins": 123,
       "losses": 65,
-      "upsets": 24,
+      "upsets": 21,
       "bestPlace": 2,
       "bestEvent": "8 times",
       "avgPlace": 10.8,
@@ -384,33 +384,21 @@
         },
         {
           "name": "Other",
-          "usage": 26.0
+          "usage": 26
         }
       ],
       "notableWins": [
         {
           "opponent": "RIGONARDO",
           "seed": 1,
-          "ownSeed": 7,
-          "upsetFactor": 7.0,
+          "ownSeed": 2,
+          "upsetFactor": 2.0,
           "score": "3–0",
           "phase": "Top 8",
           "round": "Losers Final",
           "event": "Mashito? GO! #9 · Smash Ultimate singles",
           "date": "2026-11-28",
           "count": 1
-        },
-        {
-          "opponent": "ZAPO",
-          "seed": 2,
-          "ownSeed": 7,
-          "upsetFactor": 3.5,
-          "score": "3–1",
-          "phase": "Top 8",
-          "round": "Grand Final",
-          "event": "Mashito? GO! #9 · Smash Ultimate singles",
-          "date": "2026-11-28",
-          "count": 2
         },
         {
           "opponent": "Casipeta",
@@ -432,6 +420,18 @@
           "score": "2–0",
           "phase": "Bracket A",
           "round": "Winners Round 1",
+          "event": "Ultimate Smashdown #17 · Ultimate Singles",
+          "date": "2023-10-21",
+          "count": 1
+        },
+        {
+          "opponent": "ZAPO",
+          "seed": 8,
+          "ownSeed": 21,
+          "upsetFactor": 2.625,
+          "score": "2–0",
+          "phase": "Bracket A",
+          "round": "Winners Round 2",
           "event": "Ultimate Smashdown #17 · Ultimate Singles",
           "date": "2023-10-21",
           "count": 1
@@ -655,7 +655,7 @@
               "opponentSeed": 6,
               "ownEventSeed": 2,
               "opponentEventSeed": 6,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1795901583,
               "phaseOrder": 3,
               "roundOrder": -3,
@@ -696,7 +696,7 @@
               "opponentSeed": 4,
               "ownEventSeed": 2,
               "opponentEventSeed": 4,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1795902467,
               "phaseOrder": 3,
               "roundOrder": -4,
@@ -831,7 +831,7 @@
               "opponentSeed": 2,
               "ownEventSeed": 2,
               "opponentEventSeed": 8,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1795907158,
               "phaseOrder": 3,
               "roundOrder": 3,

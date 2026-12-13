@@ -59,7 +59,7 @@
       "events": 1,
       "wins": 3,
       "losses": 4,
-      "upsets": 2,
+      "upsets": 0,
       "bestPlace": 25,
       "bestEvent": "Ultimate Smashdown #4 · Singles",
       "avgPlace": 25.0,
@@ -74,20 +74,7 @@
           "usage": 16.7
         }
       ],
-      "notableWins": [
-        {
-          "opponent": "Azrad",
-          "seed": 20,
-          "ownSeed": 47,
-          "upsetFactor": 2.35,
-          "score": "2–0",
-          "phase": "Bracket A",
-          "round": "Winners Round 1",
-          "event": "Ultimate Smashdown #4 · Singles",
-          "date": "2022-03-12",
-          "count": 1
-        }
-      ],
+      "notableWins": [],
       "results": [
         {
           "event": "Ultimate Smashdown #4 · Singles",
@@ -179,7 +166,7 @@
               "opponentSeed": 20,
               "ownEventSeed": 50,
               "opponentEventSeed": 52,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1647116000,
               "phaseOrder": 5,
               "roundOrder": 1,
@@ -244,7 +231,7 @@
               "opponentSeed": 37,
               "ownEventSeed": 50,
               "opponentEventSeed": 60,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1647118010,
               "phaseOrder": 5,
               "roundOrder": -4,

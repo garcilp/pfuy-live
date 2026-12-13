@@ -300,6 +300,7 @@ function render() {
   if (sel) {
     const upsetCount = Number(sel.upsets) || 0;
     const seededLosses = (sel.results || []).flatMap(result => result.sets || [])
+      .map(set => ({ ...set, opponentSeed: set.opponentEventSeed ?? set.opponentSeed }))
       .filter(set => set.outcome === 'loss' && Number(set.opponentSeed) > 0)
       .map(set => ({ ...set, parsedScore: scoreGames(set.score) }))
       .filter(set => set.parsedScore && set.parsedScore.own > 0)
@@ -699,11 +700,12 @@ function render() {
       tierBounds.push(5);
       for (let step = 2; tierBounds.at(-1) < 4096; step *= 2) { tierBounds.push(tierBounds.at(-1) + step); tierBounds.push(tierBounds.at(-1) + step); }
       const seedTier = seed => tierBounds.filter(bound => bound <= seed).length - 1;
-      const seededSet = set => Number(set.ownSeed) > 0 && Number(set.opponentSeed) > 0;
-      const isUpsetWin = set => set.isUpset ?? (set.outcome === 'win' && seededSet(set) && Number(set.ownSeed) > Number(set.opponentSeed));
-      const isUpsetLoss = set => set.outcome === 'loss' && seededSet(set) && Number(set.opponentSeed) > Number(set.ownSeed);
+      // Event seeds (the seed a player entered with), not a later phase's re-seed after pools.
+      const seedsOf = set => ({ own: Number(set.ownEventSeed ?? set.ownSeed) || 0, opp: Number(set.opponentEventSeed ?? set.opponentSeed) || 0 });
+      const isUpsetWin = set => { const { own, opp } = seedsOf(set); return set.outcome === 'win' && own > 0 && opp > 0 && own > opp; };
+      const isUpsetLoss = set => { const { own, opp } = seedsOf(set); return set.outcome === 'loss' && own > 0 && opp > 0 && opp > own; };
       const collect = test => (sel.results || []).flatMap(result => (result.sets || []).filter(test).map(set => {
-        const own = Number(set.ownSeed), opp = Number(set.opponentSeed);
+        const { own, opp } = seedsOf(set);
         const [low, high] = own > opp ? [own, opp] : [opp, own];
         return { set, result, own, opp, factor: seedTier(low) - seedTier(high), ratio: low / high };
       }));

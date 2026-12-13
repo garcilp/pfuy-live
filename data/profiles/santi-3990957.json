@@ -1,7 +1,7 @@
 {
   "player": {
     "playerId": "3990957",
-    "tag": "EpicDVD",
+    "tag": "Santi",
     "photo": "",
     "sponsor": "",
     "city": "",
@@ -11,7 +11,8 @@
     "startgg": "https://www.start.gg/user/5183bc99",
     "startggPlayerId": "3990957",
     "aliases": [
-      "EpicDVD"
+      "EpicDVD",
+      "Santi"
     ]
   },
   "games": [
@@ -32,6 +33,11 @@
         },
         {
           "opponent": "Sol!d",
+          "sets": 2,
+          "wins": 0
+        },
+        {
+          "opponent": "Pladson",
           "sets": 2,
           "wins": 0
         },
@@ -59,6 +65,11 @@
           "opponent": "Smeag",
           "sets": 2,
           "wins": 1
+        },
+        {
+          "opponent": "Sagat",
+          "sets": 1,
+          "wins": 0
         },
         {
           "opponent": "emesse",
@@ -101,40 +112,35 @@
           "wins": 1
         },
         {
-          "opponent": "Pladson",
-          "sets": 1,
-          "wins": 0
-        },
-        {
           "opponent": "jwilli",
           "sets": 1,
           "wins": 0
         }
       ],
-      "events": 10,
+      "events": 11,
       "wins": 7,
-      "losses": 20,
+      "losses": 22,
       "upsets": 4,
       "bestPlace": 4,
       "bestEvent": "Montevideo Melee Monthly 2026 #10 · Super Smash Bros. Melee",
-      "avgPlace": 11.5,
-      "avgSeed": 13,
+      "avgPlace": 11.6,
+      "avgSeed": 14,
       "characters": [
         {
           "name": "Marth",
-          "usage": 79.6
+          "usage": 75.0
+        },
+        {
+          "name": "Captain Falcon",
+          "usage": 9.6
         },
         {
           "name": "Roy",
-          "usage": 8.2
-        },
-        {
-          "name": "Mewtwo",
-          "usage": 7.1
+          "usage": 7.7
         },
         {
           "name": "Other",
-          "usage": 5.1
+          "usage": 7.7
         }
       ],
       "notableWins": [],
@@ -1549,6 +1555,133 @@
               "characterCounts": {
                 "Captain Falcon": 4,
                 "Marth": 3
+              }
+            }
+          ]
+        },
+        {
+          "event": "Montevideo Melee Monthly 2024 #10 · Melee Singles",
+          "eventKey": "tournament/montevideo-melee-monthly-2024-10/event/melee-singles",
+          "displaySeparately": false,
+          "date": "2024-11-09",
+          "seed": 17,
+          "place": 13,
+          "entrants": 17,
+          "sets": [
+            {
+              "setId": "82054979",
+              "eventKey": "tournament/montevideo-melee-monthly-2024-10/event/melee-singles",
+              "event": "Montevideo Melee Monthly 2024 #10 · Melee Singles",
+              "phase": "Melee Singles",
+              "round": "Winners Round 2",
+              "opponent": "Sagat",
+              "opponentPlayerId": "263974",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 17,
+              "opponentSeed": 1,
+              "ownEventSeed": 17,
+              "opponentEventSeed": 1,
+              "isUpset": false,
+              "startedAt": 1731183519,
+              "phaseOrder": 1,
+              "roundOrder": 2,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Captain Falcon",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Link",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Captain Falcon",
+                  "opponentCharacter": "Ganondorf",
+                  "outcome": "loss"
+                }
+              ],
+              "vods": [
+                {
+                  "videoId": "WPcdtjHK2hM",
+                  "url": "https://www.youtube.com/watch?v=WPcdtjHK2hM",
+                  "title": "MMM #10 - 2024 | Winners Round 2 - Sagat (Ganondorf) vs. Santi (C.Falcon, Link)",
+                  "thumbnail": "https://i.ytimg.com/vi/WPcdtjHK2hM/sddefault.jpg"
+                }
+              ]
+            },
+            {
+              "setId": "82055047",
+              "eventKey": "tournament/montevideo-melee-monthly-2024-10/event/melee-singles",
+              "event": "Montevideo Melee Monthly 2024 #10 · Melee Singles",
+              "phase": "Melee Singles",
+              "round": "Losers Round 2",
+              "opponent": "Pladson",
+              "opponentPlayerId": "330339",
+              "score": "0–3",
+              "outcome": "loss",
+              "opponentExcluded": false,
+              "ownSeed": 17,
+              "opponentSeed": 9,
+              "ownEventSeed": 17,
+              "opponentEventSeed": 9,
+              "isUpset": false,
+              "startedAt": 1731183848,
+              "phaseOrder": 1,
+              "roundOrder": -5,
+              "bracketType": "DOUBLE_ELIMINATION",
+              "games": [
+                {
+                  "game": 1,
+                  "character": "Captain Falcon",
+                  "opponentCharacter": "Link",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 2,
+                  "character": "Captain Falcon",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "loss"
+                },
+                {
+                  "game": 3,
+                  "character": "Captain Falcon",
+                  "opponentCharacter": "Kirby",
+                  "outcome": "loss"
+                }
+              ],
+              "vods": [
+                {
+                  "videoId": "X1wK0Lmepu0",
+                  "url": "https://www.youtube.com/watch?v=X1wK0Lmepu0",
+                  "title": "MMM #10 - 2024 | Losers Round 2 - Pladson (Kirby, Link) vs. Santi (C.Falcon)",
+                  "thumbnail": "https://i.ytimg.com/vi/X1wK0Lmepu0/sddefault.jpg"
+                }
+              ]
+            }
+          ],
+          "characterCounts": {
+            "Captain Falcon": 5,
+            "Link": 1
+          },
+          "sourceEvents": [
+            {
+              "eventKey": "tournament/montevideo-melee-monthly-2024-10/event/melee-singles",
+              "event": "Montevideo Melee Monthly 2024 #10 · Melee Singles",
+              "date": "2024-11-09",
+              "seed": 17,
+              "place": 13,
+              "entrants": 17,
+              "characterCounts": {
+                "Captain Falcon": 5,
+                "Link": 1
               }
             }
           ]

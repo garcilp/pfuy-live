@@ -2,7 +2,7 @@
   "player": {
     "playerId": "3326405",
     "tag": "Catwo",
-    "photo": "",
+    "photo": "assets/players/3326405.png",
     "sponsor": "NSG",
     "city": "Montevideo",
     "country": "Uruguay",
@@ -73,7 +73,7 @@
       "characters": [
         {
           "name": "Ganondorf",
-          "usage": 100.0
+          "usage": 100
         }
       ],
       "notableWins": [],
@@ -487,24 +487,24 @@
       "upsets": 0,
       "bestPlace": 7,
       "bestEvent": "Montevideo Melee Monthly 2026 #12 · Project +",
-      "avgPlace": 12.0,
+      "avgPlace": 12,
       "avgSeed": 12,
       "characters": [
         {
           "name": "Ice Climbers",
-          "usage": 44.0
+          "usage": 44
         },
         {
           "name": "Ganondorf",
-          "usage": 32.0
+          "usage": 32
         },
         {
           "name": "Donkey Kong",
-          "usage": 20.0
+          "usage": 20
         },
         {
           "name": "Other",
-          "usage": 4.0
+          "usage": 4
         }
       ],
       "notableWins": [],
@@ -2637,7 +2637,7 @@
       "events": 17,
       "wins": 47,
       "losses": 35,
-      "upsets": 18,
+      "upsets": 17,
       "bestPlace": 2,
       "bestEvent": "Montevideo Melee Monthly 2025 #10 · Rivals Singles",
       "avgPlace": 4.2,
@@ -2661,18 +2661,6 @@
         }
       ],
       "notableWins": [
-        {
-          "opponent": "Rey Rata",
-          "seed": 1,
-          "ownSeed": 5,
-          "upsetFactor": 5.0,
-          "score": "2–1",
-          "phase": "Bracket (Bo5)",
-          "round": "Winners Semi-Final",
-          "event": "Rivalote de Invierno '25 · Rivals 1 (Pools + Bracket)",
-          "date": "2025-08-24",
-          "count": 2
-        },
         {
           "opponent": "Mint",
           "seed": 1,
@@ -2707,6 +2695,18 @@
           "round": "Losers Semi-Final",
           "event": "Rivalote Invierno '24 · Singles",
           "date": "2024-08-17",
+          "count": 1
+        },
+        {
+          "opponent": "Rey Rata",
+          "seed": 2,
+          "ownSeed": 4,
+          "upsetFactor": 2.0,
+          "score": "2–0",
+          "phase": "Bracket",
+          "round": "Losers Quarter-Final",
+          "event": "Rivalito Charrua #8 · Singles",
+          "date": "2024-07-27",
           "count": 1
         }
       ],
@@ -3249,7 +3249,7 @@
               "opponentSeed": 1,
               "ownEventSeed": 4,
               "opponentEventSeed": 5,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1756077191,
               "phaseOrder": 2,
               "roundOrder": 2,
@@ -7214,7 +7214,7 @@
       "events": 39,
       "wins": 128,
       "losses": 111,
-      "upsets": 25,
+      "upsets": 26,
       "bestPlace": 2,
       "bestEvent": "Mashito? GO! #8 · Smash Ultimate singles",
       "avgPlace": 15.4,
@@ -7241,8 +7241,8 @@
         {
           "opponent": "RIGONARDO",
           "seed": 1,
-          "ownSeed": 8,
-          "upsetFactor": 8.0,
+          "ownSeed": 7,
+          "upsetFactor": 7.0,
           "score": "3–2",
           "phase": "Top 8",
           "round": "Losers Final",
@@ -7253,37 +7253,37 @@
         {
           "opponent": "Belipe",
           "seed": 2,
-          "ownSeed": 8,
-          "upsetFactor": 4.0,
+          "ownSeed": 7,
+          "upsetFactor": 3.5,
           "score": "3–0",
           "phase": "Top 8",
           "round": "Losers Quarter-Final",
           "event": "Mashito? GO! #8 · Smash Ultimate singles",
           "date": "2026-10-17",
-          "count": 1
+          "count": 2
         },
         {
-          "opponent": "ENEMA",
-          "seed": 4,
-          "ownSeed": 8,
-          "upsetFactor": 2.0,
-          "score": "3–1",
+          "opponent": "Casipeta",
+          "seed": 2,
+          "ownSeed": 9,
+          "upsetFactor": 4.5,
+          "score": "3–2",
           "phase": "Top 8",
-          "round": "Losers Semi-Final",
-          "event": "Mashito? GO! #8 · Smash Ultimate singles",
-          "date": "2026-10-17",
-          "count": 1
-        },
-        {
-          "opponent": "ZAPO",
-          "seed": 5,
-          "ownSeed": 11,
-          "upsetFactor": 2.2,
-          "score": "2–0",
-          "phase": "Bracket A",
-          "round": "Losers Round 4",
+          "round": "Losers Quarter-Final",
           "event": "Ultimo Smashdown · Smash Ultimate singles",
           "date": "2026-06-20",
+          "count": 2
+        },
+        {
+          "opponent": "Darkflame",
+          "seed": 4,
+          "ownSeed": 28,
+          "upsetFactor": 7.0,
+          "score": "2–1",
+          "phase": "Bracket A",
+          "round": "Winners Round 1",
+          "event": "Ultimate Smashdown #21 · Ultimate Singles",
+          "date": "2024-04-27",
           "count": 1
         }
       ],
@@ -8991,7 +8991,7 @@
               "opponentSeed": 8,
               "ownEventSeed": 9,
               "opponentEventSeed": 8,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1781991161,
               "phaseOrder": 3,
               "roundOrder": -3,
@@ -9763,7 +9763,7 @@
               "opponentSeed": 12,
               "ownEventSeed": 12,
               "opponentEventSeed": 9,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1774126816,
               "phaseOrder": 2,
               "roundOrder": 2,
@@ -9888,7 +9888,7 @@
               "opponentSeed": 8,
               "ownEventSeed": 12,
               "opponentEventSeed": 7,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1774134405,
               "phaseOrder": 3,
               "roundOrder": -3,
@@ -10878,7 +10878,7 @@
               "opponentSeed": 8,
               "ownEventSeed": 11,
               "opponentEventSeed": 9,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1759006128,
               "phaseOrder": 5,
               "roundOrder": -3,
@@ -11606,7 +11606,7 @@
               "opponentSeed": 16,
               "ownEventSeed": 13,
               "opponentEventSeed": 17,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1750534212,
               "phaseOrder": 2,
               "roundOrder": -4,
@@ -12719,7 +12719,7 @@
               "opponentSeed": 17,
               "ownEventSeed": 43,
               "opponentEventSeed": 48,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1729366930,
               "phaseOrder": 2,
               "roundOrder": 1,
@@ -13402,7 +13402,7 @@
               "opponentSeed": 7,
               "ownEventSeed": 17,
               "opponentEventSeed": 26,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1724529222,
               "phaseOrder": 2,
               "roundOrder": -4,
@@ -14488,7 +14488,7 @@
               "opponentSeed": 18,
               "ownEventSeed": 20,
               "opponentEventSeed": 19,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1710614694,
               "phaseOrder": 2,
               "roundOrder": 1,
@@ -15480,7 +15480,7 @@
               "opponentSeed": 19,
               "ownEventSeed": 24,
               "opponentEventSeed": 30,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1695497693,
               "phaseOrder": 2,
               "roundOrder": -4,

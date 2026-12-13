@@ -59,13 +59,26 @@
       "events": 1,
       "wins": 3,
       "losses": 4,
-      "upsets": 2,
+      "upsets": 3,
       "bestPlace": 25,
       "bestEvent": "Montevideo Melee Monthly 2019 #9 · Ultimate Singles",
       "avgPlace": 25.0,
       "avgSeed": 61,
       "characters": [],
-      "notableWins": [],
+      "notableWins": [
+        {
+          "opponent": "Damito",
+          "seed": 23,
+          "ownSeed": 61,
+          "upsetFactor": 2.652173913043478,
+          "score": "2–0",
+          "phase": "Bracket",
+          "round": "Losers Round 2",
+          "event": "Montevideo Melee Monthly 2019 #9 · Ultimate Singles",
+          "date": "2019-09-28",
+          "count": 1
+        }
+      ],
       "results": [
         {
           "event": "Montevideo Melee Monthly 2019 #9 · Ultimate Singles",
@@ -209,7 +222,7 @@
               "opponentSeed": 42,
               "ownEventSeed": 61,
               "opponentEventSeed": 23,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1569706331,
               "phaseOrder": 2,
               "roundOrder": -4,

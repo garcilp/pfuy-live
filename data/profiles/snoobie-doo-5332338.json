@@ -174,7 +174,7 @@
       "events": 6,
       "wins": 17,
       "losses": 18,
-      "upsets": 8,
+      "upsets": 10,
       "bestPlace": 9,
       "bestEvent": "2 times",
       "avgPlace": 15.7,
@@ -197,20 +197,7 @@
           "usage": 1.3
         }
       ],
-      "notableWins": [
-        {
-          "opponent": "Misheon",
-          "seed": 10,
-          "ownSeed": 21,
-          "upsetFactor": 2.1,
-          "score": "2–0",
-          "phase": "Bracket",
-          "round": "Losers Round 1",
-          "event": "Mashito? GO! #9 · Smash Ultimate singles",
-          "date": "2026-11-28",
-          "count": 1
-        }
-      ],
+      "notableWins": [],
       "results": [
         {
           "event": "Mashito? GO! #9 · Smash Ultimate singles",
@@ -334,7 +321,7 @@
               "opponentSeed": 10,
               "ownEventSeed": 21,
               "opponentEventSeed": 43,
-              "isUpset": true,
+              "isUpset": false,
               "startedAt": 1795893686,
               "phaseOrder": 2,
               "roundOrder": -3,
@@ -513,7 +500,7 @@
               "opponentSeed": 19,
               "ownEventSeed": 18,
               "opponentEventSeed": 14,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1792262227,
               "phaseOrder": 2,
               "roundOrder": 1,
@@ -630,7 +617,7 @@
               "opponentSeed": 17,
               "ownEventSeed": 18,
               "opponentEventSeed": 17,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1792266713,
               "phaseOrder": 2,
               "roundOrder": -5,
@@ -1567,7 +1554,7 @@
               "opponentSeed": 28,
               "ownEventSeed": 42,
               "opponentEventSeed": 40,
-              "isUpset": false,
+              "isUpset": true,
               "startedAt": 1778961713,
               "phaseOrder": 2,
               "roundOrder": -3,
