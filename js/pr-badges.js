@@ -46,6 +46,16 @@
     }
   };
 
+  // Honorable mentions are listed in a ranking without a placement.
+  const HM_TIER = {
+    key: 'hm',
+    color: 'var(--muted, #AEB6C7)',
+    rgb: '174, 182, 199',
+    hex: '#AEB6C7',
+    tier: 'HM',
+    label: 'Honorable mention'
+  };
+
   function getPlacementTier(place) {
     const n = Number(place);
     if (!Number.isFinite(n) || n < 1) return PLACEMENT_COLORS.sky;
@@ -70,6 +80,22 @@
     if (mod10 === 2) return `${num}nd`;
     if (mod10 === 3) return `${num}rd`;
     return `${num}th`;
+  }
+
+  function getEntryTier(entry) {
+    return entry?.isHM ? HM_TIER : getPlacementTier(entry?.playerEntry?.placement);
+  }
+
+  // Short mark shown inside the hexagon: "1st", "12th"... or "HM".
+  function getEntryOrdinal(entry) {
+    return entry?.isHM ? 'HM' : getOrdinal(entry?.playerEntry?.placement);
+  }
+
+  // Words for screen readers and tooltips: "3rd place" or "Honorable mention".
+  function getEntryPlaceText(entry) {
+    if (entry?.isHM) return lx('Honorable mention', 'Mención honorífica');
+    const ordStr = getOrdinal(entry?.playerEntry?.placement);
+    return lx(`${ordStr} place`, `${ordStr} puesto`);
   }
 
   function escapeHtml(s) {
@@ -234,13 +260,17 @@
         const playerRankingsMap = new Map();
         const playerRankingsById = new Map();
         fullRankings.forEach(r => {
-          (r.players || []).forEach(p => {
+          const mentions = (Array.isArray(r.honorableMentions) ? r.honorableMentions : [])
+            .filter(p => p && typeof p === 'object')
+            .map(p => ({ ...p, _isHM: true }));
+          [...(r.players || []), ...mentions].forEach(p => {
             const tag = String(p.tag || '').trim();
             const entry = {
               ranking: r,
               playerEntry: p,
-              placement: p.placement,
+              placement: p._isHM ? undefined : p.placement,
               points: p.points,
+              isHM: Boolean(p._isHM),
               date: r.period?.end || r.end || r.period?.start || r.start || ''
             };
             const playerId = String(p.playerId || p.id || '').trim();
@@ -314,14 +344,18 @@
     if (!latestRanking || !latestRanking.players) return null;
 
     const normPlayer = String(playerTag).trim().toLowerCase();
-    const pEntry = latestRanking.players.find(p => String(p.tag || '').trim().toLowerCase() === normPlayer);
-    if (!pEntry) return null;
+    const sameTag = p => p && String(p.tag || '').trim().toLowerCase() === normPlayer;
+    const pEntry = latestRanking.players.find(sameTag);
+    const hmEntry = pEntry ? null : (Array.isArray(latestRanking.honorableMentions) ? latestRanking.honorableMentions : []).find(sameTag);
+    if (!pEntry && !hmEntry) return null;
+    const entryPlayer = pEntry || hmEntry;
 
     return {
       ranking: latestRanking,
-      playerEntry: pEntry,
-      placement: pEntry.placement,
-      points: pEntry.points,
+      playerEntry: entryPlayer,
+      placement: pEntry ? pEntry.placement : undefined,
+      points: entryPlayer.points,
+      isHM: Boolean(hmEntry),
       badgeText: latestRanking._badgeText || 'PR'
     };
   }
@@ -388,8 +422,9 @@
   function renderHoverCard(entry) {
     const r = entry.ranking;
     const p = entry.playerEntry;
-    const tier = getPlacementTier(p.placement);
-    const ordStr = getOrdinal(p.placement);
+    const tier = getEntryTier(entry);
+    const ordStr = getEntryOrdinal(entry);
+    const placeText = getEntryPlaceText(entry);
     const titleStr = r.title || r.name || 'Power Rankings';
     const gameName = r.game?.name || 'Smash';
     const periodDates = formatDateRange(r.period?.start || r.start, r.period?.end || r.end);
@@ -404,6 +439,7 @@
           </div>
           <div class="pr-card-title-wrap">
             <h4 class="pr-card-title">${escapeHtml(titleStr)}</h4>
+            ${entry.isHM ? `<div class="pr-card-hm">${escapeHtml(placeText)}</div>` : ''}
             <div class="pr-card-meta">${escapeHtml(gameName)}${periodDates ? ` <span class="sep">·</span> ${escapeHtml(periodDates)}` : ''}</div>
           </div>
         </div>
@@ -428,15 +464,16 @@
   function renderLarge(entry, options = {}) {
     const r = entry.ranking;
     const p = entry.playerEntry;
-    const tier = getPlacementTier(p.placement);
-    const ordStr = getOrdinal(p.placement);
+    const tier = getEntryTier(entry);
+    const ordStr = getEntryOrdinal(entry);
+    const placeText = getEntryPlaceText(entry);
     const gameName = r.game?.name || 'Smash';
     const periodStr = r._periodFormatted || (r.period?.start || r.start || '2025').slice(0, 4);
     const rankingUrl = `ranking.html?id=${encodeURIComponent(r.id)}`;
     const extraClass = options.className || '';
 
     return `
-      <a class="pr-badge pr-badge-lg tier-${tier.key} glass ${extraClass}" href="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)} Ranking: ${escapeHtml(lx(`${ordStr} place`, `${ordStr} puesto`))}" tabindex="0">
+      <a class="pr-badge pr-badge-lg tier-${tier.key} glass ${extraClass}" href="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)} Ranking: ${escapeHtml(placeText)}" tabindex="0">
         <div class="pr-badge-hex-wrap">
           ${renderHexagonSvg(tier, 76, 4)}
           <span class="pr-badge-ord">${escapeHtml(ordStr)}</span>
@@ -457,8 +494,9 @@
   function renderCompact(entry, options = {}) {
     const r = entry.ranking;
     const p = entry.playerEntry;
-    const tier = getPlacementTier(p.placement);
-    const ordStr = getOrdinal(p.placement);
+    const tier = getEntryTier(entry);
+    const ordStr = getEntryOrdinal(entry);
+    const placeText = getEntryPlaceText(entry);
     const gameName = r.game?.name || 'Smash';
     const periodStr = options.periodText || entry.badgeText || r._badgeText || r._periodFormatted || (r.period?.start || r.start || '2025').slice(0, 4);
     const rankingUrl = `ranking.html?id=${encodeURIComponent(r.id)}`;
@@ -469,13 +507,13 @@
     const tag = options.tag || (options.isButton ? 'button' : 'span');
     const isAnchor = options.isAnchor ?? (!options.tag && !options.isButton && !options.nested);
     const isCompactVariant = extraClass.includes('pr-badge--compact') || options.compactOnlyNumber;
-    const numDigits = String(p.placement ?? '').length;
+    const numDigits = entry.isHM ? 2 : String(p.placement ?? '').length;
     const numDigitsClass = numDigits >= 3 ? ' pr-badge-ord--long' : '';
-    const displayNumStr = isCompactVariant ? String(p.placement ?? '') : ordStr;
+    const displayNumStr = entry.isHM ? 'HM' : (isCompactVariant ? String(p.placement ?? '') : ordStr);
 
     if (isAnchor) {
       return `
-        <a class="pr-badge pr-badge-compact tier-${tier.key} glass ${extraClass}" href="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(lx(`${ordStr} place`, `${ordStr} puesto`))}" tabindex="0">
+        <a class="pr-badge pr-badge-compact tier-${tier.key} glass ${extraClass}" href="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(placeText)}" tabindex="0">
           <div class="pr-badge-hex-wrap">
             ${renderHexagonSvg(tier, 48, 3)}
             <span class="pr-badge-ord${numDigitsClass}">${escapeHtml(displayNumStr)}</span>
@@ -490,7 +528,7 @@
     }
 
     return `
-      <${tag} class="pr-badge pr-badge-compact tier-${tier.key} glass ${extraClass}" data-ranking-url="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(lx(`${ordStr} place`, `${ordStr} puesto`))}" tabindex="0" onclick="event.stopPropagation(); window.location.href='${escapeHtml(rankingUrl)}'">
+      <${tag} class="pr-badge pr-badge-compact tier-${tier.key} glass ${extraClass}" data-ranking-url="${escapeHtml(rankingUrl)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(placeText)}" tabindex="0" onclick="event.stopPropagation(); window.location.href='${escapeHtml(rankingUrl)}'">
         <div class="pr-badge-hex-wrap">
           ${renderHexagonSvg(tier, 48, 3)}
           <span class="pr-badge-ord${numDigitsClass}">${escapeHtml(displayNumStr)}</span>
@@ -511,15 +549,16 @@
   function renderMini(entry, options = {}) {
     const r = entry.ranking;
     const p = entry.playerEntry;
-    const tier = getPlacementTier(p.placement);
-    const ordStr = getOrdinal(p.placement);
+    const tier = getEntryTier(entry);
+    const ordStr = getEntryOrdinal(entry);
+    const placeText = getEntryPlaceText(entry);
     const gameName = r.game?.name || 'Smash';
     const periodStr = r._periodFormatted || (r.period?.start || r.start || '2025').slice(0, 4);
     const rankingUrl = `ranking.html?id=${encodeURIComponent(r.id)}`;
     const extraClass = options.className || '';
 
     return `
-      <a class="pr-badge pr-badge-mini tier-${tier.key} ${extraClass}" href="${escapeHtml(rankingUrl)}" title="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(ordStr)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(ordStr)}" tabindex="0">
+      <a class="pr-badge pr-badge-mini tier-${tier.key} ${extraClass}" href="${escapeHtml(rankingUrl)}" title="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(placeText)}" aria-label="${escapeHtml(gameName)} ${escapeHtml(periodStr)}: ${escapeHtml(placeText)}" tabindex="0">
         <div class="pr-badge-hex-wrap">
           ${renderHexagonSvg(tier, 26, 2)}
           <span class="pr-badge-ord">${escapeHtml(ordStr)}</span>
@@ -540,8 +579,8 @@
     const rowsHtml = entries.map(entry => {
       const r = entry.ranking;
       const p = entry.playerEntry;
-      const tier = getPlacementTier(p.placement);
-      const ordStr = getOrdinal(p.placement);
+      const tier = getEntryTier(entry);
+      const ordStr = getEntryOrdinal(entry);
       const periodStr = r._periodFormatted || (r.period?.start || r.start || '2025').slice(0, 4);
       const rankingUrl = `ranking.html?id=${encodeURIComponent(r.id)}`;
       const datesStr = formatDateRange(r.period?.start || r.start, r.period?.end || r.end);

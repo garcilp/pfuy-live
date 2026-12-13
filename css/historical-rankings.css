@@ -11,6 +11,7 @@
 .p2 { color: var(--silver); }
 .p3 { color: var(--bronze); }
 .pn { color: var(--sky); }
+.phm { color: var(--muted); letter-spacing: 0.02em; }
 
 /* Eyebrow & Head Panel extensions */
 .head-panel {
@@ -826,4 +827,23 @@
 }
 @media (max-width: 360px) {
   .rk .top-three { flex-direction: column; align-items: flex-start; }
+}
+
+/* Honorable mentions: listed before the countdown, marked HM instead of a placement. */
+.hm-heading {
+  margin: 8px 4px 0;
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+.side-hm-label {
+  margin: 10px 16px 2px;
+  padding-top: 10px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--muted);
 }

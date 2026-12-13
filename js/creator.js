@@ -89,7 +89,7 @@ Promise.all(loadPromises)
     eventsIndexList = evList || [];
 
     if (existingRanking) {
-      draft = existingRanking;
+      draft = mergeHonorableMentions(existingRanking, existingRanking.honorableMentions);
       draft.createdBy = draft.createdBy || '';
       if (draft.status === 'current') draft.status = 'yearly';
       else if (draft.status === 'final') draft.status = 'seasonal';
@@ -276,8 +276,9 @@ async function addPlayerFromDirectory(playerId) {
     photo: (isAdmin && requestedMode === 'admin') ? (player.photo || `assets/players/${player.playerId}.png`) : undefined
   };
 
-  draft.players.push(newEntry);
-  sel = draft.players.length - 1;
+  const insertAt = firstHMIndex();
+  draft.players.splice(insertAt, 0, newEntry);
+  sel = insertAt;
   dirty = true;
   closePlayerModal();
 
@@ -890,7 +891,9 @@ document.addEventListener('drop', e => {
     e.preventDefault();
     const cur = draft.players[sel], [m] = draft.players.splice(dragFrom, 1);
     draft.players.splice(+prow.dataset.i, 0, m);
-    sel = draft.players.indexOf(cur); dragFrom = null; dirty = true; renderAll();
+    sel = draft.players.indexOf(cur); dragFrom = null; dirty = true;
+    normalizePlayerOrder();
+    renderAll();
     return;
   }
   const sortable = e.target.closest && e.target.closest('.rowf-sortable');
@@ -910,6 +913,43 @@ document.addEventListener('drop', e => {
 });
 
 const OPT = { realName: '', mains: [], text: '', notableWins: [], notableResults: [] };
+
+// Honorable mentions (HM) are listed in the article but not ranked. In the editor they
+// live in draft.players with hm: true and always sit after the ranked players.
+const isHM = p => Boolean(p && p.hm);
+function rankedCount() { return (draft.players || []).filter(p => !isHM(p)).length; }
+function firstHMIndex() {
+  const idx = (draft.players || []).findIndex(isHM);
+  return idx === -1 ? (draft.players || []).length : idx;
+}
+// Placement shown for the player at list index i: 1..N for ranked players, 'HM' otherwise.
+function placementLabel(i) {
+  const p = draft.players[i];
+  if (isHM(p)) return 'HM';
+  return draft.players.slice(0, i + 1).filter(x => !isHM(x)).length;
+}
+const placementClass = i => isHM(draft.players[i]) ? 'phm' : pcls(placementLabel(i));
+// Keep ranked players first and honorable mentions last, without changing either group's order.
+function normalizePlayerOrder() {
+  if (!draft.players) return;
+  const cur = draft.players[sel];
+  draft.players = [...draft.players.filter(p => !isHM(p)), ...draft.players.filter(isHM)];
+  sel = Math.max(0, draft.players.indexOf(cur));
+}
+// Turn a saved ranking's honorableMentions into editor rows (flagged hm, no placement).
+function mergeHonorableMentions(ranking, mentions) {
+  const list = Array.isArray(mentions) ? mentions : [];
+  ranking.players = [
+    ...(ranking.players || []).filter(p => !isHM(p)),
+    ...list.filter(p => p && typeof p === 'object').map(p => {
+      const row = { ...p, hm: true };
+      delete row.placement;
+      return row;
+    })
+  ];
+  delete ranking.honorableMentions;
+  return ranking;
+}
 const nums = v => String(v).trim() === '' ? null : Number(String(v).replace(/[^\d]/g, ''));
 
 function sortNotableResults(results) {
@@ -1276,9 +1316,9 @@ function renderSide() {
     : `${mainsCount} ${isEs ? 'DE' : 'OF'} ${ps.length}`;
 
   $('#side').innerHTML = `<div class="plist glass"><div class="hd"><b>${isEs ? 'Jugadores' : 'Players'}</b><span class="mono muted sm0">${ps.length}</span></div>` +
-    ps.map((p, i) => `<button type="button" class="prow${i === sel ? ' on' : ''}" draggable="true" data-act="sel" data-i="${i}"><span class="h">⋮⋮</span><span class="n ${pcls(i + 1)}">${i + 1}</span><span class="t">${esc(p.tag || (isEs ? 'Nuevo jugador' : 'New player'))}</span><span class="k">${kind(p)}</span></button>`).join('') +
+    ps.map((p, i) => `${isHM(p) && i === firstHMIndex() ? `<div class="hm-divider mono">${isEs ? 'Menciones honoríficas' : 'Honorable mentions'}</div>` : ''}<button type="button" class="prow${i === sel ? ' on' : ''}${isHM(p) ? ' is-hm' : ''}" draggable="true" data-act="sel" data-i="${i}"><span class="h">⋮⋮</span><span class="n ${placementClass(i)}"${isHM(p) ? ` title="${isEs ? 'Mención honorífica' : 'Honorable mention'}"` : ''}>${placementLabel(i)}</span><span class="t">${esc(p.tag || (isEs ? 'Nuevo jugador' : 'New player'))}</span><span class="k">${kind(p)}</span></button>`).join('') +
     `<button type="button" class="btn glass pill addp" data-act="add-player">${isEs ? '+ Agregar jugador' : '+ Add player'}</button>
-     <div class="note">${isEs ? 'Arrastra para reordenar. Los puestos siguen el orden.' : 'Drag to reorder. Placements follow the order.'} <button type="button" class="add" style="padding:0" data-act="sort">${isEs ? 'Ordenar por puntos' : 'Sort by points'}</button></div></div>
+     <div class="note">${isEs ? 'Arrastra para reordenar. Los puestos siguen el orden; las menciones honoríficas van al final.' : 'Drag to reorder. Placements follow the order; honorable mentions stay at the end.'} <button type="button" class="add" style="padding:0" data-act="sort">${isEs ? 'Ordenar por puntos' : 'Sort by points'}</button></div></div>
     <div class="check glass"><b>${isEs ? 'Antes de publicar' : 'Checklist'}</b>${item(okD, checkDetailsText, okD ? doneText : missingText)}${item(okP, checkPlayersText, okP ? doneText : missingText)}${item(true, checkPicsText, picsSub)}</div>`;
 }
 
@@ -1293,7 +1333,8 @@ function renderEditor() {
     return;
   }
   const p = draft.players[sel] || draft.players[0];
-  const n = sel + 1, k = kind(p);
+  const hm = isHM(p);
+  const n = placementLabel(sel), nCls = placementClass(sel), k = kind(p);
   const isAdminCreation = isAdmin && requestedMode === 'admin';
   const gslug = draft?.game?.slug || 'ultimate';
   const picSrc = getPlayerPictureSrc(p);
@@ -1314,19 +1355,22 @@ function renderEditor() {
   const mains = `<div class="chips">${(p.mains || []).map((m, i) => `<span class="glass pill mchip">${stock(m)}${esc(m)}<button type="button" class="x glass pill" data-act="rm-main" data-i="${i}" aria-label="Remove ${esc(m)}">×</button></span>`).join('')}</div>
     <div class="rowf"><div class="g mains-input-wrap" style="width:100%"><input class="inp" id="newMain" autocomplete="off" placeholder="${isEs ? 'Buscar personaje para agregar...' : 'Search character to add...'}"><div id="mainsDropdown" class="mains-dropdown" hidden></div></div></div><div class="note0">${isEs ? 'Selecciona un personaje de la lista para agregarlo como principal.' : 'Select a character from the list to add as main.'}</div>`;
 
-  $('#editor').innerHTML = `<div class="ed-head"><div class="l"><span class="big ${pcls(n)}">${n}</span><span class="nm">${esc(p.tag || 'New player')}</span></div>
+  $('#editor').innerHTML = `<div class="ed-head"><div class="l"><span class="big ${nCls}">${n}</span><span class="nm">${esc(p.tag || 'New player')}</span></div>
       <div class="l" style="align-items:center"><span class="kind" id="kindPill">${k} ENTRY</span><button type="button" class="add" data-act="remove-player">${isEs ? 'Eliminar jugador' : 'Remove player'}</button></div></div>
     <div class="why" id="why">${getWhy()[k]}</div>
     <div class="req"><div class="dzw"><div class="dz">${pic}</div>
         ${isAdminCreation ? `<button type="button" class="btn glass pill" data-act="pick-photo">${isEs ? 'Cambiar imagen' : 'Replace picture'}</button><input type="file" id="photoFile" accept="image/png,image/jpeg" hidden><div class="note0" style="text-align:center">JPG or PNG</div>` : `<div class="note0" style="text-align:center">${isEs ? 'Retrato del personaje más jugado' : 'Most played character portrait'}</div>`}</div>
-      <div class="reqf"><div class="fld" style="flex:0 0 100px">${lab(isEs ? 'PUESTO' : 'PLACEMENT')}<input class="inp inp-req ro ${pcls(n)}" value="${n}" readonly aria-readonly="true"></div>
+      <div class="reqf"><div class="fld" style="flex:0 0 100px">${lab(isEs ? 'PUESTO' : 'PLACEMENT')}<input class="inp inp-req ro ${nCls}" value="${n}" readonly aria-readonly="true"${hm ? ` aria-label="${isEs ? 'Mención honorífica' : 'Honorable mention'}"` : ''}></div>
         <div class="fld" style="flex:2 1 240px">${lab(isEs ? 'TAG' : 'TAG')}<input class="inp inp-req" data-pbind="tag" value="${esc(p.tag)}" placeholder="Gamertag"></div>
         <div class="frow" style="flex:1 1 100%; gap:16px;">
           <div class="fld" style="flex:1 1 180px">${lab(isEs ? 'SPONSOR' : 'SPONSOR')}<input class="inp" data-pbind="sponsor" value="${esc(p.sponsor ?? '')}" placeholder="e.g. CLG"></div>
           <div class="fld" style="flex:1 1 180px">${lab(isEs ? 'NOMBRE REAL' : 'REAL NAME')}<input class="inp" data-pbind="realName" value="${esc(p.realName ?? '')}" placeholder="${isEs ? '[Nombre real]' : '[Real name]'}"></div>
           <div class="fld" style="flex:1 1 180px">${lab(isEs ? 'PUNTOS' : 'POINTS')}<input class="inp mono" data-pbind="points" inputmode="decimal" value="${p.points == null ? '' : p.points}" placeholder="e.g. 1,420"></div>
         </div>
-        <div class="hint">${isEs ? 'El puesto está determinado por la posición en la lista.' : 'Placement is set by the player’s position in the list.'}</div></div></div>
+        <div class="hm-field"><span class="hm-field-copy"><b>${isEs ? 'Mención honorífica (HM)' : 'Honorable mention (HM)'}</b><small class="muted">${isEs ? 'Aparece en el artículo sin puesto y recibe una insignia HM en su perfil.' : 'Listed in the article without a placement, and gets an HM badge on their profile.'}</small></span><button type="button" class="tog${hm ? ' on' : ''}" role="switch" aria-checked="${hm}" aria-label="${isEs ? 'Mención honorífica' : 'Honorable mention'}" data-act="toggle-hm"></button></div>
+        <div class="hint">${hm
+          ? (isEs ? 'Las menciones honoríficas se muestran después de los jugadores rankeados.' : 'Honorable mentions are shown after the ranked players.')
+          : (isEs ? 'El puesto está determinado por la posición en la lista.' : 'Placement is set by the player’s position in the list.')}</div></div></div>
     ${sec('mains', isEs ? 'Personajes principales' : 'Mains', mains)}
     ${sec('notableWins', 'Notable wins', wins + '<button type="button" class="add" data-act="add-win">+ Add notable win</button>')}
     ${sec('notableResults', 'Notable results', results + '<button type="button" class="add" data-act="add-res">+ Add notable result</button>')}
@@ -1451,6 +1495,7 @@ function onClick(e) {
       });
       sel = cur ? draft.players.indexOf(cur) : 0;
       if (sel < 0) sel = 0;
+      normalizePlayerOrder();
       renderAll();
       break;
     }
@@ -1463,6 +1508,23 @@ function onClick(e) {
       }
       renderDetails();
       break;
+    case 'toggle-hm': {
+      if (!p) return;
+      if (isHM(p)) {
+        delete p.hm;
+        // Back into the ranking, as the last ranked player.
+        draft.players.splice(sel, 1);
+        const at = firstHMIndex();
+        draft.players.splice(at, 0, p);
+        sel = at;
+      } else {
+        p.hm = true;
+        normalizePlayerOrder();
+      }
+      dirty = true;
+      renderAll();
+      return;
+    }
     case 'toggle': { const k = b.dataset.k; if (p[k] === undefined) p[k] = structuredClone(OPT[k]); else delete p[k]; renderEditor(); break; }
     case 'add-main': { const v = $('#newMain').value.trim(); if (v) { p.mains.push(v); renderEditor(); $('#newMain').focus(); } break; }
     case 'rm-main':
@@ -1634,8 +1696,8 @@ function constructRankingJson() {
     };
   }
 
-  out.players = (draft.players || []).map((p, i) => {
-    const o = { placement: i + 1, tag: (p.tag || '').trim() };
+  const buildEntry = (p, placement) => {
+    const o = placement ? { placement, tag: (p.tag || '').trim() } : { tag: (p.tag || '').trim() };
     if (p.playerId) o.playerId = String(p.playerId).trim();
     if (p.sponsor && p.sponsor.trim()) o.sponsor = p.sponsor.trim();
     if (p.points !== null && p.points !== undefined && !Number.isNaN(Number(p.points))) {
@@ -1660,7 +1722,11 @@ function constructRankingJson() {
       }));
     }
     return o;
-  });
+  };
+  const all = draft.players || [];
+  out.players = all.filter(p => !isHM(p)).map((p, i) => buildEntry(p, i + 1));
+  const mentions = all.filter(isHM).map(p => buildEntry(p, null));
+  if (mentions.length) out.honorableMentions = mentions;
   return out;
 }
 
@@ -1749,7 +1815,12 @@ function validateAndSanitizeImport(data) {
   const missingProfiles = [];
   const knownProfileIds = new Set(allProfiles.map(p => String(p.playerId)));
 
-  data.players.forEach((p, idx) => {
+  const importedMentions = Array.isArray(data.honorableMentions) ? data.honorableMentions.slice(0, 200) : [];
+  const importRows = [
+    ...data.players.map(p => ({ p, hm: false })),
+    ...importedMentions.map(p => ({ p, hm: true }))
+  ];
+  importRows.forEach(({ p, hm }, idx) => {
     if (!p || typeof p !== 'object' || Array.isArray(p)) return;
     const tag = typeof p.tag === 'string' ? p.tag.slice(0, 80) : `Player ${idx + 1}`;
     const pid = (p.playerId !== undefined && p.playerId !== null) ? String(p.playerId).trim() : '';
@@ -1759,7 +1830,8 @@ function validateAndSanitizeImport(data) {
     }
 
     const playerObj = {
-      placement: idx + 1,
+      placement: hm ? undefined : idx + 1,
+      hm: hm || undefined,
       tag,
       playerId: pid || undefined,
       sponsor: typeof p.sponsor === 'string' ? p.sponsor.slice(0, 50).trim() : undefined,

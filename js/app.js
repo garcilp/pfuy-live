@@ -425,7 +425,8 @@ function render() {
             name: r.title || r.name || 'Power Rankings',
             period: periodStr,
             end: endStr,
-            placement: p.placement
+            placement: entry.isHM ? null : p.placement,
+            honorableMention: Boolean(entry.isHM)
           };
           if (p.points !== undefined && p.points !== null) {
             res.points = p.points;
@@ -441,10 +442,12 @@ function render() {
 
       const hasMoreThanThree = rankingList.length > 3;
       const rowsHtml = rankingList.map((item, idx) => {
-        const placeNum = Number(item.placement);
-        const ordStr = ord(placeNum);
+        const isHM = Boolean(item.honorableMention);
+        const placeNum = isHM ? NaN : Number(item.placement);
+        const ordStr = isHM ? 'HM' : ord(placeNum);
         let prColorVar = 'var(--accent, #9FD6FF)';
-        if (placeNum === 1) prColorVar = 'var(--gold, #F5C542)';
+        if (isHM) prColorVar = 'var(--muted, #AEB6C7)';
+        else if (placeNum === 1) prColorVar = 'var(--gold, #F5C542)';
         else if (placeNum === 2) prColorVar = 'var(--silver, #C9D1DC)';
         else if (placeNum === 3) prColorVar = 'var(--bronze, #CD7F32)';
 
@@ -453,7 +456,7 @@ function render() {
         else if (ordStr.length === 4) fontSize = '13px';
 
         const hexSvg = `
-          <div class="pr-history-hex" aria-hidden="true">
+          <div class="pr-history-hex${isHM ? ' is-hm' : ''}" aria-hidden="true">
             <svg viewBox="0 0 48 48" focusable="false" style="--pr-color: ${prColorVar}">
               <polygon points="24,3 43,13.5 43,34.5 24,45 5,34.5 5,13.5"></polygon>
               <text x="24" y="24" font-size="${fontSize}">${esc(ordStr)}</text>
@@ -462,7 +465,7 @@ function render() {
         `;
 
         const nameHtml = `<span class="pr-history-name">${esc(item.name || 'Power Rankings')}</span>`;
-        const metaHtml = `<span class="pr-history-meta">${esc(sel.name)} · ${esc(item.period || '')}</span>`;
+        const metaHtml = `<span class="pr-history-meta">${esc(sel.name)} · ${esc(item.period || '')}${isHM ? ` · ${esc(lx('Honorable mention', 'Mención honorífica'))}` : ''}</span>`;
         const infoHtml = `<div class="pr-history-info">${nameHtml}${metaHtml}</div>`;
 
         let pointsHtml = '';

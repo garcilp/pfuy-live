@@ -2,7 +2,7 @@
 .sm0{font-size:var(--fs-xs)}
 :focus-visible{outline:2px solid var(--sky);outline-offset:2px}
 
-.p1{color:var(--gold)}.p2{color:var(--silver)}.p3{color:var(--bronze)}.pn{color:var(--sky)}
+.p1{color:var(--gold)}.p2{color:var(--silver)}.p3{color:var(--bronze)}.pn{color:var(--sky)}.phm{color:var(--muted)}
 
 .tagpill{font:11px 'JetBrains Mono',monospace;color:var(--muted);border:1px solid var(--glass-border);border-radius:var(--radius-pill);padding:3px 10px}
 .actions{display:flex;gap:16px;align-items:center;flex-wrap:wrap}
@@ -239,3 +239,11 @@ select.inp option{background:var(--bg);color:var(--text);padding:10px 14px}
   text-align: center;
 }
 
+
+/* Honorable mentions: listed in the ranking without a placement */
+.hm-divider{margin:10px 14px 4px;padding-top:10px;border-top:1px solid var(--line);font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+.prow.is-hm .n{font-size:12px;letter-spacing:.02em}
+.hm-field{flex:1 1 100%;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:12px 14px;border:1px solid var(--glass-border);border-radius:var(--radius-md);background:var(--faint)}
+.hm-field-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
+.hm-field-copy b{font-size:15px}
+.hm-field-copy small{font-size:12px;line-height:1.4}

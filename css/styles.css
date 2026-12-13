@@ -1740,16 +1740,19 @@ a.event-card:hover{color:var(--text);background:var(--faint);border-color:var(--
 .tier-silver .pr-hex-ring { stroke: var(--silver); }
 .tier-bronze .pr-hex-ring { stroke: var(--bronze); }
 .tier-sky .pr-hex-ring { stroke: var(--accent); }
+.tier-hm .pr-hex-ring { stroke: var(--muted); stroke-dasharray: 5 3; }
 
 .tier-gold .pr-hex-bg { fill: color-mix(in srgb, var(--gold) 18%, transparent); }
 .tier-silver .pr-hex-bg { fill: color-mix(in srgb, var(--silver) 18%, transparent); }
 .tier-bronze .pr-hex-bg { fill: color-mix(in srgb, var(--bronze) 18%, transparent); }
 .tier-sky .pr-hex-bg { fill: color-mix(in srgb, var(--accent) 18%, transparent); }
+.tier-hm .pr-hex-bg { fill: color-mix(in srgb, var(--muted) 14%, transparent); }
 
 .tier-gold .pr-badge-ord { color: var(--gold); text-shadow: 0 0 8px color-mix(in srgb, var(--gold) 60%, transparent); }
 .tier-silver .pr-badge-ord { color: var(--silver); text-shadow: 0 0 8px color-mix(in srgb, var(--silver) 50%, transparent); }
 .tier-bronze .pr-badge-ord { color: var(--bronze); text-shadow: 0 0 8px color-mix(in srgb, var(--bronze) 50%, transparent); }
 .tier-sky .pr-badge-ord { color: var(--accent); text-shadow: 0 0 8px color-mix(in srgb, var(--accent) 50%, transparent); }
+.tier-hm .pr-badge-ord { color: var(--muted); letter-spacing: 0.02em; }
 
 /* Badge Content (Game + Period) */
 .pr-badge-content {
@@ -1796,6 +1799,7 @@ a.event-card:hover{color:var(--text);background:var(--faint);border-color:var(--
 .tier-silver.pr-badge-lg:hover { border-color: color-mix(in srgb, var(--silver) 40%, transparent); box-shadow: 0 12px 36px color-mix(in srgb, var(--silver) 20%, transparent); }
 .tier-bronze.pr-badge-lg:hover { border-color: color-mix(in srgb, var(--bronze) 40%, transparent); box-shadow: 0 12px 36px color-mix(in srgb, var(--bronze) 20%, transparent); }
 .tier-sky.pr-badge-lg:hover { border-color: color-mix(in srgb, var(--accent) 40%, transparent); box-shadow: 0 12px 36px color-mix(in srgb, var(--accent) 20%, transparent); }
+.tier-hm.pr-badge-lg:hover { border-color: color-mix(in srgb, var(--muted) 40%, transparent); box-shadow: 0 12px 36px color-mix(in srgb, var(--muted) 16%, transparent); }
 
 .pr-badge-lg .pr-badge-ord {
   font-size: 19px;
@@ -1833,6 +1837,7 @@ a.event-card:hover{color:var(--text);background:var(--faint);border-color:var(--
 .tier-silver.pr-badge-compact:hover { border-color: color-mix(in srgb, var(--silver) 35%, transparent); box-shadow: 0 6px 20px color-mix(in srgb, var(--silver) 15%, transparent); }
 .tier-bronze.pr-badge-compact:hover { border-color: color-mix(in srgb, var(--bronze) 35%, transparent); box-shadow: 0 6px 20px color-mix(in srgb, var(--bronze) 15%, transparent); }
 .tier-sky.pr-badge-compact:hover { border-color: color-mix(in srgb, var(--accent) 35%, transparent); box-shadow: 0 6px 20px color-mix(in srgb, var(--accent) 15%, transparent); }
+.tier-hm.pr-badge-compact:hover { border-color: color-mix(in srgb, var(--muted) 35%, transparent); box-shadow: 0 6px 20px color-mix(in srgb, var(--muted) 12%, transparent); }
 
 .pr-badge-compact .pr-badge-ord {
   font-size: 13px;
@@ -1875,6 +1880,7 @@ a.event-card:hover{color:var(--text);background:var(--faint);border-color:var(--
 .pr-badge--compact.tier-silver { --pr-color: var(--silver, #C9D1DC); }
 .pr-badge--compact.tier-bronze { --pr-color: var(--bronze, #CD7F32); }
 .pr-badge--compact.tier-sky { --pr-color: var(--accent, #9FD6FF); }
+.pr-badge--compact.tier-hm { --pr-color: var(--muted, #AEB6C7); }
 
 .pr-badge--compact .pr-badge-hex-wrap {
   width: 32px;
@@ -2108,6 +2114,18 @@ button .pr-badge--compact {
   border-color: color-mix(in srgb, var(--accent) 60%, transparent);
   color: var(--accent);
 }
+.pr-card-placement-badge.tier-hm {
+  background: color-mix(in srgb, var(--muted) 14%, transparent);
+  border-color: color-mix(in srgb, var(--muted) 50%, transparent);
+  border-style: dashed;
+  color: var(--muted);
+}
+.pr-card-hm {
+  margin-top: 2px;
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+}
 
 .pr-card-title-wrap {
   flex: 1;
@@ -2228,6 +2246,10 @@ button .pr-badge--compact {
   stroke-width: 3;
   stroke-linejoin: round;
   fill: color-mix(in srgb, var(--pr-color) 16%, transparent);
+}
+
+.pr-history-hex.is-hm polygon {
+  stroke-dasharray: 5 3;
 }
 
 .pr-history-hex text {

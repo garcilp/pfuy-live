@@ -178,7 +178,9 @@ function loadRanking() {
 async function preparePlayerPortraits(r) {
   const gslug = r.game?.slug || 'ultimate';
   const isRegularUserRanking = Boolean(r._isCommunity && !r.isOfficial && !r.publishedBy);
-  for (const p of (r.players || [])) {
+  const mentions = Array.isArray(r.honorableMentions) ? r.honorableMentions : [];
+  for (const p of [...(r.players || []), ...mentions]) {
+    if (!p || typeof p !== 'object') continue;
     if (isRegularUserRanking || !p.photo) {
       const prof = await fetchProfileData(p.playerId, p.tag);
       p._characterPortrait = resolveCharacterPortraitFallback(p, gslug, prof);
@@ -197,7 +199,16 @@ async function render(r) {
 
   document.title = `${r.title} · ${isCommunity ? (isEs ? 'Ranking Comunitario' : 'Community Ranking') : 'Platfighters.uy'}`;
   const players = [...(r.players || [])].sort((a, b) => a.placement - b.placement);
-  setPointsPrecision(players);
+  // Honorable mentions are listed without a placement; give each a stable anchor for the index.
+  const mentions = (Array.isArray(r.honorableMentions) ? r.honorableMentions : [])
+    .filter(p => p && typeof p === 'object' && p.tag)
+    .map((p, i) => ({ ...p, _hm: true, _anchor: `hm-${i + 1}` }));
+  setPointsPrecision([...players, ...mentions]);
+  const hmLabel = isEs ? 'Mención honorífica' : 'Honorable mention';
+  const anchorOf = p => p._hm ? p._anchor : `p-${p.placement}`;
+  const rankCls = p => p._hm ? 'phm' : pcls(p.placement);
+  const rankText = p => p._hm ? 'HM' : p.placement;
+  const rankAttrs = p => p._hm ? ` title="${hmLabel}" aria-label="${hmLabel}"` : '';
   const mains = p => p.mains && p.mains.length ? `<div class="stocks">${p.mains.map(m => stock(r.game, m)).join('')}</div>` : '';
   const real = p => p.realName ? `<div class="muted" style="font-size:15px">${esc(p.realName)}</div>` : '';
   const win = w => `<div>${esc(w.opponent)} <span class="muted">· ${w.times > 1 ? (isEs ? w.times + ' veces' : w.times + ' times') : esc(w.tournament || '')}</span></div>`;
@@ -210,10 +221,10 @@ async function render(r) {
 
   const crewBadge = p => p.sponsor ? `<span class="player-sponsor">${esc(p.sponsor)}</span>` : '';
 
-  const full = p => `<article class="entry full glass${p.sponsor ? ' has-sponsor' : ''}" id="p-${p.placement}">
+  const full = p => `<article class="entry full glass${p.sponsor ? ' has-sponsor' : ''}${p._hm ? ' is-hm' : ''}" id="${anchorOf(p)}">
     <div class="top-row">${photo(p, 'lg', gslug, isRegularUserRanking)}<div class="who">
       <div class="ident${p.sponsor ? ' has-sponsor' : ''}">
-        <span class="rank ${pcls(p.placement)}">${p.placement}</span>
+        <span class="rank ${rankCls(p)}"${rankAttrs(p)}>${rankText(p)}</span>
         <div class="player-heading">
           ${crewBadge(p)}
           <h2>${playerLink(p.tag, p.playerId)}</h2>
@@ -223,8 +234,8 @@ async function render(r) {
     ${p.text ? `<div class="text markdown-content">${renderMarkdown(p.text)}</div>` : ''}
     ${p.notableWins || p.notableResults ? `<div class="lists">${list(isEs ? 'VICTORIAS DESTACADAS' : 'NOTABLE WINS', p.notableWins, win)}${list(isEs ? 'RESULTADOS DESTACADOS' : 'NOTABLE RESULTS', p.notableResults, res)}</div>` : ''}</article>`;
 
-  const medium = p => `<article class="entry med glass${p.sponsor ? ' has-sponsor' : ''}" id="p-${p.placement}">
-    <span class="rank-md ${pcls(p.placement)}">${p.placement}</span>${photo(p, 'md', gslug, isRegularUserRanking)}
+  const medium = p => `<article class="entry med glass${p.sponsor ? ' has-sponsor' : ''}${p._hm ? ' is-hm' : ''}" id="${anchorOf(p)}">
+    <span class="rank-md ${rankCls(p)}"${rankAttrs(p)}>${rankText(p)}</span>${photo(p, 'md', gslug, isRegularUserRanking)}
     <div class="who">
       <div class="player-heading-med">
         ${crewBadge(p)}
@@ -233,8 +244,8 @@ async function render(r) {
       ${real(p)}${mains(p)}
     </div>${pts(p)}</article>`;
 
-  const row = p => `<div class="row${p.sponsor ? ' has-sponsor' : ''}" id="p-${p.placement}">
-    <span class="n ${pcls(p.placement)}">${p.placement}</span>${photo(p, 'sm', gslug, isRegularUserRanking)}
+  const row = p => `<div class="row${p.sponsor ? ' has-sponsor' : ''}${p._hm ? ' is-hm' : ''}" id="${anchorOf(p)}">
+    <span class="n ${rankCls(p)}"${rankAttrs(p)}>${rankText(p)}</span>${photo(p, 'sm', gslug, isRegularUserRanking)}
     <div class="row-player-info">
       ${crewBadge(p)}
       <b>${playerLink(p.tag, p.playerId)}</b>
@@ -255,11 +266,19 @@ async function render(r) {
 
   const imgPlacement = r.imageBox?.placement || 'after_intro';
 
-  displayPlayers.forEach(p => {
+  const addEntry = p => {
     if (p.text || (p.notableWins && p.notableWins.length) || (p.notableResults && p.notableResults.length)) { flush(); html += full(p); }
     else if ((p.mains && p.mains.length) || p.realName) { flush(); html += medium(p); }
     else run.push(p);
-  });
+  };
+  // The article counts down to #1, so honorable mentions open it, under their own heading.
+  if (mentions.length) {
+    html += `<h2 class="hm-heading mono" id="honorable-mentions">${isEs ? 'Menciones honoríficas' : 'Honorable mentions'}</h2>`;
+    mentions.forEach(addEntry);
+    flush();
+    if (displayPlayers.length) html += `<h2 class="hm-heading mono">${isEs ? 'Ranking' : 'The ranking'}</h2>`;
+  }
+  displayPlayers.forEach(addEntry);
   flush();
 
   const customRankingLabel = isEs ? 'Ranking Personalizado' : 'Custom Ranking';
@@ -284,12 +303,14 @@ async function render(r) {
     <div class="top-info">
       <div class="eyebrow mono">${eyebrowTitle}</div>
       <b>${esc(r.title)}</b>
-      <span class="muted">${esc(r.game ? r.game.name : '')} · ${players.length} ${isEs ? 'jugadores' : 'players'}</span>
+      <span class="muted">${esc(r.game ? r.game.name : '')} · ${players.length} ${isEs ? 'jugadores' : 'players'}${mentions.length ? ` · ${mentions.length} HM` : ''}</span>
     </div>
     <span class="side-chevron" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"></polyline></svg></span>
   </button>
   <div class="side-players" id="side-players">
     ${players.map(p => `<a class="jump" href="#p-${p.placement}"><span class="n ${pcls(p.placement)}">${p.placement}</span>${esc(p.tag)}</a>`).join('')}
+    ${mentions.length ? `<div class="side-hm-label mono">${isEs ? 'Menciones honoríficas' : 'Honorable mentions'}</div>` : ''}
+    ${mentions.map(p => `<a class="jump is-hm" href="#${p._anchor}"><span class="n phm" title="${hmLabel}">HM</span>${esc(p.tag)}</a>`).join('')}
   </div>`;
 
   const toggleBtn = $('#side-toggle');
@@ -347,7 +368,7 @@ function trackCurrentEntry() {
       if (link) link.classList.add('is-current');
     });
   }, { rootMargin: '-30% 0px -60% 0px' });
-  document.querySelectorAll('#col [id^="p-"]').forEach(el => entryObserver.observe(el));
+  document.querySelectorAll('#col [id^="p-"], #col [id^="hm-"]').forEach(el => entryObserver.observe(el));
 }
 
 if (window.i18n && window.i18n.onChange) {
