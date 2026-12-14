@@ -2,10 +2,10 @@
   "weekOf": "2026-12-13",
   "players": [
     {
-      "playerId": "2915041",
-      "tag": "Azrad",
-      "slug": "azrad-2915041",
-      "photo": "assets/renders/ultimate/portraits/mii-brawler.webp"
+      "playerId": "1154899",
+      "tag": "francokiwi",
+      "slug": "francokiwi-1154899",
+      "photo": "assets/renders/melee/portraits/zelda.webp"
     },
     {
       "playerId": "958669",
@@ -16,28 +16,38 @@
   ],
   "overall": {
     "score": [
-      0,
-      5
+      2,
+      3
     ],
     "totalSets": 5,
-    "distinctGames": 2,
-    "lastEncounterDate": "2026-07-18"
+    "distinctGames": 3,
+    "lastEncounterDate": "2024-10-26"
   },
   "games": [
     {
-      "gameId": "ult",
-      "gameName": "Ultimate",
-      "gameSlug": "ultimate",
+      "gameId": "melee",
+      "gameName": "Melee",
+      "gameSlug": "melee",
       "score": [
         0,
-        4
+        2
       ],
-      "sets": 4
+      "sets": 2
     },
     {
       "gameId": "roa",
       "gameName": "Rivals of Aether",
       "gameSlug": "rivals-of-aether",
+      "score": [
+        2,
+        0
+      ],
+      "sets": 2
+    },
+    {
+      "gameId": "ult",
+      "gameName": "Ultimate",
+      "gameSlug": "ultimate",
       "score": [
         0,
         1
@@ -45,5 +55,5 @@
       "sets": 1
     }
   ],
-  "seed": 2980281136
+  "seed": 4183824772
 }
