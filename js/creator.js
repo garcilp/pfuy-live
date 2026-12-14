@@ -6,6 +6,136 @@ let prSnapshot = null;
 let isAdmin = false;
 let adminCsrfToken = '';
 
+// ---- Translated in-page notices and dialogs (instead of the browser's alert/confirm) ----
+const isEsLang = () => Boolean(window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
+const tr = (en, es) => (isEsLang() ? es : en);
+
+function notify(message, kind = 'info') {
+  let box = document.getElementById('creatorToasts');
+  if (!box) {
+    box = document.createElement('div');
+    box.id = 'creatorToasts';
+    box.className = 'creator-toasts';
+    box.setAttribute('role', 'status');
+    box.setAttribute('aria-live', 'polite');
+    document.body.appendChild(box);
+  }
+  const toast = document.createElement('div');
+  toast.className = `creator-toast glass ${kind}`;
+  toast.innerHTML = `<span class="msg"></span><button type="button" class="x glass pill" aria-label="${tr('Close', 'Cerrar')}">×</button>`;
+  toast.querySelector('.msg').textContent = message;
+  const close = () => toast.remove();
+  toast.querySelector('button').addEventListener('click', close);
+  box.appendChild(toast);
+  setTimeout(close, kind === 'error' ? 10000 : 6000);
+}
+
+// Shows a dialog and resolves true when the main button is pressed.
+// options: { title, html, okLabel, cancelLabel (null hides it), danger }
+function askDialog({ title, html = '', okLabel, cancelLabel, danger = false }) {
+  return new Promise(resolve => {
+    let modal = document.getElementById('creatorAskModal');
+    if (!modal) {
+      modal = document.createElement('dialog');
+      modal.id = 'creatorAskModal';
+      modal.className = 'player-select-modal glass creator-ask';
+      document.body.appendChild(modal);
+    }
+    const cancelText = cancelLabel === undefined ? tr('Cancel', 'Cancelar') : cancelLabel;
+    modal.innerHTML = `<div class="modal-header"><div><h2></h2></div></div>
+      <div class="ask-body">${html}</div>
+      <div class="ask-actions">${cancelText ? `<button type="button" class="btn glass pill" data-ask="0">${esc(cancelText)}</button>` : ''}<button type="button" class="btn ${danger ? 'danger' : 'primary'} pill" data-ask="1">${esc(okLabel || tr('OK', 'Aceptar'))}</button></div>`;
+    modal.querySelector('h2').textContent = title;
+    let answer = false;
+    modal.querySelectorAll('[data-ask]').forEach(btn => btn.addEventListener('click', () => {
+      answer = btn.dataset.ask === '1';
+      modal.close();
+    }));
+    modal.addEventListener('close', () => resolve(answer), { once: true });
+    if (typeof modal.showModal === 'function') modal.showModal();
+    else resolve(window.confirm(title));
+    const focusBtn = modal.querySelector('[data-ask="1"]');
+    if (focusBtn) focusBtn.focus();
+  });
+}
+
+// ---- Draft autosave (kept in this browser until the ranking is published) ----
+const DRAFT_KEY = `platfighters_pr_draft:${requestedModeKey()}:${new URLSearchParams(window.location.search).get('id') || 'new'}`;
+function requestedModeKey() { return new URLSearchParams(window.location.search).get('mode') === 'admin' ? 'admin' : 'public'; }
+let sessionUploads = []; // pictures uploaded while editing; replaced ones are removed on publish
+let autosaveTimer = null, lastAutosaveJson = '', draftSavedAt = '';
+
+function draftForStorage() {
+  // Drop editor-only fields (blob previews, pending files, resolved portraits).
+  return JSON.parse(JSON.stringify(draft, (key, value) => (key.startsWith('_') ? undefined : value)));
+}
+function saveDraftLocally() {
+  if (!draft || !dirty) return;
+  try {
+    const json = JSON.stringify({ draft: draftForStorage(), uploads: sessionUploads });
+    if (json === lastAutosaveJson) return;
+    localStorage.setItem(DRAFT_KEY, JSON.stringify({ savedAt: Date.now(), draft: draftForStorage(), uploads: sessionUploads }));
+    lastAutosaveJson = json;
+    draftSavedAt = new Date().toLocaleTimeString(isEsLang() ? 'es-UY' : 'en-US', { hour: '2-digit', minute: '2-digit' });
+    renderSub();
+  } catch (err) {
+    console.warn('Could not keep a draft copy in this browser:', err);
+  }
+}
+function scheduleAutosave() {
+  if (!dirty || !draft) return;
+  clearTimeout(autosaveTimer);
+  autosaveTimer = setTimeout(saveDraftLocally, 800);
+}
+function clearSavedDraft() {
+  clearTimeout(autosaveTimer);
+  lastAutosaveJson = '';
+  draftSavedAt = '';
+  try { localStorage.removeItem(DRAFT_KEY); } catch {}
+}
+function readSavedDraft() {
+  try {
+    const saved = JSON.parse(localStorage.getItem(DRAFT_KEY) || 'null');
+    return saved && saved.draft && Array.isArray(saved.draft.players) ? saved : null;
+  } catch {
+    return null;
+  }
+}
+async function offerDraftRestore(publishedUpdatedAt) {
+  const saved = readSavedDraft();
+  if (!saved) return;
+  const when = new Date(saved.savedAt).toLocaleString(isEsLang() ? 'es-UY' : 'en-US', { dateStyle: 'medium', timeStyle: 'short' });
+  const newer = publishedUpdatedAt && saved.savedAt < publishedUpdatedAt * 1000;
+  const restore = await askDialog({
+    title: tr('Restore your unsaved draft?', '¿Recuperar tu borrador sin guardar?'),
+    html: `<p>${esc(tr(`This browser kept a draft of this ranking from ${when}.`, `Este navegador guardó un borrador de este ranking del ${when}.`))}</p>` +
+      `<p class="muted">${esc(saved.draft.title || tr('(untitled)', '(sin título)'))} · ${saved.draft.players.length} ${esc(tr('players', 'jugadores'))}</p>` +
+      (newer ? `<p class="ask-warn">${esc(tr('The published ranking was changed after this draft was saved.', 'El ranking publicado cambió después de guardar este borrador.'))}</p>` : ''),
+    okLabel: tr('Restore draft', 'Recuperar borrador'),
+    cancelLabel: tr('Discard it', 'Descartarlo'),
+  });
+  if (!restore) {
+    clearSavedDraft();
+    return;
+  }
+  draft = saved.draft;
+  sessionUploads = Array.isArray(saved.uploads) ? saved.uploads : [];
+  (draft.players || []).forEach(pl => { pl._resolvedPortrait = resolvePlayerPortrait(pl); });
+  sel = 0;
+  dirty = true;
+  renderDetails();
+  renderAll();
+  notify(tr('Draft restored.', 'Borrador recuperado.'), 'success');
+}
+
+window.addEventListener('beforeunload', e => {
+  if (!dirty) return;
+  saveDraftLocally();
+  e.preventDefault();
+  e.returnValue = '';
+});
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'hidden') saveDraftLocally(); });
+
 const urlParams = new URLSearchParams(window.location.search);
 const requestedMode = urlParams.get('mode');
 const rankingIdParam = urlParams.get('id');
@@ -150,6 +280,7 @@ Promise.all(loadPromises)
 
     renderDetails();
     renderAll();
+    offerDraftRestore(existingRanking && existingRanking.updatedAt);
   });
 
 // Modal search and selection state
@@ -252,7 +383,7 @@ function renderPlayerModalList() {
 async function addPlayerFromDirectory(playerId) {
   const player = allProfiles.find(p => String(p.playerId) === String(playerId));
   if (!player) {
-    alert('Player profile could not be found.');
+    notify(tr('Player profile could not be found.', 'No se encontró el perfil del jugador.'), 'error');
     return;
   }
 
@@ -264,7 +395,7 @@ async function addPlayerFromDirectory(playerId) {
 
   const currentIds = new Set((draft.players || []).map(p => String(p.playerId)).filter(Boolean));
   if (currentIds.has(String(player.playerId))) {
-    alert('This player is already included in the ranking.');
+    notify(tr('This player is already in the ranking.', 'Este jugador ya está en el ranking.'), 'error');
     return;
   }
 
@@ -852,7 +983,7 @@ document.addEventListener('dragstart', e => {
     e.dataTransfer.setData('text/plain', '');
     return;
   }
-  const sortable = e.target.closest && e.target.closest('.rowf-sortable');
+  const sortable = e.target.closest && e.target.closest('[data-sort-section]');
   if (sortable) {
     dragFrom = null;
     dragSubtype = sortable.dataset.sortSection;
@@ -870,17 +1001,17 @@ document.addEventListener('dragover', e => {
     prow.classList.add('over');
     return;
   }
-  const sortable = e.target.closest && e.target.closest('.rowf-sortable');
+  const sortable = e.target.closest && e.target.closest('[data-sort-section]');
   if (sortable && dragSubtype && sortable.dataset.sortSection === dragSubtype && dragSubFrom !== null) {
     e.preventDefault();
-    document.querySelectorAll('.rowf-sortable.drag-over').forEach(x => x.classList.remove('drag-over'));
+    document.querySelectorAll('[data-sort-section].drag-over').forEach(x => x.classList.remove('drag-over'));
     sortable.classList.add('drag-over');
   }
 });
 document.addEventListener('dragend', () => {
   document.querySelectorAll('.prow.over').forEach(x => x.classList.remove('over'));
-  document.querySelectorAll('.rowf-sortable.dragging').forEach(x => x.classList.remove('dragging'));
-  document.querySelectorAll('.rowf-sortable.drag-over').forEach(x => x.classList.remove('drag-over'));
+  document.querySelectorAll('[data-sort-section].dragging').forEach(x => x.classList.remove('dragging'));
+  document.querySelectorAll('[data-sort-section].drag-over').forEach(x => x.classList.remove('drag-over'));
   dragFrom = null;
   dragSubtype = null;
   dragSubFrom = null;
@@ -896,7 +1027,7 @@ document.addEventListener('drop', e => {
     renderAll();
     return;
   }
-  const sortable = e.target.closest && e.target.closest('.rowf-sortable');
+  const sortable = e.target.closest && e.target.closest('[data-sort-section]');
   if (sortable && dragSubtype && sortable.dataset.sortSection === dragSubtype && dragSubFrom !== null) {
     e.preventDefault();
     const toIndex = +sortable.dataset.i;
@@ -904,8 +1035,10 @@ document.addEventListener('drop', e => {
     if (p && Array.isArray(p[dragSubtype]) && dragSubFrom !== toIndex) {
       const [item] = p[dragSubtype].splice(dragSubFrom, 1);
       p[dragSubtype].splice(toIndex, 0, item);
+      if (dragSubtype === 'mains') p._resolvedPortrait = resolvePlayerPortrait(p);
       dirty = true;
       preserveScroll(() => renderEditor());
+      refresh();
     }
     dragSubtype = null;
     dragSubFrom = null;
@@ -1099,11 +1232,12 @@ function renderSub() {
   const isEs = (window.i18n && window.i18n.getLang && window.i18n.getLang() === 'es');
   $('#crumbGame').textContent = draft.game.name;
   const statusStr = dirty
-    ? (isEs ? 'Cambios sin guardar' : 'Unsaved changes')
+    ? (isEs ? 'Cambios sin publicar' : 'Unpublished changes') + (draftSavedAt ? (isEs ? ` · borrador guardado en este navegador a las ${draftSavedAt}` : ` · draft kept in this browser at ${draftSavedAt}`) : '')
     : savedAt
       ? (isEs ? 'Guardado a las ' + savedAt : 'Saved at ' + savedAt)
       : (isEs ? 'Sin cambios aún' : 'No changes yet');
   $('#sub').textContent = `${isEs ? 'Comunidad de ' + draft.game.name : draft.game.name + ' community'} · ${statusStr}`;
+  scheduleAutosave();
 }
 
 async function populateFromSnapshot(count) {
@@ -1293,6 +1427,15 @@ function updateImageBoxPreview() {
   }
 }
 
+// Small picture next to each player in the list, or a mark when it has none / its file is missing.
+function picMark(p) {
+  const src = p._preview || p.photo;
+  const none = tr('No picture', 'Sin imagen');
+  if (!src) return `<span class="pic none" title="${none}" aria-label="${none}">–</span>`;
+  const missing = tr('Picture file missing', 'Falta el archivo de imagen');
+  return `<span class="pic"><img src="${esc(src)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('missing');this.parentNode.title='${missing}';this.parentNode.setAttribute('aria-label','${missing}');this.parentNode.textContent='!'"></span>`;
+}
+
 function renderSide() {
   const ps = draft.players;
   const item = (ok, t, s) => `<div class="ci${ok ? ' done' : ''}"><i></i><span>${t}</span><small>${s}</small></div>`;
@@ -1316,7 +1459,7 @@ function renderSide() {
     : `${mainsCount} ${isEs ? 'DE' : 'OF'} ${ps.length}`;
 
   $('#side').innerHTML = `<div class="plist glass"><div class="hd"><b>${isEs ? 'Jugadores' : 'Players'}</b><span class="mono muted sm0">${ps.length}</span></div>` +
-    ps.map((p, i) => `${isHM(p) && i === firstHMIndex() ? `<div class="hm-divider mono">${isEs ? 'Menciones honoríficas' : 'Honorable mentions'}</div>` : ''}<button type="button" class="prow${i === sel ? ' on' : ''}${isHM(p) ? ' is-hm' : ''}" draggable="true" data-act="sel" data-i="${i}"><span class="h">⋮⋮</span><span class="n ${placementClass(i)}"${isHM(p) ? ` title="${isEs ? 'Mención honorífica' : 'Honorable mention'}"` : ''}>${placementLabel(i)}</span><span class="t">${esc(p.tag || (isEs ? 'Nuevo jugador' : 'New player'))}</span><span class="k">${kind(p)}</span></button>`).join('') +
+    ps.map((p, i) => `${isHM(p) && i === firstHMIndex() ? `<div class="hm-divider mono">${isEs ? 'Menciones honoríficas' : 'Honorable mentions'}</div>` : ''}<button type="button" class="prow${i === sel ? ' on' : ''}${isHM(p) ? ' is-hm' : ''}" draggable="true" data-act="sel" data-i="${i}"><span class="h">⋮⋮</span>${isAdminCreation ? picMark(p) : ''}<span class="n ${placementClass(i)}"${isHM(p) ? ` title="${isEs ? 'Mención honorífica' : 'Honorable mention'}"` : ''}>${placementLabel(i)}</span><span class="t">${esc(p.tag || (isEs ? 'Nuevo jugador' : 'New player'))}</span><span class="k">${kind(p)}</span></button>`).join('') +
     `<button type="button" class="btn glass pill addp" data-act="add-player">${isEs ? '+ Agregar jugador' : '+ Add player'}</button>
      <div class="note">${isEs ? 'Arrastra para reordenar. Los puestos siguen el orden; las menciones honoríficas van al final.' : 'Drag to reorder. Placements follow the order; honorable mentions stay at the end.'} <button type="button" class="add" style="padding:0" data-act="sort">${isEs ? 'Ordenar por puntos' : 'Sort by points'}</button></div></div>
     <div class="check glass"><b>${isEs ? 'Antes de publicar' : 'Checklist'}</b>${item(okD, checkDetailsText, okD ? doneText : missingText)}${item(okP, checkPlayersText, okP ? doneText : missingText)}${item(true, checkPicsText, picsSub)}</div>`;
@@ -1352,14 +1495,14 @@ function renderEditor() {
     return `<div class="rowf rowf-sortable" draggable="true" data-sort-section="notableWins" data-i="${i}"><span class="drag-handle" title="${isEs ? 'Arrastrar para reordenar' : 'Drag to reorder'}">⋮⋮</span>${oppCell(i, w.opponent)}<div>${lab2(isEs ? 'FORMATO' : 'FORMAT')}${seg(i, t ? 'times' : 'tournament')}</div>${t ? cell('g', isEs ? 'VECES' : 'TIMES', 'notableWins', i, 'times', w.times) : cell('g', isEs ? 'TORNEO' : 'TOURNAMENT', 'notableWins', i, 'tournament', w.tournament)}${rm('rm-win', i, 'win')}</div>`; }).join('');
   const results = (p.notableResults || []).map((r, i) =>
     `<div class="rowf rowf-sortable" draggable="true" data-sort-section="notableResults" data-i="${i}"><span class="drag-handle" title="${isEs ? 'Arrastrar para reordenar' : 'Drag to reorder'}">⋮⋮</span><div style="flex:0 0 100px">${lab2('PLACEMENT')}<input class="inp" data-row="notableResults" data-i="${i}" data-f="placement" value="${r.placement ?? ''}"></div>${cell('g', isEs ? 'TORNEO' : 'TOURNAMENT', 'notableResults', i, 'event', r.event)}<div style="flex:0 0 120px">${lab2('ENTRANTS')}<input class="inp" data-row="notableResults" data-i="${i}" data-f="entrants" value="${r.entrants ?? ''}"></div>${rm('rm-res', i, 'result')}</div>`).join('');
-  const mains = `<div class="chips">${(p.mains || []).map((m, i) => `<span class="glass pill mchip">${stock(m)}${esc(m)}<button type="button" class="x glass pill" data-act="rm-main" data-i="${i}" aria-label="Remove ${esc(m)}">×</button></span>`).join('')}</div>
-    <div class="rowf"><div class="g mains-input-wrap" style="width:100%"><input class="inp" id="newMain" autocomplete="off" placeholder="${isEs ? 'Buscar personaje para agregar...' : 'Search character to add...'}"><div id="mainsDropdown" class="mains-dropdown" hidden></div></div></div><div class="note0">${isEs ? 'Selecciona un personaje de la lista para agregarlo como principal.' : 'Select a character from the list to add as main.'}</div>`;
+  const mains = `<div class="chips">${(p.mains || []).map((m, i) => `<span class="glass pill mchip mchip-sortable" draggable="true" data-sort-section="mains" data-i="${i}" title="${isEs ? 'Arrastrar para reordenar' : 'Drag to reorder'}">${stock(m)}${esc(m)}<button type="button" class="x glass pill" data-act="rm-main" data-i="${i}" aria-label="Remove ${esc(m)}">×</button></span>`).join('')}</div>
+    <div class="rowf"><div class="g mains-input-wrap" style="width:100%"><input class="inp" id="newMain" autocomplete="off" placeholder="${isEs ? 'Buscar personaje para agregar...' : 'Search character to add...'}"><div id="mainsDropdown" class="mains-dropdown" hidden></div></div></div><div class="note0">${isEs ? 'Selecciona un personaje de la lista para agregarlo como principal. Arrastra los personajes para cambiar el orden; el primero es el principal.' : 'Select a character from the list to add as main. Drag characters to change the order; the first one is the main.'}</div>`;
 
   $('#editor').innerHTML = `<div class="ed-head"><div class="l"><span class="big ${nCls}">${n}</span><span class="nm">${esc(p.tag || 'New player')}</span></div>
       <div class="l" style="align-items:center"><span class="kind" id="kindPill">${k} ENTRY</span><button type="button" class="add" data-act="remove-player">${isEs ? 'Eliminar jugador' : 'Remove player'}</button></div></div>
     <div class="why" id="why">${getWhy()[k]}</div>
     <div class="req"><div class="dzw"><div class="dz">${pic}</div>
-        ${isAdminCreation ? `<button type="button" class="btn glass pill" data-act="pick-photo">${isEs ? 'Cambiar imagen' : 'Replace picture'}</button><input type="file" id="photoFile" accept="image/png,image/jpeg" hidden><div class="note0" style="text-align:center">JPG or PNG</div>` : `<div class="note0" style="text-align:center">${isEs ? 'Retrato del personaje más jugado' : 'Most played character portrait'}</div>`}</div>
+        ${isAdminCreation ? `<button type="button" class="btn glass pill" data-act="pick-photo">${isEs ? 'Cambiar imagen' : 'Replace picture'}</button><input type="file" id="photoFile" accept="image/png,image/jpeg,image/webp" hidden><div class="note0" style="text-align:center">JPG, PNG or WebP</div>` : `<div class="note0" style="text-align:center">${isEs ? 'Retrato del personaje más jugado' : 'Most played character portrait'}</div>`}</div>
       <div class="reqf"><div class="fld" style="flex:0 0 100px">${lab(isEs ? 'PUESTO' : 'PLACEMENT')}<input class="inp inp-req ro ${nCls}" value="${n}" readonly aria-readonly="true"${hm ? ` aria-label="${isEs ? 'Mención honorífica' : 'Honorable mention'}"` : ''}></div>
         <div class="fld" style="flex:2 1 240px">${lab(isEs ? 'TAG' : 'TAG')}<input class="inp inp-req" data-pbind="tag" value="${esc(p.tag)}" placeholder="Gamertag"></div>
         <div class="frow" style="flex:1 1 100%; gap:16px;">
@@ -1551,7 +1694,7 @@ async function handleImageBoxUpload(file) {
 
   const MAX_FILE_SIZE = 5 * 1024 * 1024;
   if (file.size > MAX_FILE_SIZE) {
-    alert(isEs ? 'El archivo es demasiado grande. El límite de tamaño es de 5 MB.' : 'File is too large. Maximum file size is 5 MB.');
+    notify(isEs ? 'El archivo es demasiado grande. El límite de tamaño es de 5 MB.' : 'File is too large. Maximum file size is 5 MB.', 'error');
     return;
   }
 
@@ -1584,6 +1727,7 @@ async function handleImageBoxUpload(file) {
         const data = await res.json();
         if (!res.ok) throw new Error(data.error || 'Upload failed');
         draft.imageBox.url = data.path;
+        sessionUploads.push(data.path);
       } catch (e) {
         draft.imageBox.url = dataUrl;
       }
@@ -1595,7 +1739,7 @@ async function handleImageBoxUpload(file) {
     renderDetails();
     refresh();
   } catch (err) {
-    alert(isEs ? `Error al cargar la imagen: ${err.message}` : `Could not upload image: ${err.message}`);
+    notify(isEs ? `Error al cargar la imagen: ${err.message}` : `Could not upload image: ${err.message}`, 'error');
   }
 }
 
@@ -1638,12 +1782,16 @@ async function handlePhotoUpload(file) {
       const data = await res.json();
       if (!res.ok) throw new Error(data.error || 'Photo upload failed');
       p.photo = data.path;
+      sessionUploads.push(data.path);
       delete p._selectedPhotoFile;
       dirty = true;
       renderEditor();
       refresh();
     } catch (err) {
-      alert(`Could not upload photo: ${err.message}`);
+      delete p._selectedPhotoFile;
+      notify(tr(`Could not upload the picture: ${err.message}`, `No se pudo subir la imagen: ${err.message}`), 'error');
+      renderEditor();
+      refresh();
     }
   }
 }
@@ -1750,11 +1898,15 @@ function doExport() {
   setTimeout(() => URL.revokeObjectURL(a.href), 1000);
 }
 
-function triggerImport() {
+async function triggerImport() {
   if (dirty) {
-    if (!confirm('You have unsaved changes in the creator. Importing a ranking will overwrite your current form. Continue?')) {
-      return;
-    }
+    const ok = await askDialog({
+      title: tr('Replace your current ranking?', '¿Reemplazar tu ranking actual?'),
+      html: `<p>${esc(tr('You have unpublished changes. Importing a file replaces everything in the creator.', 'Tienes cambios sin publicar. Importar un archivo reemplaza todo lo que hay en el creador.'))}</p>`,
+      okLabel: tr('Import anyway', 'Importar igual'),
+      danger: true,
+    });
+    if (!ok) return;
   }
   $('#importFileInput').click();
 }
@@ -1868,7 +2020,7 @@ function validateAndSanitizeImport(data) {
 
 function handleImportFile(file) {
   if (file.size > 2 * 1024 * 1024) {
-    alert('Selected file is too large (maximum 2 MB).');
+    notify(tr('That file is too large (maximum 2 MB).', 'Ese archivo es demasiado grande (máximo 2 MB).'), 'error');
     return;
   }
   const reader = new FileReader();
@@ -1883,13 +2035,17 @@ function handleImportFile(file) {
       renderAll();
 
       if (missingProfiles.length > 0) {
-        alert(`Note: The following ${missingProfiles.length} player profile(s) could not be resolved in the directory:\n\n${missingProfiles.slice(0, 5).join('\n')}${missingProfiles.length > 5 ? '\n...and more' : ''}\n\nTheir data has been imported, but their profiles may be outdated or missing.`);
+        askDialog({
+          title: tr('Some players were not found', 'Algunos jugadores no se encontraron'),
+          html: `<p>${esc(tr(`${missingProfiles.length} player(s) could not be matched to a profile in the directory. Their data was imported, but their profile links may be outdated or missing.`, `${missingProfiles.length} jugador(es) no coinciden con un perfil del directorio. Sus datos se importaron, pero los enlaces a sus perfiles pueden faltar o estar desactualizados.`))}</p><ul class="ask-list">${missingProfiles.slice(0, 8).map(name => `<li>${esc(name)}</li>`).join('')}${missingProfiles.length > 8 ? `<li>${esc(tr(`…and ${missingProfiles.length - 8} more`, `…y ${missingProfiles.length - 8} más`))}</li>` : ''}</ul>`,
+          cancelLabel: null,
+        });
       }
     } catch (err) {
-      alert(`Import error: ${err.message}`);
+      notify(tr(`Could not import that file: ${err.message}`, `No se pudo importar ese archivo: ${err.message}`), 'error');
     }
   };
-  reader.onerror = () => alert('Failed to read the selected file.');
+  reader.onerror = () => notify(tr('Could not read the selected file.', 'No se pudo leer el archivo seleccionado.'), 'error');
   reader.readAsText(file);
 }
 
@@ -1913,23 +2069,27 @@ function doShare() {
   const encoded = encodeCommunityRanking(rankingData);
 
   if (encoded.length > 6000) {
-    alert('This ranking contains too much information for a shareable URL link.\n\nPlease use the "Export" button to download a JSON file to share with others.');
+    notify(tr('This ranking has too much information for a link. Use Export to download a file you can share instead.', 'Este ranking tiene demasiada información para un enlace. Usa Exportar para descargar un archivo y compartirlo.'), 'error');
     return;
   }
 
   const shareUrl = `${window.location.origin}${window.location.pathname.replace('ranking-creator.html', 'ranking.html')}#community=${encoded}`;
 
   navigator.clipboard.writeText(shareUrl).then(() => {
-    alert(`Shareable link copied to clipboard!\n\nAnyone opening this link can view your community ranking.\n\n${shareUrl}`);
+    notify(tr('Link copied. Anyone who opens it can see your ranking.', 'Enlace copiado. Cualquiera que lo abra puede ver tu ranking.'), 'success');
   }).catch(() => {
-    prompt('Copy your shareable ranking link:', shareUrl);
+    askDialog({
+      title: tr('Copy your ranking link', 'Copia el enlace de tu ranking'),
+      html: `<input class="inp ask-copy" readonly value="${esc(shareUrl)}" onfocus="this.select()">`,
+      cancelLabel: null,
+    });
   });
 }
 
 async function doExportImage() {
   const rankingData = constructRankingJson();
   if (!rankingData.players || !rankingData.players.length) {
-    alert('Add players to your ranking before exporting an image.');
+    notify(tr('Add players to your ranking before exporting an image.', 'Agrega jugadores a tu ranking antes de exportar una imagen.'), 'error');
     return;
   }
 
@@ -1952,40 +2112,112 @@ async function doExportImage() {
     });
   } catch (err) {
     console.error('Failed to export ranking image:', err);
-    alert('An error occurred while generating the ranking image.');
+    notify(tr('Something went wrong while making the ranking image.', 'Algo salió mal al generar la imagen del ranking.'), 'error');
   }
+}
+
+const pictureChecks = new Map(); // path -> Promise<boolean>
+function pictureExists(path) {
+  if (!path || /^(blob:|data:|https?:)/.test(path)) return Promise.resolve(true);
+  if (!pictureChecks.has(path)) {
+    pictureChecks.set(path, fetch(path, { method: 'HEAD', cache: 'no-store' })
+      .then(res => (res.ok || res.status === 405 || res.status === 501) ? (res.ok ? true : fetch(path, { cache: 'no-store' }).then(r => r.ok)) : false)
+      .catch(() => true)); // offline or blocked: don't raise a false alarm
+  }
+  return pictureChecks.get(path);
+}
+
+// Problems worth a second look before publishing. `blocking` ones stop the publish.
+async function collectPublishChecks() {
+  const all = draft.players || [];
+  const blocking = [], warnings = [], notes = [];
+  const label = p => p.tag && p.tag.trim() ? p.tag.trim() : tr('(no tag)', '(sin tag)');
+
+  if (all.some(p => p._selectedPhotoFile)) {
+    blocking.push(tr('A picture is still uploading. Wait a moment and try again.', 'Todavía se está subiendo una imagen. Espera un momento y vuelve a intentar.'));
+  }
+  const byId = new Map(), byTag = new Map();
+  all.forEach(p => {
+    if (p.playerId) byId.set(String(p.playerId), [...(byId.get(String(p.playerId)) || []), label(p)]);
+    const key = (p.tag || '').trim().toLowerCase();
+    if (key) byTag.set(key, [...(byTag.get(key) || []), label(p)]);
+  });
+  byId.forEach(tags => { if (tags.length > 1) blocking.push(tr(`Same player added twice: ${tags.join(', ')}`, `Mismo jugador agregado dos veces: ${tags.join(', ')}`)); });
+  byTag.forEach((tags, key) => {
+    const ids = all.filter(p => (p.tag || '').trim().toLowerCase() === key).map(p => p.playerId || '');
+    if (tags.length > 1 && new Set(ids).size === ids.length) warnings.push(tr(`Two players share the tag "${tags[0]}"`, `Dos jugadores comparten el tag "${tags[0]}"`));
+  });
+
+  const withPicture = all.filter(p => p.photo || p._preview);
+  const without = all.filter(p => !(p.photo || p._preview)).map(label);
+  const missingFiles = [];
+  await Promise.all(withPicture.map(async p => {
+    if (!p._preview && !(await pictureExists(p.photo))) missingFiles.push(label(p));
+  }));
+  const okCount = withPicture.length - missingFiles.length;
+  notes.push(tr(`${okCount} of ${all.length} players have a picture.`, `${okCount} de ${all.length} jugadores tienen imagen.`));
+  if (without.length) warnings.push(tr(`No picture (the character portrait is shown instead): ${without.join(', ')}`, `Sin imagen (se muestra el retrato del personaje): ${without.join(', ')}`));
+  if (missingFiles.length) warnings.push(tr(`Picture file is missing (the character portrait is shown instead): ${missingFiles.join(', ')}`, `Falta el archivo de imagen (se muestra el retrato del personaje): ${missingFiles.join(', ')}`));
+  if (draft.imageBox && draft.imageBox.url && !(await pictureExists(draft.imageBox.url))) {
+    warnings.push(tr('The image box picture file is missing.', 'Falta el archivo de la imagen destacada.'));
+  }
+  if (!all.some(isHM)) notes.push(tr('No honorable mentions in this ranking.', 'Este ranking no tiene menciones honoríficas.'));
+  return { blocking, warnings, notes };
 }
 
 async function doPublish() {
   if (!isAdmin) {
-    alert('Publishing requires active administrator credentials.');
+    notify(tr('Publishing needs an administrator session.', 'Publicar requiere una sesión de administrador.'), 'error');
     return;
   }
 
   const okD = draft.title.trim() && draft.period.start && draft.period.end;
   const okP = draft.players && draft.players.length > 0 && draft.players.every(p => p.tag && p.tag.trim());
   if (!okD || !okP) {
-    alert('Please complete all required fields (Ranking title, period start/end, and valid players) before publishing.');
+    notify(tr('Fill in the ranking title, the period and a tag for every player before publishing.', 'Completa el título, el periodo y el tag de cada jugador antes de publicar.'), 'error');
+    return;
+  }
+
+  const btn = $('#publishBtn');
+  if (btn) btn.disabled = true;
+  let checks;
+  try {
+    checks = await collectPublishChecks();
+  } finally {
+    if (btn) btn.disabled = false;
+  }
+  const list = (items, cls) => items.length ? `<ul class="ask-list ${cls}">${items.map(t => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+  if (checks.blocking.length) {
+    await askDialog({
+      title: tr('Fix these before publishing', 'Corrige esto antes de publicar'),
+      html: list(checks.blocking, 'ask-block'),
+      cancelLabel: null,
+    });
     return;
   }
 
   const rankingPayload = constructRankingJson();
-
   const isEditingExisting = rankingIdParam && draft.id === rankingIdParam;
-  const confirmMsg = isEditingExisting
-    ? `Publish changes to existing official ranking "${draft.title}" (${draft.id})? This will update the official database and public website files.`
-    : `Publish new official ranking "${draft.title}"? This will save it to the official database and publish it on Platfighters.uy.`;
+  const ok = await askDialog({
+    title: isEditingExisting
+      ? tr(`Publish changes to "${draft.title}"?`, `¿Publicar los cambios de "${draft.title}"?`)
+      : tr(`Publish "${draft.title}"?`, `¿Publicar "${draft.title}"?`),
+    html: `<p>${esc(isEditingExisting
+      ? tr('This updates the official ranking and the public site files.', 'Esto actualiza el ranking oficial y los archivos del sitio público.')
+      : tr('This saves it as an official ranking and publishes it on Platfighters.uy.', 'Esto lo guarda como ranking oficial y lo publica en Platfighters.uy.'))}</p>` +
+      list(checks.notes, 'ask-notes') + list(checks.warnings, 'ask-warnings'),
+    okLabel: checks.warnings.length ? tr('Publish anyway', 'Publicar igual') : tr('Publish', 'Publicar'),
+  });
+  if (!ok) return;
 
-  if (!confirm(confirmMsg)) return;
-
-  const btn = $('#publishBtn');
   if (btn) btn.disabled = true;
-
   try {
     const url = isEditingExisting
       ? `/api/admin/rankings/${encodeURIComponent(draft.id)}`
       : '/api/admin/rankings';
     const method = isEditingExisting ? 'PUT' : 'POST';
+    const payloadText = JSON.stringify(rankingPayload);
+    const discardedUploads = [...new Set(sessionUploads)].filter(path => !payloadText.includes(path));
 
     const res = await fetch(url, {
       method,
@@ -1995,17 +2227,26 @@ async function doPublish() {
         'X-Admin-Request': '1',
         'X-CSRF-Token': adminCsrfToken
       },
-      body: JSON.stringify({ ranking: rankingPayload })
+      body: JSON.stringify({ ranking: rankingPayload, discardedUploads })
     });
 
     const result = await res.json();
     if (!res.ok) throw new Error(result.error || 'Publishing failed');
 
-    alert(`Official power ranking "${draft.title}" was published successfully!`);
     dirty = false;
+    sessionUploads = [];
+    clearSavedDraft();
+    const removed = Array.isArray(result.removedPictures) ? result.removedPictures.length : 0;
+    await askDialog({
+      title: tr('Published', 'Publicado'),
+      html: `<p>${esc(tr(`"${draft.title}" is published.`, `"${draft.title}" está publicado.`))}</p>` +
+        (removed ? `<p class="muted">${esc(tr(`${removed} replaced picture(s) no longer used by any ranking were deleted.`, `Se borraron ${removed} imagen(es) reemplazada(s) que ningún ranking usa.`))}</p>` : ''),
+      okLabel: tr('Back to admin', 'Volver al admin'),
+      cancelLabel: null,
+    });
     window.location.href = 'admin.html';
   } catch (err) {
-    alert(`Could not publish ranking: ${err.message}`);
+    notify(tr(`Could not publish the ranking: ${err.message}`, `No se pudo publicar el ranking: ${err.message}`), 'error');
   } finally {
     if (btn) btn.disabled = false;
   }

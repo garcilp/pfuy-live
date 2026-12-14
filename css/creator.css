@@ -247,3 +247,35 @@ select.inp option{background:var(--bg);color:var(--text);padding:10px 14px}
 .hm-field-copy{display:flex;flex-direction:column;gap:2px;min-width:0}
 .hm-field-copy b{font-size:15px}
 .hm-field-copy small{font-size:12px;line-height:1.4}
+
+/* Picture mark next to each player in the list (admin mode) */
+.prow .pic{flex:0 0 26px;width:26px;height:26px;border-radius:50%;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;background:var(--faint);border:1px solid var(--glass-border);font:700 12px 'JetBrains Mono',monospace;color:var(--muted)}
+.prow .pic img{width:100%;height:100%;object-fit:cover;object-position:top}
+.prow .pic.none{border-style:dashed}
+.prow .pic.missing{color:var(--bg);background:var(--danger);border-color:var(--danger)}
+
+/* Drag to reorder characters */
+.mchip-sortable{cursor:grab;transition:opacity 150ms ease, outline-color 150ms ease}
+.mchip-sortable:active{cursor:grabbing}
+.mchip-sortable.dragging{opacity:.4}
+.mchip-sortable.drag-over{outline:2px dashed var(--accent);outline-offset:2px}
+
+/* In-page notices and dialogs */
+.creator-toasts{position:fixed;right:16px;bottom:16px;z-index:1000;display:flex;flex-direction:column;gap:8px;max-width:min(420px,calc(100vw - 32px))}
+.creator-toast{display:flex;align-items:flex-start;gap:10px;padding:12px 12px 12px 16px;border-radius:var(--radius-md);background:var(--bg);color:var(--text);border:1px solid var(--glass-border);box-shadow:0 12px 32px var(--glass-shadow);font-size:var(--fs-sm);line-height:1.4;animation:creator-toast-in 180ms ease}
+.creator-toast .msg{flex:1}
+.creator-toast .x{flex:0 0 26px;width:26px;height:26px;font-size:14px}
+.creator-toast.error{border-left:4px solid var(--danger)}
+.creator-toast.success{border-left:4px solid var(--rank-up)}
+@keyframes creator-toast-in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+.creator-ask{max-width:520px}
+.creator-ask .ask-body{font-size:var(--fs-sm);line-height:1.5}
+.creator-ask .ask-body p{margin:0 0 10px}
+.creator-ask .ask-list{margin:8px 0 12px;padding-left:20px}
+.creator-ask .ask-list li{margin:4px 0}
+.creator-ask .ask-warnings li,.creator-ask .ask-warn{color:var(--gold)}
+.creator-ask .ask-block li{color:var(--danger)}
+.creator-ask .ask-copy{width:100%}
+.creator-ask .ask-actions{display:flex;justify-content:flex-end;gap:10px;margin-top:18px}
+.creator-ask .btn.danger{background:var(--danger);color:#fff;border-color:var(--danger)}
+@media (max-width:640px){.creator-toasts{left:12px;right:12px;bottom:12px;max-width:none}}
