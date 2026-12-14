@@ -413,6 +413,11 @@ async function renderOnThisWeek() {
         if (e.entrants && e.entrants > item.entrants) {
           item.entrants = e.entrants;
         }
+        // A tournament's games can carry different dates; show its first day.
+        if (e.date < item.date) {
+          item.date = e.date;
+          item.year = parseInt(e.date.split('-')[0], 10);
+        }
       }
       const item = groupedTournaments.get(key);
       if (e.game) {
@@ -435,7 +440,14 @@ async function renderOnThisWeek() {
       return anniversary >= start && anniversary <= end;
     });
   };
-  const windowGroups = (start, end) => groupEvents(pastEvents.filter(e => inDateRange(e, start, end)));
+  // When any game of a tournament falls in the window, show all of its games,
+  // so a multi-day (or late-reported) event doesn't drop a game's winner.
+  const tournamentKey = e => e.tournamentSlug || e.tournament;
+  const withWholeTournaments = matching => {
+    const keys = new Set(matching.map(tournamentKey));
+    return pastEvents.filter(e => keys.has(tournamentKey(e)));
+  };
+  const windowGroups = (start, end) => groupEvents(withWholeTournaments(pastEvents.filter(e => inDateRange(e, start, end))));
 
   const widerStart = new Date(today);
   widerStart.setDate(today.getDate() - 14);
@@ -448,7 +460,7 @@ async function renderOnThisWeek() {
     subtitleMode = 'around';
   }
   if (items.length < 3) {
-    items = groupEvents(pastEvents.filter(e => Number(e.date.split('-')[1]) === today.getMonth() + 1));
+    items = groupEvents(withWholeTournaments(pastEvents.filter(e => Number(e.date.split('-')[1]) === today.getMonth() + 1)));
     subtitleMode = 'month';
   }
 

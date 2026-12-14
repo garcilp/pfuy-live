@@ -21,7 +21,7 @@
   function neighborScale(scores){const values=(scores||[]).map(Number).filter(Number.isFinite);if(!values.length)return {min:0,max:1,span:1};const min=Math.max(0,Math.min(...values)-2),max=Math.min(100,Math.max(...values)+1);return {min,max,span:Math.max(1,max-min)};}
   const ordinal=value=>{const n=Math.trunc(Number(value)||0);if(root.i18n?.getLang?.()==='es')return `${n}.º`;const mod100=n%100,suffix=mod100>=11&&mod100<=13?'th':n%10===1?'st':n%10===2?'nd':n%10===3?'rd':'th';return `${n}${suffix}`;};
   const eventId=r=>String(r?.eventId||r?.eventKey||'');
-  const amateurPlacementPattern=/(?:\bbracket\s*b\b|\bcategoria\s*b\b|\bamateur\b|\bsingles\s*b\b|\bcategoria\s*bits\b|\bfalsa\s*b\b)/i;
+  const amateurPlacementPattern=/(?:\bbracket\s*b\b|\bcategoria\s*b\b|\bcat\s*b\b|\bamateur\b|\bsingles\s*b\b|\bcategoria\s*bits\b|\bfalsa\s*b\b)/i;
   function isAmateurPlacement(row){return amateurPlacementPattern.test([row?.phaseName,row?.phase,row?.eventName,row?.tournamentName,row?.tournamentSlug,row?.eventKey].filter(Boolean).join(' '));}
   const names=id=>id==='overall'?tr('Overall','General'):tr(...(LABELS[id]||[id,id]));
   function maximumPossibleScore(sys,state,explain){if(sys==='placements')return 1000*(Number(state.bestN)||8);if(sys==='quality_wins')return 10*(Number(state.qualityWinsK)||10);if(sys==='consistency'&&Number(explain?.eventCount)>0){const count=Number(explain.eventCount);return 100*(count+1.5)/(count+3);}return null;}

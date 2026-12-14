@@ -498,7 +498,7 @@
       const round = normalize(set.round);
       const phase = normalize(set.phase);
       const roundLabel = phase.includes('pool') || round.includes('pool') ? 'Pools' : (set.round ? window.i18n.roundName(set.round) : '—');
-      const isAmateurBracket = /\b(amateur bracket|categoria b|bracket b|singles b)\b/.test(phase);
+      const isAmateurBracket = /\b(amateur bracket|categoria b|cat b|bracket b|singles b)\b/.test(phase);
       const bracketLabel = text('Amateur Bracket', 'Categoria B');
       return `<tr class="${p1Won ? 'winner1' : 'winner2'}"><td><div class="mono muted">${esc(formatDate(set.date))}</div><strong>${esc((set.event || '').split(' · ')[0])}</strong></td><td class="h2h-game-name">${esc(setGameName(set, p1))}</td><td class="h2h-round">${isAmateurBracket ? `<span class="h2h-bracket-label">${bracketLabel}</span>` : ''}${esc(roundLabel)}</td><td><div class="h2h-game-picks">${gameHtml}</div></td><td class="h2h-vod">${vod ? `<a href="${esc(vod)}" target="_blank" rel="noopener" aria-label="${text('Watch set VOD', 'Ver VOD de la serie')}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22.54 6.42a2.78 2.78 0 0 0-1.94-2C18.88 4 12 4 12 4s-6.88 0-8.6.46a2.78 2.78 0 0 0-1.94 2A29 29 0 0 0 1 11.75a29 29 0 0 0 .46 5.33A2.78 2.78 0 0 0 3.4 19.1c1.72.46 8.6.46 8.6.46s6.88 0 8.6-.46a2.78 2.78 0 0 0 1.94-2 29 29 0 0 0 .46-5.25 29 29 0 0 0-.46-5.43z"></path><polygon points="9.75 15.02 15.5 11.75 9.75 8.48 9.75 15.02"></polygon></svg></a>` : '—'}</td></tr>`;
     }).join('')}</tbody></table></div>`;

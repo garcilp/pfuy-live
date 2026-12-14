@@ -514,6 +514,7 @@ function render() {
         `<div class="usage"><div class="usage-row"><span class="stock-icon"><span>${esc(c.name[0])}</span><img src="assets/renders/${esc(sel.slug)}/stocks/${slug(c.name)}.webp" alt="" onload="this.previousElementSibling.remove()" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(sel.slug)}/stocks/other.webp'}else{this.parentElement.remove()}"></span><span>${esc(c.name)}</span><span class="mono usage-percent">${Number(c.usage).toFixed(1)}%</span></div><div class="bar"><i style="width:${Number(c.usage) || 0}%"></i></div></div>`).join('') || `<p class="muted">${lx('No character selections recorded.', 'No hay personajes registrados.')}</p>`}</div>
       <div class="panel glass notable-wins-panel" id="notable-wins"></div>
     </div>
+    <div class="panel glass opponent-history nw-full" id="notable-wins-full" hidden></div>
     <div class="panel glass">
       <div class="chart-header">
         <div class="profile-history-tabs" role="tablist" aria-label="${lx('Ranking history chart', 'Gráfico del historial de ranking')}">

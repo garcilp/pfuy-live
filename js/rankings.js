@@ -896,7 +896,7 @@ function isDiagnosticAmateurPlacement(placement, config) {
   if (linked && linked.is_amateur === true) return true;
   if (linked && linked.is_amateur === false) return false;
   const slugName = key.split('/').pop().replace(/-/g, ' ');
-  const amateurName = /\b(?:bracket\s*b|categoria\s*b|amateur|singles\s*b|categoria\s*bits|falsa\s*b)\b/i;
+  const amateurName = /\b(?:bracket\s*b|categoria\s*b|cat\s*b|amateur|singles\s*b|categoria\s*bits|falsa\s*b)\b/i;
   return amateurName.test(phase) || amateurName.test(name) || amateurName.test(slugName);
 }
 

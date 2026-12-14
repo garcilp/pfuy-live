@@ -103,7 +103,7 @@
   function isAmateurPlacement(row) {
     const text = [row.eventName, row.phaseName, row.phase, row.tournamentSlug, row.eventKey]
       .filter(Boolean).join(' ').replace(/[_-]+/g, ' ');
-    return /\b(?:bracket\s*b|categoria\s*b|amateur|singles\s*b|categoria\s*bits|falsa\s*b)\b/i.test(text);
+    return /\b(?:bracket\s*b|categoria\s*b|cat\s*b|amateur|singles\s*b|categoria\s*bits|falsa\s*b)\b/i.test(text);
   }
   function isDisqualified(row) {
     const status = [row.status, row.result, row.placementText, row.placementStatus].filter(Boolean).join(' ').toLowerCase();
@@ -147,7 +147,13 @@
     }
     for (const [key, event] of events) event.entrants = Math.max(event.entrants, eventPlayers.get(key).size);
 
-    const orderedEvents = [...events.values()].sort((a, b) => a.date.localeCompare(b.date) || a.id.localeCompare(b.id));
+    // Players drop into an amateur bracket after losing in the main one, so on the same day
+    // amateur events, and amateur sets within an event, are rated after the regular ones.
+    const amateurEvents = new Set();
+    for (const s of sets) if (isAmateurPlacement(s)) amateurEvents.add(eventKey(s));
+    for (const s of sets) if (!isAmateurPlacement(s)) amateurEvents.delete(eventKey(s));
+    const orderedEvents = [...events.values()].sort((a, b) => a.date.localeCompare(b.date)
+      || Number(amateurEvents.has(a.id)) - Number(amateurEvents.has(b.id)) || a.id.localeCompare(b.id));
     const setsByEvent = new Map();
     for (const s of sets) {
       const key = eventKey(s);
@@ -155,7 +161,7 @@
       setsByEvent.get(key).push(s);
     }
     // Braacket parity: match timestamp first where available, then round within that event.
-    for (const rows of setsByEvent.values()) rows.sort((a, b) => (Number(a.timestamp) || 0) - (Number(b.timestamp) || 0) || (Number(String(a.roundText || '').match(/\d+/)?.[0]) || 0) - (Number(String(b.roundText || '').match(/\d+/)?.[0]) || 0) || String(a.setId).localeCompare(String(b.setId)));
+    for (const rows of setsByEvent.values()) rows.sort((a, b) => Number(isAmateurPlacement(a)) - Number(isAmateurPlacement(b)) || (Number(a.timestamp) || 0) - (Number(b.timestamp) || 0) || (Number(String(a.roundText || '').match(/\d+/)?.[0]) || 0) - (Number(String(b.roundText || '').match(/\d+/)?.[0]) || 0) || String(a.setId).localeCompare(String(b.setId)));
 
     const strength = Number(settings.rebalanceStrength) || (['rivals-of-aether', 'rivals-2'].includes(gameData.metadata?.gameSlug) ? 15 : 20);
     const dated = orderedEvents.map(e => e.date).filter(Boolean).sort();

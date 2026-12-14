@@ -43,7 +43,7 @@
   const eventName = row => (helpers().humanEventName || (v => v))(String(row?.tournamentName || row?.eventName || row?.t || ''));
   const roundName = row => (helpers().setRoundName ? helpers().setRoundName(row, tr) : String(row?.roundText || ''));
   const eventKeyOf = row => String(row?.eventId || row?.eventKey || `${row?.date}:${row?.tournamentName || row?.eventName || ''}`);
-  const amateur = /(?:\bbracket\s*b\b|\bcategoria\s*b\b|\bamateur\b|\bsingles\s*b\b|\bcategoria\s*bits\b|\bfalsa\s*b\b)/i;
+  const amateur = /(?:\bbracket\s*b\b|\bcategoria\s*b\b|\bcat\s*b\b|\bamateur\b|\bsingles\s*b\b|\bcategoria\s*bits\b|\bfalsa\s*b\b)/i;
   const isAmateur = row => amateur.test([row?.phaseName, row?.phase, row?.eventName, row?.tournamentName, row?.tournamentSlug, row?.eventKey].filter(Boolean).join(' '));
   const isDq = row => Number(row.placement) <= 0 || row.disqualified === true || row.dq === true;
   const slug = name => String(name || '').toLowerCase().replace(/&/g, 'and').replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');

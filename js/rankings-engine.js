@@ -858,6 +858,9 @@
           valid.push({
             item,
             date,
+            // Players drop into an amateur bracket after losing in the main one: rate those sets last that day.
+            amateur: /\b(?:bracket\s*b|categoria\s*b|cat\s*b|amateur|singles\s*b|categoria\s*bits|falsa\s*b)\b/i
+              .test([item.eventName, item.phaseName, item.tournamentSlug, item.eventKey].filter(Boolean).join(' ').replace(/[_-]+/g, ' ')) ? 1 : 0,
             timestamp: Number(item.timestamp) || 0,
             phase: String(item.phaseName || ''),
             round: roundMatch ? Number(roundMatch[0]) : 0,
@@ -865,7 +868,7 @@
             index
           });
         });
-        valid.sort((a, b) => a.date.localeCompare(b.date) || a.timestamp - b.timestamp ||
+        valid.sort((a, b) => a.date.localeCompare(b.date) || a.amateur - b.amateur || a.timestamp - b.timestamp ||
           a.phase.localeCompare(b.phase) || a.round - b.round || a.setId.localeCompare(b.setId) || a.index - b.index);
         const groups = new Map();
         valid.forEach(row => {
