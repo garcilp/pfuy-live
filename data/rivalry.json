@@ -2,52 +2,42 @@
   "weekOf": "2026-12-13",
   "players": [
     {
-      "playerId": "1154899",
-      "tag": "francokiwi",
-      "slug": "francokiwi-1154899",
-      "photo": "assets/renders/melee/portraits/zelda.webp"
+      "playerId": "1244573",
+      "tag": "RIGONARDO",
+      "slug": "rigonardo-1244573",
+      "photo": "assets/players/1244573.png"
     },
     {
-      "playerId": "958669",
-      "tag": "Rockletz",
-      "slug": "rockletz-958669",
-      "photo": "assets/players/958669.png"
+      "playerId": "330721",
+      "tag": "Pritah",
+      "slug": "pritah-330721",
+      "photo": "assets/renders/ultimate/portraits/palutena.webp"
     }
   ],
   "overall": {
     "score": [
-      2,
-      3
+      6,
+      5
     ],
-    "totalSets": 5,
-    "distinctGames": 3,
-    "lastEncounterDate": "2024-10-26"
+    "totalSets": 11,
+    "distinctGames": 2,
+    "lastEncounterDate": "2022-06-18"
   },
   "games": [
-    {
-      "gameId": "melee",
-      "gameName": "Melee",
-      "gameSlug": "melee",
-      "score": [
-        0,
-        2
-      ],
-      "sets": 2
-    },
-    {
-      "gameId": "roa",
-      "gameName": "Rivals of Aether",
-      "gameSlug": "rivals-of-aether",
-      "score": [
-        2,
-        0
-      ],
-      "sets": 2
-    },
     {
       "gameId": "ult",
       "gameName": "Ultimate",
       "gameSlug": "ultimate",
+      "score": [
+        6,
+        4
+      ],
+      "sets": 10
+    },
+    {
+      "gameId": "melee",
+      "gameName": "Melee",
+      "gameSlug": "melee",
       "score": [
         0,
         1
@@ -55,5 +45,5 @@
       "sets": 1
     }
   ],
-  "seed": 4183824772
+  "seed": 1069413354
 }

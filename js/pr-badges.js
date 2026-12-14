@@ -338,13 +338,17 @@
     return matches[0];
   }
 
-  function getPlayerEntryInLatestRanking(playerTag, gameIdOrSlug) {
-    if (!playerTag || !gameIdOrSlug) return null;
+  // playerId, when given, is authoritative: tags can change or be shared by two players.
+  function getPlayerEntryInLatestRanking(playerTag, gameIdOrSlug, playerId) {
+    const id = String(playerId || '').trim();
+    if ((!playerTag && !id) || !gameIdOrSlug) return null;
     const latestRanking = getLatestRankingForGame(gameIdOrSlug);
     if (!latestRanking || !latestRanking.players) return null;
 
-    const normPlayer = String(playerTag).trim().toLowerCase();
-    const sameTag = p => p && String(p.tag || '').trim().toLowerCase() === normPlayer;
+    const normPlayer = String(playerTag || '').trim().toLowerCase();
+    const sameTag = id
+      ? p => p && String(p.playerId || p.id || '').trim() === id
+      : p => p && String(p.tag || '').trim().toLowerCase() === normPlayer;
     const pEntry = latestRanking.players.find(sameTag);
     const hmEntry = pEntry ? null : (Array.isArray(latestRanking.honorableMentions) ? latestRanking.honorableMentions : []).find(sameTag);
     if (!pEntry && !hmEntry) return null;
@@ -372,8 +376,8 @@
     return Array.from(latestByGame.values());
   }
 
-  function getPlayerRankingsForGame(playerTag, gameIdOrSlug) {
-    const list = getPlayerRankings(playerTag);
+  function getPlayerRankingsForGame(playerTag, gameIdOrSlug, playerId) {
+    const list = getPlayerRankings(playerTag, playerId);
     if (!gameIdOrSlug) return list;
     const target = String(gameIdOrSlug).toLowerCase();
     return list.filter(entry => {
@@ -812,6 +816,8 @@
   // Public API
   const PRBadges = {
     loadAllRankings,
+    // Every loaded ranking (seasonal and yearly) with its players and honorable mentions.
+    getAllRankings: () => rankingsCache?.rankings || [],
     getPlayerRankings,
     getLatestRankingForGame,
     getPlayerEntryInLatestRanking,

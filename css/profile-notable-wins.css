@@ -1,0 +1,47 @@
+/* Player profile: Notable wins box (js/profile-notable-wins.js). */
+.notable-wins-panel{display:flex;flex-direction:column;min-width:0}
+.notable-wins-panel:hover,.notable-wins-panel:focus-within{z-index:3}
+.notable-wins-panel h2{margin-bottom:4px}
+.nw-caption{margin:0 0 12px;font-size:var(--fs-xs);line-height:var(--lh-snug)}
+.nw-periods{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
+.nw-periods .nw-period{min-height:30px;padding:0 10px;font-size:11px}
+.nw-stats{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px;margin-bottom:10px}
+.nw-stat{display:grid;gap:2px;padding:8px 10px;border:1px solid var(--ui-control-border);border-radius:var(--radius-sm);background:var(--ui-control-fill)}
+.nw-stat b{font:700 var(--fs-md) var(--font-mono);color:var(--text)}
+.nw-stat small{color:var(--muted);font:500 11px var(--font-mono);white-space:nowrap}
+.nw-note{margin:4px 0 0;font-size:var(--fs-sm)}
+.nw-list{list-style:none;margin:6px 0 0;padding:0}
+.nw-row{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px var(--space-3);padding:var(--space-2);margin:0 calc(-1 * var(--space-2));border-radius:var(--radius-sm);outline:none;cursor:default}
+.nw-row:hover,.nw-row:focus-within{background:var(--ui-control-fill)}
+.nw-row:focus-visible{box-shadow:0 0 0 2px var(--accent)}
+.nw-who{display:flex;flex-wrap:wrap;align-items:center;gap:6px;min-width:0;font-weight:600}
+.nw-name{color:var(--text);text-decoration:none;min-width:0;overflow-wrap:anywhere}
+.nw-name:hover{text-decoration:underline}
+.nw-chip{display:inline-flex;padding:1px 7px;border-radius:var(--radius-pill);background:var(--ui-control-fill);border:1px solid var(--ui-control-border);color:var(--muted);font:600 11px var(--font-mono);white-space:nowrap}
+.nw-chip-rank.is-top3{color:var(--gold);border-color:color-mix(in srgb,var(--gold) 55%,var(--ui-control-border))}
+.nw-chip-rank.is-unranked{font-family:var(--font-sans);font-weight:500}
+.nw-chip-pr{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 55%,var(--ui-control-border))}
+.nw-chip-pr.is-hm{color:var(--muted);border-color:var(--ui-control-border)}
+.nw-times{color:var(--muted);font:600 var(--fs-xs) var(--font-mono)}
+.nw-tags{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:4px}
+.nw-tag{padding:1px 6px;border-radius:var(--radius-sm);font:600 10px var(--font-mono);letter-spacing:.04em;text-transform:uppercase;white-space:nowrap;color:var(--muted);border:1px solid var(--ui-control-border)}
+.nw-tag-upset{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,var(--ui-control-border))}
+.nw-sub{grid-column:1 / -1;color:var(--muted);font-size:var(--fs-xs);line-height:var(--lh-snug);overflow-wrap:anywhere}
+.nw-pop{display:none;position:absolute;z-index:30;left:var(--space-2);top:calc(100% - 2px);min-width:240px;max-width:min(400px,calc(100vw - 48px));padding:var(--space-2) var(--space-3);border-radius:var(--radius-sm);border:1px solid var(--ui-control-border);background:var(--surface-sheet);box-shadow:0 10px 30px color-mix(in srgb,#000 30%,transparent)}
+.nw-row:hover>.nw-pop,.nw-row:focus-within>.nw-pop{display:block}
+.nw-pop ul{list-style:none;margin:0;padding:0;display:grid;gap:var(--space-1);font-size:var(--fs-xs);line-height:var(--lh-snug);color:var(--muted)}
+.nw-pop b{color:var(--text);font-weight:600}
+.nw-more{margin-top:var(--space-2)}
+.nw-more>summary{display:inline-flex;align-items:center;min-height:var(--control-h,40px);padding:0 var(--space-4);border-radius:var(--radius-pill);border:1px solid var(--ui-control-border);background:var(--ui-control-fill);color:var(--text);font-weight:600;font-size:var(--fs-sm);cursor:pointer;list-style:none}
+.nw-more>summary::-webkit-details-marker{display:none}
+.nw-more[open]>summary{display:none}
+.nw-more[open]>.nw-list{margin-top:0}
+
+/* Phones only: period chips scroll sideways, the meetings open under the row at full width. */
+@media (max-width:640px){
+  .nw-periods{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none;margin-right:calc(-1 * var(--space-2));padding-bottom:2px}
+  .nw-periods::-webkit-scrollbar{display:none}
+  .nw-periods .nw-period{flex:none;min-height:36px}
+  .nw-stat small{white-space:normal}
+  .nw-pop{position:static;grid-column:1 / -1;min-width:0;max-width:none;margin-top:4px;box-shadow:none}
+}

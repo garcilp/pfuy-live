@@ -31,12 +31,12 @@ const SHELL_PAGES = ['/', '/players', '/player', '/events', '/event', '/rankings
 // (tests/test_service_worker.py checks this).
 const SHELL_ASSETS = [
   'css/characters.css', 'css/event.css', 'css/foundation.css', 'css/head-to-head.css',
-  'css/historical-rankings.css', 'css/home.css', 'css/mobile.css', 'css/player-compare.css', 'css/profile-characters.css',
+  'css/historical-rankings.css', 'css/home.css', 'css/mobile.css', 'css/player-compare.css', 'css/profile-characters.css', 'css/profile-notable-wins.css',
   'css/ranking-diagnostic.css', 'css/styles.css', 'css/themes.css',
   'js/app.js', 'js/characters.js', 'js/common.js', 'js/directory-filters.js', 'js/event-impact.js',
   'js/event.js', 'js/events.js', 'js/head-to-head-export.js', 'js/head-to-head.js', 'js/home.js',
   'js/i18n.js', 'js/load-error.js', 'js/mobile-nav.js', 'js/player-compare.js', 'js/players.js', 'js/pr-badges.js',
-  'js/profile-characters.js', 'js/profile-ranking-history.js', 'js/pwa.js', 'js/ranking-diagnostic.js',
+  'js/profile-characters.js', 'js/profile-notable-wins.js', 'js/profile-ranking-history.js', 'js/pwa.js', 'js/ranking-diagnostic.js',
   'js/ranking-explorer-engine.js', 'js/ranking-guide-content.js', 'js/ranking-guide.js', 'js/ranking.js',
   'js/rankings-engine.js', 'js/rankings-explorer.js', 'js/rankings.js', 'js/site-data.js',
   'js/site-footer.js', 'js/theme.js', 'js/tiermaker.js', 'js/weighted-leaderboard.js',

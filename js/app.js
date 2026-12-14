@@ -367,27 +367,6 @@ function render() {
     stats.push(['ACTIVE FOR', singleEventResult ? tr('profile.oneEvent', '1 Event') : activeDuration, activityPeriod],
       ['MOST-PLAYED OPPONENT', oppName || '—', opp ? `${plural(opp.sets, 'profile.sets')} · ${tr('profile.viewRivalries', 'View rivalries')}` : tr('profile.noSetData', 'No set data')]);
   }
-  const notableWinsList = [];
-  const seenOpponents = new Map();
-  for (const win of sel?.notableWins || []) {
-    const oppKey = String(win.opponent || '').trim().replace(/\s+/g, ' ').toLowerCase();
-    if (!oppKey) continue;
-    if (!seenOpponents.has(oppKey)) {
-      const entry = { ...win, count: Number(win.count) || 1 };
-      seenOpponents.set(oppKey, entry);
-      notableWinsList.push(entry);
-    } else {
-      const existing = seenOpponents.get(oppKey);
-      existing.count = (existing.count || 1) + 1;
-      if (win.date && (!existing.date || win.date > existing.date)) {
-        existing.event = win.event;
-        existing.date = win.date;
-        existing.score = win.score;
-        existing.detail = win.detail;
-      }
-    }
-  }
-  const notableWins = notableWinsList.slice(0, 4);
   const mainCharacter = sel?.characters?.find(c => String(c.name || '').toLowerCase() !== 'other');
   const mainCharSlug = mainCharacter ? slug(mainCharacter.name) : 'other';
   const mainCharName = mainCharacter ? mainCharacter.name : 'other';
@@ -413,7 +392,7 @@ function render() {
     let rankingList = Array.isArray(sel.rankings) ? [...sel.rankings] : [];
     // Fallback: if sel.rankings is not explicitly in profile data, check PRBadges cache
     if (!rankingList.length && window.PRBadges && window.PRBadges.getPlayerRankingsForGame) {
-      const cached = window.PRBadges.getPlayerRankingsForGame(player.tag, sel.id || sel.slug);
+      const cached = window.PRBadges.getPlayerRankingsForGame(player.tag, sel.id || sel.slug, player.playerId || player.startggPlayerId || profileId);
       if (cached && cached.length) {
         rankingList = cached.map(entry => {
           const r = entry.ranking;
@@ -514,7 +493,7 @@ function render() {
         // Check if player is ranked in the latest chronologically published PR for this game
         let badgeHtml = '';
         if (window.PRBadges && window.PRBadges.getPlayerEntryInLatestRanking) {
-          const entry = window.PRBadges.getPlayerEntryInLatestRanking(player.tag, g.id || g.slug);
+          const entry = window.PRBadges.getPlayerEntryInLatestRanking(player.tag, g.id || g.slug, player.playerId || player.startggPlayerId || profileId);
           if (entry) {
             badgeHtml = window.PRBadges.renderCompact(entry, {
               className: 'card-pr-badge pr-badge--compact',
@@ -533,21 +512,7 @@ function render() {
     middle = prHistoryHtml + `<div class="row2">
       <div class="panel glass"><h2>${lx('Character usage', 'Uso de personajes')}</h2>${(sel.characters || []).map(c =>
         `<div class="usage"><div class="usage-row"><span class="stock-icon"><span>${esc(c.name[0])}</span><img src="assets/renders/${esc(sel.slug)}/stocks/${slug(c.name)}.webp" alt="" onload="this.previousElementSibling.remove()" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(sel.slug)}/stocks/other.webp'}else{this.parentElement.remove()}"></span><span>${esc(c.name)}</span><span class="mono usage-percent">${Number(c.usage).toFixed(1)}%</span></div><div class="bar"><i style="width:${Number(c.usage) || 0}%"></i></div></div>`).join('') || `<p class="muted">${lx('No character selections recorded.', 'No hay personajes registrados.')}</p>`}</div>
-      <div class="panel glass"><h2>${lx('Notable wins', 'Victorias destacadas')}</h2>${notableWins.map(x => {
-        const tournamentName = ((x.event || x.detail?.split(' · ').slice(1).join(' · ') || '').split(' · ')[0]);
-        let dateStr = x.date;
-        if (!dateStr && sel?.results) {
-          const matchResult = sel.results.find(r => (r.event || '').split(' · ')[0] === tournamentName);
-          if (matchResult) dateStr = matchResult.date;
-        }
-        const dateFmt = fmtMonthYear(dateStr);
-        const count = Number(x.count) || 1;
-        const tourneyAndDate = `${esc(tournamentName)}${dateFmt ? ` <span aria-hidden="true">·</span> ${esc(dateFmt)}` : ''}`;
-        const metaHtml = count > 1
-          ? `${count} ${pl(count, 'time', 'times', 'vez', 'veces')} <span aria-hidden="true">·</span> ${lx('Latest', 'Última')}: ${tourneyAndDate}`
-          : tourneyAndDate;
-        return `<div class="win"><span class="win-main"><b class="win-opponent">${linkifyOpponent(x.opponent, x.opponentPlayerId)}</b><small class="win-meta">${metaHtml}</small></span><span class="mono muted win-detail">${esc(x.score || x.detail?.split(' · ')[0] || '—')}</span></div>`;
-      }).join('') || `<p class="muted">${lx('No notable wins recorded.', 'No hay victorias destacadas registradas.')}</p>`}</div>
+      <div class="panel glass notable-wins-panel" id="notable-wins"></div>
     </div>
     <div class="panel glass">
       <div class="chart-header">
@@ -823,6 +788,14 @@ function render() {
     }).join('') : `<p class="muted">${esc(tr('profile.noResults', 'No event results recorded.'))}</p>`) +
     `</div>${rows.length < allRows.length ? `<button class="quiet-button load-more-results" type="button">${esc(tr('profile.showMoreEvents', 'Show more events'))}</button>` : ''}</div>`;
   $('#main').innerHTML = `<div class="tiles">${tiles}</div>${middle}${bestPlacementHistory}${upsetHistory}${opponentHistory}${results}`;
+  if (sel && window.ProfileNotableWins) {
+    const directoryTags = new Map(playerDirectory.map(entry => [String(entry.playerId), entry.tag]));
+    window.ProfileNotableWins.mount($('#notable-wins'), sel, {
+      playerId: player.playerId || player.startggPlayerId || profileId || '',
+      // Current tag for the opponent; saved sets can carry an old one.
+      nameFor: (id, fallback) => (id && directoryTags.get(String(id))) || fallback
+    });
+  }
   fitStatValues();
   $('#main').querySelector('.load-more-results:not(.pr-history-toggle)')?.addEventListener('click', () => {
     resultPage += 1;
