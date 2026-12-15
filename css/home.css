@@ -985,7 +985,7 @@ a.home-result-winner:focus-visible {
   .home .hero {
     padding: 24px;
     position: relative;
-    overflow: hidden;
+    /* No overflow:hidden here: it clipped the search results dropdown. */
   }
   .home .hero-bg-art { display: none; }
   .home .search {

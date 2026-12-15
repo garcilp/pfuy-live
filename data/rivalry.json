@@ -2,48 +2,48 @@
   "weekOf": "2026-12-13",
   "players": [
     {
-      "playerId": "330635",
-      "tag": "DIO",
-      "slug": "dio-330635",
-      "photo": "assets/renders/ultimate/portraits/incineroar.webp"
+      "playerId": "2684562",
+      "tag": "Vodokex",
+      "slug": "vodokex-2684562",
+      "photo": "assets/renders/rivals-of-aether/portraits/forsburn.webp"
     },
     {
-      "playerId": "557903",
-      "tag": "Mitsu",
-      "slug": "mitsu-557903",
-      "photo": "assets/renders/ultimate/portraits/sephiroth.webp"
+      "playerId": "2915041",
+      "tag": "Azrad",
+      "slug": "azrad-2915041",
+      "photo": "assets/renders/rivals-of-aether/portraits/olympia.webp"
     }
   ],
   "overall": {
     "score": [
       3,
-      2
+      3
     ],
-    "totalSets": 5,
+    "totalSets": 6,
     "distinctGames": 2,
-    "lastEncounterDate": "2019-11-30"
+    "lastEncounterDate": "2026-09-19"
   },
   "games": [
+    {
+      "gameId": "roa",
+      "gameName": "Rivals of Aether",
+      "gameSlug": "rivals-of-aether",
+      "score": [
+        2,
+        2
+      ],
+      "sets": 4
+    },
     {
       "gameId": "ult",
       "gameName": "Ultimate",
       "gameSlug": "ultimate",
       "score": [
-        3,
+        1,
         1
       ],
-      "sets": 4
-    },
-    {
-      "gameId": "melee",
-      "gameName": "Melee",
-      "gameSlug": "melee",
-      "score": [
-        0,
-        1
-      ],
-      "sets": 1
+      "sets": 2
     }
   ],
-  "seed": 88916538
+  "seed": 1147832569
 }

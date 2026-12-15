@@ -280,3 +280,5 @@
 }
 @media(max-width:700px){.diag-cmp-meetings li{grid-template-columns:auto minmax(0,1fr) auto auto;column-gap:var(--space-2)}.diag-cmp-row>b{font-size:var(--fs-xs)}}
 @media(max-width:700px){.diag-cmp-common .diag-ov-who{flex-wrap:nowrap}.diag-cmp-common .diag-ov-player{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}}
+/* Phones: keep the Compare with suggestions inside the sheet's visible area. */
+@media(max-width:700px){.diag-compare-options{max-height:min(348px,45vh);overflow-y:auto;overscroll-behavior:contain}}
