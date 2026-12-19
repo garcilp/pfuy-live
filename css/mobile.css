@@ -1389,13 +1389,6 @@
   .best-finish-sets-expanded .set-result { grid-area: result; justify-self: end; text-align: right; }
   .best-finish-sets-expanded .set-vod { grid-area: vod; align-self: center; }
 
-  .tm-touch-instructions {
-    display: block;
-    margin: 8px 4px 12px;
-    font-size: var(--fs-xs);
-    line-height: 1.45;
-  }
-
   /* Player Overview Rivalries card */
   .opponent-history { padding: 18px !important; border-radius: var(--radius-lg) !important; }
   .opponent-history-heading { display: block !important; margin-bottom: 16px !important; }

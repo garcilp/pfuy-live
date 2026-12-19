@@ -43,6 +43,7 @@
 <link rel="stylesheet" href="css/foundation.css">
 <link rel="stylesheet" href="css/styles.css">
   <link rel="stylesheet" href="css/mobile.css">
+  <link rel="stylesheet" href="css/tiermaker.css">
 </head>
 <body>
 <header class="topbar glass pill">
@@ -71,77 +72,104 @@
   <p id="directory-status" class="directory-status mono muted" aria-live="polite" data-i18n="players.loading">Loading player profiles…</p>
   <section id="player-list" class="player-list" aria-label="Player list" data-i18n-aria="a11y.playerList"></section>
 
-  <!-- Tiermaker Interface Container -->
-  <section id="tiermaker-view" class="tiermaker-view" style="display:none;" aria-label="Tiermaker">
-    <div class="tiermaker-header">
-      <div class="tiermaker-header-actions">
-        <button type="button" id="close-tiermaker-btn" class="pill-btn glass" data-i18n="tiermaker.backToPlayers">← Back to Players</button>
-        <div class="tiermaker-header-right">
-          <button type="button" id="tm-undo-btn" class="pill-btn glass" data-i18n="tiermaker.undo">Undo</button>
-          <button type="button" id="tm-reset-btn" class="pill-btn glass" data-i18n="tiermaker.reset">Reset</button>
-          <button type="button" id="tm-export-btn" class="pill-btn gold-pill" data-i18n="tiermaker.export">Export PNG</button>
-        </div>
+  <!-- Tiermaker -->
+  <section id="tiermaker-view" class="tiermaker-view" hidden aria-label="Tiermaker" data-i18n-aria="tiermaker.title">
+    <div class="tm-phone-bar">
+      <button type="button" class="tm-icon" id="tm-phone-back" aria-label="Back to Players" data-i18n-aria="tiermaker.backToPlayersShort">←</button>
+      <label class="sr-only" for="tm-phone-game" data-i18n="tiermaker.game">Game</label>
+      <select id="tm-phone-game" class="tm-field tm-phone-game"></select>
+      <button type="button" class="tm-icon" id="tm-phone-undo" aria-label="Undo" data-i18n-aria="tiermaker.undo">↶</button>
+      <button type="button" class="tm-pill tm-gold" id="tm-phone-export" data-i18n="tiermaker.exportShort">Export</button>
+      <button type="button" class="tm-icon" id="tm-more-btn" aria-label="More options" data-i18n-aria="tiermaker.more" aria-expanded="false" aria-controls="tm-menu">⋯</button>
+      <div class="tm-menu" id="tm-menu" hidden>
+        <button type="button" data-menu="ranks"><span data-i18n="tiermaker.rankNumbers">Rank numbers</span><span class="tm-menu-state" id="tm-menu-ranks"></span></button>
+        <button type="button" data-menu="controls"><span data-i18n="tiermaker.tierControls">Tier controls</span><span class="tm-menu-state" id="tm-menu-controls"></span></button>
+        <button type="button" data-menu="add" data-i18n="tiermaker.addTierPlain">Add tier</button>
+        <button type="button" data-menu="reset" data-i18n="tiermaker.reset">Reset</button>
       </div>
-      <div class="tiermaker-toolbar glass">
-        <div class="tm-toolbar-group">
-          <label for="tm-title-input" class="mono muted" data-i18n="tiermaker.titlePlaceholder">Title</label>
-          <input type="text" id="tm-title-input" class="game-filter glass tm-title-input" placeholder="Title" data-i18n-placeholder="tiermaker.titlePlaceholder">
-        </div>
-        <div class="tm-toolbar-group">
-          <label for="tm-game-select" class="mono muted" data-i18n="tiermaker.game">Game</label>
-          <select id="tm-game-select" class="game-filter glass">
-            <option value="ultimate">Ultimate</option>
-            <option value="melee">Melee</option>
-            <option value="project-plus">Project+</option>
-            <option value="rivals-2">Rivals 2</option>
-            <option value="rivals-of-aether">Rivals of Aether</option>
-          </select>
-        </div>
-        <div class="tm-toolbar-group">
-          <label for="tm-pool-sort" class="mono muted" data-i18n="tiermaker.sort">Sort Pool</label>
-          <select id="tm-pool-sort" class="game-filter glass">
+    </div>
+
+    <div class="tm-head">
+      <button type="button" id="close-tiermaker-btn" class="tm-pill" data-i18n="tiermaker.backToPlayers">← Back to Players</button>
+      <div class="tm-head-actions">
+        <button type="button" id="tm-undo-btn" class="tm-pill" data-i18n="tiermaker.undo">Undo</button>
+        <button type="button" id="tm-reset-btn" class="tm-pill" data-i18n="tiermaker.reset">Reset</button>
+        <button type="button" id="tm-ranks-btn" class="tm-pill" aria-pressed="true">Rank numbers: On</button>
+        <button type="button" id="tm-controls-btn" class="tm-pill" aria-pressed="false">Tier controls: Off</button>
+        <button type="button" id="tm-export-btn" class="tm-pill tm-gold" data-i18n="tiermaker.export">Export PNG</button>
+      </div>
+    </div>
+
+    <div class="tm-toolbar">
+      <label class="tm-toolbar-item"><span data-i18n="tiermaker.titleLabel">Title</span>
+        <input type="text" id="tm-title-input" class="tm-field tm-title-input" maxlength="80" placeholder="Title" data-i18n-placeholder="tiermaker.titlePlaceholder" autocomplete="off">
+      </label>
+      <label class="tm-toolbar-item"><span data-i18n="tiermaker.game">Game</span>
+        <select id="tm-game-select" class="tm-field">
+          <option value="ultimate">Ultimate</option>
+          <option value="melee">Melee</option>
+          <option value="project-plus">Project+</option>
+          <option value="rivals-2">Rivals 2</option>
+          <option value="rivals-of-aether">Rivals of Aether</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="tm-board" class="tm-board"></div>
+    <button type="button" id="tm-add-tier-btn" class="tm-add-tier" data-i18n="tiermaker.addTier">+ Add tier</button>
+
+    <div class="tm-pool-home" id="tm-pool-home">
+      <section class="tm-pool" id="tm-pool" aria-labelledby="tm-pool-title">
+        <div class="tm-pool-head">
+          <h2 id="tm-pool-title" class="tm-pool-title"><span data-i18n="tiermaker.poolTitle">Player pool</span> <span id="tm-unranked-count" class="tm-pool-count">0</span></h2>
+          <span class="tm-pool-spacer"></span>
+          <input type="search" id="tm-pool-search" class="tm-field tm-pool-search" placeholder="Search tags" data-i18n-placeholder="tiermaker.searchPlaceholder" aria-label="Search players" data-i18n-aria="tiermaker.searchPlaceholder" autocomplete="off">
+          <select id="tm-pool-sort" class="tm-field tm-pool-sort" aria-label="Sort pool" data-i18n-aria="tiermaker.sort">
             <option value="tag" data-i18n="tiermaker.sort.tag">Tag (A–Z)</option>
             <option value="events" data-i18n="tiermaker.sort.events">Most played events</option>
             <option value="recent" data-i18n="tiermaker.sort.recent">Most recently entered</option>
           </select>
+          <button type="button" id="tm-show-intl" class="tm-chip" aria-pressed="false" aria-label="Show international players" data-i18n-aria="tiermaker.showIntl"><i aria-hidden="true"></i><span class="tm-chip-label" data-i18n="tiermaker.intlShort">International</span></button>
+          <button type="button" id="tm-tray-jump" class="tm-pill tm-tray-jump" aria-label="Back to tray" data-i18n-aria="tiermaker.backToTray"><span class="tm-jump-label" data-i18n="tiermaker.backToTray">Back to tray</span><span class="tm-jump-icon" aria-hidden="true">↓</span></button>
         </div>
-        <div class="tm-toolbar-group tm-toolbar-actions">
-          <button type="button" id="tm-add-tier-btn" class="pill-btn glass tm-action-btn" data-i18n="tiermaker.addTier">+ Add Tier</button>
+        <div id="tm-unranked-pool" class="tm-tray" data-zone="pool"></div>
+      </section>
+    </div>
+
+    <div class="tm-selbar" id="tm-selbar" hidden>
+      <img id="tm-sel-img" alt="">
+      <strong id="tm-sel-name"></strong>
+      <button type="button" class="tm-pill tm-sel-cancel" id="tm-sel-cancel" data-i18n="tiermaker.cancel">Cancel</button>
+      <select class="tm-field" id="tm-sel-dest" aria-label="Move to" data-i18n-aria="tiermaker.moveTo"></select>
+      <button type="button" class="tm-pill" id="tm-sel-move" data-i18n="tiermaker.moveToEnd">Move to end</button>
+      <button type="button" class="tm-pill tm-sel-arrow" id="tm-sel-left" aria-label="Move left" data-i18n-aria="tiermaker.moveLeft">←</button>
+      <button type="button" class="tm-pill tm-sel-arrow" id="tm-sel-right" aria-label="Move right" data-i18n-aria="tiermaker.moveRight">→</button>
+      <button type="button" class="tm-pill tm-sel-unrank" id="tm-sel-unrank" data-i18n="tiermaker.unrank">Unrank</button>
+    </div>
+
+    <div class="tm-scrim" id="tm-scrim" hidden></div>
+    <div class="tm-pop" id="tm-pop" hidden role="dialog" aria-modal="true" aria-labelledby="tm-pop-title">
+      <h3 id="tm-pop-title"></h3>
+      <div id="tm-pop-edit">
+        <label for="tm-tier-name" data-i18n="tiermaker.tierName">Name</label>
+        <input class="tm-field" id="tm-tier-name" maxlength="16" autocomplete="off">
+        <div class="tm-swatches" id="tm-swatches"></div>
+        <label class="tm-custom-color"><span data-i18n="tiermaker.customColor">Custom colour</span> <input type="color" id="tm-tier-color"></label>
+        <p class="tm-pop-error" id="tm-tier-error" hidden></p>
+        <div class="tm-pop-actions">
+          <button type="button" class="tm-pill tm-danger" id="tm-tier-delete" data-i18n="tiermaker.deleteTier">Delete tier</button>
+          <button type="button" class="tm-pill tm-gold" id="tm-tier-save" data-i18n="tiermaker.done">Done</button>
+        </div>
+      </div>
+      <div id="tm-pop-reset" hidden>
+        <p class="tm-pop-text" data-i18n="tiermaker.resetConfirm">Every player goes back to the pool and the default tiers return. Undo can bring it back.</p>
+        <div class="tm-pop-actions">
+          <button type="button" class="tm-pill" id="tm-reset-cancel" data-i18n="tiermaker.cancel">Cancel</button>
+          <button type="button" class="tm-pill tm-danger" id="tm-reset-confirm" data-i18n="tiermaker.resetBoard">Reset board</button>
         </div>
       </div>
     </div>
-
-      <p class="tm-touch-instructions mono muted" data-i18n="tiermaker.touchInstructions">Touch: tap a player, then tap a tier or another player to place it. Tap the selected player again to cancel.</p>
-    <!-- Active Tierlist Rows Container -->
-    <div id="tm-tiers-container" class="tm-tiers-container"></div>
-
-    <!-- Unranked Player Pools -->
-    <div class="tm-pools-container">
-      <!-- Regular Unranked Pool -->
-      <section class="tm-pool-section glass">
-        <div class="tm-pool-header">
-          <h2 class="tm-pool-title" data-i18n="tiermaker.unrankedTitle">Player List</h2>
-          <label class="tm-checkbox-label">
-            <input type="checkbox" id="tm-show-intl" class="tm-checkbox">
-            <span data-i18n="tiermaker.showIntl">Show international players</span>
-          </label>
-          <span id="tm-unranked-count" class="mono muted">0</span>
-        </div>
-        <div id="tm-unranked-pool" class="tm-pool-dropzone" data-pool="regular"></div>
-      </section>
-
-      <!-- International Players Pool -->
-      <section id="tm-intl-section" class="tm-pool-section tm-intl-section glass" style="display:none;">
-        <div class="tm-pool-header">
-          <div>
-            <h2 class="tm-pool-title" data-i18n="tiermaker.intlTitle">International Players</h2>
-            <p class="tm-pool-desc muted" data-i18n="tiermaker.intlDesc">Players from outside Uruguay who competed in local tournaments.</p>
-          </div>
-          <span id="tm-intl-count" class="mono muted">0</span>
-        </div>
-        <div id="tm-intl-pool" class="tm-pool-dropzone" data-pool="international"></div>
-      </section>
-    </div>
+    <div class="tm-toast" id="tm-toast" role="status" aria-live="polite" hidden></div>
   </section>
 </main>
 <footer class="site-footer" data-site-footer><p class="site-footer__data" data-i18n="footer.source">Data from start.gg, parry.gg &amp; challonge</p></footer>

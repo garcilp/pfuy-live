@@ -32,7 +32,7 @@ const SHELL_PAGES = ['/', '/players', '/player', '/events', '/event', '/rankings
 const SHELL_ASSETS = [
   'css/characters.css', 'css/event.css', 'css/foundation.css', 'css/head-to-head.css',
   'css/historical-rankings.css', 'css/home.css', 'css/mobile.css', 'css/player-compare.css', 'css/profile-characters.css', 'css/profile-notable-wins.css',
-  'css/ranking-diagnostic.css', 'css/styles.css', 'css/themes.css',
+  'css/ranking-diagnostic.css', 'css/styles.css', 'css/themes.css', 'css/tiermaker.css',
   'js/app.js', 'js/characters.js', 'js/common.js', 'js/directory-filters.js', 'js/event-impact.js',
   'js/event.js', 'js/events.js', 'js/head-to-head-export.js', 'js/head-to-head.js', 'js/home.js',
   'js/i18n.js', 'js/load-error.js', 'js/mobile-nav.js', 'js/player-compare.js', 'js/players.js', 'js/pr-badges.js',
