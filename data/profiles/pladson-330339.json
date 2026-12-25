@@ -269,11 +269,11 @@
       "characters": [
         {
           "name": "Dr. Mario",
-          "usage": 60.8
+          "usage": 61.2
         },
         {
           "name": "Link",
-          "usage": 33.1
+          "usage": 32.8
         },
         {
           "name": "Captain Falcon",
@@ -564,7 +564,10 @@
               "games": []
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Dr. Mario": 7,
+            "Link": 2
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/super-smash-bros-melee",
@@ -573,7 +576,10 @@
               "seed": 9,
               "place": 9,
               "entrants": 13,
-              "characterCounts": {}
+              "characterCounts": {
+                "Dr. Mario": 7,
+                "Link": 2
+              }
             }
           ]
         },
@@ -7328,19 +7334,19 @@
       "characters": [
         {
           "name": "Link",
-          "usage": 88.4
+          "usage": 86.1
         },
         {
           "name": "Ike",
-          "usage": 9.3
+          "usage": 7.9
         },
         {
-          "name": "Captain Falcon",
-          "usage": 0.8
+          "name": "Mario",
+          "usage": 2.0
         },
         {
           "name": "Other",
-          "usage": 1.6
+          "usage": 4.0
         }
       ],
       "results": [
@@ -7846,7 +7852,14 @@
               "games": []
             }
           ],
-          "characterCounts": {},
+          "characterCounts": {
+            "Donkey Kong": 1,
+            "Link": 16,
+            "Luigi": 1,
+            "Mario": 2,
+            "Pikachu": 1,
+            "Samus": 1
+          },
           "sourceEvents": [
             {
               "eventKey": "tournament/montevideo-melee-monthly-2026-11/event/project",
@@ -7855,7 +7868,14 @@
               "seed": 8,
               "place": 2,
               "entrants": 12,
-              "characterCounts": {}
+              "characterCounts": {
+                "Donkey Kong": 1,
+                "Link": 16,
+                "Luigi": 1,
+                "Mario": 2,
+                "Pikachu": 1,
+                "Samus": 1
+              }
             }
           ]
         },
