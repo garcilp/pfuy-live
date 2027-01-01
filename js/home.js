@@ -852,7 +852,7 @@ function renderCommunityPanel() {
       if (!url) return '';
       return `<a class="community-social-btn" href="${esc(url)}" target="_blank" rel="noopener noreferrer" aria-label="${esc(spokenTitle)} ${esc(socialLabel(key))}" title="${esc(socialLabel(key))}">${icons[key]}</a>`;
     }).join('');
-    return `<article class="community-card glass" style="--group-accent:var(${group.accent})">${group.art ? `<img class="community-card-art" src="${esc(group.art)}" alt="" loading="lazy">` : ''}
+    return `<article class="community-card glass" style="--group-accent:var(${group.accent})">${group.art ? (group.art.includes('/renders/') ? characterArt.html(group.art, { cls: 'community-card-character', lazy: true }) : `<img class="community-card-art" src="${esc(group.art)}" alt="" loading="lazy">`) : ''}
       <div class="community-card-content"><div class="community-card-top"><div class="community-card-title"><div class="community-game-links">${gameLinks}</div><div class="community-player-counts">${esc(counts)}</div></div></div>
       <div class="community-social-links">${buttons}</div></div>
     </article>`;

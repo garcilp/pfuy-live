@@ -238,3 +238,27 @@ button, input, select, textarea { font-family: inherit; letter-spacing: inherit;
 .app-offline-pill::before{content:'';display:inline-block;width:8px;height:8px;margin-right:8px;border-radius:50%;background:#e0a030;vertical-align:1px}
 .app-offline-pill.is-online::before{background:#3cb371}
 @media (max-width:640px){.app-offline-pill{bottom:calc(var(--mobile-bottom-bar-height,60px) + 10px)}}
+
+/* Full-body character art (js/character-art.js). A panel tunes it with:
+   --art-left/right  the part of the panel the art should sit in (0 to 1)
+   --art-x/y         where the eyes go
+   --art-head        smallest head height, as a share of the panel's height
+   --art-bleed       how far past its part wide characters may reach */
+/* !important: panels position all their children (.glass > *) */
+span.char-art { position: absolute !important; display: block; inset: 0; z-index: 0; overflow: hidden; border-radius: inherit; pointer-events: none; container-type: size; }
+.char-art > img {
+  --ah: max(min(var(--art-bleed, 1) * (var(--art-right, 1) - var(--art-left, 0)) * 100cqw * var(--h) / var(--w), 100cqh), var(--art-head, .38) / var(--head) * 100cqh);
+  --aw: calc(var(--ah) * var(--w) / var(--h));
+  --from: calc(var(--art-left, 0) * 100cqw);
+  --to: calc(var(--art-right, 1) * 100cqw - var(--aw));
+  position: absolute;
+  left: clamp(min(var(--from), var(--to)), var(--art-x, .5) * 100cqw - var(--ex) * var(--aw), max(var(--from), var(--to)));
+  top: max(min(var(--art-y, .38) * 100cqh - var(--ey) * var(--ah), 4cqh), 100cqh - var(--ah));
+  width: var(--aw);
+  height: var(--ah);
+  max-width: none;
+  max-height: none;
+}
+.char-art.is-mirrored > img { transform: scaleX(-1); }
+/* Images without placement data ("Other", random character) */
+.char-art.is-plain > img { left: calc(var(--art-left, 0) * 100%); top: 0; width: calc((var(--art-right, 1) - var(--art-left, 0)) * 100%); height: 100%; object-fit: contain; object-position: center bottom; }

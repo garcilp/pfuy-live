@@ -159,8 +159,8 @@ const charIcon = character => {
 };
 const fullCharacterArt = character => {
   if (!character?.stockIcon) return '';
-  const src = esc(character.stockIcon.replace(/\/stocks\/([^/]+)$/, '/portraits/$1').replace(/\.png$/, '.webp'));
-  return `<img class="podium-character-art" src="${src}" alt="${esc(character.name || '')}" title="${esc(character.name || '')}" loading="lazy" onerror="this.remove()">`;
+  const src = character.stockIcon.replace(/\/stocks\/([^/]+)$/, '/portraits/$1').replace(/\.png$/, '.webp');
+  return characterArt.html(src, { cls: 'podium-character-art', alt: character.name || '', lazy: true });
 };
 function playerLink(st) {
   const name = esc(st.tag || 'Player');
@@ -278,7 +278,7 @@ function renderVodCard(vod) {
   const videoId = vod.videoId || new URL(vod.url || '', location.href).searchParams.get('v') || '';
   const selected = activeVodId === videoId;
   const [char1, char2] = vodCharacters(vod);
-  const icon = (name, side) => name ? `<img class="event-vod-character ${side}" src="assets/renders/${esc(vod.gameSlug || '')}/portraits/${esc(characterSlug(name))}.webp" alt="${esc(name)}" title="${esc(name)}" loading="lazy" onerror="this.remove()">` : '';
+  const icon = (name, side) => name ? characterArt.html(`assets/renders/${vod.gameSlug || ''}/portraits/${characterSlug(name)}.webp`, { cls: `event-vod-character ${side}`, alt: name, flip: side === 'player-one', lazy: true }) : '';
   const identity = (data, sponsor, second = false) => `<div class="event-vod-identity${second ? ' player-two' : ' player-one'}">${sponsor ? `<small>${esc(sponsor)}</small>` : ''}<b>${esc(data.tag || 'Player')}</b></div>`;
   return `<article class="event-vod-card ${selected ? 'is-playing' : ''}" data-vod="${esc(videoId)}" role="button" tabindex="0" aria-label="Play ${esc(p1.tag || '')} vs ${esc(p2.tag || '')}"><div class="event-vod-copy"><div class="event-vod-card-head"><div class="event-vod-game mono">${esc(game)}</div><div class="event-vod-round mono">${esc(phaseText(vod))}</div></div><div class="event-vod-match"><div class="event-vod-identities">${identity(p1, sponsor1)}<i>vs</i>${identity(p2, sponsor2, true)}</div><div class="event-vod-icons">${icon(char1, 'player-one')}<span aria-hidden="true"></span>${icon(char2, 'player-two')}</div></div></div></article>`;
 }

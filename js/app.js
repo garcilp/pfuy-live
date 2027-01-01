@@ -371,7 +371,7 @@ function render() {
   const mainCharSlug = mainCharacter ? slug(mainCharacter.name) : 'other';
   const mainCharName = mainCharacter ? mainCharacter.name : 'other';
   const characterFeatureTile = sel
-    ? `<div class="tile glass character-feature-tile"><img src="assets/renders/${esc(sel.slug)}/full/${mainCharSlug}.webp" alt="${esc(mainCharName)}" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(sel.slug)}/full/other.webp'}else{this.remove()}"></div>`
+    ? `<div class="tile glass character-feature-tile">${characterArt.html(`assets/renders/${sel.slug}/full/${mainCharSlug}.webp`, { alt: mainCharName, flip: true, fallback: `assets/renders/${sel.slug}/full/other.webp` })}</div>`
     : '';
   const tiles = stats.map(([a, b, c]) => {
     const tileClass = `tile glass${a === 'MOST-PLAYED OPPONENT' ? ' tile-opponent' : a === 'BEST PLACING' ? ' tile-best-placement' : a === 'ACTIVE FOR' ? ' tile-active-for' : a === 'CLOSEST UPSET' ? ' tile-upset-fallback' : a === 'UPSET WINS' ? ' tile-upset-wins' : ''}`;
@@ -504,7 +504,7 @@ function render() {
           }
         }
 
-        return `<a class="card glass" href="#${encodeURIComponent(g.id)}"><span class="ini">${esc(character[0])}</span><img class="bg" src="assets/renders/${esc(g.slug)}/portraits/${slug(character)}.webp" alt="" onload="this.previousElementSibling.remove()" onerror="if(!this.dataset.fallback){this.dataset.fallback='1';this.src='assets/renders/${esc(g.slug)}/portraits/other.webp'}else{this.remove()}">
+        return `<a class="card glass" href="#${encodeURIComponent(g.id)}">${characterArt.html(`assets/renders/${g.slug}/portraits/${slug(character)}.webp`, { cls: 'bg', fallback: `assets/renders/${g.slug}/portraits/other.webp` })}
         <b>${esc(g.name)}</b><span class="muted">${esc(plural(g.events, 'profile.eventsCount'))}</span>
         <span class="rec">${g.wins}–${g.losses}</span><span class="muted">${bestLabel}</span>${badgeHtml}</a>`;
       }).join('') + `</div>`;

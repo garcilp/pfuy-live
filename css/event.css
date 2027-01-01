@@ -34,7 +34,7 @@
 .event-character-empty{font-size:13px}
 .event-podium-card .standing-tag{display:block;width:100%;max-width:100%;overflow:visible;text-overflow:clip;white-space:normal;overflow-wrap:anywhere;font-size:18px;line-height:1.1;text-align:left;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.75)}
 .podium-player{grid-column:1/-1;grid-row:1/-1;align-self:center;min-width:0;width:100%;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:0;z-index:2}
-.podium-character-art{position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:contain;object-position:right bottom;opacity:.44;mask-image:linear-gradient(to right,transparent 0%,#000 48%);-webkit-mask-image:linear-gradient(to right,transparent 0%,#000 48%);z-index:0;pointer-events:none}
+.podium-character-art{--art-left:.45;--art-x:.76;opacity:.5}
 .podium-player,.event-podium-card .podium-place{position:relative;z-index:2}
 .event-podium-card .podium-place{grid-column:1/-1;grid-row:2;justify-self:center;align-self:end;text-align:center}
 .podium-sponsor{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:var(--muted);font-size:13px;line-height:1;text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 8px rgba(0,0,0,.75)}
@@ -77,10 +77,9 @@
 .event-vod-match b{max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;font-size:var(--fs-md);text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.7)}
 .event-vod-match small{max-width:none;overflow:visible;text-overflow:clip;white-space:nowrap;font:11px 'JetBrains Mono',monospace;color:var(--muted);text-shadow:0 1px 3px rgba(0,0,0,.95),0 0 6px rgba(0,0,0,.7)}
 .event-vod-icons{position:absolute;inset:0;display:block;pointer-events:none;z-index:0}
-.event-vod-icons>span{display:none}
-.event-vod-character{position:absolute;top:0;width:50%;height:100%;object-fit:cover;opacity:.26}
-.event-vod-character.player-one{left:0;object-position:left center;transform:scaleX(-1)}
-.event-vod-character.player-two{left:50%;right:auto;width:50%;object-position:left center;transform:none}
+.event-vod-icons>span[aria-hidden]{display:none}
+.event-vod-character{--art-left:.5;--art-x:.8;--art-head:.34;opacity:.34}
+.event-vod-character.player-one{--art-left:0;--art-right:.5;--art-x:.2}
 .event-vod-copy{position:static}
 .event-vod-empty{grid-column:1/-1;padding:24px;border:1px solid var(--line);border-radius:var(--radius-md);text-align:center}
 @media(max-width:1100px){.event-vod-list{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -106,7 +105,6 @@
   .event-podium{gap:7px}
   .event-podium-card{min-height:126px;padding:9px 7px 8px;border-radius:var(--radius-md);grid-template-columns:minmax(0,1fr) 43%}
   .event-compact-podium .event-podium-card{min-height:108px;padding:7px 7px 6px}
-  .podium-character-art{height:100%}
   .podium-player{gap:0}
   .event-podium-card .standing-tag{font-size:var(--fs-md)}
   .podium-sponsor{font-size:var(--fs-xs)}
@@ -126,7 +124,6 @@
   .event-vod-match{margin-top:8px}
   .event-vod-identities,.event-vod-icons{grid-template-columns:minmax(0,1fr) 24px minmax(0,1fr);gap:7px}
   .event-vod-match b{font-size:var(--fs-md)}
-  .event-vod-character{width:50%;height:100%}
   .event-vod-player{border-radius:0;width:calc(100% + 32px);margin:0 -16px 14px}
 }
 @media(max-width:380px){.event-vod-list{grid-template-columns:1fr}}
@@ -192,8 +189,8 @@
 }
 
 /* Top-3 cards: a theme-coloured scrim keeps names readable over the character art in every theme. */
-.event-podium-card::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,color-mix(in srgb,var(--bg) 78%,transparent) 0%,color-mix(in srgb,var(--bg) 45%,transparent) 55%,transparent 85%),linear-gradient(0deg,color-mix(in srgb,var(--bg) 70%,transparent) 0%,transparent 34%)}
-.event-podium-card .standing-tag,.podium-sponsor,.podium-place{text-shadow:0 1px 3px color-mix(in srgb,var(--bg) 85%,transparent)}
+.event-podium-card::after{content:'';position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,color-mix(in srgb,var(--bg) 70%,transparent) 0%,transparent 34%)}
+.event-podium-card .standing-tag,.podium-sponsor,.podium-place{text-shadow:0 1px 2px var(--bg),0 0 8px var(--bg)}
 @media(max-width:640px){.event-podium-card .standing-tag{font-size:var(--fs-sm);overflow-wrap:break-word;word-break:normal}}
 
 /* Event page: placements below 8th fold behind "Show all placements". */

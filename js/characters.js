@@ -16,6 +16,7 @@ try {
 }
 const ALL = 'all-characters';
 const boards = {};
+const isRivals = game => game === 'rivals-2' || game === 'rivals-of-aether';
 const entryOrder = (a,b) => b.score - a.score || a.tag.localeCompare(b.tag) || a.character.localeCompare(b.character) || a.game.localeCompare(b.game);
 for (const [game, roster] of Object.entries(characterBoards)) {
   const players = Object.values(roster).flatMap(board =>
@@ -342,7 +343,7 @@ function detailView(game,char){
  }).join('')+`<th class="character-expand-heading" aria-label="${tr('Expand player highlights','Expandir destacados del jugador')}"></th>`;
  const mobileSort=`<label class="mobile-sort-label">${tx('sortBy','Sort by','Ordenar por')}<select id="mobile-sort"><option value="score">${tr('Score','Puntaje')}</option><option value="games">${tr('Games','Partidas')}</option><option value="rate">${tr('Win rate','% de victorias')}</option><option value="date">${tr('Last played','Última partida')}</option></select></label>`;
  const boardIntro=tx('winRateHelp','Win rate counts only games with a recorded pick and winner.','El porcentaje de victorias cuenta solo partidas con personaje y ganador registrados.');
- return `<section class="panel hero"><div><small>${(acrossGames ? tr('All games','Todos los juegos') : names[game]).toUpperCase()} / ${tr('ALL TIME','HISTÓRICO')}</small><h2>${title}</h2><p>${count(players.length)}</p>${stats}</div><img class="${char!==ALL && (game==='rivals-2'||game==='rivals-of-aether')?'mirror':''}" src="${artSource||''}" alt=""></section>${gamesTabs}<section class="panel board leaderboard-card"><div class="boardhead"><h2>${tx('leaderboard','Leaderboard','Clasificación')}</h2>${mobileSort}</div><p class="board-intro">${boardIntro}</p><div class="rating-scroll"><table class="ratings"><thead><tr>${th}</tr></thead><tbody id="standings">${rows(players,title,char===ALL,acrossGames,false,char===ALL?desktopAllRows:Infinity)}</tbody></table></div></section>`;
+ return `<section class="panel hero"><div><small>${(acrossGames ? tr('All games','Todos los juegos') : names[game]).toUpperCase()} / ${tr('ALL TIME','HISTÓRICO')}</small><h2>${title}</h2><p>${count(players.length)}</p>${stats}</div>${characterArt.html(artSource,{flip:char!==ALL&&isRivals(game)})}</section>${gamesTabs}<section class="panel board leaderboard-card"><div class="boardhead"><h2>${tx('leaderboard','Leaderboard','Clasificación')}</h2>${mobileSort}</div><p class="board-intro">${boardIntro}</p><div class="rating-scroll"><table class="ratings"><thead><tr>${th}</tr></thead><tbody id="standings">${rows(players,title,char===ALL,acrossGames,false,char===ALL?desktopAllRows:Infinity)}</tbody></table></div></section>`;
 }
 const gameOrder=['melee','project-plus','ultimate','rivals-of-aether','rivals-2'];
 const allRoster={};
@@ -422,7 +423,7 @@ function mobileLeaderboard(game,char) {
  const imgGame=game==='all'?games[0]:game;
  const mobileSwitcher=games.length>1?mobileChipRow([['all',tr('All games','Todos los juegos')],...games.map(g=>[g,names[g]])],game,null,tx('filterLeaderboardGame','Filter leaderboard by game','Filtrar clasificación por juego')):'';
  return `<div class="mobile-leaderboard-view"><div class="mobile-breadcrumb">${tr('RANKINGS / CHARACTERS','RANKINGS / PERSONAJES')} / ${safe(nameOf(char)).toUpperCase()}</div>
- <section class="mobile-selected"><img class="mobile-selected-art${['rivals-2','rivals-of-aether'].includes(imgGame)?' mobile-rivals-asset':''}" src="${art[(imgGame||'ultimate')+'/'+char]||''}" alt=""><span class="mobile-stock">${rosters[imgGame]?.[char]?`<img class="${['rivals-2','rivals-of-aether'].includes(imgGame)?'mobile-rivals-asset':''}" src="${rosters[imgGame][char]}" alt="">`:safe(nameOf(char).slice(0,2))}</span><span><strong>${safe(nameOf(char))}</strong><small>${mobileCount(distinctCount).toUpperCase()}</small></span><button class="mobile-change" type="button">${tx('change','Change','Cambiar')}</button></section>
+ <section class="mobile-selected">${characterArt.html(art[(imgGame||'ultimate')+'/'+char],{cls:'mobile-selected-art',flip:char!==ALL&&isRivals(imgGame)})}<span class="mobile-stock">${rosters[imgGame]?.[char]?`<img class="${['rivals-2','rivals-of-aether'].includes(imgGame)?'mobile-rivals-asset':''}" src="${rosters[imgGame][char]}" alt="">`:safe(nameOf(char).slice(0,2))}</span><span><strong>${safe(nameOf(char))}</strong><small>${mobileCount(distinctCount).toUpperCase()}</small></span><button class="mobile-change" type="button">${tx('change','Change','Cambiar')}</button></section>
  ${mobileSwitcher}<small class="mobile-leaderboard-label">${tx('leaderboard','Leaderboard','Clasificación')}</small>
  <label class="mobile-sort-label">${tx('sortBy','Sort by','Ordenar por')}<select id="mobile-sort"><option value="score">${tr('Score','Puntaje')}</option><option value="games">${tr('Games','Partidas')}</option><option value="rate">${tr('Win rate','% de victorias')}</option><option value="date">${tr('Last played','Última partida')}</option></select></label>
  <div class="mobile-player-list">${rows(players,char,char===ALL,game==='all',true,playerPage)}</div>
@@ -447,28 +448,10 @@ function montevideoDayIndex(){
 }
 function stableHash(value){let h=2166136261;for(const c of value){h^=c.charCodeAt(0);h=Math.imul(h,16777619)}return h>>>0}
 function montevideoDate(){const parts=new Intl.DateTimeFormat('en-CA',{timeZone:'America/Montevideo',year:'numeric',month:'2-digit',day:'2-digit'}).formatToParts(new Date());const p=Object.fromEntries(parts.map(x=>[x.type,x.value]));return `${p.year}-${p.month}-${p.day}`}
-const artDimensions=new Map();
-function inspectArt(src){
- if(artDimensions.has(src))return artDimensions.get(src);
- const result=new Promise(resolve=>{const img=new Image();img.onload=()=>resolve({src,width:img.naturalWidth,height:img.naturalHeight,area:img.naturalWidth*img.naturalHeight});img.onerror=()=>resolve(null);img.src=src;});
- artDimensions.set(src,result);return result;
-}
-function enhanceBrowseArtwork(){
- view.querySelectorAll('.browse-top-card img[data-art-candidates],.browse-spotlight img[data-render-candidates]').forEach(img=>{
-  if(img.dataset.artChecked)return;img.dataset.artChecked='true';
-  let candidates=[];try{candidates=JSON.parse(img.dataset.artCandidates||img.dataset.renderCandidates)}catch{}
-  Promise.all(candidates.map(inspectArt)).then(results=>{
-   if(!img.isConnected)return;
-   const available=results.filter(Boolean),card=img.closest('.browse-top-card,.browse-spotlight');
-   if(!card)return;
-   if(!available.length){if(img.classList.contains('browse-spotlight-render')){img.hidden=true;card.querySelector('.browse-spotlight-initial')?.removeAttribute('hidden');}return;}
-   const isSpotlight=img.classList.contains('browse-spotlight-render');
-   const enough=isSpotlight?available:available.filter(asset=>asset.width>=card.clientWidth*.7&&asset.height>=card.clientHeight+20);
-   const best=(enough.length?enough:available).sort((a,b)=>b.area-a.area||b.height-a.height)[0];
-   img.src=best.src;
-   if(enough.length)img.classList.add('is-hires-render');
-  });
- });
+// Of a character's renders across games, the one with the most detail.
+function largestArt(paths){
+ const area=path=>{const found=characterArt.find(path);return found?found.width*found.height:0};
+ return [...paths].sort((a,b)=>area(b)-area(a))[0]||'';
 }
 function spotlightFactCopy(id,{name='',tag='',value=0,game=''}={},lang='en'){
  const n=number(value),es=lang==='es';
@@ -726,7 +709,7 @@ function desktopBrowse(scope,keys){
   const stats=characterMetric(key,gs);
   const renderPaths=gs.map(g=>boards[g][key].art).filter(Boolean);
   const render=scope==='all'?desktopBrowseRenders[key]:renderPaths[0];
-  return {...stats,stock:gs.map(g=>rosters[g][key]).find(Boolean),art:gs.map(g=>art[g+'/'+key]).find(Boolean),portrait:render,artCandidates:render?[render]:[]};
+  return {...stats,stock:gs.map(g=>rosters[g][key]).find(Boolean),art:gs.map(g=>art[g+'/'+key]).find(Boolean),portrait:render};
  }).filter(x=>x.players.length);
  const totalPlayers=distinctPlayers(items.flatMap(x=>x.players));
  const gamesPlayed=items.reduce((n,x)=>n+x.total,0);
@@ -746,12 +729,12 @@ function desktopBrowse(scope,keys){
  const visible=query.trim()?filtered:filtered.slice(0,window.characterBrowseExpanded?filtered.length:window.characterBrowseLimit);
  const gameLabel=scope==='all'?tr('All games','Todos los juegos'):names[scope];
  const ranks=['gold','silver','bronze','other','other'];
- const card=(x,i)=>`<button type="button" class="browse-top-card glass" data-character="${x.key}" aria-label="${safe(x.name)}, ${plural(x.total,'game','games','partida','partidas')}, ${plural(x.count,'player','players','jugador','jugadores')}"><span class="browse-rank rank-${ranks[i]}">#${i+1}</span>${x.portrait?`<img class="browse-watermark" src="${x.portrait}" data-art-candidates="${safe(JSON.stringify(x.artCandidates))}" alt="">`:`<span class="browse-watermark browse-initial">${safe(x.name.slice(0,1))}</span>`}<strong>${safe(x.name)}</strong><b class="browse-total rank-${ranks[i]}">${number(x.total)}</b><span class="browse-bar rank-${ranks[i]}"><i style="width:${top[0]?.total?100*x.total/top[0].total:0}%"></i></span><small>${plural(x.count,'player','players','jugador','jugadores')}</small></button>`;
+ const card=(x,i)=>`<button type="button" class="browse-top-card glass" data-character="${x.key}" aria-label="${safe(x.name)}, ${plural(x.total,'game','games','partida','partidas')}, ${plural(x.count,'player','players','jugador','jugadores')}"><span class="browse-rank rank-${ranks[i]}">#${i+1}</span>${x.portrait?characterArt.html(x.portrait,{cls:'browse-card-art'}):`<span class="browse-watermark browse-initial">${safe(x.name.slice(0,1))}</span>`}<strong>${safe(x.name)}</strong><b class="browse-total rank-${ranks[i]}">${number(x.total)}</b><span class="browse-bar rank-${ranks[i]}"><i style="width:${top[0]?.total?100*x.total/top[0].total:0}%"></i></span><small>${plural(x.count,'player','players','jugador','jugadores')}</small></button>`;
  const metric=(title,caption,data,format)=>`<section class="browse-panel glass"><header class="browse-metric-heading"><h3>${title}</h3><small>${caption}</small></header>${data.map(x=>`<button type="button" class="browse-metric-row" data-character="${x.key}" aria-label="${safe(x.name)}, ${format(x)}"><span>${safe(x.name)}</span><b>${format(x)}</b></button>`).join('')||`<p class="browse-empty">${tr('No character data available.','No hay datos de personajes disponibles.')}</p>`}</section>`;
  return `<div class="characters-browse"><header class="browse-hero"><div><small>${safe(gameLabel)} · ${tr('All time','Histórico')}</small><h1>${tr('Characters','Personajes')}</h1></div><div class="browse-stats"><span>${plural(totalPlayers,'player','players','jugador','jugadores')}</span><span>${plural(items.length,'character','characters','personaje','personajes')}</span><span>${plural(rankedGames,'game','games','juego','juegos')}</span><span>${plural(gamesPlayed,'game played','games played','partida jugada','partidas jugadas')}</span></div></header>
  <div class="browse-filters"><div class="browse-game-pills" role="group" aria-label="${tr('Filter by game','Filtrar por juego')}">${[['all',tr('All games','Todos los juegos')],...gameOptions.map(g=>[g,names[g]])].map(([g,label])=>`<button type="button" data-browse-game="${g}" class="browse-pill${scope===g?' is-active':''}" aria-pressed="${scope===g}">${label}</button>`).join('')}</div><input id="browse-search" type="search" value="${safe(query)}" placeholder="${tr('Search a character…','Buscar un personaje…')}" aria-label="${tr('Search a character','Buscar un personaje')}"></div>
  ${!items.length?`<section class="browse-panel glass browse-no-data">${tr('No character data available for this game.','No hay datos de personajes para este juego.')}</section>`:`<section class="browse-section"><div class="browse-section-head"><h2>${tr('Most played','Más jugados')}</h2><small>${tr('Top 5 · by games played','Top 5 · por partidas jugadas')}</small></div><div class="browse-top-grid">${top.map(card).join('')}</div></section>
- <div class="browse-angles">${metric(tr('Highest win rate','Mayor porcentaje de victorias'),tr('min. 50 games · 3+ players','mín. 50 partidas · 3+ jugadores'),winrate,x=>`${x.rate.toFixed(0)}%`)}${metric(tr('Most players','Más jugadores'),tr('Distinct players','Jugadores distintos'),mostPlayers,x=>number(x.count))}<section class="browse-panel glass browse-spotlight">${spotlight?`<div class="browse-spotlight-art">${spotlightRenderCandidates.length?`<img class="browse-watermark browse-spotlight-render" src="${spotlightRenderCandidates[0]}" data-render-candidates="${safe(JSON.stringify(spotlightRenderCandidates))}" alt=""><span class="browse-watermark browse-initial browse-spotlight-initial" hidden>${safe(spotlight.name.slice(0,1))}</span>`:`<span class="browse-watermark browse-initial browse-spotlight-initial">${safe(spotlight.name.slice(0,1))}</span>`}</div><div class="browse-spotlight-copy"><section class="browse-spotlight-panel browse-spotlight-panel-a"><small>${tr('Character spotlight','Personaje destacado')}</small><h3 class="browse-spotlight-name${spotlight.name.length>12?' is-long':''}"><a class="browse-spotlight-name-link" href="#${spotlight.key}/all" aria-label="${safe(tr(`${spotlight.name} leaderboard`,`Clasificación de ${spotlight.name}`))}">${safe(spotlight.name)}</a></h3>${spotlightLeadersMarkup}</section>${spotFact?`<section class="browse-spotlight-panel browse-spotlight-panel-b"><div class="browse-fun-fact"><span>${tr('On record','En el historial')}</span><p>${safe(spotFact)}</p></div></section>`:''}</div>`:''}</section></div>
+ <div class="browse-angles">${metric(tr('Highest win rate','Mayor porcentaje de victorias'),tr('min. 50 games · 3+ players','mín. 50 partidas · 3+ jugadores'),winrate,x=>`${x.rate.toFixed(0)}%`)}${metric(tr('Most players','Más jugadores'),tr('Distinct players','Jugadores distintos'),mostPlayers,x=>number(x.count))}<section class="browse-panel glass browse-spotlight">${spotlight?`<div class="browse-spotlight-art">${spotlightRenderCandidates.length?characterArt.html(largestArt(spotlightRenderCandidates),{cls:'browse-spotlight-render'}):`<span class="browse-watermark browse-initial browse-spotlight-initial">${safe(spotlight.name.slice(0,1))}</span>`}</div><div class="browse-spotlight-copy"><section class="browse-spotlight-panel browse-spotlight-panel-a"><small>${tr('Character spotlight','Personaje destacado')}</small><h3 class="browse-spotlight-name${spotlight.name.length>12?' is-long':''}"><a class="browse-spotlight-name-link" href="#${spotlight.key}/all" aria-label="${safe(tr(`${spotlight.name} leaderboard`,`Clasificación de ${spotlight.name}`))}">${safe(spotlight.name)}</a></h3>${spotlightLeadersMarkup}</section>${spotFact?`<section class="browse-spotlight-panel browse-spotlight-panel-b"><div class="browse-fun-fact"><span>${tr('On record','En el historial')}</span><p>${safe(spotFact)}</p></div></section>`:''}</div>`:''}</section></div>
  <section class="browse-section"><div class="browse-section-head"><h2>${tr('All characters','Todos los personajes')}</h2><div class="browse-sorts" role="group" aria-label="${tr('Sort characters','Ordenar personajes')}">${[['played',tr('Most played','Más jugados')],['players',tr('Most players','Más jugadores')],['az','A–Z']].map(([key,label])=>`<button type="button" class="browse-pill${sort===key?' is-active':''}" data-browse-sort="${key}" aria-pressed="${sort===key}">${label}</button>`).join('')}</div></div><div class="browse-roster-grid">${visible.map(x=>{const metric=sort==='played'?plural(x.total,'game','games','partida','partidas'):plural(x.count,'player','players','jugador','jugadores');const icon=scope==='all'?desktopBrowseIcons[x.key]:x.stock;return `<button type="button" class="browse-tile glass" data-character="${x.key}" aria-label="${safe(x.name)}, ${metric}">${icon?`<img src="${icon}" alt="">`:`<span class="browse-tile-initial">${safe(x.name.slice(0,2))}</span>`}<strong>${safe(x.name)}</strong><small>${metric}</small></button>`}).join('')}${!query.trim()&&filtered.length>window.characterBrowseLimit&&!window.characterBrowseExpanded?`<button type="button" class="browse-tile browse-show-all glass" data-show-all>${tr('Show all','Mostrar todos')} ${number(filtered.length)} →</button>`:''}</div></section>`}</div>`;
 }
 function render(){
@@ -781,7 +764,6 @@ function render(){
  const isMobile=mobileMode()&&!!char;
  view.innerHTML=isMobile ? (char?mobileLeaderboard(game,char):mobileOverview(scope,keys,game)) : char ? `<div class="page-heading"><small>${tr('RANKINGS / CHARACTERS','RANKINGS / PERSONAJES')} / ${safe(nameOf(char)).toUpperCase()}</small><h1>${tr('Characters','Personajes')}</h1></div><div class="workspace"><aside class="panel sidebar"><div class="controls"><label>${tx('filterRosterGame','Filter roster by game','Filtrar lista por juego')}<select id="game">${Object.entries({all:tr('All games','Todos los juegos'),...names}).map(([k,n])=>`<option value="${k}" ${k===scope?'selected':''}>${n}</option>`).join('')}</select></label><label>${tr('CHARACTER','PERSONAJE')}<input type="search" id="search" placeholder="${tr('Search roster','Buscar personaje')}"></label></div><h2>${scope==='all'?tr('All characters','Todos los personajes'):tr(names[scope]+' roster','Personajes de '+names[scope])}</h2><div class="grid" id="grid"></div></aside><article class="detail">${detailView(game,char)}</article></div>` : desktopBrowse(scope,keys);
  if(!char){const grid=view.querySelector('.browse-roster-grid');if(grid){const columns=getComputedStyle(grid).gridTemplateColumns.split(/\s+/).filter(Boolean).length;window.characterBrowseColumns=columns;const limit=Math.max(1,columns*(columns<3?6:2)-1);if(limit!==window.characterBrowseLimit){window.characterBrowseLimit=limit;render();return;}}}
- if(!char){enhanceBrowseArtwork();}
  view.querySelectorAll('.character-highlights:not([hidden]),.mobile-player-details:not([hidden])').forEach(hydrateHighlights);
  if(!isMobile&&char===ALL&&desktopAllRows<allEntries.length){
   const ratingScroll=view.querySelector('.rating-scroll');

@@ -927,6 +927,8 @@ a.home-result-winner:focus-visible {
   pointer-events: none;
   transform: translateY(-50%);
 }
+/* A character from the games' own renders, placed by css/foundation.css */
+.home .community-card-character { --art-left: .48; --art-right: .76; --art-x: .66; --art-y: .42; --art-head: .5; opacity: .2; }
 .home .community-card-content { position: relative; z-index: 1; display: flex; align-items: center; justify-content: space-between; gap: 12px; min-width: 0; }
 .home .community-card-top { flex: 1 1 auto; min-width: 0; }
 .home .community-card-title { min-width: 0; }
@@ -969,7 +971,7 @@ a.home-result-winner:focus-visible {
 .home .newcomer-answer { padding: 4px 16px 14px; color: var(--muted); font-size: var(--fs-sm); line-height: 1.5; }
 .home .newcomer-answer[hidden] { display: none; }
 @container (max-width: 440px) {
-  .home .community-card-art { display: none; }
+  .home .community-card-art, .home .community-card-character { display: none; }
 }
 
 .home .empty-notice {

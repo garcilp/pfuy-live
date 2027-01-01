@@ -136,45 +136,32 @@
     }
   }
 
-  function drawPortrait(ctx, img, x, y, w, h, side) {
+  // Same placement as the page's header (js/character-art.js). Only the bottom fades, into the stats below.
+  function drawPortrait(ctx, img, art, y, h, side) {
     if (!img) return;
     const temp = document.createElement('canvas');
-    temp.width = Math.ceil(w);
-    temp.height = Math.ceil(h);
+    temp.width = W;
+    temp.height = h;
     const t = temp.getContext('2d');
-    const scale = Math.min(w / img.width, h / img.height);
-    const dw = img.width * scale;
-    const dh = img.height * scale;
-    t.save();
-    if (side === 1) {
-      t.translate(w, 0);
-      t.scale(-1, 1);
-    }
-    t.drawImage(img, (w - dw) / 2, (h - dh) / 2, dw, dh);
-    t.restore();
+    const flip = (side === 1) !== Boolean(art?.flip);
+    const image = art || { width: img.width, height: img.height, x: .5, y: .3, head: .38 };
+    const spot = characterArt.place(image, W, h, side === 1
+      ? { right: .46, x: .2, y: .3, head: .3, flip }
+      : { left: .54, x: .8, y: .3, head: .3, flip });
+    t.translate(spot.left + (flip ? spot.width : 0), spot.top);
+    if (flip) t.scale(-1, 1);
+    t.drawImage(img, 0, 0, spot.width, spot.height);
+    t.setTransform(1, 0, 0, 1, 0, 0);
     t.globalCompositeOperation = 'destination-in';
-    const horizontal = t.createLinearGradient(0, 0, w, 0);
-    if (side === 1) {
-      horizontal.addColorStop(0, 'rgba(0,0,0,1)');
-      horizontal.addColorStop(.78, 'rgba(0,0,0,1)');
-      horizontal.addColorStop(1, 'rgba(0,0,0,0)');
-    } else {
-      horizontal.addColorStop(0, 'rgba(0,0,0,0)');
-      horizontal.addColorStop(.22, 'rgba(0,0,0,1)');
-      horizontal.addColorStop(1, 'rgba(0,0,0,1)');
-    }
-    t.fillStyle = horizontal;
-    t.fillRect(0, 0, w, h);
     const vertical = t.createLinearGradient(0, 0, 0, h);
     vertical.addColorStop(0, 'rgba(0,0,0,1)');
     vertical.addColorStop(.62, 'rgba(0,0,0,1)');
     vertical.addColorStop(1, 'rgba(0,0,0,0)');
     t.fillStyle = vertical;
-    t.fillRect(0, 0, w, h);
-    t.globalCompositeOperation = 'source-over';
+    t.fillRect(0, 0, W, h);
     ctx.save();
     ctx.globalAlpha = .24;
-    ctx.drawImage(temp, x, y);
+    ctx.drawImage(temp, 0, y);
     ctx.restore();
   }
 
@@ -269,8 +256,8 @@
     const ctx = canvas.getContext('2d');
     if (!ctx) throw new Error(es ? 'No se pudo crear la imagen.' : 'Could not create the image.');
 
-    const p1Portrait = portraitPath(state.p1, state.primaryGameId);
-    const p2Portrait = portraitPath(state.p2, state.primaryGameId);
+    const p1Path = portraitPath(state.p1, state.primaryGameId), p1Art = characterArt.find(p1Path), p1Portrait = p1Art?.src || p1Path;
+    const p2Path = portraitPath(state.p2, state.primaryGameId), p2Art = characterArt.find(p2Path), p2Portrait = p2Art?.src || p2Path;
     const seriesAssets = series.map(set => {
       const side = set.outcome === 'win' ? 0 : 1;
       const character = winningCharacter(set, side, state);
@@ -284,9 +271,9 @@
     if (document.fonts?.ready) await document.fonts.ready;
 
     drawBackground(ctx, H);
-    const artW = W * .57, artH = 680, artY = 114;
-    drawPortrait(ctx, images.get(p1Portrait), -85, artY, artW, artH, 1);
-    drawPortrait(ctx, images.get(p2Portrait), W - artW + 80, artY, artW, artH, 2);
+    const artH = 540, artY = 114;
+    drawPortrait(ctx, images.get(p1Portrait), p1Art, artY, artH, 1);
+    drawPortrait(ctx, images.get(p2Portrait), p2Art, artY, artH, 2);
     const logo = images.get('assets/logo.jpg');
     if (logo) {
       ctx.save();
